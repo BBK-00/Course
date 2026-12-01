@@ -21,6 +21,9 @@ body.learner {margin:0;min-height:100vh;background:var(--lr-canvas);color:var(--
 .learner-nav-link:hover {color:var(--lr-blue-dark);background:#f2f2fe}
 .learner-nav-link[aria-current] {color:#3031a8;background:#ebebfc;font-weight:760}
 .lr-nav-icon {display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;color:#5454bb;font-size:18px;line-height:1}
+.lr-nav-tile {width:30px;height:30px;flex:0 0 30px;border-radius:9px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 5px 12px -6px var(--g2),inset 0 1px 0 rgb(255 255 255 / .28);transition:transform .15s}
+.learner-nav-link:hover .lr-nav-tile {transform:translateY(-1px) rotate(-3deg)}
+.learner-nav-link:not([aria-current]) .lr-nav-tile {filter:saturate(.92)}
 .learner-nav-foot {margin-top:auto;padding-top:13px;border-top:1px solid var(--lr-border)}
 .learner-shade,.learner-menu {display:none!important}
 

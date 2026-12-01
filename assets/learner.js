@@ -1,5 +1,6 @@
 import { accountMessages as messages, createLearnerAuth, learnerAccount as api } from './learner-auth.js?v=1';
-import { APPS } from './apps.js?v=1';
+import { APPS } from './apps.js?v=2';
+import { navIcon } from './nav-icons.js?v=1';
 
 const courses = {
   python: { name: 'Python', mark: '‹/›' },
@@ -31,20 +32,21 @@ const navLink = (name, href, mark, active = false, kind) => {
   const attrs = { class:'learner-nav-link', href };
   if (active) attrs['aria-current'] = 'page';
   if (kind && isHome) attrs['data-course-view'] = kind;
-  return make('a', attrs, make('span', {class:'lr-nav-icon','aria-hidden':'true'}, mark), name);
+  const icon = typeof mark === 'object' ? navIcon(mark.icon, mark.tone) : make('span', {class:'lr-nav-icon','aria-hidden':'true'}, mark);
+  return make('a', attrs, icon, name);
 };
 
 nav.id = 'learner-nav';
 // «Шолу» мен «Курстар» бір бетке апаратын — біреуі қалды. Пәндер тізімі басты беттегі карточкаларда.
-const homeLink = navLink('Курстар', '/', '▦', isHome || !!currentCourse, 'all');
-const savedLink = navLink('Менің курстарым', saved, '◇', false, 'saved');
+const homeLink = navLink('Курстар', '/', {icon:'grid',tone:'indigo'}, isHome || !!currentCourse, 'all');
+const savedLink = navLink('Менің курстарым', saved, {icon:'bookmark',tone:'rose'}, false, 'saved');
 nav.append(
   make('a', { class:'learner-brand', href:'/' }, make('b', {class:'learner-brand-icon'}, 'ББ'), make('span', {}, 'Оқу кеңістігі')),
   make('nav', {class:'learner-nav-group','aria-label':'Оқу кеңістігі'}, homeLink, savedLink),
   // Сервистер: assets/apps.js тізімінен (AI көмекші, Жарыстар, ...)
   make('nav', {class:'learner-nav-group learner-apps-nav','aria-label':'Сервистер'}, make('span', {class:'learner-nav-caption'}, 'Сервистер'),
-    ...APPS.filter(a => a.student).map(a => navLink(a.name, a.student, a.mark, a.student.startsWith('/') && location.pathname.startsWith(a.student)))),
-  make('div', {class:'learner-nav-foot'}, navLink('Оқытушы панелі', '/teacher/', '↗'))
+    ...APPS.filter(a => a.student).map(a => navLink(a.name, a.student, a.icon ? {icon:a.icon,tone:a.tone} : a.mark, a.student.startsWith('/') && location.pathname.startsWith(a.student)))),
+  make('div', {class:'learner-nav-foot'}, navLink('Оқытушы панелі', '/teacher/', {icon:'teacher',tone:'emerald'}))
 );
 nav.after(overlay);
 const menu = make('button', { type:'button', class:'lr-icon-button learner-menu', 'aria-controls':'learner-nav', 'aria-expanded':'false', 'aria-label':'Мәзірді ашу' }, '☰');
