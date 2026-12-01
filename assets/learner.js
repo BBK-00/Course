@@ -35,17 +35,15 @@ const navLink = (name, href, mark, active = false, kind) => {
 };
 
 nav.id = 'learner-nav';
-const homeLink = navLink('Шолу', '/', '⌂', isHome);
-const allLink = navLink('Курстар', catalog, '▦', false, 'all');
+// «Шолу» мен «Курстар» бір бетке апаратын — біреуі қалды. Пәндер тізімі басты беттегі карточкаларда.
+const homeLink = navLink('Курстар', '/', '▦', isHome || !!currentCourse, 'all');
 const savedLink = navLink('Менің курстарым', saved, '◇', false, 'saved');
 nav.append(
   make('a', { class:'learner-brand', href:'/' }, make('b', {class:'learner-brand-icon'}, 'ББ'), make('span', {}, 'Оқу кеңістігі')),
-  make('nav', {class:'learner-nav-group','aria-label':'Оқу кеңістігі'}, homeLink, allLink, savedLink),
+  make('nav', {class:'learner-nav-group','aria-label':'Оқу кеңістігі'}, homeLink, savedLink),
   // Сервистер: assets/apps.js тізімінен (AI көмекші, Жарыстар, ...)
   make('nav', {class:'learner-nav-group learner-apps-nav','aria-label':'Сервистер'}, make('span', {class:'learner-nav-caption'}, 'Сервистер'),
     ...APPS.filter(a => a.student).map(a => navLink(a.name, a.student, a.mark, a.student.startsWith('/') && location.pathname.startsWith(a.student)))),
-  make('nav', {class:'learner-nav-group learner-subject-nav','aria-label':'Пәндер'}, make('span', {class:'learner-nav-caption'}, 'Пәндер'),
-    ...Object.entries(courses).map(([id,c]) => navLink(c.name, `/${id}/`, c.mark, id===courseId))),
   make('div', {class:'learner-nav-foot'}, navLink('Оқытушы панелі', '/teacher/', '↗'))
 );
 nav.after(overlay);
@@ -204,8 +202,8 @@ function paintCourses() {
   byId('courseCount').textContent = `${shown} курс`;
   byId('subjects-title').textContent = view==='saved' ? 'Менің курстарым' : 'Курстар';
   for (const button of document.querySelectorAll('button[data-course-view]')) button.setAttribute('aria-pressed',String(button.dataset.courseView===view));
-  for (const link of [homeLink,allLink,savedLink]) link.removeAttribute('aria-current');
-  (view==='saved' ? savedLink : location.hash==='#subjects' ? allLink : homeLink).setAttribute('aria-current','page');
+  for (const link of [homeLink,savedLink]) link.removeAttribute('aria-current');
+  (view==='saved' ? savedLink : homeLink).setAttribute('aria-current','page');
   const empty = byId('courseEmpty');
   empty.hidden = shown > 0;
   if (shown) return;
