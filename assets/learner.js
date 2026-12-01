@@ -1,5 +1,5 @@
 import { accountMessages as messages, createLearnerAuth, learnerAccount as api } from './learner-auth.js?v=1';
-import { APPS } from './apps.js?v=2';
+import { APPS } from './apps.js?v=3';
 import { navIcon } from './nav-icons.js?v=1';
 
 const courses = {

@@ -19,8 +19,8 @@ export const APPS = [
     icon: 'trophy',
     tone: 'amber',
     desc: 'Спорт жарыстары: тіркелу, кесте, нәтижелер',
-    student: 'https://jarys.bakytzhanovbeket02.workers.dev/',
-    teacher: 'https://jarys.bakytzhanovbeket02.workers.dev/admin',
+    student: 'https://jarys.bbkz.workers.dev/',
+    teacher: 'https://jarys.bbkz.workers.dev/admin',
     teacherName: 'Жарыстар панелі',
   },
 ];
