@@ -39,6 +39,8 @@
       <span class="teacher-nav-label">Оқыту</span>
       <button class="dash-nav on" type="button" data-route="live"><span data-icon="monitor"></span><span class="nav-label">Сабақ</span></button>
       <button class="dash-nav" type="button" data-route="homework"><span data-icon="file"></span><span class="nav-label">Үй жұмысы</span><span id="hwBadge" class="nav-count" hidden></span></button>
+      <span class="teacher-nav-label">Сервистер</span>
+      <div id="appsNav" class="apps-nav"></div>
       <span class="teacher-nav-label">Топтар және бағалар</span>
       <button class="dash-nav" type="button" data-route="roster"><span data-icon="users"></span><span class="nav-label">Топтар</span></button>
       <button class="dash-nav" type="button" data-route="journal"><span data-icon="book"></span><span class="nav-label">Журнал</span></button>
@@ -48,8 +50,6 @@
       <a class="dash-nav" href="/teacher/studio"><span data-icon="code"></span><span class="nav-label">Курс студиясы</span></a>
       <a class="dash-nav" href="/tools/"><span data-icon="external"></span><span class="nav-label">Көмекші құралдар</span></a>
       <a class="dash-nav teacher-site-link" href="/#subjects"><span data-icon="external"></span><span class="nav-label">Курстар сайты</span></a>
-      <span class="teacher-nav-label">Сервистер</span>
-      <div id="appsNav" class="apps-nav"></div>
     </nav>
     <div class="sidebar-bottom"><span class="teacher-avatar">БҚ</span><span class="nav-label"><b>Оқытушы</b><small>Сабақтарды басқару</small></span><button id="bOut" class="icon-btn" type="button" title="Шығу" aria-label="Шығу"><span data-icon="logout"></span></button></div>
   </aside>
@@ -77,6 +77,6 @@
 <script src="insights.js?v=15"></script>
 <script src="panel.js?v=8"></script>
 <script type="module" src="apps-nav.js?v=1"></script>
-<style>.apps-nav{display:contents}.app-mark{display:inline-grid;place-items:center;font-size:17px;line-height:1;font-style:normal}</style>
+<style>#mainNav{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}.apps-nav{display:contents}.app-mark{display:inline-grid;place-items:center;font-size:17px;line-height:1;font-style:normal}</style>
 </body>
 </html>
