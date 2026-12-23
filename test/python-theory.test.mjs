@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { theory } from '../scripts/python-theory-data.mjs';
 import { visuals } from '../scripts/python-theory-visuals.mjs';
+import { stringLessons } from '../scripts/python-strings-lessons.mjs';
 import { parseIndex } from '../src/studio-pages.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -13,7 +14,7 @@ assert.deepEqual(topics.filter(topic => topic.fallback).map(topic => topic.num),
 for (const topic of topics) read('..' + topic.path + '.html');
 
 const isWindows = process.platform === 'win32';
-for (const lesson of theory) {
+for (const lesson of theory.filter(item => !stringLessons.has(item.n))) {
   const topic = topics[lesson.n - 1];
   const html = read('..' + topic.path + '.html');
   const demo = JSON.parse(html.match(/id="theoryData">([^<]+)<\/script>/)[1]);
@@ -32,4 +33,30 @@ for (const lesson of theory) {
   assert.equal(run.status, 0, run.stderr || String(run.error));
   assert.equal(run.stdout.replace(/\r\n/g, '\n').replace(/\n$/, ''), demo.steps.at(-1)[3], 'Lesson ' + lesson.n);
 }
-console.log('Python theory: 24 linked pages and all 18 worked examples verified.');
+
+/* 17–19: беттегі әр мысал нақты Python-да орындалады, нәтижесі немесе қате түрі мәтіндегімен бірдей болуы керек */
+const runner = `
+import io, sys, json, contextlib
+answers = []
+for item in json.loads(sys.argv[1]):
+    out, error = io.StringIO(), None
+    sys.stdin = io.StringIO(item.get("input", ""))
+    with contextlib.redirect_stdout(out):
+        try: exec(item["code"], {})
+        except Exception as problem: error = type(problem).__name__
+    answers.append([out.getvalue(), error])
+print(json.dumps(answers))`;
+let checked = 0;
+for (const [n, { html, examples }] of stringLessons) {
+  assert(read('..' + topics[n - 1].path + '.html').includes(html), 'Rebuild theory page ' + n);
+  const args = ['-c', runner, JSON.stringify(examples)];
+  const run = spawnSync(isWindows ? 'py' : 'python3', isWindows ? ['-3', ...args] : args, { encoding: 'utf8', timeout: 20000, env: { ...process.env, PYTHONUTF8: '1' } });
+  assert.equal(run.status, 0, run.stderr || String(run.error));
+  JSON.parse(run.stdout).forEach(([out, error], i) => {
+    const example = examples[i], label = n + '-сабақ: ' + example.code;
+    assert.equal(error, example.error || null, label);
+    if (example.out !== undefined) assert.equal(out.replace(/\n$/, ''), example.out, label);
+    checked++;
+  });
+}
+console.log('Python theory: 24 linked pages, 15 worked examples and ' + checked + ' string examples verified.');
