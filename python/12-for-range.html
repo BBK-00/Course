@@ -14,6 +14,10 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
+<!-- extra-css:start -->
+<link rel="stylesheet" href="/assets/python-strings.css?v=2">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<!-- extra-css:end -->
 </head>
 <body class="student-lesson pl p12">
 <header class="mint-header" data-mint-header></header>
@@ -168,6 +172,13 @@ print("Сәлем")</pre>
       <div class="p12-section-head"><span class="p12-number">05</span><div><h2 id="mistakes-title">Жиі қателер</h2><p>Қате кодты көр, Python не істейтінін оқы, сосын түзет.</p></div></div>
       <div id="pMistakes"></div>
     </section>
+<!-- extra:start -->
+<div class="pl-card python-strings st-extra"><h2 class="st-h">Қосымша: for туралы тағы төрт дерек</h2>
+<div class="st-split"><div><p class="st-p"><b>Мәтінді де аралайды.</b> Әр айналымда бір таңба алынады.</p><div class="st-block"><pre class="st-src"><code><span class="st-k">for</span> ch <span class="st-k">in</span> <span class="st-s">&quot;Ай&quot;</span>:
+    <span class="st-k">print</span>(ch)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">А
+й</pre></div></div><div><p class="st-p"><b>Бір жолға шығарады.</b> <code>end=&quot; &quot;</code> жаңа жолға өткізбейді.</p><div class="st-block"><pre class="st-src"><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">1</span>, <span class="st-n">6</span>):
+    <span class="st-k">print</span>(i * i, end=<span class="st-s">&quot; &quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1 4 9 16 25 </pre></div></div></div><p class="st-p"><b>Айнымалы сақталып қалады.</b> Цикл біткен соң <code>i</code> соңғы алған мәнінде тұрады. <b>Айналым санын</b> <code>len(range(...))</code> айтады.</p><div class="st-rows"><div><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">3</span>):</code></div><div><code>    x = i * <span class="st-n">10</span></code></div><div><code><span class="st-k">print</span>(i, x)</code><output>2 20</output></div><div><code><span class="st-k">print</span>(<span class="st-k">len</span>(<span class="st-k">range</span>(<span class="st-n">2</span>, <span class="st-n">10</span>)))</code><output>8</output></div><div><code><span class="st-k">print</span>(list(<span class="st-k">range</span>(<span class="st-n">10</span>, <span class="st-n">0</span>, -<span class="st-n">3</span>)))</code><output>[10, 7, 4, 1]</output></div></div><p class="st-note">Кері санағанда да шекара кірмейді: 10-нан 1-ге дейін <code>range(10, 0, -1)</code>.</p></div>
+<!-- extra:end -->
     <div class="pl-next"><button type="button" class="btn primary" data-go="task">Тапсырмаларға өту →</button></div>
     </div>
     </div>
@@ -222,5 +233,8 @@ window.PyWork.mount({ topic:'P12', tasks:document.getElementById('pyTasks'), sum
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
+<!-- extra-js:start -->
+<script src="/assets/python-strings.js?v=2"></script>
+<!-- extra-js:end -->
 </body>
 </html>

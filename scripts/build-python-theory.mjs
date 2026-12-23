@@ -1,17 +1,18 @@
-// Regenerate the compact theory pages from python-theory-data.mjs.
+// Python сабақ беттерін құрады: тізімі python-theory-data.mjs, мәтіні python-full-lessons.mjs (2–16, 20–24) және python-strings-lessons.mjs (17–19).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { esc } from '../src/studio-render.js';
 import { parseIndex } from '../src/studio-pages.js';
 import { theory } from './python-theory-data.mjs';
-import { visuals } from './python-theory-visuals.mjs';
-import { ideSetup } from './python-ide-setup.mjs';
 import { stringLessons } from './python-strings-lessons.mjs';
+import { fullLessons, extras } from './python-full-lessons.mjs';
 
 const catalogPath = new URL('../python/index.html', import.meta.url);
 const original = readFileSync(catalogPath, 'utf8');
 const filename = lesson => String(lesson.n).padStart(2, '0') + '-' + lesson.slug + '.html';
 const byNumber = new Map(theory.map(lesson => [lesson.n, lesson]));
 const version = '20261220-v6';
+const lessonStyles = `<link rel="stylesheet" href="/assets/python-strings.css?v=2">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=1">`;
 
 /* Каталог (тақырыптар тізімі) python/index.html ішінде parseIndex түсінетін белгілеумен сақталады:
    <h3 class="sec-title"> бөлім атауы, <li><a class="topic"> сабақ. Студия мен сервер осы белгілеуді оқиды. */
@@ -91,79 +92,16 @@ ${topicsHtml(0)}
 </html>
 `;
 
-/* Әдеттегі сабақтың «Түсіндіру» бөлігі: көрнекі мысал, ұғымдар, қадамдық код, сұрақ */
-function basicTheory(lesson) {
-  const { n, ideas, code, input, steps, tip, quiz } = lesson;
-  const visual = visuals.get(n);
-  const [, expression, explanation, tiles] = visual.cases[0];
-  const [question, options, correct, reason] = quiz;
-  const data = JSON.stringify({ steps, correct, reason, cases: visual.cases }).replace(/</g, '\\u003c');
-  const tile = ([label, value, state = '']) => `<div class="pt-tile" data-state="${state}"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
-  const highlighted = line => line.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|#.*$|\b(?:for|while|if|elif|else|in|and|or|not|break|continue|True|False|None)\b|\b(?:print|input|int|float|str|len|range|sum|type|sorted)\b|\b\d+(?:\.\d+)?\b)/g)
-    .map((word, index) => index % 2 ? '<span class="pt-token ' + (/^["']/.test(word) ? 'string' : word.startsWith('#') ? 'comment' : /^\d/.test(word) ? 'number' : 'keyword') + '">' + esc(word) + '</span>' : esc(word)).join('');
-  return { data, html: `${n === 1 ? ideSetup : ''}
-  <section class="pt-section pt-visual" id="visual" aria-labelledby="visual-title">
-    <span class="pt-overline">ТАҢДАП КӨР</span>
-    <h2 id="visual-title">${esc(visual.title)}</h2>
-    <p>${esc(visual.intro)}</p>
-    <div class="pt-choices" role="group" aria-label="Көрнекі мысал нұсқалары" hidden>${visual.cases.map(([name], i) => '<button type="button" class="btn" aria-pressed="' + String(i === 0) + '">' + esc(name) + '</button>').join('')}</div>
-    <div class="pt-visual-demo" data-kind="${visual.kind}">
-      <div class="pt-board" data-kind="${visual.kind}" id="visualBoard">${tiles.map(tile).join('')}</div>
-      <div class="pt-visual-result"><code id="visualCode">${esc(expression)}</code><p id="visualCaption" role="status">${esc(explanation)}</p></div>
-    </div>
-  </section>
-  <section class="pt-section" id="ideas" aria-labelledby="ideas-title">
-    <span class="pt-overline">ҚЫСҚА ТЕОРИЯ</span>
-    <h2 id="ideas-title">Негізгі ұғымдар</h2>
-    <div class="pt-ideas">
-${ideas.map(([heading, description, snippet], i) => `      <article><span class="pt-index">${String(i + 1).padStart(2, '0')}</span><div><h3>${esc(heading)}</h3><p>${esc(description)}</p></div><code>${esc(snippet)}</code></article>`).join('\n')}
-    </div>
-  </section>
-  <section class="pt-section pt-example" id="example" aria-labelledby="example-title">
-    <span class="pt-overline">КОДТЫ БАҚЫЛА</span>
-    <h2 id="example-title">Қадамдық мысал</h2>
-    <p>Кодтың негізгі қадамдарын қарап, мәндер мен экрандағы нәтиженің өзгерісін бақыла.</p>
-${input.length ? '    <p class="pt-input"><b>Мысалдағы енгізу</b> ' + input.map(value => '<code>' + esc(value) + '</code>').join(' ') + '</p>\n' : ''}    <div class="pt-lab">
-      <div class="pt-code"><span class="pt-window-label">Python коды</span>
-        <pre><code>${code.map((line, i) => '<span class="pt-line"><span class="pt-line-no" aria-hidden="true">' + (i + 1) + '</span><span>' + highlighted(line) + '</span></span>').join('')}</code></pre>
-      </div>
-      <div class="pt-stage">
-        <span class="pt-window-label">Орындалу көрінісі</span>
-        <div class="pt-values" id="traceValues"></div>
-        <p id="traceCaption" role="status">Бірінші қадамды бастауға дайын.</p>
-        <div class="pt-output"><span class="pt-window-label">Экран</span><pre id="traceOutput">Әзірге бос</pre></div>
-      </div>
-    </div>
-    <div class="pt-controls" hidden>
-      <button type="button" class="btn" id="traceBack">← Артқа</button>
-      <button type="button" class="btn primary" id="traceNext">Келесі қадам →</button>
-      <button type="button" class="btn" id="tracePlay">▶ Ойнату</button>
-      <span id="traceCount"></span>
-    </div>
-    <noscript><p>Кодтың нәтижесі</p><pre>${esc(steps.at(-1)[3])}</pre></noscript>
-  </section>
-  <aside class="pt-tip"><b>Есте сақта</b><p>${esc(tip)}</p></aside>
-  <section class="pt-section pt-check" id="check" aria-labelledby="check-title">
-    <h2 id="check-title">Өзіңді тексер</h2>
-    <p>${esc(question)}</p>
-    <div class="pt-options" role="group" aria-label="Жауап нұсқалары" hidden>${options.map(option => '<button type="button" class="btn">' + esc(option) + '</button>').join('')}</div>
-    <p id="checkFeedback" role="status"></p>
-    <noscript><p>${esc(reason)}</p></noscript>
-  </section>` };
-}
-
 function render(lesson) {
   const { n, title } = lesson;
   const strings = stringLessons.get(n);
-  const lead = strings ? strings.lead : lesson.lead;
-  const { html, data } = strings || basicTheory(lesson);
-  const tone = strings ? 'teal' : visuals.get(n).tone;
+  const { lead, html } = strings || fullLessons.get(n);
   const neighbor = (number, label, className) => {
     const target = links.find(link => link.num === number);
     return target ? '<a class="btn ' + className + '" href="' + target.path + '">' + label + '</a>' : '';
   };
   return `<!doctype html>
-<!-- Generated by scripts/build-python-theory.mjs from scripts/${strings ? 'python-strings-lessons' : 'python-theory-data'}.mjs -->
+<!-- Generated by scripts/build-python-theory.mjs from scripts/${strings ? 'python-strings-lessons' : 'python-full-lessons'}.mjs -->
 <html lang="kk">
 <head>
 <meta charset="utf-8">
@@ -177,9 +115,10 @@ function render(lesson) {
 <link rel="stylesheet" href="../assets/v6.css?v=${version}">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
-<link rel="stylesheet" href="/assets/mint-exam.css?v=8">${strings ? '\n<link rel="stylesheet" href="/assets/python-strings.css?v=1">' : ''}
+<link rel="stylesheet" href="/assets/mint-exam.css?v=8">
+${lessonStyles}
 </head>
-<body class="v6 student-lesson python-theory${strings ? ' python-strings' : ''}" data-page="lesson" data-tone="${tone}">
+<body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
 <header class="mint-header" data-mint-header></header>
 <div class="v6-app">
@@ -208,11 +147,10 @@ ${html}
   </nav>
 </main>
 </div>
-${data ? `<script type="application/json" id="theoryData">${data}</script>
-` : ''}<script src="../assets/lesson-core.js?v=20261111"></script>
+<script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=${version}"></script>
-<script src="${strings ? '/assets/python-strings.js?v=1' : '../assets/python-theory.js?v=' + version}"></script>
+${strings ? '' : '<script src="/assets/python-lessons.js?v=1"></script>\n'}<script src="/assets/python-strings.js?v=2"></script>
 <script src="../assets/v6-lesson.js?v=20261223"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
@@ -226,9 +164,28 @@ ${data ? `<script type="application/json" id="theoryData">${data}</script>
 for (const lesson of theory) {
   const path = new URL('../python/' + filename(lesson), import.meta.url);
   // The first lesson uses its own expanded layout and is maintained directly.
-  if (lesson.n === 1 && existsSync(path) && readFileSync(path, 'utf8').includes('First lesson: full illustrated lesson')) continue;
+  if (lesson.n === 1) continue;
   const html = render(lesson);
   if (!existsSync(path) || readFileSync(path, 'utf8') !== html) writeFileSync(path, html);
 }
+/* Қолмен жасалған беттерге толықтыру: белгілердің арасы ғана жаңарады, қалған мәтінге тимейді */
+for (const [n, { html }] of extras) {
+  const path = new URL('..' + links.find(link => link.num === n).path + '.html', import.meta.url);
+  const before = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
+  const put = (page, name, content, anchor) => {
+    const text = `<!-- ${name}:start -->\n${content}\n<!-- ${name}:end -->\n`;
+    const old = new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->\\n`);
+    if (old.test(page)) return page.replace(old, () => text);
+    const at = page.indexOf(anchor);
+    if (at < 0) throw new Error(n + '-сабақ: толықтыру қойылатын орын табылмады: ' + anchor);
+    return page.slice(0, at) + text + page.slice(at);
+  };
+  let page = put(before, 'extra-css', lessonStyles, '</head>');
+  page = n === 1
+    ? put(page, 'extra', `<section class="pt-section mint-topic-section python-strings st-extra" id="more">${html}</section>`, '  </div>\n  </div>\n<section class="mint-lesson-end">')
+    : put(page, 'extra', `<div class="pl-card python-strings st-extra">${html}</div>`, page.match(/ *<div class="pl-next">/)[0]);
+  page = put(page, 'extra-js', '<script src="/assets/python-strings.js?v=2"></script>', '</body>');
+  if (page !== before) writeFileSync(path, page);
+}
 if (catalog !== original) writeFileSync(catalogPath, catalog);
-console.log('Python: ' + theory.length + ' theory pages generated, 24 lessons linked.');
+console.log('Python: ' + theory.length + ' theory pages checked, ' + extras.size + ' pages extended, 24 lessons linked.');

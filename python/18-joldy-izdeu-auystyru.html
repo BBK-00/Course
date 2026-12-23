@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=2">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -180,7 +181,8 @@
   </section>
   <section class="st-sec" id="qateler">
     <h2>Неге дұрыс істемейді?</h2>
-    <p>Мұндағы үш қатеде Python ештеңе хабарламайды. Ондай қатені табу қиынырақ.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(s.upper)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Жақша жоқ, сондықтан әдіс шақырылмады. Экранға оның сипаттамасы шығады.</p><p class="st-fix">Дұрысы: <code><span class="st-k">print</span>(s.upper())</code></p></div></details><details><summary><code>s.replace(<span class="st-s">&quot;a&quot;</span>, <span class="st-s">&quot;o&quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Жаңа жол жасалды, бірақ еш жерге сақталмады. s бұрынғыдай.</p><p class="st-fix">Дұрысы: <code>s = s.replace(<span class="st-s">&quot;a&quot;</span>, <span class="st-s">&quot;o&quot;</span>)</code></p></div></details><details><summary><code><span class="st-k">print</span>(s.index(<span class="st-s">&quot;x&quot;</span>))</code><span>ValueError</span></summary><div><p><code>index()</code> таппаса, бағдарламаны тоқтатады. Бар-жоғы белгісіз болса, <code>find()</code> қолдан.</p><p class="st-fix">Дұрысы: <code><span class="st-k">print</span>(s.find(<span class="st-s">&quot;x&quot;</span>))</code></p></div></details><details><summary><code><span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p><code>find()</code> -1 қайтарды, ал <code>s[-1]</code> — соңғы таңба. Бөтен әріп шығады.</p><p class="st-fix">Дұрысы: <code><span class="st-k">if</span> <span class="st-s">&quot;x&quot;</span> <span class="st-k">in</span> s: <span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code></p></div></details><details><summary><code><span class="st-k">print</span>(s.replace(<span class="st-n">2</span>, <span class="st-n">3</span>))</code><span>TypeError</span></summary><div><p><code>replace()</code> мәтін күтеді, сан емес.</p><p class="st-fix">Дұрысы: <code><span class="st-k">print</span>(s.replace(<span class="st-s">&quot;2&quot;</span>, <span class="st-s">&quot;3&quot;</span>))</code></p></div></details></div>
+    <p>Мұндағы үш қатеде Python ештеңе хабарламайды. Ондай қатені табу қиынырақ.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(s.upper)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Жақша жоқ, сондықтан әдіс шақырылмады. Экранға оның сипаттамасы шығады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(s.upper())</code></pre></div></details><details><summary><code>s.replace(<span class="st-s">&quot;a&quot;</span>, <span class="st-s">&quot;o&quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Жаңа жол жасалды, бірақ еш жерге сақталмады. s бұрынғыдай.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>s = s.replace(<span class="st-s">&quot;a&quot;</span>, <span class="st-s">&quot;o&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">print</span>(s.index(<span class="st-s">&quot;x&quot;</span>))</code><span>ValueError</span></summary><div><p><code>index()</code> таппаса, бағдарламаны тоқтатады. Бар-жоғы белгісіз болса, <code>find()</code> қолдан.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(s.find(<span class="st-s">&quot;x&quot;</span>))</code></pre></div></details><details><summary><code><span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p><code>find()</code> -1 қайтарды, ал <code>s[-1]</code> — соңғы таңба. Бөтен әріп шығады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">if</span> <span class="st-s">&quot;x&quot;</span> <span class="st-k">in</span> s:
+    <span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code></pre></div></details><details><summary><code><span class="st-k">print</span>(s.replace(<span class="st-n">2</span>, <span class="st-n">3</span>))</code><span>TypeError</span></summary><div><p><code>replace()</code> мәтін күтеді, сан емес.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(s.replace(<span class="st-s">&quot;2&quot;</span>, <span class="st-s">&quot;3&quot;</span>))</code></pre></div></details></div>
   </section>
   <section class="st-sec" id="jattygu">
     <h2>Өзің шығарып көр</h2>
@@ -204,7 +206,7 @@
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-strings.js?v=1"></script>
+<script src="/assets/python-strings.js?v=2"></script>
 <script src="../assets/v6-lesson.js?v=20261223"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>

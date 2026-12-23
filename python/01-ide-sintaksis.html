@@ -14,6 +14,10 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
+<!-- extra-css:start -->
+<link rel="stylesheet" href="/assets/python-strings.css?v=2">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<!-- extra-css:end -->
 </head>
 <body class="student-lesson python-theory mint-lesson" data-tone="blue">
 <a class="skip-link" href="#main">Мазмұнға өту</a>
@@ -123,6 +127,16 @@
   </section>
   <aside class="pt-tip"><b>Есте сақта</b><p>print(&quot;2 + 3&quot;) мәтінді сол күйінде шығарады. print(2 + 3) өрнекті есептейді.</p></aside>
   <section class="pt-section mint-topic-section" id="errors"><h2>7. Жиі кездесетін қателер</h2><p>Қате хабарламасын оқып, оның түрін және көрсетілген жолды анықта. Түзетілген кодты редакторда қайта орында.</p><div class="mint-table-wrap"><table class="mint-rule-table"><thead><tr><th>Қате код</th><th>Себебі</th><th>Дұрыс код</th></tr></thead><tbody><tr><td><code>print("Сәлем"</code></td><td>SyntaxError — жабылатын жақша жоқ.</td><td><code>print("Сәлем")</code></td></tr><tr><td><code>Print("Сәлем")</code></td><td>NameError — Print атауы анықталмаған.</td><td><code>print("Сәлем")</code></td></tr><tr><td><code>print(5 + )</code></td><td>SyntaxError — өрнек аяқталмаған.</td><td><code>print(5 + 2)</code></td></tr></tbody></table></div></section>
+<!-- extra:start -->
+<section class="pt-section mint-topic-section python-strings st-extra" id="more"><h2 class="st-h">8. print() туралы тағы не білу керек?</h2>
+<p class="st-p">Бір <code>print()</code> бірнеше мән шығара алады: оларды үтірмен бөл, арасына бос орынды Python өзі қояды. Тырнақша жалғыз да, қос та болады, бірақ ашылғаны мен жабылғаны бірдей болуы керек.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Нәтиже:&quot;</span>, <span class="st-n">2</span> + <span class="st-n">6</span>)</code><output>Нәтиже: 8</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&#39;Python&#39;</span>)</code><output>Python</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>, <span class="st-s">&quot;Б&quot;</span>)</code><output>А Б</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Бір&quot;</span>)  <span class="st-c"># бұл бөлік орындалмайды</span></code><output>Бір</output></div></div><p class="st-p">Нұсқаулар жоғарыдан төмен қарай орындалады. Бос <code>print()</code> бір бос жол қалдырады.</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Код&quot;</span>)
+<span class="st-k">print</span>()
+<span class="st-k">print</span>(<span class="st-s">&quot;Дайын&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Код
+
+Дайын</pre></div><p class="st-p"><b>Қате хабарын оқу.</b> Соңғы жолында қатенің аты, оның алдында жол нөмірі (<code>line 3</code>) тұрады. Іздеуді сол жолдан баста. Мына үшеуінің себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(&quot;Сәлем!)</code><span>SyntaxError</span></summary><div><p class="st-p">Тырнақша жабылмаған.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем!&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">print</span>(Сәлем)</code><span>NameError</span></summary><div><p class="st-p">Тырнақша жоқ, сондықтан Python оны белгісіз ат деп қабылдайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+    <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code><span>IndentationError</span></summary><div><p class="st-p">Екінші жолдың алдында артық шегініс бар.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+<span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code></pre></div></details></div><p class="st-note">Кодты өзгерткен соң қайта іске қос, әйтпесе экранда ескі нәтиже тұрады. Python нұсқасын терминалда <code>python --version</code> көрсетеді.</p></section>
+<!-- extra:end -->
   </div>
   </div>
 <section class="mint-lesson-end"><h2>Сабақ қорытындысы</h2><ul><li>Редакторда код жазып, интерпретатор арқылы орындаймыз.</li><li>print() нәтижені консольге шығарады.</li><li>Тырнақша, жақша, регистр және шегініс синтаксиске әсер етеді.</li></ul><a class="mint-button" href="#task">Тестті бастау →</a></section>
@@ -139,5 +153,8 @@
 <script src="../assets/python-theory.js?v=20261221-check"></script>
 
 <script src="../assets/python-practice.js?v=3"></script>
-<script src="/assets/lesson-core.js"></script><script src="/assets/join.js?v=20261223"></script><script src="/assets/mint-learning.js?v=3"></script><script src="/assets/mint-first-lesson.js?v=5"></script><script src="/assets/mint-exam.js?v=7"></script><script src="/assets/python-course-shell.js?v=8"></script></body>
+<script src="/assets/lesson-core.js"></script><script src="/assets/join.js?v=20261223"></script><script src="/assets/mint-learning.js?v=3"></script><script src="/assets/mint-first-lesson.js?v=5"></script><script src="/assets/mint-exam.js?v=7"></script><script src="/assets/python-course-shell.js?v=8"></script><!-- extra-js:start -->
+<script src="/assets/python-strings.js?v=2"></script>
+<!-- extra-js:end -->
+</body>
 </html>

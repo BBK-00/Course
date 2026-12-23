@@ -15,6 +15,10 @@
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 <link rel="stylesheet" href="/assets/py-work.css?v=20261106-queue">
+<!-- extra-css:start -->
+<link rel="stylesheet" href="/assets/python-strings.css?v=2">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<!-- extra-css:end -->
 </head>
 <body class="student-lesson pl">
 <header class="mint-header" data-mint-header></header>
@@ -63,6 +67,19 @@
     <div id="dErr"></div>
   </div>
 
+<!-- extra:start -->
+<div class="pl-card python-strings st-extra"><h2 class="st-h">Қосымша: elif пе, бөлек if пе?</h2>
+<p class="st-p"><code>elif</code> тізбегінен ең көбі бір тармақ орындалады. Бөлек <code>if</code>-тердің бірнешеуі орындалуы мүмкін. Бірдей санмен салыстыр.</p><div class="st-split"><div><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">7</span>
+<span class="st-k">if</span> x &gt;= <span class="st-n">1</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+<span class="st-k">elif</span> x &gt;= <span class="st-n">5</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">А</pre></div></div><div><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">7</span>
+<span class="st-k">if</span> x &gt;= <span class="st-n">1</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+<span class="st-k">if</span> x &gt;= <span class="st-n">5</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">А
+Ә</pre></div></div></div><p class="st-p"><code>elif</code> тармағына жетсек, алдыңғы шарт жалған болғаны. Сондықтан оны қайта тексерудің қажеті жоқ: <code>if t &gt; 30:</code> дегеннен кейін <code>elif t &lt;= 30 and t &gt; 20:</code> емес, <code>elif t &gt; 20:</code> жеткілікті.</p><p class="st-p">Екі мәннің бірін таңдау бір жолға сыяды: алдымен шарт ақиқат болғандағы мән, сосын шарт, сосын басқа мән.</p><div class="st-rows"><div><code>n = <span class="st-n">15</span></code></div><div><code>kind = <span class="st-s">&quot;жұп&quot;</span> <span class="st-k">if</span> n % <span class="st-n">2</span> == <span class="st-n">0</span> <span class="st-k">else</span> <span class="st-s">&quot;тақ&quot;</span></code></div><div><code><span class="st-k">print</span>(kind)</code><output>тақ</output></div></div><p class="st-note">Соңында <code>else</code> болмаса, ешбір шарт орындалмағанда экранға ештеңе шықпайды. Python мұны қате деп санамайды.</p></div>
+<!-- extra:end -->
   <div class="pl-next"><button type="button" class="btn primary big" data-go="task">Тапсырмаларға өту →</button></div>
 </section>
 
@@ -106,5 +123,8 @@ PyDemos8.mount({ lab:$('#dLab'), syntax:$('#dSyntax'), err:$('#dErr') });
 <script src="/assets/py-work.js?v=20261221"></script>
 <script>Join.mount({title:document.title});PyWork.mount({topic:"P8",tasks:document.getElementById("pyTasks"),summary:document.getElementById("pySum"),summaryBtn:document.getElementById("pySumBtn")});</script>
 <script src="/assets/mint-exam.js?v=7"></script>
+<!-- extra-js:start -->
+<script src="/assets/python-strings.js?v=2"></script>
+<!-- extra-js:end -->
 </body>
 </html>

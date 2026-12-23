@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=2">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -197,7 +198,7 @@
   </section>
   <section class="st-sec" id="qateler">
     <h2>Python не деп ренжиді?</h2>
-    <p>Жолдармен жұмыста жиі шығатын қателер. Себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;Age &quot;</span> + <span class="st-n">18</span>)</code><span>TypeError</span></summary><div><p>Мәтін мен сан тікелей қосылмайды. Санды алдымен <code>str()</code> арқылы мәтінге айналдыр.</p><p class="st-fix">Дұрысы: <code><span class="st-k">print</span>(<span class="st-s">&quot;Age &quot;</span> + <span class="st-k">str</span>(<span class="st-n">18</span>))</code></p></div></details><details><summary><code><span class="st-k">print</span>(s[<span class="st-k">len</span>(s)])</code><span>IndexError</span></summary><div><p><code>len(s)</code> 6-ға тең, ал соңғы индекс 5.</p><p class="st-fix">Дұрысы: <code><span class="st-k">print</span>(s[-<span class="st-n">1</span>])</code></p></div></details><details><summary><code>s[<span class="st-n">0</span>] = <span class="st-s">&quot;A&quot;</span></code><span>TypeError</span></summary><div><p>Жолдың таңбасын орнында ауыстыруға болмайды.</p><p class="st-fix">Дұрысы: <code>s = <span class="st-s">&quot;A&quot;</span> + s[<span class="st-n">1</span>:]</code></p></div></details><details><summary><code><span class="st-k">print</span>(s[::<span class="st-n">0</span>])</code><span>ValueError</span></summary><div><p>Нөл қадаммен ешқайда жылжымайсың.</p><p class="st-fix">Дұрысы: <code><span class="st-k">print</span>(s[::<span class="st-n">1</span>])</code></p></div></details><details><summary><code><span class="st-k">print</span>(s.<span class="st-k">len</span>())</code><span>AttributeError</span></summary><div><p><code>len</code> — функция, жолдың әдісі емес.</p><p class="st-fix">Дұрысы: <code><span class="st-k">print</span>(<span class="st-k">len</span>(s))</code></p></div></details></div>
+    <p>Жолдармен жұмыста жиі шығатын қателер. Себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;Age &quot;</span> + <span class="st-n">18</span>)</code><span>TypeError</span></summary><div><p>Мәтін мен сан тікелей қосылмайды. Санды алдымен <code>str()</code> арқылы мәтінге айналдыр.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Age &quot;</span> + <span class="st-k">str</span>(<span class="st-n">18</span>))</code></pre></div></details><details><summary><code><span class="st-k">print</span>(s[<span class="st-k">len</span>(s)])</code><span>IndexError</span></summary><div><p><code>len(s)</code> 6-ға тең, ал соңғы индекс 5.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(s[-<span class="st-n">1</span>])</code></pre></div></details><details><summary><code>s[<span class="st-n">0</span>] = <span class="st-s">&quot;A&quot;</span></code><span>TypeError</span></summary><div><p>Жолдың таңбасын орнында ауыстыруға болмайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>s = <span class="st-s">&quot;A&quot;</span> + s[<span class="st-n">1</span>:]</code></pre></div></details><details><summary><code><span class="st-k">print</span>(s[::<span class="st-n">0</span>])</code><span>ValueError</span></summary><div><p>Нөл қадаммен ешқайда жылжымайсың.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(s[::<span class="st-n">1</span>])</code></pre></div></details><details><summary><code><span class="st-k">print</span>(s.<span class="st-k">len</span>())</code><span>AttributeError</span></summary><div><p><code>len</code> — функция, жолдың әдісі емес.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">len</span>(s))</code></pre></div></details></div>
   </section>
   <section class="st-sec" id="jattygu">
     <h2>Өзің шығарып көр</h2>
@@ -221,7 +222,7 @@
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-strings.js?v=1"></script>
+<script src="/assets/python-strings.js?v=2"></script>
 <script src="../assets/v6-lesson.js?v=20261223"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>

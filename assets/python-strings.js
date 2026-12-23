@@ -1,4 +1,5 @@
-/* 17–19-сабақтардың (жолдар) интерактивті бөліктері. Мазмұны: scripts/python-strings-lessons.mjs */
+/* Python сабақтарының ортақ интерактивті құралдары: қадамдап орындау, «Көшіру» батырмасы және 17–19-сабақтардың (жолдар) бөліктері.
+   Қалған сабақтардың бөліктері: assets/python-lessons.js (осы файлдан бұрын қосылады). */
 (function () {
   'use strict';
   const h = (tag, attrs, ...kids) => {
@@ -41,6 +42,37 @@
     }));
   }
 
+  /* Кодты көшіру. Жолдар мен шегіністер сол қалпында көшеді, экран нәтижесі қосылмайды */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* рұқсат жоқ не ескі браузер */ }
+    const area = h('textarea', { class: 'st-hidden', readonly: true }); area.value = text;
+    document.body.append(area); area.select();
+    const ok = document.execCommand('copy'); area.remove();
+    return ok;
+  }
+  const codeText = nodes => [...nodes].map(n => n.textContent.trimEnd()).join('\n').trimEnd();
+  function copyable(box, read) {
+    let timer;
+    const button = h('button', { type: 'button', class: 'st-copy', 'aria-label': 'Кодты көшіру', onclick: async event => {
+      event.stopPropagation();
+      const ok = await copyText(read());
+      button.textContent = ok ? 'Көшірілді' : 'Көшірілмеді'; button.classList.toggle('done', ok);
+      clearTimeout(timer); timer = setTimeout(() => { button.textContent = 'Көшіру'; button.classList.remove('done'); }, 1500);
+    } }, 'Көшіру');
+    const wrap = h('div', { class: 'st-copybox' });
+    box.replaceWith(wrap); wrap.append(box, button);
+    return wrap;
+  }
+  /* Көрініс ішінде құралатын код. marks: әр жолдың белгісі (now, no, rest) */
+  const WORDS = /("(?:[^"\\]|\\.)*"|#.*|\b(?:for|while|if|elif|else|in|and|or|not|break|continue|True|False|None)\b|\b(?:print|input|int|float|str|len|range|sum)\b|\b\d+(?:\.\d+)?\b)/g;
+  const paintCode = line => line.split(WORDS).map((w, i) => !(i % 2) ? w : h('span', { class: 'st-' + (w[0] === '"' ? 's' : w[0] === '#' ? 'c' : /^\d/.test(w) ? 'n' : 'k') }, w));
+  function source(lines, marks = []) {
+    const pre = h('pre', { class: 'st-src' }, lines.map((line, i) => h('span', { class: 'st-line ' + (marks[i] || '') }, paintCode(line))));
+    const holder = h('div', {}, pre);
+    copyable(pre, () => lines.join('\n'));
+    return holder.firstChild;
+  }
+
   /* 17-сабақтағы алғашқы үш көрініс бір сөзбен жұмыс істейді */
   let shared = 'Python';
   const followers = [];
@@ -68,7 +100,9 @@
   const splitWords = s => s.split(/\s+/).filter(Boolean);
   const pyList = list => '[' + list.map(x => x.includes("'") && !x.includes('"') ? '"' + x + '"' : "'" + x.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'").join(', ') + ']';
 
+  const extra = window.LessonDemos ? window.LessonDemos({ h, chars, quote, code, result, field, choose, beads, source }) : {};
   const demos = {
+    ...extra,
     string(root) {
       const view = h('div'), out = result();
       const paint = () => {
@@ -170,7 +204,7 @@
     },
     trace(root, tabs) {
       let tab = 0, k = 0, timer = null;
-      const view = h('div'), src = h('pre', { class: 'st-src' }), vars = h('div', { class: 'st-vars' }), note = h('p', { class: 'st-why', 'aria-live': 'polite' }), screen = h('pre', { class: 'st-screen', 'aria-label': 'Экран' });
+      const view = h('div'), src = h('pre', { class: 'st-src' }), given = h('p', { class: 'st-given' }), vars = h('div', { class: 'st-vars' }), note = h('p', { class: 'st-why', 'aria-live': 'polite' }), screen = h('pre', { class: 'st-screen', 'aria-label': 'Экран' });
       const back = h('button', { type: 'button', class: 'btn', onclick: () => move(-1) }, 'Артқа');
       const next = h('button', { type: 'button', class: 'btn primary', onclick: () => move(1) }, 'Келесі қадам');
       const play = h('button', { type: 'button', class: 'btn', onclick: toggle }), count = h('span', { class: 'st-count' });
@@ -187,11 +221,15 @@
       function load(i) {
         stop(); tab = i; k = 0;
         src.replaceChildren(...tabs[i].code.map(html => { const line = h('span', { class: 'st-line' }); line.innerHTML = html || ' '; return line; }));
+        const input = tabs[i].input; given.hidden = !input; if (input) given.replaceChildren('Енгізілгені: ', h('code', {}, input.trimEnd().replace(/\n/g, ', ')));
         paint();
       }
       function paint() {
-        const { text, frames } = tabs[tab], f = frames[k], hits = new Set(f.hits || []);
-        view.replaceChildren(beads(text, { index: true, state: i => (hits.has(i) ? 'on ' : f.at !== null && i < f.at || f.at === null ? (f.hits ? 'dim ' : '') : '') + (i === f.at ? 'now' : '') }));
+        const { text, frames } = tabs[tab], f = frames[k], fresh = f.new || [], hits = new Set(f.hits || []);
+        view.hidden = text === undefined && !f.cells && !f.grid;
+        if (f.cells) view.replaceChildren(f.cells.length ? extra.boxes(f.cells, { state: i => (fresh.includes(i) ? 'new ' : '') + (f.at.includes(i) ? 'now' : '') }) : h('p', { class: 'st-empty' }, 'Тізім бос: []'));
+        else if (f.grid) view.replaceChildren(gridFrame(frames));
+        else if (text !== undefined) view.replaceChildren(beads(text, { index: true, state: i => (hits.has(i) ? 'on ' : f.at !== null && i < f.at || f.at === null ? (f.hits ? 'dim ' : '') : '') + (i === f.at ? 'now' : '') }));
         [...src.children].forEach((l, i) => l.classList.toggle('now', i + 1 === f.line));
         vars.replaceChildren(...f.vars.map(([name, value]) => h('div', {}, h('span', {}, name), h('b', { class: value === 'False' ? 'no' : '' }, value === '' ? '""' : value === ' ' ? '" "' : String(value)))));
         note.textContent = f.note; screen.textContent = f.out || 'Экран әзірге бос'; screen.classList.toggle('empty', !f.out);
@@ -199,12 +237,19 @@
         play.textContent = timer ? 'Кідірту' : k === frames.length - 1 ? 'Қайта ойнату' : 'Ойнату';
         count.textContent = (k + 1) + ' / ' + frames.length;
       }
+      function gridFrame(frames) {
+        const f = frames[k], [row, col] = f.at.length ? f.at : [-1, -1], empty = f.grid[0][0] === '';
+        /* Мәні жоқ кесте циклдің жүрген ізін көрсетеді */
+        const seen = new Set(empty ? frames.slice(0, k).filter(x => x.at.length && x.at[1] !== null).map(x => x.at.join()) : []);
+        return extra.grid(f.grid, { row, col, state: (r, c) => (f.new || []).some(x => x[0] === r && x[1] === c) ? 'new' : r === row && (col === null || c === col) ? 'now' : seen.has(r + ',' + c) ? 'on' : '' });
+      }
       /* Экран биіктігі соңғы кадрға сай, қадам сайын бет секірмейді */
       screen.style.minHeight = 'calc(' + Math.max(...tabs.map(t => t.frames.at(-1).out.split('\n').length)) * 1.55 + 'em + 24px)';
       const pick = choose(tabs.map(t => t.name), load, 'Мысалды таңда');
       if (tabs.length > 1) root.append(pick.bar);
-      root.append(view, h('div', { class: 'st-lab' }, h('div', {}, src), h('div', {}, vars, note, screen)), h('div', { class: 'st-steps' }, back, next, play, count));
+      root.append(view, h('div', { class: 'st-lab' }, h('div', {}, src, given), h('div', {}, vars, note, screen)), h('div', { class: 'st-steps' }, back, next, play, count));
       document.addEventListener('visibilitychange', () => { if (document.hidden && timer) { stop(); paint(); } });
+      copyable(src, () => codeText(src.children));
       pick.start();
     },
 
@@ -355,6 +400,18 @@
       root.append(h('label', { class: 'st-field' }, h('span', {}, 'Нүктеден кейінгі цифр саны'), range), out); paint();
     },
   };
+
+  /* Дайын тұрған код мысалдары */
+  document.querySelectorAll('.st-rows').forEach(box => copyable(box, () => codeText(box.querySelectorAll('code'))));
+  document.querySelectorAll('.st-src').forEach(box => copyable(box, () => codeText([box])));
+  document.querySelectorAll('.st-predict details').forEach(item => {
+    const text = codeText(item.querySelectorAll('summary code')), button = copyable(h('span'), () => text).lastChild;
+    item.lastElementChild.append(button);
+  });
+  /* Қолмен жасалған 1 және 12-сабақтардағы дайын код */
+  document.querySelectorAll('.pt-code pre').forEach(box => copyable(box, () => codeText(box.querySelectorAll('.pt-line > span:last-child'))));
+  document.querySelectorAll('.p12-section pre').forEach(box => { if (/^(for|print)\b/.test(box.textContent)) copyable(box, () => codeText([box])); });
+  document.querySelectorAll('.st-table .st-multi').forEach(box => copyable(box, () => codeText([box])));
 
   document.querySelectorAll('[data-demo]').forEach(root => {
     const data = root.querySelector('script');

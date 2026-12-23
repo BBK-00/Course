@@ -2,54 +2,8 @@
    Мәтін мен код осы жерде, интерактивті бөліктері assets/python-strings.js ішінде.
    Өзгерткен соң: node scripts/build-python-theory.mjs, содан кейін node test/python-theory.test.mjs
    (тест барлық мысалды нақты Python-да орындап, нәтижесін салыстырады). */
+import { md, p, rows, block, table, demo, note, split, predict, mistakes, trace, tasks, sheet, build } from './python-lesson-kit.mjs';
 import { esc } from '../src/studio-render.js';
-
-const KEYWORDS = /("""[\s\S]*?"""|f?"(?:[^"\\]|\\.)*"|f?'(?:[^'\\]|\\.)*'|#.*|\b(?:for|while|if|elif|else|in|and|or|not|True|False|None)\b|\b(?:print|input|int|float|str|len|range|type|enumerate)\b|\b\d+(?:\.\d+)?\b)/g;
-export const highlight = code => code.split(KEYWORDS).map((w, i) => {
-  if (!(i % 2)) return esc(w);
-  const kind = /^f?["']/.test(w) ? 's' : w[0] === '#' ? 'c' : /^\d/.test(w) ? 'n' : 'k';
-  return `<span class="st-${kind}">${esc(w)}</span>`;
-}).join('');
-/* `код` белгісі бар қысқа мәтін */
-const md = text => esc(text).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-
-const examples = [];
-const p = text => `<p>${md(text)}</p>`;
-/* Әр жолдың нәтижесі сол жолдың оң жағында: ['код', 'нәтиже'] немесе 'код' */
-function rows(list) {
-  const pairs = list.map(r => Array.isArray(r) ? r : [r]);
-  examples.push({ code: pairs.map(r => r[0]).join('\n'), out: pairs.filter(r => r.length > 1).map(r => r[1]).join('\n') });
-  return `<div class="st-rows">${pairs.map(([code, out]) => `<div><code>${highlight(code) || ' '}</code>${out === undefined ? '' : `<output>${out === '' ? '<i>бос жол</i>' : esc(out)}</output>`}</div>`).join('')}</div>`;
-}
-/* Код және астындағы экран */
-function block(code, out, input = '') {
-  examples.push({ code, out, input });
-  return `<div class="st-block"><pre class="st-src"><code>${highlight(code)}</code></pre>${input ? `<p class="st-given">Енгізілгені: <code>${esc(input).replace(/\n/g, '</code> және <code>')}</code></p>` : ''}<pre class="st-screen" aria-label="Экранға шығатыны">${esc(out)}</pre></div>`;
-}
-const table = (head, body) => `<div class="st-scroll"><table class="st-table"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const demo = (name, data) => `<div class="st-demo" data-demo="${name}">${data ? `<script type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : ''}<noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>`;
-const note = text => `<p class="st-note">${md(text)}</p>`;
-const split = (left, right) => `<div class="st-split"><div>${left}</div><div>${right}</div></div>`;
-/* Алдымен болжайды, содан кейін басып тексереді */
-function predict(list) {
-  for (const [code, out] of list) examples.push({ code, out });
-  return `<div class="st-predict">${list.map(([code, out, why]) => `<details><summary><code>${highlight(code)}</code><span>Жауабын көру</span></summary><div><output>${esc(out)}</output><p>${md(why)}</p></div></details>`).join('')}</div>`;
-}
-/* Қате код, Python жауабы, дұрыс нұсқа. setup — тестке керек дайындық */
-function mistakes(list) {
-  for (const m of list) {
-    examples.push({ code: (m.setup || '') + m.bad, error: m.error || null });
-    examples.push({ code: (m.setup || '') + m.fix, runs: true });
-  }
-  return `<div class="st-bugs">${list.map(m => `<details><summary><code>${highlight(m.bad)}</code><span>${esc(m.error || 'қате шықпайды, бірақ нәтиже бұрыс')}</span></summary><div><p>${md(m.why)}</p><p class="st-fix">Дұрысы: <code>${highlight(m.fix)}</code></p></div></details>`).join('')}</div>`;
-}
-/* Қадамдап орындау: әр tab — нақты код және дайын кадрлар */
-function trace(tabs) {
-  for (const t of tabs) examples.push({ code: t.code.join('\n'), out: t.frames.at(-1).out });
-  return demo('trace', tabs.map(t => ({ ...t, code: t.code.map(highlight) })));
-}
-const tasks = groups => `<div class="st-tasks">${groups.map(([level, list]) => `<div><h3>${esc(level)}</h3><ol>${list.map(([text, hint]) => `<li>${md(text)}<details><summary>Кеңес</summary><p>${md(hint)}</p></details></li>`).join('')}</ol></div>`).join('')}</div>`;
-const sheet = (list, tip) => `<div class="pt-ideas st-sheet">${table(['Код', 'Не істейді'], list)}</div>${tip ? `<aside class="pt-tip"><b>Есте сақта</b><p>${md(tip)}</p></aside>` : ''}`;
 
 /* ---------- кадрлар ---------- */
 const word = 'Python';
@@ -188,7 +142,7 @@ const lesson18 = () => ({
         { setup: 's = "python"\n', bad: 'print(s.upper)', why: 'Жақша жоқ, сондықтан әдіс шақырылмады. Экранға оның сипаттамасы шығады.', fix: 'print(s.upper())' },
         { setup: 's = "banana"\n', bad: 's.replace("a", "o")', why: 'Жаңа жол жасалды, бірақ еш жерге сақталмады. s бұрынғыдай.', fix: 's = s.replace("a", "o")' },
         { setup: 's = "banana"\n', bad: 'print(s.index("x"))', error: 'ValueError', why: '`index()` таппаса, бағдарламаны тоқтатады. Бар-жоғы белгісіз болса, `find()` қолдан.', fix: 'print(s.find("x"))' },
-        { setup: 's = "banana"\n', bad: 'print(s[s.find("x")])', why: '`find()` -1 қайтарды, ал `s[-1]` — соңғы таңба. Бөтен әріп шығады.', fix: 'if "x" in s: print(s[s.find("x")])' },
+        { setup: 's = "banana"\n', bad: 'print(s[s.find("x")])', why: '`find()` -1 қайтарды, ал `s[-1]` — соңғы таңба. Бөтен әріп шығады.', fix: 'if "x" in s:\n    print(s[s.find("x")])' },
         { setup: 's = "2026"\n', bad: 'print(s.replace(2, 3))', error: 'TypeError', why: '`replace()` мәтін күтеді, сан емес.', fix: 'print(s.replace("2", "3"))' },
       ])],
     ['jattygu', 'Өзің шығарып көр', tasks([
@@ -251,15 +205,4 @@ const lesson19 = () => ({
   ],
 });
 
-function build(make) {
-  examples.length = 0;
-  const { lead, sections } = make();
-  const html = `  <nav class="st-toc" aria-label="Сабақ мазмұны">${sections.map(([id, title]) => `<a href="#${id}">${esc(title)}</a>`).join('')}</nav>
-${sections.map(([id, title, body]) => `  <section class="st-sec" id="${id}">
-    <h2>${esc(title)}</h2>
-    ${body}
-  </section>`).join('\n')}
-  <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>`;
-  return { lead, html, examples: [...examples] };
-}
 export const stringLessons = new Map([[17, build(lesson17)], [18, build(lesson18)], [19, build(lesson19)]]);

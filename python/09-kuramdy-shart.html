@@ -16,6 +16,10 @@
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 <link rel="stylesheet" href="/assets/py-work.css?v=20261106-queue">
+<!-- extra-css:start -->
+<link rel="stylesheet" href="/assets/python-strings.css?v=2">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<!-- extra-css:end -->
 </head>
 <body class="student-lesson pl p4 p9">
 <header class="mint-header" data-mint-header></header>
@@ -81,6 +85,18 @@
     </ul>
   </div>
 
+<!-- extra:start -->
+<div class="pl-card python-strings st-extra"><h2 class="st-h">Қосымша: қысқа жазу және ерте тоқтау</h2>
+<p class="st-p">Аралықты математикадағыдай жазуға болады: <code>10 &lt;= x &lt;= 20</code>. Терістеуді де ықшамдауға болады: «5-тен үлкен емес» дегеніміз «5 не одан кіші».</p><div class="st-scroll"><table class="st-table"><thead><tr><th>Ұзын жазылуы</th><th>Қысқа нұсқасы</th></tr></thead><tbody><tr><td><code>not x &gt; 5</code></td><td><code>x &lt;= 5</code></td></tr><tr><td><code>not x == 0</code></td><td><code>x != 0</code></td></tr><tr><td><code>not (a and b)</code></td><td><code>not a or not b</code></td></tr><tr><td><code>not (a or b)</code></td><td><code>not a and not b</code></td></tr></tbody></table></div><p class="st-p">Python жауап белгілі болса, қалғанын тексермейді. <code>and</code> сол жағында False көрсе, оң жағы есептелмейді. Сондықтан қауіпсіздік шартын бірінші жазамыз.</p><div class="st-block"><pre class="st-src"><code>b = <span class="st-n">0</span>
+<span class="st-k">if</span> b != <span class="st-n">0</span> <span class="st-k">and</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)
+<span class="st-k">else</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Бөлмейміз&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Бөлмейміз</pre></div><p class="st-p">Ретін ауыстырсақ, не болады?</p><div class="st-bugs"><details><summary><code>b = <span class="st-n">0</span>
+<span class="st-k">if</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span> <span class="st-k">and</span> b != <span class="st-n">0</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code><span>ZeroDivisionError</span></summary><div><p class="st-p">Бөлу тексеруден бұрын орындалып қойды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>b = <span class="st-n">0</span>
+<span class="st-k">if</span> b != <span class="st-n">0</span> <span class="st-k">and</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code></pre></div></details></div><p class="st-note"><code>and</code> пен <code>or</code> аралас келсе, <code>and</code> бірінші орындалады. Басқа рет керек болса, жақша қой: <code>(a or b) and c</code>.</p></div>
+<!-- extra:end -->
   <div class="pl-next"><button type="button" class="btn primary big" data-go="task">Тапсырмаларға өту →</button></div>
 </section>
 
@@ -122,5 +138,8 @@ PyDemos9.mount({ hero:$('#pHero'), truth:$('#pTruth'), plane:$('#pPlane'), bug:$
 <script src="/assets/py-work.js?v=20261221"></script>
 <script>Join.mount({title:document.title});PyWork.mount({topic:"P9",tasks:document.getElementById("pyTasks"),summary:document.getElementById("pySum"),summaryBtn:document.getElementById("pySumBtn")});</script>
 <script src="/assets/mint-exam.js?v=7"></script>
+<!-- extra-js:start -->
+<script src="/assets/python-strings.js?v=2"></script>
+<!-- extra-js:end -->
 </body>
 </html>

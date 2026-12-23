@@ -1,5 +1,5 @@
 /* 17–19-сабақтар (жолдар): жіпке тізілген моншақ көрінісі */
-.python-strings{--st-ink:#122642;--st-mute:#52647a;--st-line:#d3e0e7;--st-teal:#008578;--st-deep:#00594f;--st-field:#edf6f5;--st-paper:#fff;--st-sun:#ffc93c;--st-red:#c2372f;--st-mono:"JetBrains Mono",Consolas,ui-monospace,monospace}
+.python-strings,.st-copybox{--st-ink:#122642;--st-mute:#52647a;--st-line:#d3e0e7;--st-teal:#008578;--st-deep:#00594f;--st-field:#edf6f5;--st-paper:#fff;--st-sun:#ffc93c;--st-red:#c2372f;--st-mono:"JetBrains Mono",Consolas,ui-monospace,monospace}
 /* == пен :: бір таңба болып жабыспауы керек */
 .python-strings #theory *,.python-strings #summary *{font-variant-ligatures:none}
 .st-toc{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 0 18px;border-bottom:1px solid var(--st-line)}
