@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#277fac"/><stop offset="1" stop-color="#caf0f4"/></linearGradient></defs>
+<rect width="480" height="360" fill="url(#bg)"/>
+<path d="M34 67q11-18 26-9 15-19 38 5 23-2 32 9H31zm290-20q14-17 39-7 25-20 41 8 25-5 39 12H313z" fill="#eefcff" opacity=".8"/>
+<path d="m0 286 110-113 83 91 67-59 91 74 48-49 81 57v73H0z" fill="#84a1a7"/>
+<path d="m70 215 40-42 38 42-27-8-11 8-13-10z" fill="#eaf4ec"/>
+<path d="M0 289q73-36 159-5 109 36 213-6 53-21 108 4v78H0z" fill="#3b8c75"/>
+<path d="M0 325h480v35H0z" fill="#374954"/><path d="M0 348h480" stroke="#f8da8e" stroke-width="2" stroke-dasharray="23 13"/><rect width="480" height="360" fill="#11263b" opacity=".64"/>
+<rect x="75" y="107" width="330" height="146" rx="20" fill="#14273b" stroke="#a0e7ca" stroke-width="2"/>
+<text x="240" y="174" text-anchor="middle" fill="white" font-family="Sans Serif" font-weight="bold" font-size="29">Миссия орындалды!</text>
+<text x="240" y="211" text-anchor="middle" fill="#a0e7ca" font-family="Sans Serif" font-size="16">Құтқару жүгі</text></svg>

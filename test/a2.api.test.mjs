@@ -18,7 +18,8 @@ const g2 = (await T('groups', { body: { name: GN + 'B' } })).j.groups.find(x => 
 const [o1] = (await T('students', { body: { group_id: g2.id, names: 'БАСҚА_ТОП' } })).j.groups.find(x => x.id === g2.id).students;
 const live = (await T('live')).j, code = live.session.code;
 ok(!(await T('session/start', { body: { topic: 'A2' } })).j.ok, 'топсыз сабақ басталмайды');
-const ro = (await call('public/roster')).j; ok(ro.groups.length === 1 && ro.groups[0].id === g.id, 'тізімде тек таңдалған топ');
+ok(!(await call('public/roster')).j.groups, 'аты-жөндер кодсыз берілмейді');
+const ro = (await call('public/roster', { body: { code } })).j; ok(ro.groups.length === 1 && ro.groups[0].id === g.id, 'тізімде тек таңдалған топ');
 r = await call('join', { body: { student_id: o1.id, code, device: 'dx' } }); ok(r.j.error === 'wrong_group', 'басқа топ студенті кіре алмайды');
 ok(!(await T('live')).j.groups.some(x => x.id === g2.id), 'панельде басқа топ есептелмейді');
 const join = async s => (await call('join', { body: { student_id: s.id, code, device: 'd' + s.id } })).j.token;

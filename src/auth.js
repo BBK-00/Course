@@ -1,12 +1,26 @@
-/* HMAC токендер (WebCrypto). Кілт — TEACHER_PASSWORD негізінде; студент және оқытушы токендері бөлек. */
+/* HMAC токендер (WebCrypto). Кілт: базада сақталған кездейсоқ құпия + TEACHER_PASSWORD.
+   Құпиясөздің өзі ғана кілт болса, студент өз токенінен оны интернетсіз таңдап таба алар еді. */
 const enc = new TextEncoder();
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 
-async function key(env) {
-  const secret = String(env.TEACHER_PASSWORD || '').trim();
-  if (!secret) throw new Error('no_password');
-  return crypto.subtle.importKey('raw', enc.encode('bbk-courses|' + secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+const secrets = new WeakMap();
+async function serverSecret(DB) {
+  if (secrets.has(DB)) return secrets.get(DB);
+  await DB.prepare('CREATE TABLE IF NOT EXISTS app_secrets (name TEXT PRIMARY KEY, value TEXT NOT NULL)').run();
+  const read = () => DB.prepare("SELECT value FROM app_secrets WHERE name='token'").first();
+  let row = await read();
+  if (!row) {
+    await DB.prepare("INSERT OR IGNORE INTO app_secrets (name, value) VALUES ('token', ?)").bind(b64(crypto.getRandomValues(new Uint8Array(32)))).run();
+    row = await read();
+  }
+  secrets.set(DB, row.value);
+  return row.value;
+}
+export async function key(env, purpose = 'bbk-courses') {
+  const password = String(env.TEACHER_PASSWORD || '').trim();
+  if (!password) throw new Error('no_password');
+  return crypto.subtle.importKey('raw', enc.encode([purpose, await serverSecret(env.DB), password].join('|')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 }
 export async function sign(env, payload, ttlSec) {
   const body = b64(enc.encode(JSON.stringify({ ...payload, exp: Math.floor(Date.now() / 1000) + ttlSec })));

@@ -283,12 +283,12 @@ test('practice: the server re-grades answers, keeps the best result and shows it
   const view = await call('classes/journal?course=' + course);
   const lesson = view.lessons.find(l => l.key === 'p5');
   assert.equal(lesson.source, 'practice');
-  assert.equal(view.cells[view.students[0].id].p5.score, 19);        // (1 + 2 + 1) / 21
+  assert.equal(view.cells[view.students[0].id].p5.score, 27.3);      // тестсіз: (1 + 2) / 11
   assert.equal(view.summary[view.students[0].id].avg, null, 'practice must not affect the graded average');
   assert.equal((await call('classes/cell', { course, student: view.students[0].id, key: 'p5', value: '100' })).error, 'cell_readonly');
 
   const mine = await learner('journal', null, cookie);
-  assert.equal(mine.journal.courses[0].cells.p5.score, 19);
+  assert.equal(mine.journal.courses[0].cells.p5.score, 27.3);
 
   const plain = await learner('register', { name: 'Өзі', email: 'plain@example.test', password: 'long-enough-1' });
   const plainCookie = plain.response.headers.get('Set-Cookie').split(';')[0];

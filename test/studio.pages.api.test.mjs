@@ -10,7 +10,7 @@ const PATH = '/python/09-kuramdy-shart';
 
 let r = await T('topics?subject=python'); const tp = r.j.topics;
 ok(r.j.ok && tp.length === 24 && tp.every(t => t.path), 'Python: 24 тақырыптың да теория беті бар');
-ok(tp.find(t => t.num === 9).path === PATH && tp.find(t => t.num === 1).section.startsWith('I бөлім'), '9-тақырып жолы және бөлім атауы');
+ok(tp.find(t => t.num === 9).path === PATH && tp.find(t => t.num === 1).section === 'Негіздер', '9-тақырып жолы және бөлім атауы');
 r = await T('topics?subject=akt'); ok(r.j.topics.length === 36, 'АКТ: 36 тақырып');
 r = await T('topics?subject=sandyq-adister'); ok(r.j.topics.length === 15 && r.j.topics.find(t => t.num === 6).state === 'code', 'Сандық әдістер: 15 тақырып, 6-ы кодта');
 

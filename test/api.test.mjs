@@ -38,6 +38,7 @@ r = await call('join', { body: { student_id: s2.id, code, device: 'devC' } }); c
 let me = (await call('me', {}, tok1)).j; ok(me.ok && me.variant === 1 && me.attendance === 40, 'қатысым 40 балл, нұсқа 1');
 me = (await call('me', {}, tok2)).j; ok(me.variant === 2, 'келесі студентке басқа нұсқа: ' + me.variant);
 r = await T('release', { body: { session_id: live.session.id, student_id: s1.id } }); r = await call('join', { body: { student_id: s1.id, code, device: 'devB' } }); const tok1b = r.j.token; ok(!!tok1b, 'оқытушы босатқан соң басқа құрылғыдан кіруге болады');
+r = await call('me', {}, tok1); ok(r.s === 401, 'босатылған ескі құрылғының токені жарамсыз');
 
 console.log('Қонақ мұғалім');
 r = await call('join_guest', { body: { name: 'Қонақ Мұғалім', code: code === '0000' ? '1111' : '0000' } }); ok(r.j.error === 'bad_code', 'қонаққа қате код қабылданбайды');

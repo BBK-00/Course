@@ -64,7 +64,8 @@ export async function savePractice(DB, studentId, lesson, kind, index, points, w
     .bind(studentId, lesson, kind + ':' + index, points, points, weight, now).run();
 }
 
-/* Студент+сабақ бойынша 0–100 пайыз (үздік нәтижелер, тест көп болса тек `count` үздігі). */
+/* Студент+сабақ бойынша 0–100 пайыз. Сабақ беттерінде енді тек жаттығу мен код бар (тест бөлек қойындыда),
+   сондықтан пайыз солардан есептеледі. Бұрын тестпен бірге жиналған нәтиже жоғары болса, сол сақталады. */
 export function percentOf(lesson, rows) {
   const l = bank[String(lesson)];
   const testLimit = l.rotation ? l.rotation.count : l.quiz.length;
@@ -73,6 +74,7 @@ export function percentOf(lesson, rows) {
   const sum = list => list.reduce((a, v) => a + v, 0);
   const tests = parts.test.sort((a, b) => b - a).slice(0, testLimit);
   const earned = l.rotation?.only ? sum(tests) : sum(parts.warm) + sum(parts.code) + sum(tests);
-  const total = lessonTotal(lesson);
-  return total ? Math.min(100, Math.round(earned / total * 1000) / 10) : 0;
+  const share = (points, total) => total ? Math.min(100, Math.round(points / total * 1000) / 10) : 0;
+  const tasks = l.warm.length * WEIGHT.warm + l.code.length * WEIGHT.code;
+  return Math.max(share(earned, lessonTotal(lesson)), share(sum(parts.warm) + sum(parts.code), tasks));
 }

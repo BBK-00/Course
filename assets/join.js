@@ -65,32 +65,43 @@ async function buildForm(box, onDone, onCancel){
   const bS = el('button', { type:'button', class:'on', text:'🎓 Студент' }), bT = el('button', { type:'button', text:'👩‍🏫 Мұғалім' });
   tabs.append(bS, bT);
   const code = el('input', { class:'cf-input wide', id:'jc', type:'text', inputmode:'numeric', maxlength:'4', autocomplete:'off', placeholder:'4 таңбалы код' });
-  const msg = el('div', { role:'status' }), go = el('button', { type:'button', class:'btn primary', text:'Кіру' });
-  const gs = el('select', { class:'cf-input wide', id:'jg', 'aria-label':'Топ' }, r.groups.map(g => el('option', { value:g.id, text:g.name })));
+  const msg = el('div', { role:'status' }), go = el('button', { type:'button', class:'btn primary' });
+  const gs = el('select', { class:'cf-input wide', id:'jg', 'aria-label':'Топ' });
   const ns = el('select', { class:'cf-input wide', id:'jn', 'aria-label':'Аты-жөні' });
-  const fill = () => { ns.innerHTML = ''; const g = r.groups.find(x => String(x.id) === gs.value); if (g) g.students.forEach(s => ns.append(el('option', { value:s.id, text:(s.present ? '✓ ' : '') + s.name }))); };
-  gs.addEventListener('change', fill); fill();
+  let groups = null;   /* аты-жөндер тізімі сервердан тек дұрыс кодтан кейін келеді */
+  const fill = () => { ns.innerHTML = ''; const g = groups?.find(x => String(x.id) === gs.value); if (g) g.students.forEach(s => ns.append(el('option', { value:s.id, text:(s.present ? '✓ ' : '') + s.name }))); };
+  gs.addEventListener('change', fill);
   const nm = el('input', { class:'cf-input wide', id:'jt', type:'text', autocomplete:'name', placeholder:'Аты-жөніңізді жазыңыз' });
   const paint = () => {
     bS.classList.toggle('on', role === 'student'); bT.classList.toggle('on', role === 'teacher'); msg.innerHTML = '';
     bS.setAttribute('aria-pressed', String(role === 'student')); bT.setAttribute('aria-pressed', String(role === 'teacher'));
-    go.hidden = role === 'student' && !r.groups.length;
+    go.hidden = role === 'student' && !!groups && !groups.length;
+    go.textContent = role === 'student' && !groups ? 'Жалғастыру' : 'Кіру';
     form.innerHTML = '';
     if (role === 'student'){
-      if (!r.groups.length){ form.append(el('p', { class:'notice', text:'Студенттер тізімі әлі жасалмаған. Оқытушыға айт.' }), el('button', { type:'button', class:'btn', text:'Тізімді жаңарту', onclick:() => buildForm(box, onDone, onCancel) })); return; }
-      form.append(el('div', { class:'submit-grid' }, [el('label', { for:'jg', text:'Топ' }), gs, el('label', { for:'jn', text:'Аты-жөні' }), ns, el('label', { for:'jc', text:'Код' }), code]));
+      if (groups && !groups.length){ form.append(el('p', { class:'notice', text:'Студенттер тізімі әлі жасалмаған. Оқытушыға айт.' }), el('button', { type:'button', class:'btn', text:'Тізімді жаңарту', onclick:() => buildForm(box, onDone, onCancel) })); return; }
+      form.append(el('div', { class:'submit-grid' }, [el('label', { for:'jc', text:'Код' }), code].concat(groups ? [el('label', { for:'jg', text:'Топ' }), gs, el('label', { for:'jn', text:'Аты-жөні' }), ns] : [])));
     } else form.append(el('div', { class:'submit-grid' }, [el('label', { for:'jt', text:'Аты-жөні' }), nm, el('label', { for:'jc', text:'Код' }), code]), el('p', { class:'muted', text:'Мұғалім ретінде сабақты көре аласыз. Тапсырмаларды студенттер орындайды.' }));
   };
   bS.addEventListener('click', () => { role = 'student'; paint(); }); bT.addEventListener('click', () => { role = 'teacher'; paint(); });
-  info.textContent = 'Кім екеніңді таңда және оқытушы көрсеткен кодты енгізіп, «Кіру» батырмасын бас.';
+  info.textContent = 'Оқытушы көрсеткен кодты енгіз. Содан кейін тізімнен өз атыңды таңдайсың.';
   box.append(tabs, form, el('div', { class:'stepbar' }, [go].concat(onCancel ? [el('button', { type:'button', class:'btn ghost', text:'Бас тарту', onclick:onCancel })] : [])), msg); paint();
   const submit = async () => {
     if (go.disabled) return;
     go.disabled = true; msg.innerHTML = '';
+    if (role === 'student' && !groups){
+      const list = await api('public/roster', { code:code.value.trim() });
+      go.disabled = false;
+      if (list.ok && list.open){ groups = list.groups; gs.replaceChildren(...groups.map(g => el('option', { value:g.id, text:g.name }))); fill(); paint(); (groups.length > 1 ? gs : ns).focus(); return; }
+      fail(list.ok ? 'no_session' : list.error); return;
+    }
     const j = role === 'student' ? await api('join', { student_id:Number(ns.value), code:code.value.trim(), device:device() }) : await api('join_guest', { name:nm.value, code:code.value.trim() });
     go.disabled = false;
     if (j.ok){ saveToken(j.token); await refresh(); if (onDone) onDone(); return; }
-    const t = { bad_code:'Код дұрыс емес.', taken:'Бұл атпен басқа құрылғыдан кірілген. Оқытушыға айт, ол босатады.', wait:'Қате көп болды. 1 минуттан кейін қайта көр.', no_session:'Сабақ жабылған.', wrong_group:'Бұл сабақ сіздің тобыңызға ашылмаған.', network:'Байланыс үзілді. Кіруді қайта байқап көр.', bad_request:role === 'teacher' ? 'Аты-жөніңізді толық жазыңыз.' : 'Барлық өрісті толтыр.' }[j.error] || 'Кіру мүмкін болмады. Қайта көр.';
+    fail(j.error);
+  };
+  const fail = error => {
+    const t = { bad_code:'Код дұрыс емес.', taken:'Бұл атпен басқа құрылғыдан кірілген. Оқытушыға айт, ол босатады.', wait:'Қате көп болды. Біраз күтіп, қайта көр.', no_session:'Сабақ жабылған.', wrong_group:'Бұл сабақ сіздің тобыңызға ашылмаған.', network:'Байланыс үзілді. Кіруді қайта байқап көр.', bad_request:role === 'teacher' ? 'Аты-жөніңізді толық жазыңыз.' : 'Барлық өрісті толтыр.' }[error] || 'Кіру мүмкін болмады. Қайта көр.';
     msg.append(el('p', { class:'errbox', text:t }));
   };
   go.addEventListener('click', submit); code.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
@@ -154,8 +165,9 @@ function lock(on){
   if (on) openGate(); else if (gateOv){ gateOv.remove(); gateOv = null; gateBox = null; }
 }
 
+let mounted = false;
 window.Join = {
-  get: () => S.me, on(fn){ S.fns.push(fn); }, refresh, open:openJoin, api, setLesson,
+  get: () => S.me, isMounted: () => mounted, on(fn){ S.fns.push(fn); }, refresh, open:openJoin, api, setLesson,
   raw: (path, init) => fetch('/api/' + path, { ...(init || {}), headers:{ ...((init && init.headers) || {}), ...(S.token ? { Authorization:'Bearer ' + S.token } : {}) } }),
   serverNow: () => Date.now() + S.skew,
   mount(o){
@@ -163,7 +175,9 @@ window.Join = {
     const checkStatus = o?.checkStatus !== false;
     const m = /[#&]t=([^&]+)/.exec(location.hash || '');
     if (m){ saveToken(decodeURIComponent(m[1])); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-    const bar = document.querySelector('.topbar-in');
+    mounted = true;
+    /* Жаңа беттерде кіру батырмасы жоғарғы панельде (mint-learning.js), екіншісі керек емес. */
+    const bar = document.querySelector('[data-mint-header]') ? null : document.querySelector('.topbar-in');
     if (bar){ btn = el('button', { type:'button', class:'join-chip' }); btn.addEventListener('click', openJoin); bar.append(btn); chip(); }
     if (S.gate) document.body.classList.add('locked');
     refresh(); if (checkStatus) check();

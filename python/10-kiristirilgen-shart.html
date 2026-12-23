@@ -11,15 +11,22 @@
 <link rel="stylesheet" href="../assets/py-lesson9.css?v=20261108">
 <link rel="stylesheet" href="../assets/student.css?v=20261111">
 <link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
+<link rel="stylesheet" href="/assets/mint-learning.css?v=2">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
+<link rel="stylesheet" href="/assets/mint-exam.css?v=8">
+<link rel="stylesheet" href="/assets/py-work.css?v=20261106-queue">
 </head>
 <body class="student-lesson pl p4 p9 p10">
+<header class="mint-header" data-mint-header></header>
 <header class="topbar pl-top"><div class="topbar-in">
   <a class="pl-back" href="index.html" aria-label="Python тақырыптары">←<span class="pl-bk"> Python</span></a>
   <div class="pl-brand"><i>10</i><span>Кірістірілген шарттар</span></div>
   <nav class="pl-seg" role="tablist" aria-label="Сабақ бөлімдері">
-    <button type="button" role="tab" data-tab="teo" class="on">1 Түсіндіру</button>
-    <button type="button" role="tab" data-tab="task">2 Тапсырмалар</button>
-    <button type="button" role="tab" data-tab="sum">3 Қорытынды</button>
+    <button type="button" role="tab" data-tab="teo" class="on">Түсіндіру</button>
+    <button type="button" role="tab" data-tab="test" aria-controls="test" aria-selected="false">Тест</button>
+    <button type="button" role="tab" data-tab="task">Тапсырмалар</button>
+    <button type="button" role="tab" data-tab="sum">Қорытынды</button>
   </nav>
 </div></header>
 
@@ -82,24 +89,18 @@
   <div class="pl-next"><button type="button" class="btn primary big" data-go="task">Тапсырмаларға өту →</button></div>
 </section>
 
-<section class="pl-pane pl-tasks" id="task" data-pane="task" hidden>
-  <div class="pp-practice" data-python-practice="10"></div>
-</section>
+<section class="pl-pane mint-legacy-test" id="test" data-pane="test" role="tabpanel" hidden><div data-py-test="10">Тест жүктелуде…</div></section>
+<section class="pl-pane pl-tasks" id="task" data-pane="task" hidden><div class="pl-card"><h2>Тапсырмалар</h2><p>Оқытушы тапсырмаларды ашқанда орындауға болады.</p></div><div id="pyTasks"></div><div class="pp-practice" data-python-practice="10"></div></section>
 
-<section class="pl-pane" id="sum" data-pane="sum" hidden>
-  <div class="pl-card">
-    <h2><span class="ic">3</span>Өзіндік нәтиже</h2>
-    <p data-practice-summary role="status"></p>
-    <button type="button" class="btn primary" data-go="task">Тапсырмаларға қайту</button>
-  </div>
-</section>
+<section class="pl-pane" id="sum" data-pane="sum" hidden><div class="pl-card"><h2>Қорытынды</h2><button type="button" class="btn primary" id="pySumBtn">Нәтижемді көрсету</button><div id="pySum"></div><h3>Өзіндік жаттығу</h3><p data-practice-summary>Жаттығулар әлі орындалмаған.</p></div></section>
+<nav class="pt-neighbors" aria-label="Басқа сабақтар"><a class="btn" href="/python/09-kuramdy-shart">Алдыңғы сабақ</a><a class="btn primary" href="/python/11-tarmaqtalu-praktika">Келесі сабақ</a></nav>
 </main>
 <footer class="pl-foot">© Бақытжанов Бекет Қайратұлы · <a href="index.html">Python</a></footer>
 
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/code-editor.js"></script>
 <script src="../assets/py-bool.js"></script>
-<script src="../assets/python-practice.js?v=1"></script>
+<script src="../assets/python-practice.js?v=3"></script>
 <script src="../assets/py-demos-common.js?v=20261111-practice"></script>
 <script src="../assets/py-demos10.js?v=20261108"></script>
 <script>
@@ -120,5 +121,11 @@ go((location.hash || '').slice(1), false);
 PyDemos10.mount({ hero:$('#pHero'), trace:$('#pTrace'), pair:$('#pPair'), equiv:$('#pEquiv'), bug:$('#pBug'), play:$('#pPlay') });
 })();
 </script>
+<script src="/assets/join.js?v=20261223"></script>
+<script src="/assets/mint-learning.js?v=3"></script>
+<script src="/assets/python-course-shell.js?v=8"></script>
+<script src="/assets/py-work.js?v=20261221"></script>
+<script>Join.mount({title:document.title});PyWork.mount({topic:"P10",tasks:document.getElementById("pyTasks"),summary:document.getElementById("pySum"),summaryBtn:document.getElementById("pySumBtn")});</script>
+<script src="/assets/mint-exam.js?v=7"></script>
 </body>
 </html>

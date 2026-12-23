@@ -1,5 +1,6 @@
 /* АКТ · 10-тақырып: әр студентке жеке Excel файл жасау және жүктелгенін тексеру (3 лист, 60 балл). */
 import { buildXlsx, readXlsx, colName, colIdx, addr, ST } from './xlsx.js';
+import { key } from './auth.js';
 
 const enc = new TextEncoder();
 export const SHEET_MAX = { 1: 15, 2: 20, 3: 25 };
@@ -23,9 +24,7 @@ export function dataFor(st, ses) {
 }
 
 export async function stampOf(env, st, ses) {
-  const secret = String(env.TEACHER_PASSWORD || '').trim(); if (!secret) throw new Error('no_password');
-  const k = await crypto.subtle.importKey('raw', enc.encode('bbk-xl|' + secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const s = new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode('xl|' + st + '|' + ses)));
+  const s = new Uint8Array(await crypto.subtle.sign('HMAC', await key(env, 'bbk-xl'), enc.encode('xl|' + st + '|' + ses)));
   return [...s.slice(0, 5)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
 

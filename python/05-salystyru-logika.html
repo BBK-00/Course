@@ -6,51 +6,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5-сабақ. Салыстыру және логикалық амалдар — Python</title>
 <meta name="description" content="Екі мәнді салыстыр да, бірнеше шарттан бір нәтиже шығар.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
-<link rel="stylesheet" href="../assets/student.css?v=20261111">
-<link rel="stylesheet" href="../assets/python-theory.css?v=20261111-visual">
+<link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
 <link rel="stylesheet" href="../assets/python-practice.css?v=1">
-<link rel="stylesheet" href="../assets/python-lesson-tabs.css?v=2">
+<link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
+<link rel="stylesheet" href="/assets/mint-learning.css?v=2">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
+<link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 </head>
-<body class="student-lesson python-theory" data-tone="amber">
-<a class="skip-link" href="#main">Мазмұнға өту</a>
-<header class="topbar"><div class="topbar-in">
-  <a class="pt-brand" href="./"><span aria-hidden="true">←</span> Python</a>
-  <span class="pt-course">5 / 24 сабақ</span>
-  <nav class="pt-lesson-tabs" role="tablist" aria-label="Сабақ бөлімдері">
-    <a href="#theory" id="pt-tab-theory" role="tab" aria-controls="theory" aria-selected="true">Түсіндіру</a>
-    <a href="#task" id="pt-tab-task" role="tab" aria-controls="task" aria-selected="false">Тапсырмалар</a>
+<body class="v6 student-lesson python-theory" data-page="lesson" data-tone="amber">
+<a class="skip" href="#main">Мазмұнға өту</a>
+<header class="mint-header" data-mint-header></header>
+<div class="v6-app">
+<div class="v6-menu"><button type="button" aria-controls="v6-side" aria-expanded="false" aria-label="Мәзір">☰</button>Python</div>
+<aside class="v6-side" id="v6-side" aria-label="Курс тақырыптары">
+  <a class="v6-brand" href="/"><b>&gt;_</b>Оқу кеңістігі</a>
+  <a class="v6-back" href="/">Басты бет</a>
+  <p class="v6-ctitle"><a href="./">Python бағдарламалау</a></p>
+  <nav class="v6-topics" aria-label="Сабақтар">
+    <h3 class="sec-title">Негіздер</h3>
+    <ol class="topics">
+    <li><a class="topic" href="01-ide-sintaksis.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">01</span></div>
+      <span class="t">IDE-мен танысу. Тіл алфавиті және синтаксисі</span><span class="s">Редакторда код жаз, бағдарламаны іске қос және нәтижені консольден оқы.</span>
+    </a></li>
+    <li><a class="topic" href="02-ainymalilar-tipter.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">02</span></div>
+      <span class="t">Айнымалылар және деректердің типтері</span><span class="s">Мәнге атау бер және оның түрін ажырат.</span>
+    </a></li>
+    <li><a class="topic" href="03-engizu-shygaru.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">03</span></div>
+      <span class="t">Санды енгізу және шығару</span><span class="s">Пайдаланушы енгізген екі санды оқып, қосындысын көрсет.</span>
+    </a></li>
+    <li><a class="topic" href="04-arifmetika.html">
+      <div class="topic-top"><span class="num">04</span></div>
+      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Арифметика, амалдардың орындалу реті, түрлендіру және өзіндік жаттығу.</span>
+    </a></li>
+    <li><a class="topic" href="05-salystyru-logika.html" data-theory-fallback aria-current="page">
+      <div class="topic-top"><span class="num">05</span></div>
+      <span class="t">Салыстыру және логикалық амалдар</span><span class="s">Екі мәнді салыстыр да, бірнеше шарттан бір нәтиже шығар.</span>
+    </a></li>
+    <li><a class="topic" href="06-syzyqtyq-algoritm.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">06</span></div>
+      <span class="t">Сызықтық алгоритмді программалау</span><span class="s">Енгізу → есептеу → шығару ретін бір есепте қолдан.</span>
+    </a></li>
+    </ol>
+    <h3 class="sec-title">Тармақталу</h3>
+    <ol class="topics">
+    <li><a class="topic" href="07-if-operatory.html">
+      <div class="topic-top"><span class="num">07</span></div>
+      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">if шарты, блок-схема, код жазу және өзіндік тест.</span>
+    </a></li>
+    <li><a class="topic" href="08-if-else-elif.html">
+      <div class="topic-top"><span class="num">08</span></div>
+      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">if–else және elif, интерактивті мысалдар мен шекаралық есептер.</span>
+    </a></li>
+    <li><a class="topic" href="09-kuramdy-shart.html">
+      <div class="topic-top"><span class="num">09</span></div>
+      <span class="t">Құрамды шарттарды программалау</span><span class="s">and, or, not, ақиқат кестесі және өзіндік жаттығу.</span>
+    </a></li>
+    <li><a class="topic" href="10-kiristirilgen-shart.html">
+      <div class="topic-top"><span class="num">10</span></div>
+      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Кірістірілген шарттар, else жұбы, кодты талдау және өзіндік жаттығу.</span>
+    </a></li>
+    <li><a class="topic" href="11-tarmaqtalu-praktika.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">11</span></div>
+      <span class="t">II бөлім бойынша практикалық жұмыс</span><span class="s">Балл бойынша нәтиже санатын анықта.</span>
+    </a></li>
+    </ol>
+    <h3 class="sec-title">Циклдер</h3>
+    <ol class="topics">
+    <li><a class="topic" href="12-for-range.html">
+      <div class="topic-top"><span class="num">12</span></div>
+      <span class="t">for циклі және range() функциясы</span><span class="s">range(), қадамдық анимация, жинақтаушы қорап және өзіндік жаттығу.</span>
+    </a></li>
+    <li><a class="topic" href="13-while-cikli.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">13</span></div>
+      <span class="t">while циклі</span><span class="s">Шарт ақиқат болғанша нұсқауларды қайтала.</span>
+    </a></li>
+    <li><a class="topic" href="14-break-continue.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">14</span></div>
+      <span class="t">break және continue арқылы циклді басқару</span><span class="s">Циклді ерте аяқта немесе бір қайталауды өткізіп жібер.</span>
+    </a></li>
+    <li><a class="topic" href="15-kiristirilgen-ciklder.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">15</span></div>
+      <span class="t">Кірістірілген циклдерді ұйымдастыру</span><span class="s">Сыртқы цикл жолды, ішкі цикл сол жолдағы бағандарды аралайды.</span>
+    </a></li>
+    <li><a class="topic" href="16-ciklder-praktika.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">16</span></div>
+      <span class="t">III бөлім бойынша практикалық жұмыс</span><span class="s">Шарттан өткен сандарды сана және қосындысын тап.</span>
+    </a></li>
+    </ol>
+    <h3 class="sec-title">Жолдар</h3>
+    <ol class="topics">
+    <li><a class="topic" href="17-joldar.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">17</span></div>
+      <span class="t">Жолдармен жұмыс жасау</span><span class="s">Мәтіннен бір таңбаны немесе тұтас бөлікті ал.</span>
+    </a></li>
+    <li><a class="topic" href="18-joldy-izdeu-auystyru.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">18</span></div>
+      <span class="t">Жолдық әдістер: іздеу және ауыстыру</span><span class="s">Мәтіннің бір бөлігін тауып, жаңа мәтін құрастыр.</span>
+    </a></li>
+    <li><a class="topic" href="19-bolu-biriktiru-pishim.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">19</span></div>
+      <span class="t">Жолдарды бөлу, біріктіру және пішімдеу</span><span class="s">Бір жолды бөліктерге ажырат, қайта біріктір және дайын мәтінге енгіз.</span>
+    </a></li>
+    </ol>
+    <h3 class="sec-title">Массивтер</h3>
+    <ol class="topics">
+    <li><a class="topic" href="20-bir-olshemdi-massiv.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">20</span></div>
+      <span class="t">Бір өлшемді массив</span><span class="s">Бір қатардағы мәндерді тізімге сақта, индекс арқылы оқы және өзгерт.</span>
+    </a></li>
+    <li><a class="topic" href="21-tizim-adisteri.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">21</span></div>
+      <span class="t">Тізім әдістері және тізімдер генераторы</span><span class="s">Тізімді өңде және бір өрнекпен жаңа тізім құр.</span>
+    </a></li>
+    <li><a class="topic" href="22-massiv-izdeu-auystyru.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">22</span></div>
+      <span class="t">Массивте элементті іздеу және орындарын ауыстыру</span><span class="s">Мәннің алғашқы орнын тап, екі элементті алмастыр.</span>
+    </a></li>
+    <li><a class="topic" href="23-eki-olshemdi-massiv.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">23</span></div>
+      <span class="t">Екі өлшемді массив</span><span class="s">Мәндерді жол мен бағанға бөліп, координатасымен оқы.</span>
+    </a></li>
+    <li><a class="topic" href="24-massiv-parametrleri.html" data-theory-fallback>
+      <div class="topic-top"><span class="num">24</span></div>
+      <span class="t">Екі өлшемді массивтің негізгі параметрлері</span><span class="s">Кестенің өлшемін, баған қосындысын және диагоналін ажырат.</span>
+    </a></li>
+    </ol>
   </nav>
-</div></header>
-<main class="wrap" id="main">
-  <div id="theory" role="tabpanel" aria-labelledby="pt-tab-theory">
-  <section class="pt-hero" aria-labelledby="title">
-    <div>
-      <span class="pt-kicker">PYTHON · 05-САБАҚ</span>
-      <h1 id="title">Салыстыру және логикалық амалдар</h1>
-      <p class="pl-lead">Екі мәнді салыстыр да, бірнеше шарттан бір нәтиже шығар.</p>
-      <div class="pt-hero-actions">
-        
-        <a class="btn" href="#visual">Көрнекі мысалды ашу <span aria-hidden="true">↘</span></a>
-      </div>
-    </div>
-    <div class="pt-hero-aside">
-      <span>САБАҚТАҒЫ МЫСАЛ</span>
-      <code>True and False</code>
-      <div class="pt-hero-values"><span data-state="">True</span><span data-state="off">False</span><span data-state="off">False</span></div>
-    </div>
-  </section>
-  <div class="pt-layout">
-  <nav class="pt-outline" aria-label="Сабақ мазмұны">
-    <b>Сабақ мазмұны</b>
-    
-    <a href="#visual">Көрнекі мысал</a>
-    <a href="#ideas">Теория</a>
-    <a href="#example">Кодтың орындалуы</a>
-    <a href="#check">Бекіту</a>
-    <a href="#task">Тапсырмалар</a>
+  <div class="v6-join"><button type="button"><i>#</i><span>Сабаққа кіру<small>Оқытушы берген кодпен</small></span></button><p class="state" role="status" hidden></p></div>
+</aside>
+<main class="v6-main" id="main">
+  <header class="v6-lhead">
+    <div class="v6-crumb"><a href="./">Python</a> / 5-сабақ</div>
+    <h1 id="title">Салыстыру және логикалық амалдар</h1>
+    <p class="lead pl-lead">Екі мәнді салыстыр да, бірнеше шарттан бір нәтиже шығар.</p>
+  </header>
+  <nav class="v6-tabs" role="tablist" aria-label="Сабақ бөлімдері">
+    <a href="#theory" role="tab" aria-controls="theory" aria-selected="true">Түсіндіру</a>
+    <a href="#test" role="tab" aria-controls="test" aria-selected="false">Тест</a>
+    <a href="#task" role="tab" aria-controls="task" aria-selected="false">Тапсырмалар</a>
+    <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
-  <div class="pt-content">
+  <div class="v6-pane" id="theory" role="tabpanel">
 
   <section class="pt-section pt-visual" id="visual" aria-labelledby="visual-title">
     <span class="pt-overline">ТАҢДАП КӨР</span>
@@ -103,19 +204,24 @@
     <noscript><p>or үшін бір ақиқат шарт жеткілікті.</p></noscript>
   </section>
   </div>
-  </div>
-  </div>
-  <section id="task" class="pp-practice" role="tabpanel" aria-labelledby="pt-tab-task" data-python-practice="5" data-practice-rotation></section>
+  <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="5"><div class="t6-card">Тест жүктелуде…</div></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="5"></div></section>
+  <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
-    <a class="btn " href="/python/04-arifmetika">← Алдыңғы сабақ</a>
-    <a class="btn" href="./">Барлық тақырып</a>
-    <a class="btn primary" href="/python/06-syzyqtyq-algoritm">Келесі сабақ →</a>
+    <a class="btn " href="/python/04-arifmetika">Алдыңғы сабақ</a>
+    <a class="btn primary" href="/python/06-syzyqtyq-algoritm">Келесі сабақ</a>
   </nav>
 </main>
-<footer class="pt-footer">Python · Бақытжанов Бекет Қайратұлы</footer>
+</div>
 <script type="application/json" id="theoryData">{"steps":[[1,"Алдымен балл сақталады.",[["score","72"]],""],[2,"Тапсырманың жіберілу күйі сақталады.",[["score","72"],["submitted","False"]],""],[3,"72 саны 60-тан үлкен болғандықтан, салыстыру ақиқат.",[["72 >= 60","True"],["passed","True"]],""],[4,"Екі шарттың бірі жалған, сондықтан and нәтижесі жалған.",[["passed","True"],["submitted","False"],["allowed","False"]],""],[5,"Екі логикалық нәтиже экранға шығады.",[["passed","True"],["allowed","False"]],"True False"]],"correct":0,"reason":"or үшін бір ақиқат шарт жеткілікті.","cases":[["and","True and False","and үшін екі шарт та ақиқат болуы керек.",[["Балл ≥ 60","True"],["Жұмыс жіберілді","False","off"],["and нәтижесі","False","off"]]],["or","True or False","or үшін бір ақиқат мән жеткілікті.",[["Балл ≥ 60","True"],["Жұмыс жіберілді","False","off"],["or нәтижесі","True","on"]]],["not","not False","not жалған мәнді ақиқатқа, ақиқатты жалғанға ауыстырады.",[["Жұмыс жіберілді","False","off"],["Терістеу","not"],["Нәтиже","True","on"]]]]}</script>
-<script src="../assets/python-theory.js?v=20261111-visual"></script>
-<script src="../assets/python-lesson-tabs.js?v=2"></script>
+<script src="../assets/lesson-core.js?v=20261111"></script>
+<script src="../assets/join.js?v=20261223"></script>
+<script src="../assets/v6.js?v=20261220-v6"></script>
+<script src="../assets/python-theory.js?v=20261220-v6"></script>
+<script src="../assets/v6-lesson.js?v=20261223"></script>
 <script src="../assets/python-practice.js?v=3"></script>
+<script src="/assets/mint-exam.js?v=7"></script>
+<script src="/assets/mint-learning.js?v=3"></script>
+<script src="/assets/python-course-shell.js?v=8"></script>
 </body>
 </html>

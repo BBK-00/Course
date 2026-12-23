@@ -96,16 +96,36 @@ export default {
     }
     catch (e) {
       if (e.message === 'no_password') return err('no_password', 500);
-      return err('server', 500, { message: String(e.message || e) });
+      console.error(url.pathname, e);
+      return err('server', 500);
     }
   }
 };
 
 async function body(request) { try { return await request.json(); } catch (e) { return {}; } }
 
+/* Сабақ кодын таңдап алудан қорғау. Бір желіде бүкіл топ отыруы мүмкін, сондықтан шек 10 минутта 60 қате. */
+const joinIp = request => 'j:' + (request.headers.get('CF-Connecting-IP') || 'local');
+const codeBlocked = async (DB, request) => (await DB.prepare('SELECT COUNT(*) AS n FROM login_fails WHERE ip=? AND at>?').bind(joinIp(request), now() - 600).first()).n >= 60;
+const codeFailed = (DB, request) => DB.prepare('INSERT INTO login_fails (ip, at) VALUES (?, ?)').bind(joinIp(request), now()).run();
+async function codeOk(env, ses, code) {
+  const codes = [await liveCode(env, ses.id, 0), await liveCode(env, ses.id, -1)];
+  return codes.includes(String(code || '').trim());
+}
+/* Оқытушы құрылғыны босатса, ескі құрылғының токені сол сәтте жарамсыз болады. */
+async function deviceReleased(env, request) {
+  const token = bearer(request);
+  const p = token ? await verify(env, token) : null;
+  if (p?.r !== 's' || !p.d) return false;
+  const att = await env.DB.prepare('SELECT device_id FROM attendance WHERE session_id=? AND student_id=?').bind(p.ses, p.st).first();
+  return !att || att.device_id !== p.d;
+}
+
 async function route(request, env, ctx, url) {
   const path = url.pathname.slice(5), method = request.method, DB = env.DB;
   const b = method === 'GET' || path === 'xl/upload' || path === 'sb/upload' || path === 'mm/upload' || path === 'teacher/studio/media' ? {} : await body(request);
+
+  if (!/^(public\/|teacher\/|join$|join_guest$)/.test(path) && await deviceReleased(env, request)) return err('auth', 401);
 
   /* ---------------- Студент: ашық жол ---------------- */
   if (path === 'public/lesson' && method === 'GET') {
@@ -119,9 +139,13 @@ async function route(request, env, ctx, url) {
   }
   if (path.startsWith('py/')) return await pyStudent(path, method, b, request, env, ctx);
 
-  if (path === 'public/roster' && method === 'GET') {
+  /* Аты-жөндер тізімі тек дұрыс кодпен беріледі; GET тек сабақтың ашық-жабығын айтады. */
+  if (path === 'public/roster') {
     const ses = await DB.prepare("SELECT id, topic, group_id FROM sessions WHERE status='open' ORDER BY id DESC LIMIT 1").first();
     if (!ses) return json({ ok: true, open: false });
+    if (method !== 'POST') return json({ ok: true, open: true, topic: ses.topic });
+    if (await codeBlocked(DB, request)) return err('wait', 429);
+    if (!await codeOk(env, ses, b.code)) { await codeFailed(DB, request); return err('bad_code'); }
     const rows = await all(DB.prepare('SELECT s.id, s.full_name, s.group_id, g.name AS gname, (SELECT 1 FROM attendance a WHERE a.session_id=? AND a.student_id=s.id) AS present FROM students s JOIN groups g ON g.id=s.group_id WHERE s.active=1' + (ses.group_id ? ' AND s.group_id=' + Number(ses.group_id) : '') + ' ORDER BY g.name, s.full_name').bind(ses.id));
     const groups = {};
     rows.forEach(r => { (groups[r.group_id] = groups[r.group_id] || { id: r.group_id, name: r.gname, students: [] }).students.push({ id: r.id, name: r.full_name, present: !!r.present }); });
@@ -134,12 +158,15 @@ async function route(request, env, ctx, url) {
     const sid = Number(b.student_id), dev = String(b.device || '').slice(0, 64);
     if (!sid || !dev) return err('bad_request');
     const fails = await DB.prepare('SELECT COUNT(*) AS n FROM join_fails WHERE student_id=? AND at>?').bind(sid, now() - 60).first();
-    if (fails.n >= 5) return err('wait', 429);
+    if (fails.n >= 5 || await codeBlocked(DB, request)) return err('wait', 429);
     const st = await DB.prepare('SELECT * FROM students WHERE id=? AND active=1').bind(sid).first();
     if (!st) return err('no_student', 404);
     if (ses.group_id && st.group_id !== ses.group_id) return err('wrong_group', 403);
-    const codes = [await liveCode(env, ses.id, 0), await liveCode(env, ses.id, -1)];
-    if (!codes.includes(String(b.code || '').trim())) { await DB.prepare('INSERT INTO join_fails (student_id, at) VALUES (?, ?)').bind(sid, now()).run(); return err('bad_code'); }
+    if (!await codeOk(env, ses, b.code)) {
+      await DB.prepare('INSERT INTO join_fails (student_id, at) VALUES (?, ?)').bind(sid, now()).run();
+      await codeFailed(DB, request);
+      return err('bad_code');
+    }
     let att = await DB.prepare('SELECT * FROM attendance WHERE session_id=? AND student_id=?').bind(ses.id, sid).first();
     if (att) {
       if (att.device_id && att.device_id !== dev) return err('taken', 409);
@@ -149,7 +176,7 @@ async function route(request, env, ctx, url) {
       const idx = (await DB.prepare('SELECT COUNT(*) AS n FROM students WHERE group_id=? AND active=1 AND id<?').bind(st.group_id, sid).first()).n;
       await DB.prepare('INSERT INTO attendance (session_id, student_id, variant, joined_at, device_id) VALUES (?,?,?,?,?)').bind(ses.id, sid, idx % n + 1, now(), dev).run();
     }
-    const token = await sign(env, { r: 's', st: sid, ses: ses.id }, 12 * 3600);
+    const token = await sign(env, { r: 's', st: sid, ses: ses.id, d: dev }, 12 * 3600);
     return json({ ok: true, token });
   }
 
@@ -292,11 +319,14 @@ async function route(request, env, ctx, url) {
     if (!ses) return err('no_session');
     const ip = 'g:' + (request.headers.get('CF-Connecting-IP') || 'local');
     const bad = await DB.prepare('SELECT COUNT(*) AS n FROM login_fails WHERE ip=? AND at>?').bind(ip, now() - 60).first();
-    if (bad.n >= 8) return err('wait', 429);
+    if (bad.n >= 8 || await codeBlocked(DB, request)) return err('wait', 429);
     const name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, 80);
     if (name.length < 3) return err('bad_request');
-    const codes = [await liveCode(env, ses.id, 0), await liveCode(env, ses.id, -1)];
-    if (!codes.includes(String(b.code || '').trim())) { await DB.prepare('INSERT INTO login_fails (ip, at) VALUES (?, ?)').bind(ip, now()).run(); return err('bad_code'); }
+    if (!await codeOk(env, ses, b.code)) {
+      await DB.prepare('INSERT INTO login_fails (ip, at) VALUES (?, ?)').bind(ip, now()).run();
+      await codeFailed(DB, request);
+      return err('bad_code');
+    }
     await DB.prepare('INSERT OR IGNORE INTO guests (session_id, name, at) VALUES (?,?,?)').bind(ses.id, name, now()).run();
     return json({ ok: true, token: await sign(env, { r: 'g', ses: ses.id, name }, 12 * 3600) });
   }

@@ -672,6 +672,7 @@ async function loadData(){
 async function loadSummary(){
   if (!hosts.summary) return;
   if (!me()){ hosts.summary.innerHTML = ''; hosts.summary.append(el('p', { class:'notice', text:'Нәтижеңді көру үшін алдымен сабаққа кіріңіз.' }), el('div', { class:'stepbar' }, el('button', { type:'button', class:'btn primary', text:'🔑 Сабаққа кіру', onclick:() => J().open() }))); return; }
+  if (me().session?.topic !== hosts.topic) { hosts.summary.textContent = 'Бұл сабақтың нәтижесін көру үшін осы тақырыптың кодымен кіріңіз.'; return; }
   const j = await J().api('py/summary'); if (!j.ok) return;
   const box = hosts.summary; box.innerHTML = '';
   const mm = s => s === null ? '—' : mmss(s);

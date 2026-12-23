@@ -15,15 +15,24 @@ function check(code, cases, label) {
 }
 for (const topic of topics) {
   const html = read('..' + topic.path + '.html');
-  assert(topic.num === 12 ? html.includes('PyWork.mount') : html.includes('data-python-practice="' + topic.num + '"'));
-  if (topic.num !== 12) assert(!/Join.mount|PyWork.mount|60 МИНУТ|60 минут/.test(html));
+  if (topic.num === 1) {
+    assert(html.includes('id="mint-exam"'));
+    assert(!html.includes('data-python-practice="1"'));
+  } else {
+    assert(html.includes('data-py-test="' + topic.num + '"'));
+    assert(html.includes('mint-exam.js'));
+  }
+  const graded = [4, 7, 8, 9, 10, 12].includes(topic.num);
+  assert.equal(html.includes('PyWork.mount'), graded);
+  /* Өзіндік жаттығу «Тапсырмалар» қойындысында: 1-сабақта редактор теорияның ішінде, 12-сабақта PyWork. */
+  assert.equal(html.includes('data-python-practice="' + topic.num + '"'), ![1, 12].includes(topic.num));
+  if (!graded && topic.num !== 1) assert(html.includes('href="#summary"') && html.includes('data-join'));
   const lesson = bank[topic.num];
   assert(lesson.warm.length >= 2 && lesson.code.length >= 2);
   assert.equal(lesson.quiz.length, topic.num <= 2 ? 0 : 10);
   if (lesson.review) assert(lesson.code.length >= 5);
   if (lesson.rotation) {
     const { only, count, pool } = lesson.rotation;
-    assert(html.includes('data-practice-rotation'));
     assert(pool.length > count && new Set(pool.map(item => JSON.stringify(item))).size === pool.length);
     assert.equal(count + (only ? 0 : lesson.warm.length + lesson.code.length), 15);
     assert.equal(only, topic.num <= 2);
@@ -54,4 +63,4 @@ const rows = JSON.parse(result.stdout);
 rows.forEach((results, index) => {
   assert.deepEqual(results.map(r => r.out?.trim()), expected[index].outputs.map(out => out.trim()), expected[index].label);
 });
-console.log('24 practice pages and ' + jobs.length + ' reference programs / written outputs verified.');
+console.log('24 self-tests, 6 graded lesson pages and ' + jobs.length + ' reference programs / written outputs verified.');

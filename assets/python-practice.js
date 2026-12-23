@@ -128,7 +128,9 @@
 
   function mount(root, lesson, n, persisted) {
     const legacyKey = 'bbk-python-practice-v1-' + n;
-    const rotation = root.hasAttribute('data-practice-rotation') ? lesson.rotation : null;
+    /* «Тест» қойындысы бар бетте тест сол жерде тапсырылады, мұнда қайталанбайды. */
+    const testTab = !!document.querySelector('[data-py-test]');
+    const rotation = !testTab && root.hasAttribute('data-practice-rotation') ? lesson.rotation : null;
     const key = rotation ? 'bbk-python-practice-v2-' + n : legacyKey;
     const state = persisted || read(key);
     if (rotation) {
@@ -144,7 +146,7 @@
         save(key, state);
       }
     }
-    const quiz = rotation ? state.deck.map(i => rotation.pool[i]) : lesson.quiz;
+    const quiz = rotation ? state.deck.map(i => rotation.pool[i]) : testTab ? [] : lesson.quiz;
     const groups = [
       { id: 'pp-understand', title: 'Түсініп көр', items: lesson.warm, weight: 1 },
       { id: 'pp-code', title: lesson.review ? 'Бөлімді қайталау' : 'Код жаз', items: lesson.code, weight: 3 },
@@ -175,7 +177,7 @@
       summaries.forEach(summary => { summary.textContent = score.textContent; });
     }
     const syncNote = el('p', { class: 'pp-sync', role: 'status' });
-    studentMode.then(ok => { syncNote.textContent = ok ? 'Нәтижең мұғалімге жіберіледі.' : 'Нәтиже мұғалімге көрінуі үшін студент логинімен кіріңіз (басты бет → «Кіру»).'; });
+    studentMode.then(ok => { syncNote.replaceChildren(...(ok ? ['Нәтижең мұғалімге жіберіледі.'] : ['Нәтиже мұғалімге көрінуі үшін ', el('a', { href: '/journal/' }, 'журнал бетінде'), ' студент логинімен кір.'])); });
     function report(id, value) {
       const m = /^pp-(understand|code|test)-(\d+)$/.exec(id);
       if (!m) return;

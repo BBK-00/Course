@@ -85,8 +85,10 @@
   document.querySelector('.pt-controls').hidden = false;
   paint();
 
-  const options = [...document.querySelectorAll('.pt-options button')];
-  document.querySelector('.pt-options').hidden = false;
+  const optionPanel = document.querySelector('.pt-options');
+  if (!optionPanel) return;
+  const options = [...optionPanel.querySelectorAll('button')];
+  optionPanel.hidden = false;
   const feedback = document.getElementById('checkFeedback');
   options.forEach((button, index) => {
     button.setAttribute('aria-pressed', 'false');
