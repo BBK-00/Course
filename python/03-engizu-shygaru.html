@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#print">print() экранға қалай шығарады?</a><a href="#input">input() жауап күтеді</a><a href="#turlendiru">Мәтінді санға айналдыру</a><a href="#qadam">Бір енгізу, екі нәтиже</a><a href="#birjol">Екі санды бір жолдан оқу</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#print">print() экранға қалай шығарады?</a><a href="#input">input() жауап күтеді</a><a href="#turlendiru">Мәтінді санға айналдыру</a><a href="#qadam">Бір енгізу, екі нәтиже</a><a href="#birjol">Екі санды бір жолдан оқу</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="print">
     <h2>print() экранға қалай шығарады?</h2>
     <p>Жақша ішіне бірнеше мәнді үтірмен жазуға болады. Python олардың арасына бос орын қойып, соңында жаңа жолға өтеді.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Балл:&quot;</span>, <span class="st-n">95</span>)</code><output>Балл: 95</output></div><div><code><span class="st-k">print</span>(<span class="st-n">3</span>, <span class="st-n">7</span>)</code><output>3 7</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Қосынды:&quot;</span>, <span class="st-n">8</span> + <span class="st-n">5</span>)</code><output>Қосынды: 13</output></div></div><p>Бұл екі әдетті өзгертуге болады. <code>sep</code> мәндердің арасына, <code>end</code> жолдың соңына не қойылатынын айтады. Мәндерін ауыстырып көр.</p><div class="st-demo" data-demo="sepend"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
@@ -189,10 +189,6 @@
 <span class="st-k">print</span>(age + <span class="st-n">1</span>)</code></pre><p class="st-given">Енгізілгені: <code>15</code></p><pre class="st-screen" aria-label="Экранға шығатыны">16</pre></div></div></details><details><summary><code>n = <span class="st-k">int</span>(<span class="st-k">input</span>()</code><span>SyntaxError</span></summary><div><p class="st-given">Енгізілгені: <code>7</code></p><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: &#39;(&#39; was never closed</pre><p>Екі жақша ашылды, біреуі ғана жабылды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>n = <span class="st-k">int</span>(<span class="st-k">input</span>())
 <span class="st-k">print</span>(n)</code></pre><p class="st-given">Енгізілгені: <code>7</code></p><pre class="st-screen" aria-label="Экранға шығатыны">7</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-k">int</span>(<span class="st-s">&quot;2.5&quot;</span>))</code><span>ValueError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: invalid literal for int() with base 10: &#39;2.5&#39;</pre><p><code>int()</code> нүктесі бар мәтінді қабылдамайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">float</span>(<span class="st-s">&quot;2.5&quot;</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">2.5</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-k">float</span>(<span class="st-s">&quot;2,5&quot;</span>))</code><span>ValueError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: could not convert string to float: &#39;2,5&#39;</pre><p>Python-да бөлшек үтірмен емес, нүктемен жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">float</span>(<span class="st-s">&quot;2.5&quot;</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">2.5</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-k">int</span>(<span class="st-s">&quot;он&quot;</span>))</code><span>ValueError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: invalid literal for int() with base 10: &#39;он&#39;</pre><p><code>int()</code> сөзді емес, цифрларды түсінеді. Сондықтан <code>input(&quot;Санды цифрмен жаз: &quot;)</code> деп ескерткен дұрыс.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">int</span>(<span class="st-s">&quot;10&quot;</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">10</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>Пайдаланушының атын сұрап, онымен амандас.<details><summary>Кеңес</summary><p>Атты санға айналдырудың керегі жоқ.</p></details></li><li>Бүтін сан оқып, оның екі еселенген мәнін шығар.<details><summary>Кеңес</summary><p><code>int(input())</code>, сосын <code>* 2</code>.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>Туған жылын оқып, 2026 жылы неше жасқа толатынын шығар.<details><summary>Кеңес</summary><p>2026-дан туған жылын азайт.</p></details></li><li>Сағат, минут, секундты оқып, <code>08:30:05</code> сияқты қос нүктемен бір жолға шығар.<details><summary>Кеңес</summary><p><code>sep=&quot;:&quot;</code>. Мәтін күйінде оқысаң, басындағы 0 сақталады.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Бір жолдан екі бөлшек сан оқып, орташасын шығар.<details><summary>Кеңес</summary><p><code>map(float, input().split())</code>. Қосындыны жақшаға ал.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>print(a, b)</code></td><td>Мәндерді бос орынмен бөліп шығару</td></tr><tr><td><code>print(a, b, sep=&quot;-&quot;)</code></td><td>Арасындағы бөлгішті өзгерту</td></tr><tr><td><code>print(a, end=&quot; &quot;)</code></td><td>Жаңа жолға өтпей, соңына бос орын қою</td></tr><tr><td><code>input(&quot;Мәтін&quot;)</code></td><td>Сұрақ шығарып, бір жол оқу</td></tr><tr><td><code>int(input())</code></td><td>Бүтін сан оқу</td></tr><tr><td><code>float(input())</code></td><td>Бөлшек сан оқу</td></tr><tr><td><code>map(int, input().split())</code></td><td>Бір жолдан бірнеше сан оқу</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>input() әрқашан мәтін береді. Есептеу керек болса, алдымен санға айналдыр.</p></aside>
@@ -200,7 +196,165 @@
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="3"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="3"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Сәлемдесу</h4>
+        <p>Пайдаланушының аты берілген. «Сәлем,» сөзін және атын бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Айдана</pre></div><div><b>Шығыс</b><pre>Сәлем, Айдана</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Атты санға айналдырудың керегі жоқ. Екі мәнді үтірмен бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Екі еселеу</h4>
+        <p>Бүтін сан берілген. Оның екі еселенген мәнін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7</pre></div><div><b>Шығыс</b><pre>14</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>int(input()) арқылы оқып, 2-ге көбейт.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Екі санның қосындысы</h4>
+        <p>Екі бүтін сан екі жолда берілген. Қосындысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>12
+30</pre></div><div><b>Шығыс</b><pre>42</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі санды да int(input()) арқылы оқы.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Үш жылдан кейін</h4>
+        <p>Адамның жасы берілген. Үш жылдан кейін неше жаста болатынын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>16</pre></div><div><b>Шығыс</b><pre>19</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Оқылған жасқа 3-ті қос.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Екі бағаның қосындысы</h4>
+        <p>Екі тауардың бағасы бөлшек сан түрінде екі жолда берілген. Жалпы құнын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>120.5
+80.25</pre></div><div><b>Шығыс</b><pre>200.75</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бөлшек санды float(input()) оқиды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Бір жолдағы екі сан</h4>
+        <p>Екі бүтін сан бір жолда бос орын арқылы берілген. Айырмасын шығар: біріншісінен екіншісін азайт.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>20 8</pre></div><div><b>Шығыс</b><pre>12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a, b = map(int, input().split())</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Сызықшамен бөлу</h4>
+        <p>Күн, ай және жыл үш жолда берілген. Оларды сызықшамен бөліп, бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>24
+12
+2026</pre></div><div><b>Шығыс</b><pre>24-12-2026</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>sep=&quot;-&quot; мәндердің арасына сызықша қояды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Бір жолға жалғау</h4>
+        <p>Екі сөз екі жолда берілген. Екі бөлек print() қолданып, сөздерді бір жолға, арасына бос орын қойып шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>ақ
+қайың</pre></div><div><b>Шығыс</b><pre>ақ қайың</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші print() ішіне end=&quot; &quot; жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Аты және сыныбы</h4>
+        <p>Бірінші жолда оқушының аты, екінші жолда сыныбы берілген. «Аты:» және «Сыныбы:» деген жазулармен екі жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Мадина
+10</pre></div><div><b>Шығыс</b><pre>Аты: Мадина
+Сыныбы: 10</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жазу мен айнымалыны үтірмен бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Мәтінді қосу мен санды қосу</h4>
+        <p>Екі бүтін сан екі жолда берілген. Бірінші жолға оларды мәтін күйінде қосқандағы, екінші жолға сан ретінде қосқандағы нәтижені шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+3</pre></div><div><b>Шығыс</b><pre>23
+5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>input() мәтін береді. Мәтіндерді + белгісі жалғайды, ал сандарды қосады.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> 2026 жылғы жас</h4>
+        <p>Туған жылы берілген. 2026 жылы неше жасқа толатынын «Жасы:» сөзімен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2009</pre></div><div><b>Шығыс</b><pre>Жасы: 17</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>2026-дан туған жылын азайт.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Сағат көрінісі</h4>
+        <p>Сағат, минут, секунд үш жолда екі таңбамен берілген. Оларды қос нүктемен бөліп шығар. Басындағы нөл жоғалмасын.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>08
+30
+05</pre></div><div><b>Шығыс</b><pre>08:30:05</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Санға айналдырма, мәтін күйінде қалдыр. sep=&quot;:&quot; қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Екі бөлшектің орташасы</h4>
+        <p>Екі бөлшек сан бір жолда берілген. Олардың орташа мәнін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2.5 4.5</pre></div><div><b>Шығыс</b><pre>3.5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>map(float, input().split()) арқылы оқы. Қосындыны жақшаға ал.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Өрнекті толық жазу</h4>
+        <p>Екі бүтін сан бір жолда берілген. Қосу мысалын жауабымен бірге шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9</pre></div><div><b>Шығыс</b><pre>4 + 9 = 13</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>print() ішінде сандар мен &quot;+&quot; және &quot;=&quot; мәтіндері үтірмен бөлінеді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Кері ретпен шығару</h4>
+        <p>Үш бүтін сан үш жолда берілген. Оларды кері ретпен, үтірмен бөліп шығар. Үтірден кейін бос орын болмасын.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1
+2
+3</pre></div><div><b>Шығыс</b><pre>3,2,1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Айнымалыларды c, b, a ретімен жазып, sep=&quot;,&quot; қой.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Сатып алу чегі</h4>
+        <p>Бірінші жолда тауар аты, екінші жолда бір данасының бағасы мен саны бүтін сан түрінде берілген. Чекті үлгідегідей бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Дәптер
+250 4</pre></div><div><b>Шығыс</b><pre>Дәптер: 250 x 4 = 1000</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екінші жолды map(int, input().split()) арқылы оқы. Көбейтіндіні print() ішінде есепте.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Электрондық пошта</h4>
+        <p>Бірінші жолда логин, екінші жолда сайт аты берілген. Экранға бос орынсыз «логин@сайт» түрінде шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>oqushy
+mektep.kz</pre></div><div><b>Шығыс</b><pre>oqushy@mektep.kz</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі мәннің арасына &quot;@&quot; қою үшін sep қолдануға болады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Көбейту бағаны</h4>
+        <p>Бүтін n саны берілген. n-ді 1, 2, 3-ке көбейтіп, үлгідегідей үш жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7</pre></div><div><b>Шығыс</b><pre>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолға бір print() жаз. n * 2 мәні тырнақшасыз тұрады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Үш баға</h4>
+        <p>Үш бөлшек сан бір жолда берілген. Бірінші жолға қосындысын «Қосынды=» жазуынан кейін бос орынсыз, екінші жолға орташасын «Орташа=» жазуынан кейін бос орынсыз шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 5 3</pre></div><div><b>Шығыс</b><pre>Қосынды=12.0
+Орташа=4.0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>map() үш айнымалыға да мән бере алады. Бос орын болмауы үшін sep=&quot;&quot; қой.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Айнымалы бөлгіш</h4>
+        <p>Бірінші жолда үш сөз үшін бөлгіш белгі, келесі үш жолда сөздер берілген. Сөздерді осы белгімен бөліп, соңына леп белгісін қойып шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>/
+күн
+ай
+жыл</pre></div><div><b>Шығыс</b><pre>күн/ай/жыл!</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>sep пен end параметрлеріне айнымалы да, мәтін де беруге болады.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/02-ainymalilar-tipter">Алдыңғы сабақ</a>
@@ -214,7 +368,6 @@
 <script src="/assets/python-lessons.js?v=2"></script>
 <script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

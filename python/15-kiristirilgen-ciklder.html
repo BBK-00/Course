@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#sagat">Сағат тілдері сияқты</a><a href="#ornek">Өрнек салу</a><a href="#shegin">print() қай деңгейде тұр?</a><a href="#kobeitu">Көбейту кестесі</a><a href="#taueldi">Ішкі цикл сыртқыға тәуелді болса</a><a href="#jup">Барлық жұпты тексеру</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#sagat">Сағат тілдері сияқты</a><a href="#ornek">Өрнек салу</a><a href="#shegin">print() қай деңгейде тұр?</a><a href="#kobeitu">Көбейту кестесі</a><a href="#taueldi">Ішкі цикл сыртқыға тәуелді болса</a><a href="#jup">Барлық жұпты тексеру</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="sagat">
     <h2>Сағат тілдері сияқты</h2>
     <p>Сағат тілі бір бөлікке жылжығанша, минут тілі толық айналып шығады. Мұнда да солай: сыртқы циклдің <b>әр</b> айналымында ішкі цикл басынан аяғына дейін жүреді.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"2 жол, 3 баған","code":["\u003cspan class=\"st-k\">for\u003c/span> row \u003cspan class=\"st-k\">in\u003c/span> \u003cspan class=\"st-k\">range\u003c/span>(\u003cspan class=\"st-n\">2\u003c/span>):","    \u003cspan class=\"st-k\">for\u003c/span> col \u003cspan class=\"st-k\">in\u003c/span> \u003cspan class=\"st-k\">range\u003c/span>(\u003cspan class=\"st-n\">3\u003c/span>):","        \u003cspan class=\"st-k\">print\u003c/span>(row, col)"],"frames":[{"line":1,"vars":[["row","0"]],"out":"","note":"Кезекті мән: row = 0.","grid":[["","",""],["","",""]],"at":[]},{"line":2,"vars":[["row","0"],["col","0"]],"out":"","note":"Кезекті мән: col = 0.","grid":[["","",""],["","",""]],"at":[0,0],"new":[]},{"line":3,"vars":[["row","0"],["col","0"]],"out":"0 0","note":"0-жол, 0-баған.","grid":[["","",""],["","",""]],"at":[0,0],"new":[]},{"line":2,"vars":[["row","0"],["col","1"]],"out":"0 0","note":"Кезекті мән: col = 1.","grid":[["","",""],["","",""]],"at":[0,1],"new":[]},{"line":3,"vars":[["row","0"],["col","1"]],"out":"0 0\n0 1","note":"0-жол, 1-баған.","grid":[["","",""],["","",""]],"at":[0,1],"new":[]},{"line":2,"vars":[["row","0"],["col","2"]],"out":"0 0\n0 1","note":"Кезекті мән: col = 2.","grid":[["","",""],["","",""]],"at":[0,2],"new":[]},{"line":3,"vars":[["row","0"],["col","2"]],"out":"0 0\n0 1\n0 2","note":"0-жол, 2-баған.","grid":[["","",""],["","",""]],"at":[0,2],"new":[]},{"line":2,"vars":[["row","0"],["col","2"]],"out":"0 0\n0 1\n0 2","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["","",""],["","",""]],"at":[],"new":[]},{"line":1,"vars":[["row","1"],["col","2"]],"out":"0 0\n0 1\n0 2","note":"Кезекті мән: row = 1.","grid":[["","",""],["","",""]],"at":[1,null],"new":[]},{"line":2,"vars":[["row","1"],["col","0"]],"out":"0 0\n0 1\n0 2","note":"Кезекті мән: col = 0.","grid":[["","",""],["","",""]],"at":[1,0],"new":[]},{"line":3,"vars":[["row","1"],["col","0"]],"out":"0 0\n0 1\n0 2\n1 0","note":"1-жол, 0-баған.","grid":[["","",""],["","",""]],"at":[1,0],"new":[]},{"line":2,"vars":[["row","1"],["col","1"]],"out":"0 0\n0 1\n0 2\n1 0","note":"Кезекті мән: col = 1.","grid":[["","",""],["","",""]],"at":[1,1],"new":[]},{"line":3,"vars":[["row","1"],["col","1"]],"out":"0 0\n0 1\n0 2\n1 0\n1 1","note":"1-жол, 1-баған.","grid":[["","",""],["","",""]],"at":[1,1],"new":[]},{"line":2,"vars":[["row","1"],["col","2"]],"out":"0 0\n0 1\n0 2\n1 0\n1 1","note":"Кезекті мән: col = 2.","grid":[["","",""],["","",""]],"at":[1,2],"new":[]},{"line":3,"vars":[["row","1"],["col","2"]],"out":"0 0\n0 1\n0 2\n1 0\n1 1\n1 2","note":"1-жол, 2-баған.","grid":[["","",""],["","",""]],"at":[1,2],"new":[]},{"line":2,"vars":[["row","1"],["col","2"]],"out":"0 0\n0 1\n0 2\n1 0\n1 1\n1 2","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["","",""],["","",""]],"at":[],"new":[]},{"line":1,"vars":[["row","1"],["col","2"]],"out":"0 0\n0 1\n0 2\n1 0\n1 1\n1 2","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["","",""],["","",""]],"at":[],"new":[]}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Ішкі дене 2 * 3 = 6 рет орындалды. Екі циклдің айналым сандары көбейтіледі.</p>
@@ -260,10 +260,6 @@
 1 1
 1 2</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>5 жол, 8 баған болатын <code>#</code> тіктөртбұрышын сал.<details><summary>Кеңес</summary><p>Сыртқы цикл 5 рет, ішкісі 8 рет.</p></details></li><li>1-ден 9-ға дейінгі толық көбейту кестесін шығар.<details><summary>Кеңес</summary><p>Екі циклде де <code>range(1, 10)</code>.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>Төңкерілген үшбұрыш сал: 5, 4, 3, 2, 1 жұлдызша.<details><summary>Кеңес</summary><p>Сыртқы цикл кері жүрсін: <code>range(5, 0, -1)</code>.</p></details></li><li>Жолдары 1, 12, 123, 1234 болатын үшбұрыш шығар.<details><summary>Кеңес</summary><p>Ішкі цикл <code>range(1, i + 1)</code>, <code>print(j, end=&quot;&quot;)</code>.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Тек жиегі сызылған шаршы сал.<details><summary>Кеңес</summary><p>Бірінші не соңғы жол, бірінші не соңғы баған болса, <code>*</code>, әйтпесе бос орын.</p></details></li><li><code>a * a + b * b == c * c</code> болатын 20-ға дейінгі барлық бүтін үштікті тап.<details><summary>Кеңес</summary><p>Үш цикл. Қайталанбауы үшін b-ны a-дан, c-ны b-дан бастап арала.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code class="st-multi">for r in range(n):
@@ -274,7 +270,186 @@
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="15"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="15"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Тіктөртбұрыш</h4>
+        <p>Жол саны r және баған саны c екі жолда берілген. # белгісінен тіктөртбұрыш сал.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+5</pre></div><div><b>Шығыс</b><pre>#####
+#####</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі цикл бір жолды сызады, одан кейінгі бос print() жаңа жолға өткізеді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Координаталар</h4>
+        <p>Жол саны r және баған саны c екі жолда берілген. Әр ұяшықтың жолы мен бағанын бос орын арқылы жаңа жолға шығар. Санау 0-ден басталады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+2</pre></div><div><b>Шығыс</b><pre>0 0
+0 1
+1 0
+1 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі цикл денесі: print(i, j).</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Баспалдақ</h4>
+        <p>Оң бүтін n берілген. 1-жолға 1, 2-жолға 2, n-жолға n жұлдызша шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>*
+**
+***</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі цикл сыртқыға тәуелді: range(i).</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Төңкерілген үшбұрыш</h4>
+        <p>Оң бүтін n берілген. Бірінші жолда n жұлдызша болсын, әр жолда біреуге азайып, соңғысында біреу қалсын.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4</pre></div><div><b>Шығыс</b><pre>****
+***
+**
+*</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Сыртқы цикл кері жүреді: range(n, 0, -1).</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Бірдей жолдар</h4>
+        <p>Оң бүтін n берілген. n жолдың әрқайсысына 1-ден n-ге дейінгі сандарды бос орынсыз шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>123
+123
+123</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі цикл денесі: print(j, end=&quot;&quot;).</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Жол нөмірі</h4>
+        <p>Оң бүтін n берілген. n жолдың әрқайсысына сол жолдың нөмірін n рет бос орынсыз шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>111
+222
+333</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бұл жолы ішкі циклде сыртқы айнымалы шығады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Сан үшбұрышы</h4>
+        <p>Оң бүтін n берілген. Жолдары 1, 12, 123 болып өсетін үшбұрыш шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4</pre></div><div><b>Шығыс</b><pre>1
+12
+123
+1234</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі цикл: range(1, i + 1).</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Көбейту кестесі</h4>
+        <p>Оң бүтін n берілген. n × n көбейту кестесін шығар. Бір жолдағы сандар бос орынмен бөлінеді.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>1 2 3 
+2 4 6 
+3 6 9 </pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі циклде i * j, end=&quot; &quot;.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Барлық жұп</h4>
+        <p>Оң бүтін n берілген. 1-ден n-ге дейінгі a мен b сандарының a &lt; b болатын барлық жұбын жаңа жолдарға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>1 2
+1 3
+2 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>b-ны a + 1-ден баста.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Сыныптағы орындар</h4>
+        <p>Әр қатарда m парта, ал сыныпта n қатар бар. n мен m екі жолда берілген. Әр партаны «қатар-парта» түрінде бір жолға бір қатардан шығар, нөмірлеу 1-ден басталады. Парталар бос орынмен бөлінеді.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+3</pre></div><div><b>Шығыс</b><pre>1-1 1-2 1-3 
+2-1 2-2 2-3 </pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>print(i, &quot;-&quot;, j, sep=&quot;&quot;, end=&quot; &quot;)</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Оңға тірелген үшбұрыш</h4>
+        <p>Оң бүтін n берілген. Жұлдызшалардан оң жақ шетке тірелген баспалдақ сал: i-жолда алдымен n - i бос орын, содан кейін i жұлдызша тұрады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>  *
+ **
+***</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бір сыртқы циклдің ішінде қатар тұрған екі ішкі цикл керек.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Шахмат тақтасы</h4>
+        <p>Оң бүтін n берілген. n × n тақта сал: # пен . белгілері кезектессін, сол жақ жоғарғы бұрышта # тұрсын.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4</pre></div><div><b>Шығыс</b><pre>#.#.
+.#.#
+#.#.
+.#.#</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жол мен баған индекстерінің қосындысы жұп болса, #.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Қосындысы берілген жұптар</h4>
+        <p>Екі ойын сүйегі тасталды, әрқайсысында 1-ден 6-ға дейінгі сан бар. Қосынды s берілген. Осы қосындыны беретін барлық жұптың санын шығар. 2 мен 5 және 5 пен 2 бөлек саналады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7</pre></div><div><b>Шығыс</b><pre>6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі цикл де range(1, 7). a + b == s болса, санауышқа 1 қос.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Қуыс шаршы</h4>
+        <p>Бүтін n берілген, n ≥ 2. Тек жиегі * белгісінен тұратын, іші бос орынмен толтырылған n × n шаршы сал.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4</pre></div><div><b>Шығыс</b><pre>****
+*  *
+*  *
+****</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші не соңғы жол, бірінші не соңғы баған болса, *.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Үздіксіз нөмірлеу</h4>
+        <p>Оң бүтін n берілген. n жолдан тұратын үшбұрышты 1-ден басталатын үздіксіз сандармен толтыр: 1-жолда бір сан, 2-жолда екі сан. Сандар бос орынмен бөлінеді.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>1 
+2 3 
+4 5 6 </pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Санды сыртқы циклден бұрын бастап, ішкі циклде 1-ге арттыр.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Пирамида</h4>
+        <p>Оң бүтін n берілген. Биіктігі n болатын пирамида сал: i-жолда 2 * i - 1 жұлдызша болсын, жолдар ортаға тураланады. Жұлдызшадан кейін бос орын қойма.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>  *
+ ***
+*****</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен n - i бос орын, содан кейін 2 * i - 1 жұлдызша.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Пифагор үштіктері</h4>
+        <p>Оң бүтін n берілген. a * a + b * b == c * c болатын, a &lt; b &lt; c ≤ n шартына сай барлық бүтін үштікті a-ның, содан кейін b-ның өсу ретімен жаңа жолдарға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>13</pre></div><div><b>Шығыс</b><pre>3 4 5
+5 12 13
+6 8 10</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш цикл керек. Қайталанбауы үшін b-ны a + 1-ден, c-ны b + 1-ден баста.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Тиын жинау</h4>
+        <p>n теңгені 5, 10 және 20 теңгелік тиындармен неше түрлі тәсілмен жинауға болатынын шығар. Тиын саны шексіз, реті маңызды емес.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>20</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>20 мен 10 теңгеліктердің санын екі циклмен арала. Қалған сома теріс емес және 5-ке бөлінсе, бір тәсіл табылды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Ромб</h4>
+        <p>Оң бүтін n берілген. Жұлдызшалардан биіктігі 2 * n - 1 болатын ромб сал. Ортаңғы жолда 2 * n - 1 жұлдызша болады. Жұлдызшадан кейін бос орын қойма.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>  *
+ ***
+*****
+ ***
+  *</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жоғарғы бөлігі — пирамида. Төменгі бөлігінде сыртқы цикл n - 1-ден 1-ге дейін кері жүреді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Факториалдар қосындысы</h4>
+        <p>Оң бүтін n берілген, n ≤ 10. 1! + 2! + ... + n! қосындысын шығар. k! — 1-ден k-ға дейінгі сандардың көбейтіндісі.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4</pre></div><div><b>Шығыс</b><pre>33</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі цикл бір факториалды есептейді. Көбейтіндіні әр айналым басында 1-ге қайтар.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/14-break-continue">Алдыңғы сабақ</a>
@@ -288,7 +463,6 @@
 <script src="/assets/python-lessons.js?v=2"></script>
 <script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

@@ -35,6 +35,7 @@ ${list.map(({ n, title, prompt, hint, cases: [[input, output]] }) => `      <li 
 ${levels.join('\n')}
   </div>`;
 }
+const tasksStyle = '<link rel="stylesheet" href="/assets/python-tasks.css?v=3">';
 const lessonStyles = `<link rel="stylesheet" href="/assets/python-strings.css?v=3">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=2">`;
 
@@ -135,7 +136,7 @@ function render(lesson) {
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=${version}">
-${sheets[n] ? '<link rel="stylesheet" href="/assets/python-tasks.css?v=2">' : '<link rel="stylesheet" href="../assets/python-practice.css?v=1">'}
+${tasksStyle}
 <link rel="stylesheet" href="../assets/v6.css?v=${version}">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -163,7 +164,7 @@ ${sidebar(n)}
 ${html}
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="${n}"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden>${sheets[n] ? taskSheet(sheets[n]) : `<div class="pp-practice" data-python-practice="${n}"></div>`}</section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden>${taskSheet(sheets[n])}</section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     ${neighbor(n - 1, 'Алдыңғы сабақ', '') || '<span></span>'}
@@ -176,7 +177,7 @@ ${html}
 <script src="../assets/v6.js?v=${version}"></script>
 ${strings ? '' : '<script src="/assets/python-lessons.js?v=2"></script>\n'}<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-${sheets[n] ? '' : '<script src="../assets/python-practice.js?v=3"></script>\n'}<script src="/assets/mint-exam.js?v=7"></script>
+<script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>
 </body>
@@ -203,7 +204,8 @@ for (const [n, { html }] of extras) {
     if (at < 0) throw new Error(n + '-сабақ: толықтыру қойылатын орын табылмады: ' + anchor);
     return page.slice(0, at) + text + page.slice(at);
   };
-  let page = put(before, 'extra-css', lessonStyles, '</head>');
+  let page = put(before, 'extra-css', lessonStyles + '\n' + tasksStyle, '</head>');
+  page = put(page, 'tasks', taskSheet(sheets[n]), '</section>');
   page = n === 1
     ? put(page, 'extra', `<section class="pt-section mint-topic-section python-strings st-extra" id="more">${html}</section>`, '  </div>\n  </div>\n<section class="mint-lesson-end">')
     : put(page, 'extra', `<div class="pl-card python-strings st-extra">${html}</div>`, page.match(/ *<div class="pl-next">/)[0]);

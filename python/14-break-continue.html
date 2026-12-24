@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#aiyrma">Тоқта немесе өткіз</a><a href="#qadam">Екеуі бір циклде</a><a href="#true">while True: шығатын есігі іште</a><a href="#tabu">Тапсаң, іздеуді тоқтат</a><a href="#else">Циклдің else бөлігі</a><a href="#kirgen">Циклдің ішіндегі цикл</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#aiyrma">Тоқта немесе өткіз</a><a href="#qadam">Екеуі бір циклде</a><a href="#true">while True: шығатын есігі іште</a><a href="#tabu">Тапсаң, іздеуді тоқтат</a><a href="#else">Циклдің else бөлігі</a><a href="#kirgen">Циклдің ішіндегі цикл</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="aiyrma">
     <h2>Тоқта немесе өткіз</h2>
     <p>Кітаптан керек бетті іздейсің. Таптың — кітапты жабасың: бұл <code>break</code>. Бос бет кездесті — келесісіне өтесің: бұл <code>continue</code>. Санды және бұйрықты таңда.</p><div class="st-demo" data-demo="skip"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><div class="st-scroll"><table class="st-table"><thead><tr><th>Бұйрық</th><th>Осы айналымның қалғаны</th><th>Келесі айналымдар</th></tr></thead><tbody><tr><td><code>break</code></td><td>Орындалмайды</td><td>Болмайды, цикл бітті</td></tr><tr><td><code>continue</code></td><td>Орындалмайды</td><td>Жалғасады</td></tr></tbody></table></div>
@@ -258,10 +258,6 @@
         <span class="st-k">print</span>(<span class="st-s">&quot;Табылды&quot;</span>)
         break</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Табылды</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>1-ден 20-ға дейін шығар, бірақ 3-ке бөлінетіндерін өткізіп жібер.<details><summary>Кеңес</summary><p><code>continue</code> print-тен бұрын тұрсын.</p></details></li><li>Мәтінді әріптеп шығар, бірінші бос орында тоқта.<details><summary>Кеңес</summary><p><code>for ch in s</code> және <code>break</code>.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>Құпиясөзді дұрыс енгізгенше сұра.<details><summary>Кеңес</summary><p><code>while True</code> және дұрыс болса <code>break</code>.</p></details></li><li>Құпиясөзге тек 3 мүмкіндік бер.<details><summary>Кеңес</summary><p><code>for</code> ішінде <code>break</code>, ал үш рет те қате болса, циклдің <code>else</code> бөлігі.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Санның жай екенін анықта. 1-ді де ескер.<details><summary>Кеңес</summary><p>Бөлгіш табылса, тоқта. Іздеуді <code>d * d &lt;= n</code> болғанша ғана жүргізсең, әлдеқайда жылдам.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code class="st-multi">if i == 5:
@@ -274,7 +270,183 @@
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="14"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="14"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Үшке бөлінетінін өткізу</h4>
+        <p>1-ден 20-ға дейінгі сандарды бір жолға шығар, бірақ 3-ке бөлінетіндерін continue арқылы өткізіп жібер.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>1 2 4 5 7 8 10 11 13 14 16 17 19 20 </pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>continue print()-тен бұрын тұруы керек.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Сол санға дейін</h4>
+        <p>2 мен 100 аралығындағы бүтін n берілген. 1-ден 100-ге дейінгі циклмен сандарды жаңа жолдарға шығар, n-ге жеткенде break арқылы тоқта. n-нің өзі шықпайды.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4</pre></div><div><b>Шығыс</b><pre>1
+2
+3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>if i == n: break шартын print()-тен бұрын қой.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Бос орынға дейін</h4>
+        <p>Мәтін берілген. Оны әріптеп жаңа жолдарға шығар, бірінші бос орында тоқта.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>ай мен күн</pre></div><div><b>Шығыс</b><pre>а
+й</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>for ch in s: және if ch == &quot; &quot;: break.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Нөлге дейінгі қосынды</h4>
+        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. Қосындысын while True және break арқылы тап.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+-1
+6
+0</pre></div><div><b>Шығыс</b><pre>9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Санды цикл басында оқы. 0 келсе, қоспай тұрып шық.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Алғашқы бөлгіш</h4>
+        <p>Бүтін n берілген, n ≥ 2. 2-ден бастап n-нің ең бірінші бөлгішін тауып шығар да, іздеуді тоқтат.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>35</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бөлгіш табылған бойда print() және break.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Тек оң сандар</h4>
+        <p>Берілген сандардың ішінен тек оңдарын шығар, қалғанын continue арқылы өткіз. Бірінші жолда n, келесі n жолда бір-бірден бүтін сан берілген.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+5
+-3
+0
+8</pre></div><div><b>Шығыс</b><pre>5
+8</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>x &lt;= 0 болса, continue.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Құпиясөз дұрыс болғанша</h4>
+        <p>Әр жолда бір құпиясөз берілген, біреуі sabaq2026. Дұрысы келгенше «Қайтала» деп шығар, дұрысы келгенде «Кірдіңіз» деп шығарып, тоқта.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>123
+sabaq2026</pre></div><div><b>Шығыс</b><pre>Қайтала
+Кірдіңіз</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>while True ішінде оқы. Дұрыс болса, хабарды шығарып, break.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Дефиссіз нөмір</h4>
+        <p>Телефон нөмірі сызықшалармен берілген. Сызықшаларды өткізіп жіберіп, қалған таңбаларды бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>8-701-123</pre></div><div><b>Шығыс</b><pre>8701123</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Таңба &quot;-&quot; болса, continue. Қалғанын print(ch, end=&quot;&quot;) арқылы шығар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Лимитке жеткенше</h4>
+        <p>Бірінші жолда лимит, келесі жолдарда бір-бірден оң бүтін сан берілген. Сандарды қоса бер, қосынды лимиттен асқан бойда тоқтап, сол қосындыны шығар. Қосынды міндетті түрде асады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>10
+4
+5
+3</pre></div><div><b>Шығыс</b><pre>12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>while True ішінде санды оқып, қос, содан кейін s &gt; limit екенін тексер.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Бесті өткізу</h4>
+        <p>Оң бүтін n берілген. 1-ден n-ге дейінгі сандардың қосындысын тап, бірақ соңғы цифры 5 болатын сандарды қоспа.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>6</pre></div><div><b>Шығыс</b><pre>16</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>i % 10 == 5 болса, continue.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Үш мүмкіндік</h4>
+        <p>Үш жолға дейін құпиясөз берілген. Дұрысы — qazaq. Үш әрекеттің бірі дұрыс болса, «Ашылды» деп шығарып, тоқта. Үшеуі де қате болса, «Бұғатталды» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1
+qazaq</pre></div><div><b>Шығыс</b><pre>Ашылды</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>for i in range(3): ішінде break. break орындалмаса, циклдің else бөлігі іске қосылады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Жай сан ба?</h4>
+        <p>Оң бүтін n берілген. Жай сан болса «Жай», әйтпесе «Жай емес» деп шығар. 1 жай сан емес.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>13</pre></div><div><b>Шығыс</b><pre>Жай</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>2-ден бастап бөлгіш ізде. Табылса, белгіні ауыстырып, break.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Алғашқы теріс сан</h4>
+        <p>Алғашқы теріс санның реттік нөмірін шығар, теріс сан болмаса «Жоқ» деп жаз. Бірінші жолда n, келесі n жолда бір-бірден бүтін сан берілген.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+3
+8
+-1
+-5</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Нөмірлеуді 1-ден баста: range(1, n + 1). Табылса break, табылмаса циклдің else бөлігі.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Калькулятор мәзірі</h4>
+        <p>Әр жолда бір бұйрық берілген: + қосындыны 1-ге арттырады, - 1-ге азайтады, stop тоқтатады. Басқа бұйрықтар ескерілмейді. Қосынды 0-ден басталады. Соңғы мәнін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>+
++
+?
+-
+stop</pre></div><div><b>Шығыс</b><pre>1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен stop екенін тексеріп, break. Қалғанын if–elif арқылы өңде.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Дұрыс бағалар</h4>
+        <p>Әр жолда бір баға берілген, соңғысы 0. 1 мен 5 аралығынан тыс бағаларды өткізіп жіберіп, дұрыс бағалардың санын және қосындысын бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5
+9
+4
+-2
+0</pre></div><div><b>Шығыс</b><pre>2 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен 0 келгенін тексеріп, break. Содан кейін қате бағаға continue.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Ең кіші ортақ еселік</h4>
+        <p>Екі оң бүтін сан екі жолда берілген. Екеуіне де бөлінетін ең кіші оң санды while True арқылы тап.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+6</pre></div><div><b>Шығыс</b><pre>12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a-ның еселіктерін ғана аралап шық: a, 2a, 3a. b-ға бөлінгені табылса, тоқта.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Үлкен санның жайлығы</h4>
+        <p>Бүтін n берілген, n ≥ 2, мәні миллиардқа жетуі мүмкін. Жай сан болса «Жай», болмаса ең кіші бөлгішін шығар. Барлық санды аралап шықсаң, бағдарлама тым баяу болады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1000003</pre></div><div><b>Шығыс</b><pre>Жай</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бөлгішті d * d &lt;= n болғанша ғана іздеу жеткілікті. while циклінің де else бөлігі бар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Тізбек өсе ме?</h4>
+        <p>Берілген сандардың әрқайсысы алдыңғысынан үлкен болса «Өседі», әйтпесе реті бұзылған бірінші санды шығар. Бірінші жолда n, келесі n жолда бір-бірден бүтін сан берілген. n ≥ 1.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+1
+5
+3
+9</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдыңғы санды бөлек айнымалыда сақта. Бұзылса, санды шығарып, break. Бұзылмаса, циклдің else бөлігі іске қосылады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Санды табу ойыны</h4>
+        <p>Бірінші жолда жасырын сан, келесі жолдарда ойыншының болжамдары берілген. Болжам кіші болса «Үлкенірек», үлкен болса «Кішірек» деп шығар. Дұрысы табылса немесе 5 әрекет біткенде тоқта. Табылса «Таптың:» сөзі мен әрекет санын, табылмаса «Таппадың» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7
+5
+9
+7</pre></div><div><b>Шығыс</b><pre>Үлкенірек
+Кішірек
+Таптың: 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>for i in range(1, 6): ішінде if–elif–else қолдан. Таппаған жағдай циклдің else бөлігінде.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Екі жай санның қосындысы</h4>
+        <p>Жұп n саны берілген, 4 ≤ n ≤ 1000. Оны екі жай санның қосындысы түрінде жаз. Бірінші қосылғышы ең кіші болсын. Екі санды бос орын арқылы шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>28</pre></div><div><b>Шығыс</b><pre>5 23</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a-ны 2-ден бастап арала, b = n - a. Екеуінің де бөлгіші жоқ екенін ішкі циклмен тексер. Табылса, сыртқы циклді тоқтат.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/13-while-cikli">Алдыңғы сабақ</a>
@@ -288,7 +460,6 @@
 <script src="/assets/python-lessons.js?v=2"></script>
 <script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

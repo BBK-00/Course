@@ -9,7 +9,6 @@
 <link rel="stylesheet" href="../assets/py-lesson.css">
 <link rel="stylesheet" href="../assets/py-lesson4.css?v=20261106-compact">
 <link rel="stylesheet" href="../assets/student.css?v=20261111">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -18,6 +17,7 @@
 <!-- extra-css:start -->
 <link rel="stylesheet" href="/assets/python-strings.css?v=3">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <!-- extra-css:end -->
 </head>
 <body class="student-lesson pl p4">
@@ -118,9 +118,164 @@ x += <span class="st-n">4</span>
 </section>
 
 <section class="pl-pane mint-legacy-test" id="test" data-pane="test" role="tabpanel" hidden><div data-py-test="4">Тест жүктелуде…</div></section>
-<section class="pl-pane pl-tasks" id="task" data-pane="task" hidden><div class="pl-card"><h2>Тапсырмалар</h2><p>Оқытушы тапсырмаларды ашқанда орындауға болады.</p></div><div id="pyTasks"></div><div class="pp-practice" data-python-practice="4"></div></section>
+<section class="pl-pane pl-tasks" id="task" data-pane="task" hidden>
+<div id="pyTasks" hidden></div>
+<!-- tasks:start -->
+<div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Бүтін бөлік пен қалдық</h4>
+        <p>Екі оң бүтін сан екі жолда берілген. Бірінші жолға бүтін бөліндіні, екінші жолға қалдықты шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>17
+5</pre></div><div><b>Шығыс</b><pre>3
+2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бүтін бөлу — //, қалдық — %.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Санның квадраты</h4>
+        <p>Бүтін сан берілген. Квадратын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>9</pre></div><div><b>Шығыс</b><pre>81</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Дәреже белгісі — **.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Соңғы цифр</h4>
+        <p>Оң бүтін санның соңғы цифрын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4728</pre></div><div><b>Шығыс</b><pre>8</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>10-ға бөлгендегі қалдықты тап.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Соңғы цифрсыз</h4>
+        <p>Оң бүтін санның соңғы цифрын алып тастап, қалғанын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4728</pre></div><div><b>Шығыс</b><pre>472</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>10-ға бүтін бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Модуль</h4>
+        <p>Бүтін санның модулін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>-15</pre></div><div><b>Шығыс</b><pre>15</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>abs() функциясы таңбасыз мәнін береді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Дөңгелектеу</h4>
+        <p>Бөлшек сан берілген. Оны үтірден кейін екі таңбаға дейін дөңгелектеп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3.14159</pre></div><div><b>Шығыс</b><pre>3.14</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>round() функциясының екінші мәні — таңбалар саны.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Бүтін бөлігі</h4>
+        <p>Оң бөлшек сан берілген. Бөлшек бөлігін алып тастап, бүтін бөлігін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7.95</pre></div><div><b>Шығыс</b><pre>7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>int() дөңгелектемейді, бөлшегін жай ғана алып тастайды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Үш санның орташасы</h4>
+        <p>Үш бүтін сан үш жолда берілген. Орташа мәнін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+5
+9</pre></div><div><b>Шығыс</b><pre>6.0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен қосындыны жақшада есепте, содан кейін 3-ке бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Қысқартып жазу</h4>
+        <p>Бүтін x берілген. Қысқартылған амалдарды қолданып, x-ке 10 қос, содан кейін 3-ке көбейт. Нәтижесін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5</pre></div><div><b>Шығыс</b><pre>45</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>x += 10 және x *= 3.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Қосындының квадраты</h4>
+        <p>Екі бүтін сан екі жолда берілген. Олардың қосындысының квадратын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+3</pre></div><div><b>Шығыс</b><pre>25</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Дәреже қосудан бұрын орындалады, сондықтан қосындыны жақшаға ал.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Цельсийден Фаренгейтке</h4>
+        <p>Температура Цельсий шкаласында берілген. Оны Фаренгейтке айналдырып, бір таңбаға дейін дөңгелектеп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>36.6</pre></div><div><b>Шығыс</b><pre>97.9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>F = C * 9 / 5 + 32</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Ондық және бірлік цифр</h4>
+        <p>Екі таңбалы оң сан берілген. Ондық және бірлік цифрын бос орын арқылы шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>47</pre></div><div><b>Шығыс</b><pre>4 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ондығы — n // 10, бірлігі — n % 10.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Көбейтіндінің бүтін бөлігі</h4>
+        <p>Бірінші жолда бүтін сан, екінші жолда оң бөлшек сан берілген. Көбейтіндісінің бүтін бөлігін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3
+2.5</pre></div><div><b>Шығыс</b><pre>7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>int(input()) және float(input()). Нәтижеге int() қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Екі санның арақашықтығы</h4>
+        <p>Сан осіндегі екі нүктенің координатасы екі жолда бүтін сан түрінде берілген. Олардың арақашықтығын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>-3
+5</pre></div><div><b>Шығыс</b><pre>8</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Айырманың модулін ал. Сонда қай сан үлкен екені маңызды емес.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Кәмпит бөлісу</h4>
+        <p>Бірінші жолда кәмпит саны, екінші жолда бала саны берілген. Әр балаға тең тиетін кәмпит санын және артылып қалатынын «Әрқайсысына:», «Қалды:» жазуларымен екі жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>23
+5</pre></div><div><b>Шығыс</b><pre>Әрқайсысына: 4
+Қалды: 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бірі бүтін бөлумен, екіншісі қалдықпен табылады.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Үш цифрдың көбейтіндісі</h4>
+        <p>Үш таңбалы оң сан берілген. Цифрларының көбейтіндісін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>234</pre></div><div><b>Шығыс</b><pre>24</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жүздігі: n // 100. Ондығы: n // 10 % 10. Бірлігі: n % 10.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Диагональ</h4>
+        <p>Тіктөртбұрыштың екі қабырғасы бөлшек сан түрінде екі жолда берілген. Диагоналін екі таңбаға дейін дөңгелектеп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3
+4</pre></div><div><b>Шығыс</b><pre>5.0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қабырғалардың квадраттарын қосып, 0.5 дәрежеге шығар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Жоғары қарай дөңгелектеу</h4>
+        <p>n оқушы экскурсияға шығады. Бір көлікке k оқушы сыяды. n және k екі жолда берілген. Барлық оқушыға неше көлік керек екенін if қолданбай тап.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>25
+10</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қалдық болса, тағы бір көлік керек. (n + k - 1) // k формуласын тексеріп көр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Апта күні</h4>
+        <p>Бүгін дүйсенбі, оның нөмірі 1. n күннен кейін қай күн болатынын нөмірмен шығар. Дүйсенбі — 1, жексенбі — 7.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>10</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>7-ге бөлгендегі қалдық 0–6 аралығында болады, сондықтан 1-ді қосу керек.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Салым өсімі</h4>
+        <p>Бірінші жолда салым сомасы бүтін сан, екінші жолда жылдық өсім пайызы, үшінші жолда жыл саны берілген. Өсім әр жыл сайын жаңа сомаға қосылады. Соңғы соманы екі таңбаға дейін дөңгелектеп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1000
+10
+2</pre></div><div><b>Шығыс</b><pre>1210.0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Соманы (1 + p / 100) санының n дәрежесіне көбейт.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div>
+<!-- tasks:end -->
+</section>
 
-<section class="pl-pane" id="sum" data-pane="sum" hidden><div class="pl-card"><h2>Қорытынды</h2><button type="button" class="btn primary" id="pySumBtn">Нәтижемді көрсету</button><div id="pySum"></div><h3>Өзіндік жаттығу</h3><p data-practice-summary>Жаттығулар әлі орындалмаған.</p></div></section>
+<section class="pl-pane" id="sum" data-pane="sum" hidden><div class="pl-card"><h2>Қорытынды</h2><button type="button" class="btn primary" id="pySumBtn">Нәтижемді көрсету</button><div id="pySum"></div></div></section>
 <nav class="pt-neighbors" aria-label="Басқа сабақтар"><a class="btn" href="/python/03-engizu-shygaru">Алдыңғы сабақ</a><a class="btn primary" href="/python/05-salystyru-logika">Келесі сабақ</a></nav>
 </main>
 <footer class="pl-foot">© Бақытжанов Бекет Қайратұлы · <a href="index.html">Python</a></footer>
@@ -128,7 +283,6 @@ x += <span class="st-n">4</span>
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/code-editor.js"></script>
 <script src="../assets/py-figs.js"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="../assets/py-demos4.js"></script>
 <script src="../assets/py-demos4-ui.js?v=20261224"></script>
 <script>
@@ -152,7 +306,7 @@ PyDemos4.mount({ hero:$('#pHero'), ops:$('#pOps'), order:$('#pOrder'), aug:$('#p
 <script src="/assets/join.js?v=20261223"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>
-<script src="/assets/py-work.js?v=20261221"></script>
+<script src="/assets/py-work.js?v=20261224"></script>
 <script>Join.mount({title:document.title});PyWork.mount({topic:"P4",tasks:document.getElementById("pyTasks"),summary:document.getElementById("pySum"),summaryBtn:document.getElementById("pySumBtn")});</script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <!-- extra-js:start -->

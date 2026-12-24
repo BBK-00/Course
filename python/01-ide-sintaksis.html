@@ -17,12 +17,13 @@
 <!-- extra-css:start -->
 <link rel="stylesheet" href="/assets/python-strings.css?v=3">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <!-- extra-css:end -->
 </head>
 <body class="student-lesson python-theory mint-lesson" data-tone="blue">
 <a class="skip-link" href="#main">Мазмұнға өту</a>
 <header class="mint-header" data-mint-header></header>
-<main class="mint-lesson-shell" id="main"><article class="mint-lesson-main"><div class="mint-lesson-toolbar"><a href="/#subjects">← Курстарға қайту</a></div><div class="mint-lesson-banner"><span>1-сабақ</span><h1>IDE-мен танысу. Python тілінің алфавиті және синтаксисі</h1></div><div class="mint-lesson-card"><nav class="mint-tabs" role="tablist" aria-label="Сабақ бөлімдері"><button role="tab" id="mint-theory-tab" aria-controls="theory" aria-selected="true">Түсіндіру</button><button role="tab" id="mint-test-tab" aria-controls="task" aria-selected="false">Тест</button></nav>
+<main class="mint-lesson-shell" id="main"><article class="mint-lesson-main"><div class="mint-lesson-toolbar"><a href="/#subjects">← Курстарға қайту</a></div><div class="mint-lesson-banner"><span>1-сабақ</span><h1>IDE-мен танысу. Python тілінің алфавиті және синтаксисі</h1></div><div class="mint-lesson-card"><nav class="mint-tabs" role="tablist" aria-label="Сабақ бөлімдері"><button role="tab" id="mint-theory-tab" aria-controls="theory" aria-selected="true">Түсіндіру</button><button role="tab" id="mint-test-tab" aria-controls="task" aria-selected="false">Тест</button><button role="tab" id="mint-tasks-tab" aria-controls="esepter" aria-selected="false">Тапсырмалар</button></nav>
   <div id="theory" role="tabpanel" aria-labelledby="mint-theory-tab">
   <section class="mint-lesson-intro"><h2>Сабақта не үйренеміз?</h2><p>Python тіліндегі алғашқы бағдарламаңды жазып, іске қосасың және қателердің себебін түсінуді үйренесің.</p><ul class="mint-objectives"><li>IDE және Python интерпретаторының қызметін ажырату</li><li>Тілдің алфавиті мен негізгі синтаксис ережелерін қолдану</li><li>print() арқылы мәтін мен есептің нәтижесін шығару</li></ul></section><nav class="mint-contents" aria-label="Сабақ мазмұны"><a href="#basics">Python және IDE</a><a href="#setup">Орнату</a><a href="#ideas">Алфавит және синтаксис</a><a href="#first-code">Алғашқы код</a><a href="#visual">Көрнекі мысал</a><a href="#example">Қадамдық орындау</a><a href="#errors">Қателер</a></nav><div class="mint-full-theory"><div class="pt-content">
 
@@ -143,6 +144,169 @@
 <section class="mint-lesson-end"><h2>Сабақ қорытындысы</h2><ul><li>Редакторда код жазып, интерпретатор арқылы орындаймыз.</li><li>print() нәтижені консольге шығарады.</li><li>Тырнақша, жақша, регистр және шегініс синтаксиске әсер етеді.</li></ul><a class="mint-button" href="#task">Тестті бастау →</a></section>
 </div>
 <section id="task" hidden role="tabpanel" aria-labelledby="mint-test-tab"><div id="mint-exam" aria-label="Python тесті"><p role="status">Тест жүктелуде…</p></div></section>
+<section id="esepter" hidden role="tabpanel" aria-labelledby="mint-tasks-tab">
+<!-- tasks:start -->
+<div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Алғашқы сәлем</h4>
+        <p>Экранға «Сәлем, Python!» мәтінін шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Сәлем, Python!</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтінді тырнақшаға алып, print() жақшасының ішіне жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Екі жол</h4>
+        <p>Бірінші жолға «Мен», екінші жолға «Python үйренемін» деп шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Мен
+Python үйренемін</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолға бөлек print() жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Қосынды</h4>
+        <p>25 пен 17-нің қосындысын Python есептеп шығарсын.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>42</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Өрнекті тырнақшасыз жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Мәтін мен нәтиже</h4>
+        <p>«Қосынды:» сөзін және 8 + 6 өрнегінің мәнін бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Қосынды: 14</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтін мен өрнекті үтірмен бөл. Арасына бос орынды Python өзі қояды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Мәтін күйіндегі өрнек</h4>
+        <p>Экранға 5 + 3 жазуын есептемей, сол күйінде шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>5 + 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Тырнақша ішіндегі өрнек есептелмейді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Үш мән бір жолда</h4>
+        <p>Бір ғана print() қолданып, 10, 20 және 30 сандарын бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>10 20 30</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Мәндерді үтірмен бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Бос жол</h4>
+        <p>«Басы» және «Соңы» сөздерін шығар. Екеуінің арасында бір бос жол қалсын.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Басы
+
+Соңы</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жақшасы бос print() бір бос жол қалдырады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Орындалмайтын жол</h4>
+        <p>Кодтың бірінші жолына «Менің бағдарламам» деген түсініктеме жаз. Экранға тек «Дайын» сөзі шықсын.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Дайын</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Түсініктеме # белгісінен басталады, оны Python орындамайды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Айырма</h4>
+        <p>2026 мен 2007-нің айырмасын Python есептеп шығарсын.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>19</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Азайту белгісі: -</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Апта күндері</h4>
+        <p>Дүйсенбі, Сәрсенбі, Жұма сөздерін әрқайсысын жаңа жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Дүйсенбі
+Сәрсенбі
+Жұма</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш print() қажет. Әрқайсысы жаңа жолдан басталады.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Өрнек пен жауабы</h4>
+        <p>Бір жолға алдымен 12 + 30 = мәтінін, содан кейін осы өрнектің мәнін шығар. Мәнін өзің жазба, Python есептесін.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>12 + 30 = 42</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші мән тырнақшада, екіншісі тырнақшасыз тұрады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Мәтін ішіндегі тырнақша</h4>
+        <p>Экранға Кітап аты: &quot;Абай жолы&quot; деп шығар. Кітап атының қос тырнақшасы экранда көрінсін.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Кітап аты: &quot;Абай жолы&quot;</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Сыртқы тырнақшаны жалғыз етіп ал.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Дүкен чегі</h4>
+        <p>Нан 180 теңге, сүт 450 теңге тұрады. Екі тауарды бағасымен бөлек жолдарға, үшінші жолға жалпы соманы шығар. Соманы Python есептесін.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Нан 180
+Сүт 450
+Барлығы: 630</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Соңғы жолда «Барлығы:» мәтіні мен 180 + 450 өрнегін үтірмен бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Жұлдызша баспалдақ</h4>
+        <p>Жұлдызшалардан баспалдақ сал: бірінші жолда 1, екіншіде 2, үшіншіде 3, төртіншіде 4 жұлдызша.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>*
+**
+***
+****</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолды тырнақша ішінде бөлек print() арқылы шығар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Алдымен жақша</h4>
+        <p>Экранға екі жол шығар: алдымен 2 + 3 * 4 өрнегінің мәнін, содан кейін (2 + 3) * 4 өрнегінің мәнін. Нәтижелері неге әртүрлі екенін ойлан.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>14
+20</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>* — көбейту белгісі. Python алдымен жақшаны, содан кейін көбейтуді орындайды.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Үш қатені түзет</h4>
+        <p>Мына код үш жерде қате: Print(&quot;Бір&quot;), print(&quot;Екі), print(Үш). Қателерді түзетіп, бағдарлама үш сөзді үш жолға шығаратындай ет.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Бір
+Екі
+Үш</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Функция атының бірінші әрпіне және әр тырнақшаның ашылып, жабылғанына қара.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Аптадағы минуттар</h4>
+        <p>Бір аптада неше минут бар екенін бір өрнекпен есептеп, «Аптада» және «минут» сөздерінің арасына шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Аптада 10080 минут</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Аптада 7 күн, күнде 24 сағат, сағатта 60 минут. Үш мәнді үтірмен бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Жақтау ішіндегі сөз</h4>
+        <p>Жұлдызшалардан жақтау сызып, ішіне Python сөзін жаз. Барлық жолдың ұзындығы бірдей болсын.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>**********
+* Python *
+**********</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ортаңғы жолда сөздің екі жағынан бір бос орын мен бір жұлдызша тұрады. Ұзындығы 10 таңба.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Шырша</h4>
+        <p>Биіктігі 4 жол болатын шырша сал. Жолдардағы жұлдызша саны: 1, 3, 5, 7.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>   *
+  ***
+ *****
+*******</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жұлдызшалардың алдына бос орын қой: 3, 2, 1, 0.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Есеп-шот кестесі</h4>
+        <p>Дәптер 250 теңгеден 4 дана, қалам 120 теңгеден 3 дана алынды. Бірінші екі жолға әр тауардың аты мен құнын, үшінші жолға сызықша -----, төртінші жолға жалпы соманы шығар. Барлық құнды Python есептесін.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Дәптер: 1000
+Қалам: 360
+-----
+Барлығы: 1360</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жалпы сома бір өрнекпен табылады: 250 * 4 + 120 * 3.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div>
+<!-- tasks:end -->
+</section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
 
     <a class="btn" href="./">Барлық тақырып</a>
@@ -154,7 +318,7 @@
 <script src="../assets/python-theory.js?v=20261221-check"></script>
 
 <script src="../assets/python-practice.js?v=3"></script>
-<script src="/assets/lesson-core.js"></script><script src="/assets/join.js?v=20261223"></script><script src="/assets/mint-learning.js?v=3"></script><script src="/assets/mint-first-lesson.js?v=5"></script><script src="/assets/mint-exam.js?v=7"></script><script src="/assets/python-course-shell.js?v=8"></script><!-- extra-js:start -->
+<script src="/assets/lesson-core.js"></script><script src="/assets/join.js?v=20261223"></script><script src="/assets/mint-learning.js?v=3"></script><script src="/assets/mint-first-lesson.js?v=6"></script><script src="/assets/mint-exam.js?v=7"></script><script src="/assets/python-course-shell.js?v=8"></script><!-- extra-js:start -->
 <script src="/assets/python-strings.js?v=3"></script>
 <!-- extra-js:end -->
 </body>

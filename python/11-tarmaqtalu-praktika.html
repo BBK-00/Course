@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#tandau">Қай құрылым керек?</a><a href="#shekara">Шекара және шарттардың реті</a><a href="#ulken">Үш санның ең үлкені</a><a href="#ushburysh">Бірнеше талап: үшбұрыш</a><a href="#kibise">Сөйлемнен шартқа</a><a href="#qorgau">Қауіпті амалдан бұрын тексер</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#tandau">Қай құрылым керек?</a><a href="#shekara">Шекара және шарттардың реті</a><a href="#ulken">Үш санның ең үлкені</a><a href="#ushburysh">Бірнеше талап: үшбұрыш</a><a href="#kibise">Сөйлемнен шартқа</a><a href="#qorgau">Қауіпті амалдан бұрын тексер</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="tandau">
     <h2>Қай құрылым керек?</h2>
     <p>Есепті оқып, өзіңе сұрақ қой: неше жол бар, олардың біреуі ғана таңдала ма?</p><div class="st-scroll"><table class="st-table"><thead><tr><th>Жағдай</th><th>Құрылым</th><th>Мысал</th></tr></thead><tbody><tr><td>Бір әрекет не жасалады, не жасалмайды</td><td><code>if</code></td><td>Сан теріс болса, таңбасын ауыстыр</td></tr><tr><td>Екі жолдың бірі</td><td><code>if / else</code></td><td>Жұп не тақ</td></tr><tr><td>Бірнеше жолдың бірі</td><td><code>if / elif / else</code></td><td>Балл бойынша баға</td></tr><tr><td>Бірнеше талап қатар</td><td><code>and</code>, <code>or</code></td><td>Жасы 7 мен 17 аралығында</td></tr><tr><td>Екінші сұрақ біріншінің жауабына тәуелді</td><td>Кірістірілген <code>if</code></td><td>Тіркелген болса ғана жасын тексер</td></tr><tr><td>Тәуелсіз тексерулер</td><td>Бөлек <code>if</code>-тер</td><td>2-ге, 3-ке, 5-ке бөліне ме</td></tr></tbody></table></div>
@@ -220,10 +220,6 @@
     <span class="st-k">print</span>(c)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">5</pre><p>Ең үлкені 9, бірақ 5 шықты: a тек b-мен салыстырылды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a, b, c = <span class="st-n">5</span>, <span class="st-n">2</span>, <span class="st-n">9</span>
 <span class="st-k">print</span>(max(a, b, c))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">9</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>Сан оң, теріс немесе нөл екенін шығар.<details><summary>Кеңес</summary><p>Үш жол бар: if, elif, else.</p></details></li><li>Екі санның кішісін шығар. Тең болса, «тең» деп жаз.<details><summary>Кеңес</summary><p>Теңдікті else-ке қалдыр.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>Айдың нөмірі бойынша жыл мезгілін шығар. Қате нөмірге хабар бер.<details><summary>Кеңес</summary><p>Қыс: 12, 1, 2. Алдымен нөмір 1 мен 12 аралығында ма, соны тексер.</p></details></li><li>Үш қабырға бойынша үшбұрыштың түрін анықта: тең қабырғалы, тең бүйірлі, әртүрлі.<details><summary>Кеңес</summary><p>Ең қатаң шарттан баста: үшеуі де тең.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Екі сан мен амал белгісі (+, -, *, /) берілген. Нәтижесін шығар.<details><summary>Кеңес</summary><p>Белгі — мәтін: <code>op == &quot;+&quot;</code>. Бөлуде нөлді тексер.</p></details></li><li>Үш санды өсу ретімен шығар.<details><summary>Кеңес</summary><p>Реті бұзылған жұпты алмастыр. Мұны үш рет жаса: a мен b, b мен c, қайтадан a мен b.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>if</code></td><td>Бір әрекетті орындау не өткізу</td></tr><tr><td><code>if / else</code></td><td>Екі жолдың бірі</td></tr><tr><td><code>if / elif / else</code></td><td>Бірінші ақиқат тармақ</td></tr><tr><td>Бөлек <code>if</code>-тер</td><td>Әрқайсысы өз алдына тексеріледі</td></tr><tr><td><code class="st-multi">m = a
@@ -233,7 +229,161 @@ if b &gt; m:
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="11"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="11"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Балл санаты</h4>
+        <p>0 мен 100 аралығындағы балл берілген. 80-нен бастап «Жоғары», 60-тан бастап «Орта», одан төмені «Қайталау» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>79</pre></div><div><b>Шығыс</b><pre>Орта</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жоғары шектен баста: if, elif, else.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Кіші сан</h4>
+        <p>Екі бүтін сан екі жолда берілген. Кішісін шығар. Тең болса, «Тең» деп жаз.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>8
+3</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш жағдай бар. Теңдікті else-ке қалдыр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Лифт</h4>
+        <p>Лифт 1-ден 9-қабатқа дейін жүреді. Қабат нөмірі берілген. Дұрыс болса «Кеттік», әйтпесе «Мұндай қабат жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>9</pre></div><div><b>Шығыс</b><pre>Кеттік</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі шекара да аралыққа кіреді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Сусын автоматы</h4>
+        <p>Батырма нөмірі берілген: 1 — «Су», 2 — «Шай», 3 — «Кофе». Басқа нөмірге «Қате таңдау» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2</pre></div><div><b>Шығыс</b><pre>Шай</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Соңғы else барлық басқа нөмірді қамтиды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Соңы нөлмен бітетін сан</h4>
+        <p>Бүтін сан берілген. Соңғы цифры 0 болса «Иә», әйтпесе «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>150</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Соңғы цифр — n % 10.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Екі санның таңбасы</h4>
+        <p>Нөлге тең емес екі бүтін сан екі жолда берілген. Таңбалары бірдей болса «Бірдей», әйтпесе «Әртүрлі» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>-3
+-7</pre></div><div><b>Шығыс</b><pre>Бірдей</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі санның көбейтіндісінің таңбасына қара.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Үлкеннен кішіні азайту</h4>
+        <p>Екі бүтін сан екі жолда берілген. abs() қолданбай, үлкенінен кішісін азайтып шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+10</pre></div><div><b>Шығыс</b><pre>6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қай сан үлкен екеніне қарай a - b немесе b - a есептеледі.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Шот толтыру</h4>
+        <p>Телефон шотындағы ақша берілген. Ол теріс болса «Қарыз», 0 мен 200 аралығында болса «Аз қалды», 200-ден көп болса «Жеткілікті» деп шығар. 0 мен 200 «Аз қалдыға» жатады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>200</pre></div><div><b>Шығыс</b><pre>Аз қалды</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен n &lt; 0, содан кейін n &lt;= 200.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Бөлінгіштік белгілері</h4>
+        <p>Бүтін сан берілген. 2-ге, 3-ке және 5-ке бөлінетінін бөлек-бөлек тексеріп, бөлінетін әр санды жаңа жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>30</pre></div><div><b>Шығыс</b><pre>2
+3
+5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш тәуелсіз if керек, elif емес.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Ортаңғы сан</h4>
+        <p>Бір-біріне тең емес үш бүтін сан үш жолда берілген. b саны a мен c-ның арасында жатса «Иә», әйтпесе «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>9
+5
+1</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі жағдай бар: a &lt; b &lt; c немесе c &lt; b &lt; a.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Жыл мезгілі</h4>
+        <p>Айдың нөмірі берілген. «Қыс», «Көктем», «Жаз» немесе «Күз» деп шығар. 1 мен 12 аралығынан тыс нөмірге «Қате нөмір» деп жауап бер.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>12</pre></div><div><b>Шығыс</b><pre>Қыс</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен қате нөмірді тексер. Қыс: 12, 1, 2.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Үшбұрыштың қабырғалары</h4>
+        <p>Үшбұрыштың үш қабырғасы үш жолда берілген. «Тең қабырғалы», «Тең бүйірлі» немесе «Әртүрлі қабырғалы» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5
+8
+5</pre></div><div><b>Шығыс</b><pre>Тең бүйірлі</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ең қатаң шарттан баста: үшеуі де тең.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Екі тариф</h4>
+        <p>Айлық минут саны берілген. Бірінші тариф: айына 2000 теңге, шексіз сөйлесу. Екінші тариф: әр минутына 15 теңге. Тиімдісін «Бірінші» немесе «Екінші» деп, құны тең болса «Бірдей» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>150</pre></div><div><b>Шығыс</b><pre>Бірінші</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екінші тарифтің құнын есептеп ал да, 2000-мен салыстыр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Үш санның екі үлкені</h4>
+        <p>Үш бүтін сан үш жолда берілген. Ең үлкен екеуінің қосындысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+9
+7</pre></div><div><b>Шығыс</b><pre>16</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жалпы қосындыдан ең кішісін азайтсаң болады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Тұрақ ақысы</h4>
+        <p>Көлік тұрақта тұрған толық сағат саны берілген. Алғашқы 1 сағат тегін. 2–5 сағат болса, барлығы 500 теңге. 5 сағаттан асса, 500 теңгеге әр артық сағат үшін 200 теңге қосылады. Ақысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7</pre></div><div><b>Шығыс</b><pre>900</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш тармақ керек. Соңғысында артық сағат — n - 5.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Толық калькулятор</h4>
+        <p>Үш жолда бірінші сан, амал белгісі (+, -, *, /) және екінші сан берілген. Сандар бүтін. Нәтижесін шығар, нөлге бөлу болса «Нөлге бөлуге болмайды» деп жаз.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>9
+/
+2</pre></div><div><b>Шығыс</b><pre>4.5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Белгі — мәтін. Нөлді тек бөлу тармағында тексер.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Кему ретімен</h4>
+        <p>Үш бүтін сан үш жолда берілген. Оларды үлкенінен кішісіне қарай бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+5
+7</pre></div><div><b>Шығыс</b><pre>7 5 2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Көрші жұптың реті бұзылса, алмастыр. Мұны үш рет жаса.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Патша жүрісі</h4>
+        <p>Шахмат тақтасындағы екі шаршы берілген: бірінші жолда r1 c1, екінші жолда r2 c2. Патша біріншісінен екіншісіне бір жүріспен бара алса «Иә», әйтпесе «Жоқ» деп шығар. Орнында қалу жүріс емес.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 4
+5 5</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жол да, баған да 1-ден артық өзгермейді. Екеуі бірдей 0 болмауы керек.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Қорап пен есік</h4>
+        <p>Қораптың үш өлшемі бір жолда, есіктің ені мен биіктігі келесі жолда берілген, барлығы бүтін сан. Қорапты қабырғаларын есік жиектеріне параллель ұстап, есіктен өткізуге болса «Өтеді», әйтпесе «Өтпейді» деп шығар. Өлшемдері тең болса да өтеді.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>90 50 200
+60 100</pre></div><div><b>Шығыс</b><pre>Өтеді</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қораптың ең кіші екі өлшемі есікке сыйса жеткілікті. Алдымен үш өлшемді, содан кейін есіктің екі өлшемін ретке қой.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Сағат тілдерінің бұрышы</h4>
+        <p>Сағат дәл h болып тұр, h 1 мен 12 аралығында, минут тілі 12-де. Сағат тілі мен минут тілінің арасындағы кіші бұрышты градуспен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>9</pre></div><div><b>Шығыс</b><pre>90</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бір сағат 30 градусқа тең. Бұрыш 180-нен асса, оны 360-тан азайт.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/10-kiristirilgen-shart">Алдыңғы сабақ</a>
@@ -247,7 +397,6 @@ if b &gt; m:
 <script src="/assets/python-lessons.js?v=2"></script>
 <script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

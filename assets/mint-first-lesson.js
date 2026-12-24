@@ -43,7 +43,7 @@
   tabs.forEach((tab,i)=>{tab.onclick=()=>go(i);tab.onkeydown=e=>{const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(next!==undefined){e.preventDefault();go(next);tabs[next].focus()}}});
   function sync() {
     const hash = location.hash;
-    select(hash === '#task' || hash.startsWith('#exam-') ? 1 : 0);
+    select(hash === '#task' || hash.startsWith('#exam-') ? 1 : hash === '#esepter' ? 2 : 0);
     const target = document.getElementById(hash.slice(1));
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
   }

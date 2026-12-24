@@ -17,6 +17,7 @@
 <!-- extra-css:start -->
 <link rel="stylesheet" href="/assets/python-strings.css?v=3">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <!-- extra-css:end -->
 </head>
 <body class="student-lesson pl p12">
@@ -186,8 +187,8 @@ print("Сәлем")</pre>
 
   <section class="pl-pane mint-legacy-test" id="test" data-pane="test" role="tabpanel" hidden><div data-py-test="12">Тест жүктелуде…</div></section>
 <section class="pl-pane pl-tasks" id="task" role="tabpanel" aria-labelledby="tab-task" data-pane="task" hidden>
-  <div class="pl-card p12-section p12-overview">
-    <div class="p12-section-head"><div><h2>Тапсырмалар</h2><p>Әр тапсырманы оқытушы бастайды. Бастамай тұрып жіберуге болмайды. Уақыт бітсе, жауап қабылданбайды.</p></div></div>
+  <div class="pl-card p12-section p12-overview" data-live-info hidden>
+    <div class="p12-section-head"><div><h2>Сабақтағы тапсырмалар</h2><p>Әр тапсырманы оқытушы бастайды. Бастамай тұрып жіберуге болмайды. Уақыт бітсе, жауап қабылданбайды.</p></div></div>
     <ol class="p12-task-map" aria-label="Тапсырмалардың уақыты мен балы">
       <li><b>1 · Қарапайым есептер</b><span>15 минут · 20 балл</span></li>
       <li><b>2 · Қосынды және көбейтінді</b><span>20 минут · 30 балл</span></li>
@@ -197,7 +198,187 @@ print("Сәлем")</pre>
     <p class="p12-login-note">Тапсырма жіберу үшін жоғарыдағы «Сабаққа кіру» батырмасымен кір.</p>
     <p class="p12-login-note"><b>Қатемен жұмыс.</b> Әр тапсырма біткен соң оқытушы сол тапсырманың қатемен жұмысын ашады. Қате есепті түзетіп қайта жіберсең, жоғалтқан баллдың 70%-ы қайтады, 30%-ы ұсталады. Кодқа 3 әрекет, тестке 1 әрекет беріледі. Уақытында жібере алмаған есепті де қатемен жұмыс кезінде жіберуге болады, бірақ оған ең көбі 70% (тестте 50%) беріледі. Қатемен жұмыс сол тапсырманың өз ішінде шығады. Оқытушы бір уақытта екі тапсырманы ашып, уақытын ұзарта алады.</p>
   </div>
-  <div id="pyTasks"></div>
+  <div id="pyTasks" hidden></div>
+<!-- tasks:start -->
+<div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Бірден n-ге дейін</h4>
+        <p>Оң бүтін n берілген. 1-ден n-ге дейінгі сандарды әрқайсысын жаңа жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4</pre></div><div><b>Шығыс</b><pre>1
+2
+3
+4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>range(1, n + 1): соңғы сан кірмейді, сондықтан 1 қосылады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Қайталап жазу</h4>
+        <p>Оң бүтін n берілген. «Python» сөзін n рет, әрқайсысын жаңа жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>Python
+Python
+Python</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>for i in range(n): n рет қайталайды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Екі сан арасы</h4>
+        <p>Екі бүтін сан a және b екі жолда берілген, a ≤ b. a-дан b-ға дейінгі сандарды бір жолға бос орын арқылы шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3
+7</pre></div><div><b>Шығыс</b><pre>3 4 5 6 7 </pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>print() ішіне end=&quot; &quot; жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Кері санау</h4>
+        <p>Оң бүтін n берілген. n-нен 1-ге дейін кемітіп, әр санды жаңа жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>3
+2
+1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>range(n, 0, -1)</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Жұп сандар</h4>
+        <p>Бүтін n берілген, n ≥ 2. 2-ден n-ге дейінгі жұп сандарды әрқайсысын жаңа жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7</pre></div><div><b>Шығыс</b><pre>2
+4
+6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қадамы 2 болатын range қолдан: range(2, n + 1, 2).</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Сандардың қосындысы</h4>
+        <p>Оң бүтін n берілген. 1-ден n-ге дейінгі сандардың қосындысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5</pre></div><div><b>Шығыс</b><pre>15</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>s = 0 деп баста, әр айналымда s += i. Нәтижені циклден кейін шығар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Жұптардың қосындысы</h4>
+        <p>Оң бүтін n берілген. 1 мен n арасындағы жұп сандардың қосындысын шығар. n жұп болса, ол да қосылады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>6</pre></div><div><b>Шығыс</b><pre>12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қадамы 2 болатын range немесе цикл ішіндегі if қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Факториал</h4>
+        <p>1 мен 10 аралығындағы бүтін n берілген. 1-ден n-ге дейінгі сандардың көбейтіндісін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5</pre></div><div><b>Шығыс</b><pre>120</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Көбейтінді 1-ден басталады. 0-ден бастасаң, нәтиже 0 болып қалады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Квадраттар</h4>
+        <p>Оң бүтін n берілген. 1-ден n-ге дейінгі әр сан мен оның квадратын бос орын арқылы бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>1 1
+2 4
+3 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр айналымда print(i, i ** 2).</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Көбейту кестесінің бағаны</h4>
+        <p>Бүтін n берілген. n-нің 1-ден 10-ға дейінгі көбейту кестесін үлгідегідей шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9
+3 x 4 = 12
+3 x 5 = 15
+3 x 6 = 18
+3 x 7 = 21
+3 x 8 = 24
+3 x 9 = 27
+3 x 10 = 30</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бір жолда бес мән бар: n, &quot;x&quot;, i, &quot;=&quot;, n * i.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Нешеуі үшке бөлінеді?</h4>
+        <p>Екі бүтін сан a және b екі жолда берілген, a ≤ b. Осы аралықтағы 3-ке бөлінетін сандардың нешеу екенін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1
+10</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Санауышты 0-ден баста. Шарт орындалғанда ғана 1 қос.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> n санның қосындысы</h4>
+        <p>Берілген сандардың қосындысын шығар. Бірінші жолда n, келесі n жолда бір-бірден бүтін сан берілген.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3
+5
+-2
+10</pre></div><div><b>Шығыс</b><pre>13</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр айналымда int(input()) арқылы бір сан оқы да, қосындыға қос.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Дәрежелер</h4>
+        <p>Екі бүтін сан a және n екі жолда берілген, n ≥ 0. ** қолданбай, a-ның n дәрежесін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+5</pre></div><div><b>Шығыс</b><pre>32</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>1-ден баста, a-ға n рет көбейт.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Санның бөлгіштері</h4>
+        <p>Оң бүтін n берілген. Оның барлық бөлгішін өсу ретімен бір жолға бос орын арқылы шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>12</pre></div><div><b>Шығыс</b><pre>1 2 3 4 6 12 </pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>1-ден n-ге дейінгі әр санды тексер: n % i == 0.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Салым</h4>
+        <p>Бастапқы сома мен жыл саны екі жолда бүтін сан түрінде берілген. Сома жыл сайын 10 пайызға өседі. Әр жылдың соңындағы соманы екі таңбаға дейін дөңгелектеп, жаңа жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1000
+3</pre></div><div><b>Шығыс</b><pre>1100.0
+1210.0
+1331.0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр айналымда соманы 1.1-ге көбейтіп, нәтижесін шығар.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Ең үлкен сан</h4>
+        <p>Берілген сандардың ең үлкенін шығар. Бірінші жолда n, келесі n жолда бір-бірден бүтін сан берілген. n ≥ 1.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+-7
+-2
+-9
+-5</pre></div><div><b>Шығыс</b><pre>-2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші санды циклден бұрын оқып, ең үлкені деп ал. Қалған n - 1 санды сонымен салыстыр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Таңбасы ауысатын қосынды</h4>
+        <p>Оң бүтін n берілген. 1 - 2 + 3 - 4 + ... тізбегінің алғашқы n мүшесінің қосындысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Тақ сандар қосылады, жұп сандар азайтылады. Цикл ішінде if–else қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Фибоначчи сандары</h4>
+        <p>Бүтін n берілген, n ≥ 1. Фибоначчи тізбегінің алғашқы n санын бір жолға бос орын арқылы шығар. Тізбек 1 1 2 3 5 деп басталады, әр сан алдыңғы екеуінің қосындысына тең.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7</pre></div><div><b>Шығыс</b><pre>1 1 2 3 5 8 13 </pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі айнымалы сақта: a, b = b, a + b.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Жоғалған сан</h4>
+        <p>1-ден n-ге дейінгі сандардың біреуі жоғалған. Бірінші жолда n, келесі n - 1 жолда қалған сандар кез келген ретпен берілген. Жоғалған санды шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5
+2
+5
+1
+3</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>1-ден n-ге дейінгі толық қосындыдан берілген сандардың қосындысын азайт.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Арифметикалық прогрессия</h4>
+        <p>Үш жолда бірінші мүше a, айырма d және мүшелер саны n берілген. Барлық мүшесін бір жолға, олардың қосындысын келесі жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+3
+4</pre></div><div><b>Шығыс</b><pre>2 5 8 11 
+26</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр айналымда a-ны шығарып, қосындыға қос, содан кейін a-ны d-ге арттыр. Циклден кейін бос print() жаңа жолға өткізеді.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div>
+<!-- tasks:end -->
 </section>
 
   <section class="pl-pane" id="sum" role="tabpanel" aria-labelledby="tab-sum" data-pane="sum" hidden>
@@ -224,7 +405,7 @@ print("Сәлем")</pre>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/code-editor.js"></script>
 <script src="../assets/py-trace.js?v=20261109"></script>
-<script src="../assets/py-work.js?v=20261221"></script>
+<script src="../assets/py-work.js?v=20261224"></script>
 <script src="../assets/py-demos12.js?v=20261224"></script>
 <script>
 window.Join.mount({ title:'Python, 12-сабақ: for циклі және range()' });

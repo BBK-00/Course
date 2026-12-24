@@ -24,7 +24,7 @@ r = await T('page/save', { path: PATH, items: { [h1.i]: 'Жаңа **атау** <
 ok(r.j.ok && r.j.changed === 1 && r.j.extra === 2, 'өңдеу сақталды (өзгермеген мәтін есептелмейді)');
 let page = await (await raw(PATH)).text();
 ok(page.includes('Жаңа <strong>атау</strong> &lt;script&gt;x&lt;/script&gt;') && !page.includes('<script>x</script>') && page.includes('Қосымша <strong>мәтін</strong>') && page.includes('youtube-nocookie') && page.includes('studio-lesson.css'), 'өңделген бет ашық беріледі, HTML escape, қосымша блоктар бар');
-ok(page.includes('py-demos9.js') && page.includes('data-python-practice="9"'), 'демолар мен өзіндік жаттығу сақталған');
+ok(page.includes('py-demos9.js') && page.includes('class="pk-task"'), 'демолар мен есептер парағы сақталған');
 r = await T('page?path=' + encodeURIComponent(PATH)); ok(r.j.items.find(i => i.i === h1.i).md.startsWith('Жаңа **атау**') && r.j.items.find(i => i.i === h1.i).orig === h1.md && r.j.extra.length === 2, 'редактор қайта ашқанда өңдеуді көрсетеді');
 r = await T('page/render', { path: PATH, items: { [h1.i]: 'Алдын ала' }, extra: [] }); ok(r.j.ok && r.j.html.includes('Алдын ала') && !r.j.html.includes('Жаңа <strong>атау'), 'алдын ала қарау сақтамай жасалады');
 r = await T('page/save', { path: PATH, items: {}, extra: [] }); page = await (await raw(PATH)).text(); ok(r.j.ok && page === orig, 'бәрін алып тастасақ, бет түпнұсқаға толық оралады');

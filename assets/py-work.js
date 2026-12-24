@@ -651,8 +651,19 @@ async function guestPreview(){
     hosts.tasks.append(sec);
   });
 }
+/* Есептер парағы бар бетте тірі тапсырмалар тек осы тақырыптың сабағы ашық кезде парақтың үстінде тұрады.
+   Мұғалімге олардың шарты парақтан кейін көрінеді, қалғандарға тек есептер парағы көрінеді. */
+function placeTasks(m){
+  const sheet = document.querySelector('#task .pk');
+  if (!sheet) return;
+  const live = !!m && !m.guest && !!m.session && m.session.topic === (hosts.topic || 'P7');
+  hosts.tasks.hidden = !live && !(m && m.guest);
+  document.querySelectorAll('#task [data-live-info]').forEach(box => { box.hidden = !live; });
+  if (live) sheet.before(hosts.tasks); else sheet.after(hosts.tasks);
+}
 async function loadData(){
   const m = me();
+  placeTasks(m);
   if (!m){ hosts.tasks.innerHTML = ''; hosts.tasks.append(el('p', { class:'notice', text:'Тапсырмаларды көру үшін оқытушы көрсеткен кодпен сабаққа кіріңіз.' }), el('div', { class:'stepbar' }, el('button', { type:'button', class:'btn primary', text:'🔑 Сабаққа кіру', onclick:() => J().open() }))); D = null; return; }
   if (m.guest){ await guestPreview(); return; }
   if (!m.session || m.session.topic !== (hosts.topic || 'P7')){ hosts.tasks.innerHTML = ''; hosts.tasks.append(el('p', { class:'notice', text:'Бұл тақырып бойынша сабақ әлі ашылмаған. Оқытушы сабақты бастағанда осы бет жаңарады.' })); D = null; return; }

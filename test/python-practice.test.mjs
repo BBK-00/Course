@@ -18,15 +18,15 @@ for (const topic of topics) {
   const html = read('..' + topic.path + '.html');
   if (topic.num === 1) {
     assert(html.includes('id="mint-exam"'));
-    assert(!html.includes('data-python-practice="1"'));
   } else {
     assert(html.includes('data-py-test="' + topic.num + '"'));
     assert(html.includes('mint-exam.js'));
   }
   const graded = [4, 7, 8, 9, 10, 12].includes(topic.num);
   assert.equal(html.includes('PyWork.mount'), graded);
-  /* Өзіндік жаттығу «Тапсырмалар» қойындысында: 1-сабақта редактор теорияның ішінде, 12-сабақта PyWork. */
-  assert.equal(html.includes('data-python-practice="' + topic.num + '"'), ![1, 12].includes(topic.num) && !sheets[topic.num]);
+  /* «Тапсырмалар» қойындысында барлық сабақта есептер парағы тұр, ескі өзіндік жаттығу жоқ */
+  assert(sheets[topic.num], 'No task sheet for lesson ' + topic.num);
+  assert(!html.includes('data-python-practice') && !html.includes('Өзіндік жаттығу'));
   if (!graded && topic.num !== 1) assert(html.includes('href="#summary"') && html.includes('data-join'));
   const lesson = bank[topic.num];
   assert(lesson.warm.length >= 2 && lesson.code.length >= 2);

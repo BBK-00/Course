@@ -76,12 +76,10 @@ export function run(tabs) {
     return { name: tab.name, input: tab.input, code: code.map(highlight), frames };
   }));
 }
-export const tasks = groups => `<div class="st-tasks">${groups.map(([level, list]) => `<div><h3>${esc(level)}</h3><ol>${list.map(([text, hint]) => `<li>${md(text)}<details><summary>Кеңес</summary><p>${md(hint)}</p></details></li>`).join('')}</ol></div>`).join('')}</div>`;
 export const sheet = (list, tip) => `<div class="pt-ideas st-sheet">${table(['Код', 'Не істейді'], list)}</div>${tip ? `<aside class="pt-tip"><b>Есте сақта</b><p>${md(tip)}</p></aside>` : ''}`;
 
 /* Сабақтарда қайталанатын бөлімдер */
 export const bugs = (intro, list) => ['qateler', 'Қай жерде қате?', p(intro) + mistakes(list)];
-export const practice = groups => ['jattygu', 'Өзің шығарып көр', tasks(groups)];
 export const guess = (list, intro = 'Нәтижесін ойша айт, содан кейін басып тексер.') => ['boljau', 'Алдымен болжап көр', p(intro) + predict(list)];
 export const recap = (list, tip) => ['shpargalka', 'Шпаргалка', sheet(list, tip)];
 

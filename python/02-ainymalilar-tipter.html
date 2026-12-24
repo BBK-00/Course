@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ainymaly">Айнымалы: мәнге берілген ат</a><a href="#ret">Алдымен оң жақ есептеледі</a><a href="#atau">Қандай ат қоюға болады?</a><a href="#tipter">Мәннің төрт негізгі типі</a><a href="#type">type() типті айтады</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ainymaly">Айнымалы: мәнге берілген ат</a><a href="#ret">Алдымен оң жақ есептеледі</a><a href="#atau">Қандай ат қоюға болады?</a><a href="#tipter">Мәннің төрт негізгі типі</a><a href="#type">type() типті айтады</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="ainymaly">
     <h2>Айнымалы: мәнге берілген ат</h2>
     <p>Бағдарлама мәнді кейін қайта қолдану үшін оған ат қояды. Сол атты айнымалы дейміз. <code>age = 16</code> жолы «16 мәнін age деген атпен сақта» дегенді білдіреді. Мұндағы <code>=</code> теңдік емес, <b>мән беру</b> белгісі.</p><div class="st-rows"><div><code>age = <span class="st-n">16</span></code></div><div><code><span class="st-k">print</span>(age)</code><output>16</output></div><div><code>age = <span class="st-n">17</span></code></div><div><code><span class="st-k">print</span>(age)</code><output>17</output></div></div><p class="st-note">Жаңа мән берілсе, ескісі ұмытылады. Айнымалы ең соңғы мәнді ғана сақтайды.</p>
@@ -199,10 +199,6 @@ score = <span class="st-n">8</span></code><span>NameError</span></summary><div><
 <span class="st-k">print</span>(<span class="st-s">&quot;Жас:&quot;</span>, age)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Жас: 15</pre></div></div></details><details><summary><code><span class="st-k">for</span> = <span class="st-n">3</span></code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax</pre><p><code>for</code>, <code>if</code>, <code>True</code> сияқты кілт сөздер ат бола алмайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>count = <span class="st-n">3</span>
 <span class="st-k">print</span>(count)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>Атыңды, жасыңды және бойыңды үш айнымалыға сақтап, бір жолға шығар.<details><summary>Кеңес</summary><p>Аты — str, жасы — int, метрмен берілген бойы — float. <code>print()</code> ішінде үтірмен бөл.</p></details></li><li>Сол үш айнымалының типін шығар.<details><summary>Кеңес</summary><p>Әрқайсысына <code>type()</code> қолдан.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li><code>x = 10</code> берілген. x мәнін алдымен 5-ке арттырып, сосын екі есе көбейтіп шығар.<details><summary>Кеңес</summary><p>Екі рет <code>x = ...</code> деп қайта жаз. Нәтижесі 30 болуы керек.</p></details></li><li>Екі айнымалының мәнін алмастыр.<details><summary>Кеңес</summary><p>Бір жолға екі мән жаз: оң жағында олардың реті керісінше тұрсын.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>x = 5</code></td><td>x атына 5 мәнін беру</td></tr><tr><td><code>x = x + 1</code></td><td>x мәнін 1-ге арттыру</td></tr><tr><td><code>x, y = 2, 7</code></td><td>Екі айнымалыға бірден мән беру</td></tr><tr><td><code>int</code>, <code>float</code></td><td>Бүтін сан, бөлшек сан</td></tr><tr><td><code>str</code>, <code>bool</code></td><td>Мәтін, True не False</td></tr><tr><td><code>type(x)</code></td><td>Мәннің типін білу</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Оң жақ есептеледі, нәтижесі сол жақтағы атқа беріледі. Тырнақша болса — мәтін.</p></aside>
@@ -210,7 +206,150 @@ score = <span class="st-n">8</span></code><span>NameError</span></summary><div><
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="2"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="2"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Айнымалыны шығару</h4>
+        <p>city айнымалысына «Алматы» мәтінін сақта да, экранға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Алматы</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтін тырнақшаға алынады, айнымалы аты алынбайды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Бір жылдан кейін</h4>
+        <p>age айнымалысына 16 мәнін бер. Оны 1-ге арттырып, жаңа мәнін шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>17</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>age = age + 1</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Өзің туралы</h4>
+        <p>Атын, жасын және бойын үш айнымалыға сақтап, бір жолға шығар. Мәндері: Айдана, 17, 1.65.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Айдана 17 1.65</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтін тырнақшамен, сандар тырнақшасыз жазылады. print() ішінде үтірмен бөл.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Екі айнымалының қосындысы</h4>
+        <p>a = 15 және b = 27 берілген. Қосындысын c айнымалысына сақтап, c мәнін шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>42</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен a мен b-ға мән бер, содан кейін c = a + b.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Санның типі</h4>
+        <p>x = 10 айнымалысының типін шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>&lt;class &#39;int&#39;&gt;</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>type(x) нәтижесін print() ішіне жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Бөлшек пе, мәтін бе?</h4>
+        <p>a = 2.5 және b = &quot;2.5&quot; берілген. Екеуінің типін бөлек жолдарға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>&lt;class &#39;float&#39;&gt;
+&lt;class &#39;str&#39;&gt;</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Тырнақшадағы мән — мәтін, нүктесі бар сан — бөлшек сан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Логикалық мән</h4>
+        <p>is_student айнымалысына True мәнін сақта. Алдымен мәнін, содан кейін типін шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>True
+&lt;class &#39;bool&#39;&gt;</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>True бас әріппен, тырнақшасыз жазылады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Бірден екі мән</h4>
+        <p>Бір жолда a айнымалысына 3, b айнымалысына 8 мәнін бер. Екеуін бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>3 8</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a, b = 3, 8</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Соңғы мән</h4>
+        <p>x айнымалысына алдымен 5, содан кейін 12 мәнін бер де, x-ті шығар. Экранда қай сан тұратынын алдын ала айт.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Айнымалы соңғы берілген мәнді ғана сақтайды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Түсінікті жазу</h4>
+        <p>subject айнымалысында «Информатика», mark айнымалысында 5 сақталған. Экранға «Пән: Информатика Баға: 5» деп шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Пән: Информатика Баға: 5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Дайын мәтіндер мен айнымалыларды кезектестіріп, үтірмен бөл.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Екі қадам</h4>
+        <p>x = 10 берілген. x мәнін алдымен 5-ке арттыр, содан кейін екі есе көбейт. Нәтижесін шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>30</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>x айнымалысына екі рет жаңа мән бер.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Орын алмастыру</h4>
+        <p>a = 7 және b = 2 берілген. Айнымалылардың мәндерін алмастырып, a мен b-ны бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>2 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Оң жақта мәндерді кері ретпен жаз: a, b = b, a.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Шоттағы ақша</h4>
+        <p>balance айнымалысында 5000 теңге бар. Шотқа 1500 түсті, содан кейін 800 жұмсалды. Әр өзгерістен кейін қалдықты бөлек жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>6500
+5700</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>balance мәнін өзгерткен сайын print(balance) жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Тіктөртбұрыш</h4>
+        <p>width = 6 және height = 4 берілген. Ауданын area, периметрін perimeter айнымалысына сақтап, екеуін бөлек жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>24
+20</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Аудан: width * height. Периметр: 2 * (width + height).</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Тип қалай өзгерді?</h4>
+        <p>x айнымалысына алдымен 7, содан кейін «жеті» мәтінін бер. Әр мәннен кейін x-тің типін шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>&lt;class &#39;int&#39;&gt;
+&lt;class &#39;str&#39;&gt;</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Айнымалының типі оған берілген соңғы мәнге байланысты.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Үш мәнді айналдыру</h4>
+        <p>a = 1, b = 2, c = 3 берілген. b-ның мәні a-ға, c-ның мәні b-ға, a-ның бұрынғы мәні c-ға өтсін. Үшеуін бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>2 3 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш мәнді бірден алмастыруға болады. Оң жақтағылардың реті: b, c, a.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Көмекші айнымалы</h4>
+        <p>a = &quot;шай&quot; және b = &quot;сүт&quot; берілген. Бұл жолы a, b = b, a тәсілін қолданбай, үшінші айнымалы арқылы алмастыр. Нәтижесін бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>сүт шай</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен a-ның мәнін temp айнымалысына сақтап қой, әйтпесе ол жоғалады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Байланыс бар ма?</h4>
+        <p>a = 5 берілген. b айнымалысына a-ны сақта, содан кейін a-ны 100-ге өзгерт. a мен b-ны бір жолға шығар да, b неге өзгермегенін түсіндір.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>100 5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>b сол сәттегі мәнді алды. Кейін a-ға жаңа мән берсек, b өзгермейді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Жалақы есебі</h4>
+        <p>Бір сағат жұмыс rate = 1200 теңге, hours = 6 сағат, days = 5 күн. Бір күндік табысты day_pay, бір апталық табысты week_pay айнымалысына сақта. Екеуін түсіндірме сөзімен бөлек жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Күніне: 7200
+Аптасына: 36000</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>week_pay мәнін day_pay арқылы есепте.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Дұрыс атаулар</h4>
+        <p>Мына код іске қосылмайды: 2name = &quot;Ерлан&quot;, my age = 18, print(2name, my age). Айнымалы аттарын ережеге сай өзгертіп, мәндерін бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Шығыс</b><pre>Ерлан 18</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ат цифрдан басталмайды және ішінде бос орын болмайды. Бос орынның орнына _ қой.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/01-ide-sintaksis">Алдыңғы сабақ</a>
@@ -224,7 +363,6 @@ score = <span class="st-n">8</span></code><span>NameError</span></summary><div><
 <script src="/assets/python-lessons.js?v=2"></script>
 <script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>
