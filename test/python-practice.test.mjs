@@ -5,6 +5,7 @@ import { parseIndex } from '../src/studio-pages.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const bank = JSON.parse(read('../assets/python-practice-bank.json'));
+const sheets = JSON.parse(read('../scripts/python-tasks.json'));
 const topics = parseIndex(read('../python/index.html'), 'python');
 assert.equal(topics.length, 24);
 const jobs = [];
@@ -25,7 +26,7 @@ for (const topic of topics) {
   const graded = [4, 7, 8, 9, 10, 12].includes(topic.num);
   assert.equal(html.includes('PyWork.mount'), graded);
   /* Өзіндік жаттығу «Тапсырмалар» қойындысында: 1-сабақта редактор теорияның ішінде, 12-сабақта PyWork. */
-  assert.equal(html.includes('data-python-practice="' + topic.num + '"'), ![1, 12].includes(topic.num));
+  assert.equal(html.includes('data-python-practice="' + topic.num + '"'), ![1, 12].includes(topic.num) && !sheets[topic.num]);
   if (!graded && topic.num !== 1) assert(html.includes('href="#summary"') && html.includes('data-join'));
   const lesson = bank[topic.num];
   assert(lesson.warm.length >= 2 && lesson.code.length >= 2);
@@ -47,6 +48,20 @@ for (const topic of topics) {
       assert.equal(new Set(item.opts).size, item.opts.length);
     }
     else check(item.code, [[item.input || '', item.answer]], topic.num + ' quiz');
+  }
+}
+
+/* Есептер парағы: деңгейлер A, B, C ретімен, есептер қайталанбайды, шешімдер нақты Python-да тексеріледі */
+for (const [n, items] of Object.entries(sheets)) {
+  const html = read('..' + topics.find(topic => topic.num === Number(n)).path + '.html');
+  assert.equal(html.match(/class="pk-task"/g).length, items.length, 'Rebuild page ' + n);
+  const levels = items.map(item => item.level).join('');
+  assert(/^A+B+C+$/.test(levels), n + ': ' + levels);
+  assert.equal(new Set(items.map(item => item.title)).size, items.length);
+  for (const item of items) {
+    assert(item.prompt && item.hint && item.cases.length);
+    if (item.cases.length > 1) assert(new Set(item.cases.map(([, out]) => out)).size > 1, item.title);
+    check(item.ref, item.cases, n + ' ' + item.level + ' ' + item.title);
   }
 }
 

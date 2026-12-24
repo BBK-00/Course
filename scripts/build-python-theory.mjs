@@ -11,6 +11,30 @@ const original = readFileSync(catalogPath, 'utf8');
 const filename = lesson => String(lesson.n).padStart(2, '0') + '-' + lesson.slug + '.html';
 const byNumber = new Map(theory.map(lesson => [lesson.n, lesson]));
 const version = '20261220-v6';
+/* «Тапсырмалар» қойындысындағы есептер парағы: шарттары scripts/python-tasks.json ішінде.
+   Сынақ мәндері мен шешімдері (cases, ref) бетке шықпайды, оларды тек test/python-practice.test.mjs қолданады. */
+const sheets = JSON.parse(readFileSync(new URL('python-tasks.json', import.meta.url), 'utf8'));
+const levelNote = { A: 'негізгі есептер', B: 'орташа есептер', C: 'күрделі есептер' };
+function taskSheet(items) {
+  const levels = Object.keys(levelNote).map(level => {
+    const list = items.map((item, i) => ({ ...item, n: i + 1 })).filter(item => item.level === level);
+    return `    <section class="pk-level">
+      <h3>${level} деңгейі <small>${levelNote[level]}</small></h3>
+      <ol class="pk-list">
+${list.map(({ n, title, prompt, hint, cases: [[input, output]] }) => `      <li class="pk-task" id="esep-${n}" value="${n}">
+        <h4><span class="pk-num" aria-hidden="true">${n}.</span> ${esc(title)}</h4>
+        <p>${esc(prompt)}</p>
+        <div class="pk-io">${input ? `<div><b>Кіріс</b><pre>${esc(input)}</pre></div>` : ''}<div><b>Шығыс</b><pre>${esc(output)}</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>${esc(hint)}</p></details>
+      </li>`).join('\n')}
+      </ol>
+    </section>`;
+  });
+  return `<div class="pk">
+    <h2>Есептер</h2>
+${levels.join('\n')}
+  </div>`;
+}
 const lessonStyles = `<link rel="stylesheet" href="/assets/python-strings.css?v=2">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=1">`;
 
@@ -111,7 +135,7 @@ function render(lesson) {
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=${version}">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+${sheets[n] ? '<link rel="stylesheet" href="/assets/python-tasks.css?v=2">' : '<link rel="stylesheet" href="../assets/python-practice.css?v=1">'}
 <link rel="stylesheet" href="../assets/v6.css?v=${version}">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -139,7 +163,7 @@ ${sidebar(n)}
 ${html}
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="${n}"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="${n}"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden>${sheets[n] ? taskSheet(sheets[n]) : `<div class="pp-practice" data-python-practice="${n}"></div>`}</section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     ${neighbor(n - 1, 'Алдыңғы сабақ', '') || '<span></span>'}
@@ -151,9 +175,8 @@ ${html}
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=${version}"></script>
 ${strings ? '' : '<script src="/assets/python-lessons.js?v=1"></script>\n'}<script src="/assets/python-strings.js?v=2"></script>
-<script src="../assets/v6-lesson.js?v=20261223"></script>
-<script src="../assets/python-practice.js?v=3"></script>
-<script src="/assets/mint-exam.js?v=7"></script>
+<script src="../assets/v6-lesson.js?v=20261224"></script>
+${sheets[n] ? '' : '<script src="../assets/python-practice.js?v=3"></script>\n'}<script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>
 </body>

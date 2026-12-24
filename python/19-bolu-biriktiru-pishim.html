@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=2">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bolu">Бөлу: split() жіпті қияды</a><a href="#biriktiru">Біріктіру: join() қайта түйеді</a><a href="#sozder">Сөйлемде неше сөз бар?</a><a href="#arnaiy">Көрінбейтін таңбалар</a><a href="#fjol">f-жол: бос орны бар дайын мәтін</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Жолдар бойынша шпаргалка</a><a href="#tizim">Тізімдерге дайынсың ба?</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bolu">Бөлу: split() жіпті қияды</a><a href="#biriktiru">Біріктіру: join() қайта түйеді</a><a href="#sozder">Сөйлемде неше сөз бар?</a><a href="#arnaiy">Көрінбейтін таңбалар</a><a href="#fjol">f-жол: бос орны бар дайын мәтін</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Жолдар бойынша шпаргалка</a><a href="#tizim">Тізімдерге дайынсың ба?</a></nav>
   <section class="st-sec" id="bolu">
     <h2>Бөлу: split() жіпті қияды</h2>
     <p><code>split()</code> бөлгіш тұрған жерден қияды да, бөліктерді тізімге салады. Бөлгіштің өзі жоғалады. Мәтінді не бөлгішті ауыстырып көр.</p><div class="st-demo" data-demo="split"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Жақша бос болса, қатар тұрған бірнеше бос орын бір бөлгіш саналады. <code>split(&quot; &quot;)</code> деп жазсаң, олардың арасынан бос жолдар шығады.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Мен Python үйренемін&quot;</span>.split())</code><output>[&#39;Мен&#39;, &#39;Python&#39;, &#39;үйренемін&#39;]</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;алма,алмұрт,өрік&quot;</span>.split(<span class="st-s">&quot;,&quot;</span>))</code><output>[&#39;алма&#39;, &#39;алмұрт&#39;, &#39;өрік&#39;]</output></div></div>
@@ -184,10 +184,6 @@ World
     <h2>Қай жерде қате?</h2>
     <p>Ашпай тұрып себебін айтып көр.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;,&quot;</span>.join([<span class="st-n">1</span>, <span class="st-n">2</span>]))</code><span>TypeError</span></summary><div><p><code>join()</code> тек мәтін бөліктерін қабылдайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;,&quot;</span>.join([<span class="st-s">&quot;1&quot;</span>, <span class="st-s">&quot;2&quot;</span>]))</code></pre></div></details><details><summary><code><span class="st-k">print</span>(p.join(<span class="st-s">&quot;-&quot;</span>))</code><span>AttributeError</span></summary><div><p>Орындары ауысып кеткен. <code>join()</code> бөлгішке тиесілі, тізімге емес.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;-&quot;</span>.join(p))</code></pre></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем, {name}&quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Алдында <code>f</code> жоқ, сондықтан жақша сол күйінде шығады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">f&quot;Сәлем, {name}&quot;</span>)</code></pre></div></details><details><summary><code>a, b = <span class="st-s">&quot;7&quot;</span>.split()</code><span>ValueError</span></summary><div><p>Бөлік біреу, ал айнымалы екеу.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a, b = <span class="st-s">&quot;7 8&quot;</span>.split()</code></pre></div></details><details><summary><code><span class="st-k">print</span>(p[<span class="st-n">0</span>] + p[<span class="st-n">1</span>])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p><code>split()</code> мәтін береді, сондықтан 45 шығады. Қосу үшін санға айналдыр.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">int</span>(p[<span class="st-n">0</span>]) + <span class="st-k">int</span>(p[<span class="st-n">1</span>]))</code></pre></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Орташа</h3><ol><li>Сөйлемдегі сөздердің санын анықта.<details><summary>Кеңес</summary><p><code>split()</code> нәтижесінің ұзындығын тап.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Сөйлемдегі ең ұзын сөзді анықта.<details><summary>Кеңес</summary><p>Сөздерді циклмен арала. Ұзындығы бұрынғыдан асқан сөзді есте сақта.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Жолдар бойынша шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>len(s)</code></td><td>Ұзындығы</td></tr><tr><td><code>s[i]</code>, <code>s[a:b:c]</code></td><td>Таңба, кесінді</td></tr><tr><td><code>s[::-1]</code></td><td>Кері айналдыру</td></tr><tr><td><code>+</code>, <code>*</code>, <code>in</code></td><td>Біріктіру, қайталау, бар-жоғын тексеру</td></tr><tr><td><code>s.upper()</code>, <code>s.lower()</code></td><td>Регистрін өзгерту</td></tr><tr><td><code>s.find(x)</code>, <code>s.count(x)</code></td><td>Орнын табу, санын табу</td></tr><tr><td><code>s.replace(a, b)</code></td><td>Ауыстыру</td></tr><tr><td><code>s.strip()</code></td><td>Шетін тазалау</td></tr><tr><td><code>s.isdigit()</code>, <code>s.isalpha()</code></td><td>Құрамын тексеру</td></tr><tr><td><code>s.split(x)</code></td><td>Тізімге бөлу</td></tr><tr><td><code>x.join(list)</code></td><td>Бір жолға біріктіру</td></tr><tr><td><code>f&quot;{x}&quot;</code>, <code>f&quot;{x:.2f}&quot;</code></td><td>Мәнді мәтінге қою, бөлшекті дөңгелектеу</td></tr><tr><td><code>\n</code>, <code>\t</code></td><td>Жаңа қатар, табуляция</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>split() жолдан тізім жасайды, join() тізімнен жол жасайды.</p></aside>
@@ -199,7 +195,154 @@ World
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="19"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="19"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Сөздер саны</h4>
+        <p>Сөйлемде неше сөз бар екенін шығар. Сөздердің арасында бірнеше бос орын болуы мүмкін.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Мен Python тілін үйренемін</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>split() нәтижесінің ұзындығын тап.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Сөздерді сызықшамен қосу</h4>
+        <p>Мәтіннің екі шетіндегі бос орындарды алып таста. Сөздердің арасындағы бір немесе бірнеше бос орынды бір сызықшамен (-) ауыстыр.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>  Мен  код   жазамын </pre></div><div><b>Шығыс</b><pre>Мен-код-жазамын</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жақшасы бос split() артық бос орындарды өзі жояды. Содан кейін &quot;-&quot;.join() қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Бірінші және соңғы сөз</h4>
+        <p>Сөйлемнің бірінші және соңғы сөзін бір бос орын арқылы шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Бүгін ауа райы жақсы</pre></div><div><b>Шығыс</b><pre>Бүгін жақсы</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бөліктер тізімінде де 0 және -1 индекстері жұмыс істейді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Әр сөз жеке жолда</h4>
+        <p>Сөйлемнің әр сөзін жеке жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Мен код жазамын</pre></div><div><b>Шығыс</b><pre>Мен
+код
+жазамын</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>split() нәтижесін for циклімен арала.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Үтірді ауыстыру</h4>
+        <p>Сөздер үтірмен бөлініп, бос орынсыз берілген. Оларды « | » белгісімен бөліп шығар: сызықтың екі жағында бір-бір бос орын болсын.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>алма,алмұрт,өрік</pre></div><div><b>Шығыс</b><pre>алма | алмұрт | өрік</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>split(&quot;,&quot;) арқылы бөліп, &quot; | &quot;.join() арқылы қос.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Сәлемдесу</h4>
+        <p>Бірінші жолда есім, екінші жолда жас берілген. Мысалдағыдай сөйлем шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Аян
+16</pre></div><div><b>Шығыс</b><pre>Сәлем, Аян! Сен 16 жастасың.</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Тырнақшаның алдына f қойып, айнымалыларды { } ішіне жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Қосу мысалы</h4>
+        <p>Бір жолда бос орынмен бөлінген екі бүтін сан берілген. Қосу мысалын нәтижесімен бірге шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 5</pre></div><div><b>Шығыс</b><pre>4 + 5 = 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>split() мәтін береді, сондықтан екі бөлікті int() арқылы санға айналдыр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Бағаны жазу</h4>
+        <p>Бөлшек сан берілген. Оны үтірден кейін екі таңбамен және «теңге» сөзімен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>149.5</pre></div><div><b>Шығыс</b><pre>149.50 теңге</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>f-жол ішінде :.2f пішімін қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Тырнақшадағы атау</h4>
+        <p>Кітап атауы берілген. Оны қос тырнақшаға алып, мысалдағыдай шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Абай жолы</pre></div><div><b>Шығыс</b><pre>Кітап: &quot;Абай жолы&quot;</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қос тырнақшаның алдына кері қиғаш сызық қой: \&quot;.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Күнді басқа пішімде жазу</h4>
+        <p>Күн КК.АА.ЖЖЖЖ түрінде берілген. Оны ЖЖЖЖ-АА-КК түрінде шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>24.12.2026</pre></div><div><b>Шығыс</b><pre>2026-12-24</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>split(&quot;.&quot;) үш бөлік береді. Оларды кері ретпен қос.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Жолдағы сандар қосындысы</h4>
+        <p>Бір жолда бос орынмен бөлінген бірнеше бүтін сан берілген. Олардың қосындысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 10 25 1</pre></div><div><b>Шығыс</b><pre>40</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр бөлікті циклде int() арқылы санға айналдырып қос.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Аты-жөнін қысқарту</h4>
+        <p>Бір жолда тегі, аты және әкесінің аты берілген. Тегін толық, қалған екеуінің бірінші әрпін нүктемен жаз.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Ахметов Ерлан Серікұлы</pre></div><div><b>Шығыс</b><pre>Ахметов Е. С.</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш бөлікті үш айнымалыға сал. Бірінші әріп: name[0].</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Сөздердің кері реті</h4>
+        <p>Сөйлемдегі сөздерді соңғысынан бастап шығар. Әр сөздің әріптері өзгермейді.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Мен код жазамын</pre></div><div><b>Шығыс</b><pre>жазамын код Мен</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Тізімге де [::-1] кесіндісі жарайды. Соңында join() қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Оқушының орташа бағасы</h4>
+        <p>Бір жолда оқушының есімі, одан кейін оның бағалары берілген. Есімін және орташа бағасын үтірден кейін екі таңбамен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Аян 4 5 5</pre></div><div><b>Шығыс</b><pre>Аян: 4.67</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>0-бөлік — есім. Бағалар 1-индекстен басталады, олардың саны бөліктер санынан біреуге кем.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Ұзын сөздер саны</h4>
+        <p>Бірінші жолда сөйлем, екінші жолда k саны берілген. Ұзындығы k-дан артық сөздердің санын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Мен Python тілін үйренемін
+4</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Сөздерді циклмен арала, len(word) &gt; k шартын тексер.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Ең ұзын сөз</h4>
+        <p>Сөйлем тек әріптер мен бос орындардан тұрады. Ең ұзын сөзді шығар. Ұзындықтары тең болса, бірінші кездескенін таңда.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Бүгін біз кітап оқимыз</pre></div><div><b>Шығыс</b><pre>оқимыз</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ең ұзын сөзді сақта. Жаңа сөз одан қатаң ұзын болғанда ғана ауыстыр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Ең жиі кездесетін сөз</h4>
+        <p>Сөйлемде ең жиі кездесетін сөзді және оның санын бос орын арқылы шығар. Бас және кіші әріптер бірдей саналады, жауап кіші әріппен жазылады. Саны тең болса, бұрын кездескенін таңда.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>Код жаз тағы код жаз тек код</pre></div><div><b>Шығыс</b><pre>код 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Сыртқы цикл сөзді таңдайды, ішкі цикл оның неше рет кездесетінін санайды.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Ортақ сөздер</h4>
+        <p>Екі жолда екі сөйлем берілген. Бірінші сөйлемнің екіншісінде де бар сөздерін бастапқы ретімен, бос орын арқылы шығар. Ортақ сөз болмаса, «Жоқ» деп шығар. Бір сөйлемде сөз қайталанбайды.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>мен бүгін код жаздым
+кеше мен код оқыдым</pre></div><div><b>Шығыс</b><pre>мен код</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі сөйлемді де бөл. Сөзді екінші тізімнен in арқылы ізде, мәтіннің өзінен іздесең, сөздің бөлігі де табылып кетеді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Кілт бойынша мән табу</h4>
+        <p>Бірінші жолда «кілт=мән» жұптары нүктелі үтірмен бөлініп берілген. Екінші жолда кілт берілген. Сол кілттің мәнін шығар. Кілт болмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>аты=Аян;жасы=16;қала=Алматы
+жасы</pre></div><div><b>Шығыс</b><pre>16</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен split(&quot;;&quot;), содан кейін әр жұпқа split(&quot;=&quot;) қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Дүкен чегі</h4>
+        <p>Бірінші жолда тауар саны n берілген. Келесі n жолдың әрқайсысында тауар атауы, саны және бір данасының бағасы бар. Әр тауардың құнын, соңында жалпы соманы үтірден кейін екі таңбамен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2
+нан 2 150
+сүт 1 420.5</pre></div><div><b>Шығыс</b><pre>нан: 300.00
+сүт: 420.50
+Барлығы: 720.50</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолды үш айнымалыға бөл. Құнын шығарған сайын жалпы сомаға қос.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/18-joldy-izdeu-auystyru">Алдыңғы сабақ</a>
@@ -211,8 +354,7 @@ World
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
 <script src="/assets/python-strings.js?v=2"></script>
-<script src="../assets/v6-lesson.js?v=20261223"></script>
-<script src="../assets/python-practice.js?v=3"></script>
+<script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

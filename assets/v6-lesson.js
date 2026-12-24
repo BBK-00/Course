@@ -18,10 +18,12 @@
     sec.innerHTML = '<h2>Бүгінгі негізгі ойлар</h2>';
     if (ideas) sec.append(ideas.cloneNode(true));
     document.querySelectorAll('#theory .pt-tip').forEach(t => sec.append(t.cloneNode(true)));
-    const score = document.createElement('div');
-    score.className = 'pt-summary-score';
-    score.innerHTML = '<b>Менің нәтижем</b><p data-practice-summary>Тапсырмалар әлі орындалмаған.</p>';
-    sec.append(score);
+    if (document.querySelector('[data-python-practice]')) {
+      const score = document.createElement('div');
+      score.className = 'pt-summary-score';
+      score.innerHTML = '<b>Менің нәтижем</b><p data-practice-summary>Тапсырмалар әлі орындалмаған.</p>';
+      sec.append(score);
+    }
     summary.append(sec);
   }
 
