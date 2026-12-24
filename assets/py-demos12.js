@@ -284,6 +284,8 @@
     { title: 'Кері санау', start: 5, stop: 0, step: -1, arity: 3, problem: '5-тен 1-ге дейін кемітіп сана.' }
   ];
 
+  /* Толық код пен экран: assets/python-strings.js іске қосылғанда салынады */
+  window.codeRuns = window.codeRuns || [];
   function rangeDemo(host) {
     let values = [];
     let selected = 0;
@@ -291,7 +293,7 @@
     let timer = null;
     const presetBar = el('div', { class: 'p12-presets', 'aria-label': 'Диапазон үлгілері' });
     const problem = el('p', { class: 'p12-range-problem' });
-    const code = codePanel('Жазылуы', ['range(5)']);
+    const program = el('div');
     const list = el('p', { class: 'p12-range-list' });
     const facts = el('ul', { class: 'p12-facts' });
     const status = el('p', { class: 'p12-status', role: 'status' });
@@ -341,7 +343,7 @@
         values = [];
         numbers.root.hidden = true;
         list.textContent = '';
-        code.setCode(['range(' + ['start', 'stop', 'step'].slice(arity === 1 ? 1 : 0, arity === 1 ? 2 : arity).join(', ') + ')']);
+        program.hidden = true;
         walk.disabled = true;
         status.textContent = 'Өрістерге бүтін сан енгіз: бастау мен шекара −10-нан 20-ға дейін, қадам −5-тен 5-ке дейін.';
         status.dataset.kind = 'error';
@@ -349,9 +351,10 @@
       }
       const [start, stop, step] = fields.map(({ input }) => input.valueAsNumber);
       const args = arity === 1 ? [stop] : arity === 2 ? [start, stop] : [start, stop, step];
-      code.setCode(['range(' + args.join(', ') + ')']);
       const result = trace.rangeVals(start, stop, step);
       values = result || [];
+      program.hidden = false;
+      window.codeRuns.push([program, ['for i in range(' + args.join(', ') + '):', '    print(i)'], result === null ? 'ValueError: range() arg 3 must not be zero' : values.length ? values.join('\n') : null, result === null]);
       numbers.root.hidden = result === null;
       numbers.setValues(values, stop);
       numbers.paint(0, -1);
@@ -389,7 +392,7 @@
     host.append(presetBar,
       el('div', { class: 'p12-problem' }, [el('b', { text: 'Есептің шарты' }), problem]),
       el('div', { class: 'p12-split range' }, [
-        el('div', {}, [setup, code.root]),
+        el('div', {}, [setup, program]),
         el('div', { class: 'p12-stage' }, [label('range() берген сандар'), numbers.root, list, facts, el('div', { class: 'p12-controls' }, [walk])])
       ]),
       status

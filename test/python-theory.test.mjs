@@ -36,6 +36,8 @@ for (const [n, { html, examples }] of [...stringLessons, ...fullLessons, ...extr
   JSON.parse(run.stdout).forEach(([out, error], i) => {
     const example = examples[i], label = n + '-сабақ: ' + example.code;
     assert.equal(error, example.error || null, label);
+    /* Қате хабарының мәтіні Python нұсқасына қарай өзгереді, сондықтан одан бұрынғы шығысы мен қате түрі тексеріледі */
+    if (example.shown !== undefined) assert.equal((out.replace(/0x[0-9a-fA-F]+/g, '0x...') + (error ? error : '')).trimEnd(), example.shown.trimEnd().replace(/(^|\n)(\w+Error): .*$/, '$1$2'), label);
     if (example.out !== undefined) assert.equal(out.replace(/\n$/, ''), example.out, label);
     checked++;
   });

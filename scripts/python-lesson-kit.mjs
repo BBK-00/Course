@@ -34,14 +34,26 @@ export function predict(list) {
   for (const [code, out] of list) examples.push({ code, out });
   return `<div class="st-predict">${list.map(([code, out, why]) => `<details><summary><code>${highlight(code)}</code><span>Жауабын көру</span></summary><div><output>${esc(out)}</output><p>${md(why)}</p></div></details>`).join('')}</div>`;
 }
-/* Қате код, Python жауабы, дұрыс нұсқа. setup — тестке керек дайындық */
+/* Дайын кодтың нақты Python-дағы шығысы. Код өзгерсе: node scripts/build-python-traces.mjs */
+const outputsFile = new URL('./python-outputs.json', import.meta.url);
+const outputs = existsSync(outputsFile) ? JSON.parse(readFileSync(outputsFile, 'utf8')) : {};
+function realOutput(code, input = '') {
+  const key = JSON.stringify([code, input]);
+  if (globalThis.collectOutputs) { globalThis.collectOutputs.push([code, input]); return ''; }
+  if (outputs[key] === undefined) throw new Error('Шығысы жоқ мысал. Алдымен: node scripts/build-python-traces.mjs\n' + key);
+  return outputs[key];
+}
+const screen = (text, bad) => text === '' ? '<pre class="st-screen empty">Экранға ештеңе шықпайды</pre>' : `<pre class="st-screen${bad ? ' bad' : ''}" aria-label="Экранға шығатыны">${esc(text)}</pre>`;
+/* Қате код пен дұрыс нұсқасы: екеуі де толық жазылады, астында экранға шығатыны. setup — алғашқы жолдары */
 export function mistakes(list) {
-  for (const m of list) {
-    /* skip — шексіз цикл сияқты, тестте іске қосуға болмайтын код */
-    if (!m.skip) examples.push({ code: (m.setup || '') + m.bad, error: m.error || null, input: m.input });
-    examples.push({ code: (m.setup || '') + m.fix, runs: true, input: m.input });
-  }
-  return `<div class="st-bugs">${list.map(m => `<details><summary><code>${highlight(m.bad)}</code><span>${esc(m.label || m.error || 'қате шықпайды, бірақ нәтиже бұрыс')}</span></summary><div><p>${md(m.why)}</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>${highlight(m.fix)}</code></pre></div></details>`).join('')}</div>`;
+  return `<div class="st-bugs">${list.map(m => {
+    const bad = (m.setup || '') + m.bad, fix = (m.setup || '') + m.fix;
+    /* skip — шексіз цикл сияқты, іске қосуға болмайтын код. Экранын shows айтады */
+    if (!m.skip) examples.push({ code: bad, error: m.error || null, input: m.input, shown: realOutput(bad, m.input) });
+    examples.push({ code: fix, input: m.input, shown: realOutput(fix, m.input) });
+    const given = m.input ? `<p class="st-given">Енгізілгені: <code>${esc(m.input)}</code></p>` : '';
+    return `<details><summary><code>${highlight(bad)}</code><span>${esc(m.label || m.error || 'қате шықпайды, бірақ нәтиже бұрыс')}</span></summary><div>${given}${screen(m.skip ? m.shows : realOutput(bad, m.input), m.skip || m.error)}<p>${md(m.why)}</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>${highlight(fix)}</code></pre>${given}${screen(realOutput(fix, m.input))}</div></div></details>`;
+  }).join('')}</div>`;
 }
 /* Қадамдап орындау: әр tab — нақты код және дайын кадрлар */
 export function trace(tabs) {

@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -212,29 +212,45 @@ x = <span class="st-k">int</span>(<span class="st-k">input</span>())
     <h2>Қай жерде қате?</h2>
     <p>«Тоқтамайды» деп белгіленгендерін іске қоспа: алдымен қай айнымалы өзгеретінін тап.</p><div class="st-bugs"><details><summary><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
-    <span class="st-k">print</span>(n)</code><span>тоқтамайды</span></summary><div><p>n өзгермейді, шарт мәңгі ақиқат.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>n = <span class="st-n">3</span>
+    <span class="st-k">print</span>(n)</code><span>тоқтамайды</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">3
+3
+3
+... тоқтамайды</pre><p>n өзгермейді, шарт мәңгі ақиқат.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
     <span class="st-k">print</span>(n)
-    n -= <span class="st-n">1</span></code></pre></div></details><details><summary><code>i = <span class="st-n">0</span>
+    n -= <span class="st-n">1</span></code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3
+2
+1</pre></div></div></details><details><summary><code>i = <span class="st-n">0</span>
 <span class="st-k">while</span> i &lt; <span class="st-n">3</span>:
     <span class="st-k">print</span>(i)
-i += <span class="st-n">1</span></code><span>тоқтамайды</span></summary><div><p><code>i += 1</code> шегініссіз тұр, сондықтан циклге кірмейді.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>i = <span class="st-n">0</span>
+i += <span class="st-n">1</span></code><span>тоқтамайды</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">0
+0
+0
+... тоқтамайды</pre><p><code>i += 1</code> шегініссіз тұр, сондықтан циклге кірмейді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>i = <span class="st-n">0</span>
 <span class="st-k">while</span> i &lt; <span class="st-n">3</span>:
     <span class="st-k">print</span>(i)
-    i += <span class="st-n">1</span></code></pre></div></details><details><summary><code>n = <span class="st-n">3</span>
+    i += <span class="st-n">1</span></code></pre><pre class="st-screen" aria-label="Экранға шығатыны">0
+1
+2</pre></div></div></details><details><summary><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>
-    n -= <span class="st-n">1</span></code><span>SyntaxError</span></summary><div><p>Шарттан кейін қос нүкте жоқ.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>n = <span class="st-n">3</span>
+    n -= <span class="st-n">1</span></code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: expected &#39;:&#39;</pre><p>Шарттан кейін қос нүкте жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
-    n -= <span class="st-n">1</span></code></pre></div></details><details><summary><code><span class="st-k">while</span> k &lt; <span class="st-n">3</span>:
-    k += <span class="st-n">1</span></code><span>NameError</span></summary><div><p>k-ге бастапқы мән берілмеген.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>k = <span class="st-n">0</span>
+    n -= <span class="st-n">1</span>
+<span class="st-k">print</span>(n)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">0</pre></div></div></details><details><summary><code><span class="st-k">while</span> k &lt; <span class="st-n">3</span>:
+    k += <span class="st-n">1</span></code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;k&#39; is not defined</pre><p>k-ге бастапқы мән берілмеген.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>k = <span class="st-n">0</span>
 <span class="st-k">while</span> k &lt; <span class="st-n">3</span>:
-    k += <span class="st-n">1</span></code></pre></div></details><details><summary><code>i = <span class="st-n">1</span>
+    k += <span class="st-n">1</span>
+<span class="st-k">print</span>(k)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3</pre></div></div></details><details><summary><code>i = <span class="st-n">1</span>
 <span class="st-k">while</span> i &lt;= <span class="st-n">3</span>:
     i += <span class="st-n">1</span>
-    <span class="st-k">print</span>(i)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>1, 2, 3 орнына 2, 3, 4 шығады: мән шығарылмай тұрып өсіп кетті.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>i = <span class="st-n">1</span>
+    <span class="st-k">print</span>(i)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">2
+3
+4</pre><p>1, 2, 3 орнына 2, 3, 4 шығады: мән шығарылмай тұрып өсіп кетті.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>i = <span class="st-n">1</span>
 <span class="st-k">while</span> i &lt;= <span class="st-n">3</span>:
     <span class="st-k">print</span>(i)
-    i += <span class="st-n">1</span></code></pre></div></details></div>
+    i += <span class="st-n">1</span></code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1
+2
+3</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="jattygu">
     <h2>Өзің шығарып көр</h2>
@@ -261,8 +277,8 @@ while n &gt; 0:
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>

@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <!-- extra-css:start -->
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 <!-- extra-css:end -->
 </head>
 <body class="student-lesson python-theory mint-lesson" data-tone="blue">
@@ -133,9 +133,10 @@
 <span class="st-k">print</span>()
 <span class="st-k">print</span>(<span class="st-s">&quot;Дайын&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Код
 
-Дайын</pre></div><p class="st-p"><b>Қате хабарын оқу.</b> Соңғы жолында қатенің аты, оның алдында жол нөмірі (<code>line 3</code>) тұрады. Іздеуді сол жолдан баста. Мына үшеуінің себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(&quot;Сәлем!)</code><span>SyntaxError</span></summary><div><p class="st-p">Тырнақша жабылмаған.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем!&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">print</span>(Сәлем)</code><span>NameError</span></summary><div><p class="st-p">Тырнақша жоқ, сондықтан Python оны белгісіз ат деп қабылдайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
-    <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code><span>IndentationError</span></summary><div><p class="st-p">Екінші жолдың алдында артық шегініс бар.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
-<span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code></pre></div></details></div><p class="st-note">Кодты өзгерткен соң қайта іске қос, әйтпесе экранда ескі нәтиже тұрады. Python нұсқасын терминалда <code>python --version</code> көрсетеді.</p></section>
+Дайын</pre></div><p class="st-p"><b>Қате хабарын оқу.</b> Соңғы жолында қатенің аты, оның алдында жол нөмірі (<code>line 3</code>) тұрады. Іздеуді сол жолдан баста. Мына үшеуінің себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(&quot;Сәлем!)</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: unterminated string literal (detected at line 1)</pre><p class="st-p">Тырнақша жабылмаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем!&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем!</pre></div></div></details><details><summary><code><span class="st-k">print</span>(Сәлем)</code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;Сәлем&#39; is not defined</pre><p class="st-p">Тырнақша жоқ, сондықтан Python оны белгісіз ат деп қабылдайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+    <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code><span>IndentationError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndentationError: unexpected indent</pre><p class="st-p">Екінші жолдың алдында артық шегініс бар.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+<span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">А
+Ә</pre></div></div></details></div><p class="st-note">Кодты өзгерткен соң қайта іске қос, әйтпесе экранда ескі нәтиже тұрады. Python нұсқасын терминалда <code>python --version</code> көрсетеді.</p></section>
 <!-- extra:end -->
   </div>
   </div>
@@ -154,7 +155,7 @@
 
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/lesson-core.js"></script><script src="/assets/join.js?v=20261223"></script><script src="/assets/mint-learning.js?v=3"></script><script src="/assets/mint-first-lesson.js?v=5"></script><script src="/assets/mint-exam.js?v=7"></script><script src="/assets/python-course-shell.js?v=8"></script><!-- extra-js:start -->
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <!-- extra-js:end -->
 </body>
 </html>

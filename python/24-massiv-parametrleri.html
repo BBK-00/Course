@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -206,35 +206,38 @@ b = [[a[r][c] <span class="st-k">for</span> r <span class="st-k">in</span> <span
   <section class="st-sec" id="qateler">
     <h2>Қай жерде қате?</h2>
     <p>Кесте бос та, шаршы емес те болуы мүмкін.</p><div class="st-bugs"><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
-<span class="st-k">print</span>(sum(a))</code><span>TypeError</span></summary><div><p><code>sum()</code> сандарды қосады, ал мұнда тізімдер тұр.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
-<span class="st-k">print</span>(sum(sum(row) <span class="st-k">for</span> row <span class="st-k">in</span> a))</code></pre></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>], [<span class="st-n">4</span>, <span class="st-n">5</span>, <span class="st-n">6</span>]]
+<span class="st-k">print</span>(sum(a))</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;list&#39;</pre><p><code>sum()</code> сандарды қосады, ал мұнда тізімдер тұр.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+<span class="st-k">print</span>(sum(sum(row) <span class="st-k">for</span> row <span class="st-k">in</span> a))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">10</pre></div></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>], [<span class="st-n">4</span>, <span class="st-n">5</span>, <span class="st-n">6</span>]]
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">3</span>):
-    <span class="st-k">print</span>(a[i][i])</code><span>IndexError</span></summary><div><p>Кесте 2 × 3, онда 2-жол жоқ. Диагональды шаршы кестеден ал.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">4</span>, <span class="st-n">5</span>]]
+    <span class="st-k">print</span>(a[i][i])</code><span>IndexError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">1
+5
+IndexError: list index out of range</pre><p>Кесте 2 × 3, онда 2-жол жоқ. Диагональды шаршы кестеден ал.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">4</span>, <span class="st-n">5</span>]]
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">2</span>):
-    <span class="st-k">print</span>(a[i][i])</code></pre></div></details><details><summary><code>a = []
-<span class="st-k">print</span>(<span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code><span>IndexError</span></summary><div><p>Бос кестеде бірінші жол жоқ.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = []
+    <span class="st-k">print</span>(a[i][i])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1
+5</pre></div></div></details><details><summary><code>a = []
+<span class="st-k">print</span>(<span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code><span>IndexError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndexError: list index out of range</pre><p>Бос кестеде бірінші жол жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = []
 <span class="st-k">if</span> <span class="st-k">len</span>(a) &gt; <span class="st-n">0</span>:
-    <span class="st-k">print</span>(<span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code></pre></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+    <span class="st-k">print</span>(<span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code></pre><pre class="st-screen empty">Экранға ештеңе шықпайды</pre></div></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
 s = <span class="st-n">0</span>
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">2</span>):
     s += a[<span class="st-n">0</span>][i]
-<span class="st-k">print</span>(s)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Бірінші бағанның қосындысы (4) керек еді, бұл бірінші жолды қосты (3). Өзгеретін индекс бірінші тұруы керек.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+<span class="st-k">print</span>(s)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">3</pre><p>Бірінші бағанның қосындысы (4) керек еді, бұл бірінші жолды қосты (3). Өзгеретін индекс бірінші тұруы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
 s = <span class="st-n">0</span>
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">2</span>):
     s += a[i][<span class="st-n">0</span>]
-<span class="st-k">print</span>(s)</code></pre></div></details><details><summary><code>a = [[-<span class="st-n">3</span>, -<span class="st-n">1</span>], [-<span class="st-n">7</span>, -<span class="st-n">4</span>]]
+<span class="st-k">print</span>(s)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">4</pre></div></div></details><details><summary><code>a = [[-<span class="st-n">3</span>, -<span class="st-n">1</span>], [-<span class="st-n">7</span>, -<span class="st-n">4</span>]]
 m = <span class="st-n">0</span>
 <span class="st-k">for</span> row <span class="st-k">in</span> a:
     <span class="st-k">for</span> x <span class="st-k">in</span> row:
         <span class="st-k">if</span> x &gt; m:
             m = x
-<span class="st-k">print</span>(m)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Барлық элемент 0-ден кіші, сондықтан жауап 0 болып қалды. <code>a[0][0]</code> мәнінен баста.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [[-<span class="st-n">3</span>, -<span class="st-n">1</span>], [-<span class="st-n">7</span>, -<span class="st-n">4</span>]]
+<span class="st-k">print</span>(m)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">0</pre><p>Барлық элемент 0-ден кіші, сондықтан жауап 0 болып қалды. <code>a[0][0]</code> мәнінен баста.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[-<span class="st-n">3</span>, -<span class="st-n">1</span>], [-<span class="st-n">7</span>, -<span class="st-n">4</span>]]
 m = a[<span class="st-n">0</span>][<span class="st-n">0</span>]
 <span class="st-k">for</span> row <span class="st-k">in</span> a:
     <span class="st-k">for</span> x <span class="st-k">in</span> row:
         <span class="st-k">if</span> x &gt; m:
             m = x
-<span class="st-k">print</span>(m)</code></pre></div></details></div>
+<span class="st-k">print</span>(m)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">-1</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
@@ -445,8 +448,8 @@ m = a[<span class="st-n">0</span>][<span class="st-n">0</span>]
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>

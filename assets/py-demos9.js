@@ -15,7 +15,10 @@ const SCENES = [
 
 /* ---------- 1. Ақиқат кестесі: кілттер мен шам ---------- */
 const ROWS = [[true, true], [true, false], [false, false], [false, true]];
+/* Толық код пен экран: assets/python-strings.js іске қосылғанда салынады */
+window.codeRuns = window.codeRuns || [];
 function truth(host){
+  const code = el('div');
   let op = 'and', a = true, b = true;
   const tabs = el('div', { class:'pl-tabs2', role:'tablist' }), lamp = el('div', { class:'p9-lamp' }), sw = el('div', { class:'p9-sws' }), rule = el('p', { class:'p4-tip' }), body = el('tbody');
   const th = t => el('th', { text:t });
@@ -28,11 +31,13 @@ function truth(host){
     const r = calc(); lamp.className = 'p9-lamp ' + (r ? 'on' : 'off'); lamp.innerHTML = '<span class="bulb">' + (r ? '💡' : '⚫') + '</span><b>' + (op === 'not' ? 'not A' : 'A ' + op + ' B') + ' = ' + (r ? 'True' : 'False') + '</b>';
     sw.innerHTML = '';
     [['A', a, () => { a = !a; paint(); }], ...(op === 'not' ? [] : [['B', b, () => { b = !b; paint(); }]])].forEach(([n, v, f]) => sw.append(el('button', { type:'button', class:'p9-sw ' + (v ? 'on' : 'off'), 'aria-pressed':String(v), onclick:f }, [el('b', { text:n }), el('span', { text:v ? 'True' : 'False' })])));
+    const py = v => v ? 'True' : 'False';
+    window.codeRuns.push([code, op === 'not' ? ['A = ' + py(a), 'print(not A)'] : ['A = ' + py(a), 'B = ' + py(b), 'print(A ' + op + ' B)'], py(r)]);
     rule.textContent = RULE[op]; body.innerHTML = '';
     ROWS.forEach(([x, y]) => { const hit = x === a && y === b; body.append(el('tr', { class:hit ? 'on' : '' }, [el('td', {}, T(x)), el('td', {}, T(y)), el('td', {}, T(!x)), el('td', {}, T(x && y)), el('td', {}, T(x || y))])); });
   }
   [['and', 'and · және'], ['or', 'or · немесе'], ['not', 'not · емес']].forEach(([k, t]) => tabs.append(el('button', { type:'button', role:'tab', 'data-op':k, text:t, onclick:() => { op = k; paint(); } })));
-  host.append(tabs, el('div', { class:'p9-stage' }, [sw, lamp]), rule, el('div', { class:'p4-twrap' }, table));
+  host.append(tabs, el('div', { class:'p9-stage' }, [sw, lamp]), code, rule, el('div', { class:'p4-twrap' }, table));
   paint();
 }
 

@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -228,30 +228,35 @@
     <h2>Қай жерде қате?</h2>
     <p>Бір жолдың орны бәрін өзгертеді.</p><div class="st-bugs"><details><summary><code>x = <span class="st-n">0</span>
 <span class="st-k">if</span> x == <span class="st-n">0</span>:
-    break</code><span>SyntaxError</span></summary><div><p><code>break</code> пен <code>continue</code> тек циклдің ішінде жазылады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">for</span> x <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">3</span>):
+    break</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: &#39;break&#39; outside loop</pre><p><code>break</code> пен <code>continue</code> тек циклдің ішінде жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">for</span> x <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">3</span>):
     <span class="st-k">if</span> x == <span class="st-n">0</span>:
-        break</code></pre></div></details><details><summary><code>n = <span class="st-n">3</span>
+        break
+<span class="st-k">print</span>(x)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">0</pre></div></div></details><details><summary><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
     <span class="st-k">if</span> n == <span class="st-n">2</span>:
         continue
-    n -= <span class="st-n">1</span></code><span>тоқтамайды</span></summary><div><p>n = 2 болғанда <code>continue</code> азайту жолын аттап кетеді, n мәңгі 2 болып қалады. Мәнді <code>continue</code>-ден бұрын өзгерт.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>n = <span class="st-n">3</span>
+    n -= <span class="st-n">1</span></code><span>тоқтамайды</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">Ештеңе шықпайды, бағдарлама тоқтамай жұмыс істей береді</pre><p>n = 2 болғанда <code>continue</code> азайту жолын аттап кетеді, n мәңгі 2 болып қалады. Мәнді <code>continue</code>-ден бұрын өзгерт.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
     n -= <span class="st-n">1</span>
     <span class="st-k">if</span> n == <span class="st-n">2</span>:
         continue
-    <span class="st-k">print</span>(n)</code></pre></div></details><details><summary><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">1</span>, <span class="st-n">6</span>):
+    <span class="st-k">print</span>(n)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1
+0</pre></div></div></details><details><summary><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">1</span>, <span class="st-n">6</span>):
     <span class="st-k">print</span>(i)
     <span class="st-k">if</span> i == <span class="st-n">3</span>:
-        break</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>3-ке жетпей тоқтау керек еді, бірақ 3 те шықты. Тексеру <code>print()</code> жолынан бұрын тұруы керек.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">1</span>, <span class="st-n">6</span>):
+        break</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">1
+2
+3</pre><p>3-ке жетпей тоқтау керек еді, бірақ 3 те шықты. Тексеру <code>print()</code> жолынан бұрын тұруы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">1</span>, <span class="st-n">6</span>):
     <span class="st-k">if</span> i == <span class="st-n">3</span>:
         break
-    <span class="st-k">print</span>(i)</code></pre></div></details><details><summary><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">5</span>):
+    <span class="st-k">print</span>(i)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1
+2</pre></div></div></details><details><summary><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">5</span>):
     <span class="st-k">if</span> i == <span class="st-n">3</span>:
         <span class="st-k">print</span>(<span class="st-s">&quot;Табылды&quot;</span>)
-    break</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p><code>break</code> if-тің сыртында тұр, цикл бірінші айналымда-ақ бітеді.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">5</span>):
+    break</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen empty">Экранға ештеңе шықпайды</pre><p><code>break</code> if-тің сыртында тұр, цикл бірінші айналымда-ақ бітеді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">5</span>):
     <span class="st-k">if</span> i == <span class="st-n">3</span>:
         <span class="st-k">print</span>(<span class="st-s">&quot;Табылды&quot;</span>)
-        break</code></pre></div></details></div>
+        break</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Табылды</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="jattygu">
     <h2>Өзің шығарып көр</h2>
@@ -280,8 +285,8 @@
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>

@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -187,13 +187,14 @@ avg = (a + b) / <span class="st-n">2</span>
     <h2>Қай жерде қате?</h2>
     <p>Соңғы екеуін мысалды қолмен тексергенде ғана байқайсың.</p><div class="st-bugs"><details><summary><code>area = w * h
 w = <span class="st-n">6</span>
-h = <span class="st-n">4</span></code><span>NameError</span></summary><div><p>Формула мәндерден бұрын тұр.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>w = <span class="st-n">6</span>
+h = <span class="st-n">4</span></code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;w&#39; is not defined</pre><p>Формула мәндерден бұрын тұр.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>w = <span class="st-n">6</span>
 h = <span class="st-n">4</span>
-area = w * h</code></pre></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">2</span> (<span class="st-n">3</span> + <span class="st-n">6</span>))</code><span>TypeError</span></summary><div><p>Математикада көбейту белгісі түсіп қалады, Python-да әрқашан жазылады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-n">2</span> * (<span class="st-n">3</span> + <span class="st-n">6</span>))</code></pre></div></details><details><summary><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
-<span class="st-k">print</span>(a + b / <span class="st-n">2</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Тек b екіге бөлінді, 7.0 шықты. Орташасы 5.0 болуы керек.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
-<span class="st-k">print</span>((a + b) / <span class="st-n">2</span>)</code></pre></div></details><details><summary><code>price = <span class="st-k">input</span>()
-<span class="st-k">print</span>(price * <span class="st-n">2</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>50 енгізсең, 5050 шығады: price — мәтін.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>price = <span class="st-k">int</span>(<span class="st-k">input</span>())
-<span class="st-k">print</span>(price * <span class="st-n">2</span>)</code></pre></div></details></div>
+area = w * h
+<span class="st-k">print</span>(area)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">24</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">2</span> (<span class="st-n">3</span> + <span class="st-n">6</span>))</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: &#39;int&#39; object is not callable</pre><p>Математикада көбейту белгісі түсіп қалады, Python-да әрқашан жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-n">2</span> * (<span class="st-n">3</span> + <span class="st-n">6</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">18</pre></div></div></details><details><summary><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
+<span class="st-k">print</span>(a + b / <span class="st-n">2</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">7.0</pre><p>Тек b екіге бөлінді, 7.0 шықты. Орташасы 5.0 болуы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
+<span class="st-k">print</span>((a + b) / <span class="st-n">2</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">5.0</pre></div></div></details><details><summary><code>price = <span class="st-k">input</span>()
+<span class="st-k">print</span>(price * <span class="st-n">2</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p class="st-given">Енгізілгені: <code>50</code></p><pre class="st-screen" aria-label="Экранға шығатыны">5050</pre><p>50 енгізсең, 5050 шығады: price — мәтін.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>price = <span class="st-k">int</span>(<span class="st-k">input</span>())
+<span class="st-k">print</span>(price * <span class="st-n">2</span>)</code></pre><p class="st-given">Енгізілгені: <code>50</code></p><pre class="st-screen" aria-label="Экранға шығатыны">100</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="jattygu">
     <h2>Өзің шығарып көр</h2>
@@ -219,8 +220,8 @@ print(b)</code></td><td>Енгізу, өңдеу, шығару</td></tr><tr><td>
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>

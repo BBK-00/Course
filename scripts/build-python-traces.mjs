@@ -1,10 +1,14 @@
-// Runs every step-by-step example in real Python and stores its frames in python-traces.json.
+// Runs every step-by-step example in real Python and stores its frames in python-traces.json,
+// and the output of every "find the mistake" example in python-outputs.json.
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 globalThis.collectTraces = [];
+globalThis.collectOutputs = [];
 await import('./python-full-lessons.mjs');
+await import('./python-strings-lessons.mjs');
 const tabs = globalThis.collectTraces;
+const codes = [...new Map(globalThis.collectOutputs.map(c => [JSON.stringify(c), c])).values()];
 const tracer = `
 import io, json, re, sys
 def show(v):
@@ -76,12 +80,22 @@ def trace(tab):
     finally: sys.stdout, sys.stdin = old
     assert len(frames) <= 60, (len(frames), src)
     return frames
-print(json.dumps([trace(t) for t in json.load(sys.stdin)], ensure_ascii=False))`;
+def output(code, given):
+    out, old = io.StringIO(), (sys.stdout, sys.stdin)
+    sys.stdout, sys.stdin = out, io.StringIO(given)
+    try: exec(compile(code, "lesson", "exec"), {})
+    except Exception as problem: out.write(type(problem).__name__ + ": " + (problem.msg if isinstance(problem, SyntaxError) else str(problem)))
+    finally: sys.stdout, sys.stdin = old
+    # the address of an object is different on every run
+    return re.sub(r"0x[0-9a-fA-F]+", "0x...", out.getvalue()).rstrip("\\n")
+data = json.load(sys.stdin)
+print(json.dumps({"traces": [trace(t) for t in data["tabs"]], "outputs": [output(*c) for c in data["codes"]]}, ensure_ascii=False))`;
 const windows = process.platform === 'win32';
 const result = spawnSync(windows ? 'py' : 'python3', [...(windows ? ['-3'] : []), '-c', tracer], {
-  input: JSON.stringify(tabs), encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, PYTHONUTF8: '1' },
+  input: JSON.stringify({ tabs, codes }), encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, PYTHONUTF8: '1' },
 });
 if (result.status !== 0) throw new Error(result.stderr || String(result.error));
-const frames = JSON.parse(result.stdout);
+const { traces: frames, outputs } = JSON.parse(result.stdout);
 writeFileSync(new URL('./python-traces.json', import.meta.url), '{\n' + tabs.map((tab, i) => JSON.stringify(JSON.stringify(tab)) + ':' + JSON.stringify(frames[i])).join(',\n') + '\n}\n');
-console.log('Python traces: ' + tabs.length + ' examples, ' + frames.flat().length + ' steps.');
+writeFileSync(new URL('./python-outputs.json', import.meta.url), '{\n' + codes.map((c, i) => JSON.stringify(JSON.stringify(c)) + ':' + JSON.stringify(outputs[i])).join(',\n') + '\n}\n');
+console.log('Python traces: ' + tabs.length + ' examples, ' + frames.flat().length + ' steps, ' + codes.length + ' outputs.');

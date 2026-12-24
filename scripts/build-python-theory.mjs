@@ -35,8 +35,8 @@ ${list.map(({ n, title, prompt, hint, cases: [[input, output]] }) => `      <li 
 ${levels.join('\n')}
   </div>`;
 }
-const lessonStyles = `<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">`;
+const lessonStyles = `<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">`;
 
 /* Каталог (тақырыптар тізімі) python/index.html ішінде parseIndex түсінетін белгілеумен сақталады:
    <h3 class="sec-title"> бөлім атауы, <li><a class="topic"> сабақ. Студия мен сервер осы белгілеуді оқиды. */
@@ -174,7 +174,7 @@ ${html}
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=${version}"></script>
-${strings ? '' : '<script src="/assets/python-lessons.js?v=1"></script>\n'}<script src="/assets/python-strings.js?v=2"></script>
+${strings ? '' : '<script src="/assets/python-lessons.js?v=2"></script>\n'}<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 ${sheets[n] ? '' : '<script src="../assets/python-practice.js?v=3"></script>\n'}<script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
@@ -207,7 +207,7 @@ for (const [n, { html }] of extras) {
   page = n === 1
     ? put(page, 'extra', `<section class="pt-section mint-topic-section python-strings st-extra" id="more">${html}</section>`, '  </div>\n  </div>\n<section class="mint-lesson-end">')
     : put(page, 'extra', `<div class="pl-card python-strings st-extra">${html}</div>`, page.match(/ *<div class="pl-next">/)[0]);
-  page = put(page, 'extra-js', '<script src="/assets/python-strings.js?v=2"></script>', '</body>');
+  page = put(page, 'extra-js', '<script src="/assets/python-strings.js?v=3"></script>', '</body>');
   if (page !== before) writeFileSync(path, page);
 }
 if (catalog !== original) writeFileSync(catalogPath, catalog);

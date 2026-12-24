@@ -86,11 +86,12 @@ function equiv(host){
   const l = el('div'), r = el('div'), res = el('p', { class:'p4-cap', 'aria-live':'polite' });
   function paint(){
     mx.o.textContent = 'x = ' + x; my.o.textContent = 'y = ' + y;
-    const A_ = x > 0, B_ = y > 0, lt = ['if x > 0:', '    if y > 0:', '        print("екеуі де оң")'], rt = ['if x > 0 and y > 0:', '    print("екеуі де оң")'];
+    const A_ = x > 0, B_ = y > 0, both = A_ && B_, given = ['x = ' + x, 'y = ' + y], lt = [...given, 'if x > 0:', '    if y > 0:', '        print("екеуі де оң")'], rt = [...given, 'if x > 0 and y > 0:', '    print("екеуі де оң")'];
     l.innerHTML = ''; r.innerHTML = '';
-    const cl = C.codeView(lt); cl.querySelectorAll('.p9-ln').forEach((ln, i) => ln.classList.add(i === 0 || (i === 1 && A_) || (i === 2 && A_ && B_) ? 'run' : 'skip'));
-    const cr = C.codeView(rt); cr.querySelectorAll('.p9-ln').forEach((ln, i) => ln.classList.add(i === 0 || (i === 1 && A_ && B_) ? 'run' : 'skip'));
-    l.append(el('h4', { class:'p4-h', text:'Кірістірілген' }), cl); r.append(el('h4', { class:'p4-h', text:'and арқылы' }), cr);
+    const screen = () => el('div', { class:'p4-term' }, [el('small', { text:'ЭКРАНҒА ШЫҒАДЫ' }), el('pre', { class:'good', text:both ? 'екеуі де оң' : '(ештеңе шықпайды)' })]);
+    const cl = C.codeView(lt); cl.querySelectorAll('.p9-ln').forEach((ln, i) => ln.classList.add(i <= 2 || (i === 3 && A_) || (i === 4 && both) ? 'run' : 'skip'));
+    const cr = C.codeView(rt); cr.querySelectorAll('.p9-ln').forEach((ln, i) => ln.classList.add(i <= 2 || (i === 3 && both) ? 'run' : 'skip'));
+    l.append(el('h4', { class:'p4-h', text:'Кірістірілген' }), cl, screen()); r.append(el('h4', { class:'p4-h', text:'and арқылы' }), cr, screen());
     res.textContent = (A_ && B_ ? 'Екеуі де «екеуі де оң» деп жазады.' : 'Екеуі де ештеңе шығармайды.') + ' Нәтиже бірдей, ал and қысқа. Ішкі if-тің else бөлімі бөлек қажет болғанда ғана кірістіру ыңғайлы.';
   }
   host.append(el('div', { class:'p9-sel' }, [mx.box, my.box]), el('div', { class:'p9-pair' }, [l, r]), res); paint();

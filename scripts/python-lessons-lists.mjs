@@ -33,7 +33,7 @@ export const lesson20 = () => ({
     bugs('Соңғы екеуі қате хабарын бермейді.', [
       { bad: 'a = [5, 6]\nprint(a[2])', error: 'IndexError', why: 'Екі элементтің соңғы индексі 1.', fix: 'a = [5, 6]\nprint(a[-1])' },
       { bad: 'a = [1, 2]\nprint(a(0))', error: 'TypeError', why: 'Индекс дөңгелек емес, тік жақшамен жазылады.', fix: 'a = [1, 2]\nprint(a[0])' },
-      { bad: 'a = []\na[0] = 5', error: 'IndexError', why: 'Бос тізімде 0-орын жоқ.', fix: 'a = []\na.append(5)' },
+      { bad: 'a = []\na[0] = 5', error: 'IndexError', why: 'Бос тізімде 0-орын жоқ.', fix: 'a = []\na.append(5)\nprint(a)' },
       { bad: 'a = [1, "2", 3]\nprint(sum(a))', error: 'TypeError', why: 'Ішінде мәтін бар, ол санға қосылмайды.', fix: 'a = [1, 2, 3]\nprint(sum(a))' },
       { bad: 'a = [3, 4, 5]\ns = 0\nfor i in range(len(a)):\n    s += i\nprint(s)', why: 'Элементтер емес, индекстер қосылды: 0 + 1 + 2 = 3.', fix: 'a = [3, 4, 5]\ns = 0\nfor i in range(len(a)):\n    s += a[i]\nprint(s)' },
       { bad: 'a = input().split()\nprint(a[0] + a[1])', input: '4 5', why: '4 пен 5 енгізсең, 45 шығады: `split()` мәтіндер береді.', fix: 'a = list(map(int, input().split()))\nprint(a[0] + a[1])' },
@@ -73,10 +73,10 @@ export const lesson21 = () => ({
     ]),
     bugs('Әдіс пен оның қайтаратын мәнін шатастырма.', [
       { bad: 'a = [3, 1]\na = a.sort()\nprint(a)', why: '`sort()` None қайтарды, ол a-ға жазылып, тізім жоғалды.', fix: 'a = [3, 1]\na.sort()\nprint(a)' },
-      { bad: 'a = [1, 2]\na.append(3, 4)', error: 'TypeError', why: '`append()` бір ғана мән алады.', fix: 'a = [1, 2]\na.extend([3, 4])' },
-      { bad: 'a = [1, 2]\na.remove(7)', error: 'ValueError', why: 'Тізімде 7 жоқ.', fix: 'a = [1, 2]\nif 7 in a:\n    a.remove(7)' },
-      { bad: 'a = []\na.pop()', error: 'IndexError', why: 'Бос тізімнен алатын ештеңе жоқ.', fix: 'a = []\nif len(a) > 0:\n    a.pop()' },
-      { bad: 'a = [3, "2", 1]\na.sort()', error: 'TypeError', why: 'Сан мен мәтінді салыстыруға болмайды.', fix: 'a = [3, 2, 1]\na.sort()' },
+      { bad: 'a = [1, 2]\na.append(3, 4)', error: 'TypeError', why: '`append()` бір ғана мән алады.', fix: 'a = [1, 2]\na.extend([3, 4])\nprint(a)' },
+      { bad: 'a = [1, 2]\na.remove(7)', error: 'ValueError', why: 'Тізімде 7 жоқ.', fix: 'a = [1, 2]\nif 7 in a:\n    a.remove(7)\nprint(a)' },
+      { bad: 'a = []\na.pop()', error: 'IndexError', why: 'Бос тізімнен алатын ештеңе жоқ.', fix: 'a = []\nif len(a) > 0:\n    a.pop()\nprint(a)' },
+      { bad: 'a = [3, "2", 1]\na.sort()', error: 'TypeError', why: 'Сан мен мәтінді салыстыруға болмайды.', fix: 'a = [3, 2, 1]\na.sort()\nprint(a)' },
       { bad: 'a = [2, 2, 3]\nfor x in a:\n    if x == 2:\n        a.remove(x)\nprint(a)', why: 'Аралап жүріп өшіргенде элементтер жылжып, біреуі аттап кетеді: `[2, 3]` қалды. Керектісін жаңа тізімге жина.', fix: 'a = [2, 2, 3]\na = [x for x in a if x != 2]\nprint(a)' },
     ]),
     recap([['`append(x)`, `insert(i, x)`', 'Соңына қосу, i-орынға қосу'], ['`extend(b)`', 'Басқа тізімді жалғау'], ['`pop()`, `pop(i)`', 'Соңғысын не i-орындағысын алу'], ['`remove(x)`', 'Бірінші x мәнін өшіру'], ['`sort()`, `reverse()`', 'Сұрыптау, ретін аудару'], ['`sorted(a)`', 'Сұрыпталған жаңа тізім'], ['`count(x)`, `index(x)`', 'Саны, бірінші орны'], ['`a.copy()`', 'Нағыз көшірме'], ['`[x * 2 for x in a if x > 0]`', 'Генератор: өрнек, цикл, шарт']], 'Әдіс тізімнің өзін өзгертеді. a = a.sort() деп жазба.'),

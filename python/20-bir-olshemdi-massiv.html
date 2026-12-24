@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -195,24 +195,25 @@ a = []
   <section class="st-sec" id="qateler">
     <h2>Қай жерде қате?</h2>
     <p>Соңғы екеуі қате хабарын бермейді.</p><div class="st-bugs"><details><summary><code>a = [<span class="st-n">5</span>, <span class="st-n">6</span>]
-<span class="st-k">print</span>(a[<span class="st-n">2</span>])</code><span>IndexError</span></summary><div><p>Екі элементтің соңғы индексі 1.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">5</span>, <span class="st-n">6</span>]
-<span class="st-k">print</span>(a[-<span class="st-n">1</span>])</code></pre></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
-<span class="st-k">print</span>(a(<span class="st-n">0</span>))</code><span>TypeError</span></summary><div><p>Индекс дөңгелек емес, тік жақшамен жазылады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
-<span class="st-k">print</span>(a[<span class="st-n">0</span>])</code></pre></div></details><details><summary><code>a = []
-a[<span class="st-n">0</span>] = <span class="st-n">5</span></code><span>IndexError</span></summary><div><p>Бос тізімде 0-орын жоқ.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = []
-a.append(<span class="st-n">5</span>)</code></pre></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-s">&quot;2&quot;</span>, <span class="st-n">3</span>]
-<span class="st-k">print</span>(sum(a))</code><span>TypeError</span></summary><div><p>Ішінде мәтін бар, ол санға қосылмайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>]
-<span class="st-k">print</span>(sum(a))</code></pre></div></details><details><summary><code>a = [<span class="st-n">3</span>, <span class="st-n">4</span>, <span class="st-n">5</span>]
+<span class="st-k">print</span>(a[<span class="st-n">2</span>])</code><span>IndexError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndexError: list index out of range</pre><p>Екі элементтің соңғы индексі 1.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">5</span>, <span class="st-n">6</span>]
+<span class="st-k">print</span>(a[-<span class="st-n">1</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">6</pre></div></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
+<span class="st-k">print</span>(a(<span class="st-n">0</span>))</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: &#39;list&#39; object is not callable</pre><p>Индекс дөңгелек емес, тік жақшамен жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
+<span class="st-k">print</span>(a[<span class="st-n">0</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1</pre></div></div></details><details><summary><code>a = []
+a[<span class="st-n">0</span>] = <span class="st-n">5</span></code><span>IndexError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndexError: list assignment index out of range</pre><p>Бос тізімде 0-орын жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = []
+a.append(<span class="st-n">5</span>)
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[5]</pre></div></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-s">&quot;2&quot;</span>, <span class="st-n">3</span>]
+<span class="st-k">print</span>(sum(a))</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;</pre><p>Ішінде мәтін бар, ол санға қосылмайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>]
+<span class="st-k">print</span>(sum(a))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">6</pre></div></div></details><details><summary><code>a = [<span class="st-n">3</span>, <span class="st-n">4</span>, <span class="st-n">5</span>]
 s = <span class="st-n">0</span>
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-k">len</span>(a)):
     s += i
-<span class="st-k">print</span>(s)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Элементтер емес, индекстер қосылды: 0 + 1 + 2 = 3.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">3</span>, <span class="st-n">4</span>, <span class="st-n">5</span>]
+<span class="st-k">print</span>(s)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">3</pre><p>Элементтер емес, индекстер қосылды: 0 + 1 + 2 = 3.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">3</span>, <span class="st-n">4</span>, <span class="st-n">5</span>]
 s = <span class="st-n">0</span>
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-k">len</span>(a)):
     s += a[i]
-<span class="st-k">print</span>(s)</code></pre></div></details><details><summary><code>a = <span class="st-k">input</span>().split()
-<span class="st-k">print</span>(a[<span class="st-n">0</span>] + a[<span class="st-n">1</span>])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>4 пен 5 енгізсең, 45 шығады: <code>split()</code> мәтіндер береді.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = list(map(<span class="st-k">int</span>, <span class="st-k">input</span>().split()))
-<span class="st-k">print</span>(a[<span class="st-n">0</span>] + a[<span class="st-n">1</span>])</code></pre></div></details></div>
+<span class="st-k">print</span>(s)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">12</pre></div></div></details><details><summary><code>a = <span class="st-k">input</span>().split()
+<span class="st-k">print</span>(a[<span class="st-n">0</span>] + a[<span class="st-n">1</span>])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p class="st-given">Енгізілгені: <code>4 5</code></p><pre class="st-screen" aria-label="Экранға шығатыны">45</pre><p>4 пен 5 енгізсең, 45 шығады: <code>split()</code> мәтіндер береді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = list(map(<span class="st-k">int</span>, <span class="st-k">input</span>().split()))
+<span class="st-k">print</span>(a[<span class="st-n">0</span>] + a[<span class="st-n">1</span>])</code></pre><p class="st-given">Енгізілгені: <code>4 5</code></p><pre class="st-screen" aria-label="Экранға шығатыны">9</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
@@ -371,8 +372,8 @@ s = <span class="st-n">0</span>
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>

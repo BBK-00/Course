@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -200,25 +200,29 @@ a.insert(<span class="st-n">1</span>, <span class="st-n">2</span>)
     <h2>Қай жерде қате?</h2>
     <p>Әдіс пен оның қайтаратын мәнін шатастырма.</p><div class="st-bugs"><details><summary><code>a = [<span class="st-n">3</span>, <span class="st-n">1</span>]
 a = a.sort()
-<span class="st-k">print</span>(a)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p><code>sort()</code> None қайтарды, ол a-ға жазылып, тізім жоғалды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">3</span>, <span class="st-n">1</span>]
+<span class="st-k">print</span>(a)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">None</pre><p><code>sort()</code> None қайтарды, ол a-ға жазылып, тізім жоғалды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">3</span>, <span class="st-n">1</span>]
 a.sort()
-<span class="st-k">print</span>(a)</code></pre></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
-a.append(<span class="st-n">3</span>, <span class="st-n">4</span>)</code><span>TypeError</span></summary><div><p><code>append()</code> бір ғана мән алады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
-a.extend([<span class="st-n">3</span>, <span class="st-n">4</span>])</code></pre></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
-a.remove(<span class="st-n">7</span>)</code><span>ValueError</span></summary><div><p>Тізімде 7 жоқ.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[1, 3]</pre></div></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
+a.append(<span class="st-n">3</span>, <span class="st-n">4</span>)</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: list.append() takes exactly one argument (2 given)</pre><p><code>append()</code> бір ғана мән алады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
+a.extend([<span class="st-n">3</span>, <span class="st-n">4</span>])
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[1, 2, 3, 4]</pre></div></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
+a.remove(<span class="st-n">7</span>)</code><span>ValueError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: list.remove(x): x not in list</pre><p>Тізімде 7 жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>]
 <span class="st-k">if</span> <span class="st-n">7</span> <span class="st-k">in</span> a:
-    a.remove(<span class="st-n">7</span>)</code></pre></div></details><details><summary><code>a = []
-a.pop()</code><span>IndexError</span></summary><div><p>Бос тізімнен алатын ештеңе жоқ.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = []
+    a.remove(<span class="st-n">7</span>)
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[1, 2]</pre></div></div></details><details><summary><code>a = []
+a.pop()</code><span>IndexError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndexError: pop from empty list</pre><p>Бос тізімнен алатын ештеңе жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = []
 <span class="st-k">if</span> <span class="st-k">len</span>(a) &gt; <span class="st-n">0</span>:
-    a.pop()</code></pre></div></details><details><summary><code>a = [<span class="st-n">3</span>, <span class="st-s">&quot;2&quot;</span>, <span class="st-n">1</span>]
-a.sort()</code><span>TypeError</span></summary><div><p>Сан мен мәтінді салыстыруға болмайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">3</span>, <span class="st-n">2</span>, <span class="st-n">1</span>]
-a.sort()</code></pre></div></details><details><summary><code>a = [<span class="st-n">2</span>, <span class="st-n">2</span>, <span class="st-n">3</span>]
+    a.pop()
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[]</pre></div></div></details><details><summary><code>a = [<span class="st-n">3</span>, <span class="st-s">&quot;2&quot;</span>, <span class="st-n">1</span>]
+a.sort()</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: &#39;&lt;&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;</pre><p>Сан мен мәтінді салыстыруға болмайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">3</span>, <span class="st-n">2</span>, <span class="st-n">1</span>]
+a.sort()
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[1, 2, 3]</pre></div></div></details><details><summary><code>a = [<span class="st-n">2</span>, <span class="st-n">2</span>, <span class="st-n">3</span>]
 <span class="st-k">for</span> x <span class="st-k">in</span> a:
     <span class="st-k">if</span> x == <span class="st-n">2</span>:
         a.remove(x)
-<span class="st-k">print</span>(a)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Аралап жүріп өшіргенде элементтер жылжып, біреуі аттап кетеді: <code>[2, 3]</code> қалды. Керектісін жаңа тізімге жина.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">2</span>, <span class="st-n">3</span>]
+<span class="st-k">print</span>(a)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">[2, 3]</pre><p>Аралап жүріп өшіргенде элементтер жылжып, біреуі аттап кетеді: <code>[2, 3]</code> қалды. Керектісін жаңа тізімге жина.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">2</span>, <span class="st-n">3</span>]
 a = [x <span class="st-k">for</span> x <span class="st-k">in</span> a <span class="st-k">if</span> x != <span class="st-n">2</span>]
-<span class="st-k">print</span>(a)</code></pre></div></details></div>
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[3]</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
@@ -392,8 +396,8 @@ del</pre></div><div><b>Шығыс</b><pre>2 9</pre></div></div>
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>

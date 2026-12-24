@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -182,7 +182,14 @@ World
   </section>
   <section class="st-sec" id="qateler">
     <h2>Қай жерде қате?</h2>
-    <p>Ашпай тұрып себебін айтып көр.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;,&quot;</span>.join([<span class="st-n">1</span>, <span class="st-n">2</span>]))</code><span>TypeError</span></summary><div><p><code>join()</code> тек мәтін бөліктерін қабылдайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;,&quot;</span>.join([<span class="st-s">&quot;1&quot;</span>, <span class="st-s">&quot;2&quot;</span>]))</code></pre></div></details><details><summary><code><span class="st-k">print</span>(p.join(<span class="st-s">&quot;-&quot;</span>))</code><span>AttributeError</span></summary><div><p>Орындары ауысып кеткен. <code>join()</code> бөлгішке тиесілі, тізімге емес.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;-&quot;</span>.join(p))</code></pre></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем, {name}&quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Алдында <code>f</code> жоқ, сондықтан жақша сол күйінде шығады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">f&quot;Сәлем, {name}&quot;</span>)</code></pre></div></details><details><summary><code>a, b = <span class="st-s">&quot;7&quot;</span>.split()</code><span>ValueError</span></summary><div><p>Бөлік біреу, ал айнымалы екеу.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a, b = <span class="st-s">&quot;7 8&quot;</span>.split()</code></pre></div></details><details><summary><code><span class="st-k">print</span>(p[<span class="st-n">0</span>] + p[<span class="st-n">1</span>])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p><code>split()</code> мәтін береді, сондықтан 45 шығады. Қосу үшін санға айналдыр.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">int</span>(p[<span class="st-n">0</span>]) + <span class="st-k">int</span>(p[<span class="st-n">1</span>]))</code></pre></div></details></div>
+    <p>Ашпай тұрып себебін айтып көр.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;,&quot;</span>.join([<span class="st-n">1</span>, <span class="st-n">2</span>]))</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: sequence item 0: expected str instance, int found</pre><p><code>join()</code> тек мәтін бөліктерін қабылдайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;,&quot;</span>.join([<span class="st-s">&quot;1&quot;</span>, <span class="st-s">&quot;2&quot;</span>]))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1,2</pre></div></div></details><details><summary><code>p = [<span class="st-s">&quot;а&quot;</span>, <span class="st-s">&quot;б&quot;</span>]
+<span class="st-k">print</span>(p.join(<span class="st-s">&quot;-&quot;</span>))</code><span>AttributeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">AttributeError: &#39;list&#39; object has no attribute &#39;join&#39;</pre><p>Орындары ауысып кеткен. <code>join()</code> бөлгішке тиесілі, тізімге емес.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>p = [<span class="st-s">&quot;а&quot;</span>, <span class="st-s">&quot;б&quot;</span>]
+<span class="st-k">print</span>(<span class="st-s">&quot;-&quot;</span>.join(p))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">а-б</pre></div></div></details><details><summary><code>name = <span class="st-s">&quot;Али&quot;</span>
+<span class="st-k">print</span>(<span class="st-s">&quot;Сәлем, {name}&quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем, {name}</pre><p>Алдында <code>f</code> жоқ, сондықтан жақша сол күйінде шығады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>name = <span class="st-s">&quot;Али&quot;</span>
+<span class="st-k">print</span>(<span class="st-s">f&quot;Сәлем, {name}&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем, Али</pre></div></div></details><details><summary><code>a, b = <span class="st-s">&quot;7&quot;</span>.split()</code><span>ValueError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: not enough values to unpack (expected 2, got 1)</pre><p>Бөлік біреу, ал айнымалы екеу.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a, b = <span class="st-s">&quot;7 8&quot;</span>.split()
+<span class="st-k">print</span>(a, b)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">7 8</pre></div></div></details><details><summary><code>p = <span class="st-s">&quot;4 5&quot;</span>.split()
+<span class="st-k">print</span>(p[<span class="st-n">0</span>] + p[<span class="st-n">1</span>])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">45</pre><p><code>split()</code> мәтін береді, сондықтан 45 шығады. Қосу үшін санға айналдыр.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>p = <span class="st-s">&quot;4 5&quot;</span>.split()
+<span class="st-k">print</span>(<span class="st-k">int</span>(p[<span class="st-n">0</span>]) + <span class="st-k">int</span>(p[<span class="st-n">1</span>]))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">9</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="shpargalka">
     <h2>Жолдар бойынша шпаргалка</h2>
@@ -353,7 +360,7 @@ World
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>

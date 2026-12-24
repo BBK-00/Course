@@ -65,10 +65,10 @@ export const lesson13 = () => ({
       ['x = 10\nwhile x > 3:\n    x -= 3\nprint(x)', '1', '10, 7, 4, 1. Шарт 1-де ғана жалған болды.'],
     ], 'Цикл біткенде айнымалы неге тең болатынын айт.'),
     bugs('«Тоқтамайды» деп белгіленгендерін іске қоспа: алдымен қай айнымалы өзгеретінін тап.', [
-      { skip: true, label: 'тоқтамайды', bad: 'n = 3\nwhile n > 0:\n    print(n)', why: 'n өзгермейді, шарт мәңгі ақиқат.', fix: 'n = 3\nwhile n > 0:\n    print(n)\n    n -= 1' },
-      { skip: true, label: 'тоқтамайды', bad: 'i = 0\nwhile i < 3:\n    print(i)\ni += 1', why: '`i += 1` шегініссіз тұр, сондықтан циклге кірмейді.', fix: 'i = 0\nwhile i < 3:\n    print(i)\n    i += 1' },
-      { bad: 'n = 3\nwhile n > 0\n    n -= 1', error: 'SyntaxError', why: 'Шарттан кейін қос нүкте жоқ.', fix: 'n = 3\nwhile n > 0:\n    n -= 1' },
-      { bad: 'while k < 3:\n    k += 1', error: 'NameError', why: 'k-ге бастапқы мән берілмеген.', fix: 'k = 0\nwhile k < 3:\n    k += 1' },
+      { skip: true, label: 'тоқтамайды', shows: '3\n3\n3\n... тоқтамайды', bad: 'n = 3\nwhile n > 0:\n    print(n)', why: 'n өзгермейді, шарт мәңгі ақиқат.', fix: 'n = 3\nwhile n > 0:\n    print(n)\n    n -= 1' },
+      { skip: true, label: 'тоқтамайды', shows: '0\n0\n0\n... тоқтамайды', bad: 'i = 0\nwhile i < 3:\n    print(i)\ni += 1', why: '`i += 1` шегініссіз тұр, сондықтан циклге кірмейді.', fix: 'i = 0\nwhile i < 3:\n    print(i)\n    i += 1' },
+      { bad: 'n = 3\nwhile n > 0\n    n -= 1', error: 'SyntaxError', why: 'Шарттан кейін қос нүкте жоқ.', fix: 'n = 3\nwhile n > 0:\n    n -= 1\nprint(n)' },
+      { bad: 'while k < 3:\n    k += 1', error: 'NameError', why: 'k-ге бастапқы мән берілмеген.', fix: 'k = 0\nwhile k < 3:\n    k += 1\nprint(k)' },
       { bad: 'i = 1\nwhile i <= 3:\n    i += 1\n    print(i)', why: '1, 2, 3 орнына 2, 3, 4 шығады: мән шығарылмай тұрып өсіп кетті.', fix: 'i = 1\nwhile i <= 3:\n    print(i)\n    i += 1' },
     ]),
     practice([
@@ -108,8 +108,8 @@ export const lesson14 = () => ({
       ['for i in range(3):\n    print(i, end=" ")\n    continue\n    print("А")', '0 1 2 ', 'continue-ден кейінгі жолға ешқашан кезек келмейді.'],
     ]),
     bugs('Бір жолдың орны бәрін өзгертеді.', [
-      { bad: 'x = 0\nif x == 0:\n    break', error: 'SyntaxError', why: '`break` пен `continue` тек циклдің ішінде жазылады.', fix: 'for x in range(3):\n    if x == 0:\n        break' },
-      { skip: true, label: 'тоқтамайды', bad: 'n = 3\nwhile n > 0:\n    if n == 2:\n        continue\n    n -= 1', why: 'n = 2 болғанда `continue` азайту жолын аттап кетеді, n мәңгі 2 болып қалады. Мәнді `continue`-ден бұрын өзгерт.', fix: 'n = 3\nwhile n > 0:\n    n -= 1\n    if n == 2:\n        continue\n    print(n)' },
+      { bad: 'x = 0\nif x == 0:\n    break', error: 'SyntaxError', why: '`break` пен `continue` тек циклдің ішінде жазылады.', fix: 'for x in range(3):\n    if x == 0:\n        break\nprint(x)' },
+      { skip: true, label: 'тоқтамайды', shows: 'Ештеңе шықпайды, бағдарлама тоқтамай жұмыс істей береді', bad: 'n = 3\nwhile n > 0:\n    if n == 2:\n        continue\n    n -= 1', why: 'n = 2 болғанда `continue` азайту жолын аттап кетеді, n мәңгі 2 болып қалады. Мәнді `continue`-ден бұрын өзгерт.', fix: 'n = 3\nwhile n > 0:\n    n -= 1\n    if n == 2:\n        continue\n    print(n)' },
       { bad: 'for i in range(1, 6):\n    print(i)\n    if i == 3:\n        break', why: '3-ке жетпей тоқтау керек еді, бірақ 3 те шықты. Тексеру `print()` жолынан бұрын тұруы керек.', fix: 'for i in range(1, 6):\n    if i == 3:\n        break\n    print(i)' },
       { bad: 'for i in range(5):\n    if i == 3:\n        print("Табылды")\n    break', why: '`break` if-тің сыртында тұр, цикл бірінші айналымда-ақ бітеді.', fix: 'for i in range(5):\n    if i == 3:\n        print("Табылды")\n        break' },
     ]),
@@ -182,7 +182,7 @@ export const lesson16 = () => ({
       { bad: 'k = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        k += i\nprint(k)', why: 'Нешеу екені керек еді, ал бұл қосындыны (30) тапты.', fix: 'k = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        k += 1\nprint(k)' },
       { bad: 'for i in range(1, 4):\n    s = 0\n    s += i\nprint(s)', why: 'Қосынды әр айналымда нөлденеді, соңғы сан ғана қалады.', fix: 's = 0\nfor i in range(1, 4):\n    s += i\nprint(s)' },
       { bad: 'p = 0\nfor i in range(1, 5):\n    p *= i\nprint(p)', why: '0-ге көбейтілген сан әрқашан 0.', fix: 'p = 1\nfor i in range(1, 5):\n    p *= i\nprint(p)' },
-      { skip: true, label: 'тоқтамайды', bad: 'n = 123\ns = 0\nwhile n > 0:\n    s += n % 10', why: 'Цифр алып тасталмайды, n өзгермейді.', fix: 'n = 123\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10' },
+      { skip: true, label: 'тоқтамайды', shows: 'Ештеңе шықпайды, бағдарлама тоқтамай жұмыс істей береді', bad: 'n = 123\ns = 0\nwhile n > 0:\n    s += n % 10\nprint(s)', why: 'Цифр алып тасталмайды, n өзгермейді.', fix: 'n = 123\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)' },
     ]),
     practice([
       ['Жеңіл', [['1-ден n-ге дейінгі тақ сандардың қосындысын тап.', '`range(1, n + 1, 2)` немесе if.'], ['n сан оқып, олардың орташасын тап.', 'Қосындыны n-ге бөл.']]],

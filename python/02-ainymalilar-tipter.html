@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -188,9 +188,16 @@ a = b
   </section>
   <section class="st-sec" id="qateler">
     <h2>Қай жерде қате?</h2>
-    <p>Себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code>2score = <span class="st-n">7</span></code><span>SyntaxError</span></summary><div><p>Ат цифрдан басталмайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>score2 = <span class="st-n">7</span></code></pre></div></details><details><summary><code>my name = <span class="st-s">&quot;Дана&quot;</span></code><span>SyntaxError</span></summary><div><p>Аттың ішінде бос орын болмайды. Сөздерді <code>_</code> арқылы жалға.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>my_name = <span class="st-s">&quot;Дана&quot;</span></code></pre></div></details><details><summary><code>name = Дана</code><span>NameError</span></summary><div><p>Тырнақшасыз Дана — айнымалы аты, ал ондай айнымалы жоқ.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>name = <span class="st-s">&quot;Дана&quot;</span></code></pre></div></details><details><summary><code><span class="st-k">print</span>(score)
-score = <span class="st-n">8</span></code><span>NameError</span></summary><div><p>Айнымалы мән берілмей тұрып қолданылды. Python жоғарыдан төмен оқиды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>score = <span class="st-n">8</span>
-<span class="st-k">print</span>(score)</code></pre></div></details><details><summary><code><span class="st-n">5</span> = x</code><span>SyntaxError</span></summary><div><p>Сол жақта ат, оң жақта мән тұрады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>x = <span class="st-n">5</span></code></pre></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;Жас: &quot;</span> + age)</code><span>TypeError</span></summary><div><p>Мәтін мен сан <code>+</code> арқылы жалғанбайды. <code>print()</code> ішінде үтірмен бөліп жаз.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Жас:&quot;</span>, age)</code></pre></div></details><details><summary><code><span class="st-k">for</span> = <span class="st-n">3</span></code><span>SyntaxError</span></summary><div><p><code>for</code>, <code>if</code>, <code>True</code> сияқты кілт сөздер ат бола алмайды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>count = <span class="st-n">3</span></code></pre></div></details></div>
+    <p>Себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code>2score = <span class="st-n">7</span></code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid decimal literal</pre><p>Ат цифрдан басталмайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>score2 = <span class="st-n">7</span>
+<span class="st-k">print</span>(score2)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">7</pre></div></div></details><details><summary><code>my name = <span class="st-s">&quot;Дана&quot;</span></code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax</pre><p>Аттың ішінде бос орын болмайды. Сөздерді <code>_</code> арқылы жалға.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>my_name = <span class="st-s">&quot;Дана&quot;</span>
+<span class="st-k">print</span>(my_name)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Дана</pre></div></div></details><details><summary><code>name = Дана</code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;Дана&#39; is not defined</pre><p>Тырнақшасыз Дана — айнымалы аты, ал ондай айнымалы жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>name = <span class="st-s">&quot;Дана&quot;</span>
+<span class="st-k">print</span>(name)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Дана</pre></div></div></details><details><summary><code><span class="st-k">print</span>(score)
+score = <span class="st-n">8</span></code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;score&#39; is not defined</pre><p>Айнымалы мән берілмей тұрып қолданылды. Python жоғарыдан төмен оқиды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>score = <span class="st-n">8</span>
+<span class="st-k">print</span>(score)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">8</pre></div></div></details><details><summary><code><span class="st-n">5</span> = x</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: cannot assign to literal here. Maybe you meant &#39;==&#39; instead of &#39;=&#39;?</pre><p>Сол жақта ат, оң жақта мән тұрады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">5</span>
+<span class="st-k">print</span>(x)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">5</pre></div></div></details><details><summary><code>age = <span class="st-n">15</span>
+<span class="st-k">print</span>(<span class="st-s">&quot;Жас: &quot;</span> + age)</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: can only concatenate str (not &quot;int&quot;) to str</pre><p>Мәтін мен сан <code>+</code> арқылы жалғанбайды. <code>print()</code> ішінде үтірмен бөліп жаз.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>age = <span class="st-n">15</span>
+<span class="st-k">print</span>(<span class="st-s">&quot;Жас:&quot;</span>, age)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Жас: 15</pre></div></div></details><details><summary><code><span class="st-k">for</span> = <span class="st-n">3</span></code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax</pre><p><code>for</code>, <code>if</code>, <code>True</code> сияқты кілт сөздер ат бола алмайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>count = <span class="st-n">3</span>
+<span class="st-k">print</span>(count)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="jattygu">
     <h2>Өзің шығарып көр</h2>
@@ -214,8 +221,8 @@ score = <span class="st-n">8</span></code><span>NameError</span></summary><div><
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>

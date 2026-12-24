@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -189,28 +189,36 @@
   </section>
   <section class="st-sec" id="qateler">
     <h2>Қай жерде қате?</h2>
-    <p>Кодты оқып, не шығатынын болжа. Сосын ашып тексер.</p><div class="st-bugs"><details><summary><code><span class="st-k">if</span> s &gt;= <span class="st-n">60</span>:
+    <p>Кодты оқып, не шығатынын болжа. Сосын ашып тексер.</p><div class="st-bugs"><details><summary><code>s = <span class="st-n">95</span>
+<span class="st-k">if</span> s &gt;= <span class="st-n">60</span>:
     <span class="st-k">print</span>(<span class="st-s">&quot;Орта&quot;</span>)
 <span class="st-k">elif</span> s &gt;= <span class="st-n">80</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Жоғары&quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>95 балл да бірінші шартқа сай, сондықтан екіншісіне жетпейді. Қатаң шарт бірінші тұрады.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">if</span> s &gt;= <span class="st-n">80</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Жоғары&quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">Орта</pre><p>95 балл да бірінші шартқа сай, сондықтан екіншісіне жетпейді. Қатаң шарт бірінші тұрады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-n">95</span>
+<span class="st-k">if</span> s &gt;= <span class="st-n">80</span>:
     <span class="st-k">print</span>(<span class="st-s">&quot;Жоғары&quot;</span>)
 <span class="st-k">elif</span> s &gt;= <span class="st-n">60</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Орта&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">if</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span> <span class="st-k">and</span> b != <span class="st-n">0</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code><span>ZeroDivisionError</span></summary><div><p>b = 0 болса, бөлу тексеруден бұрын орындалып қояды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">if</span> b != <span class="st-n">0</span> <span class="st-k">and</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">if</span> x = <span class="st-n">5</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Бес&quot;</span>)</code><span>SyntaxError</span></summary><div><p>Шартта <code>==</code> керек.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">if</span> x == <span class="st-n">5</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Бес&quot;</span>)</code></pre></div></details><details><summary><code><span class="st-k">if</span> x &gt; <span class="st-n">0</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Орта&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Жоғары</pre></div></div></details><details><summary><code>b = <span class="st-n">0</span>
+<span class="st-k">if</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span> <span class="st-k">and</span> b != <span class="st-n">0</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code><span>ZeroDivisionError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ZeroDivisionError: division by zero</pre><p>b = 0 болса, бөлу тексеруден бұрын орындалып қояды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>b = <span class="st-n">0</span>
+<span class="st-k">if</span> b != <span class="st-n">0</span> <span class="st-k">and</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code></pre><pre class="st-screen empty">Экранға ештеңе шықпайды</pre></div></div></details><details><summary><code>x = <span class="st-n">5</span>
+<span class="st-k">if</span> x = <span class="st-n">5</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Бес&quot;</span>)</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax. Maybe you meant &#39;==&#39; or &#39;:=&#39; instead of &#39;=&#39;?</pre><p>Шартта <code>==</code> керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">5</span>
+<span class="st-k">if</span> x == <span class="st-n">5</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Бес&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Бес</pre></div></div></details><details><summary><code>x = -<span class="st-n">1</span>
+<span class="st-k">if</span> x &gt; <span class="st-n">0</span>:
     <span class="st-k">print</span>(<span class="st-s">&quot;Оң&quot;</span>)
 <span class="st-k">else</span> x &lt; <span class="st-n">0</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Теріс&quot;</span>)</code><span>SyntaxError</span></summary><div><p><code>else</code> шарт қабылдамайды. Шарт керек болса, <code>elif</code>.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code><span class="st-k">if</span> x &gt; <span class="st-n">0</span>:
+    <span class="st-k">print</span>(<span class="st-s">&quot;Теріс&quot;</span>)</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: expected &#39;:&#39;</pre><p><code>else</code> шарт қабылдамайды. Шарт керек болса, <code>elif</code>.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = -<span class="st-n">1</span>
+<span class="st-k">if</span> x &gt; <span class="st-n">0</span>:
     <span class="st-k">print</span>(<span class="st-s">&quot;Оң&quot;</span>)
 <span class="st-k">elif</span> x &lt; <span class="st-n">0</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Теріс&quot;</span>)</code></pre></div></details><details><summary><code>a, b, c = <span class="st-n">5</span>, <span class="st-n">2</span>, <span class="st-n">9</span>
+    <span class="st-k">print</span>(<span class="st-s">&quot;Теріс&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Теріс</pre></div></div></details><details><summary><code>a, b, c = <span class="st-n">5</span>, <span class="st-n">2</span>, <span class="st-n">9</span>
 <span class="st-k">if</span> a &gt; b:
     <span class="st-k">print</span>(a)
 <span class="st-k">elif</span> c &gt; a:
-    <span class="st-k">print</span>(c)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Ең үлкені 9, бірақ 5 шықты: a тек b-мен салыстырылды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a, b, c = <span class="st-n">5</span>, <span class="st-n">2</span>, <span class="st-n">9</span>
-<span class="st-k">print</span>(max(a, b, c))</code></pre></div></details></div>
+    <span class="st-k">print</span>(c)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">5</pre><p>Ең үлкені 9, бірақ 5 шықты: a тек b-мен салыстырылды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a, b, c = <span class="st-n">5</span>, <span class="st-n">2</span>, <span class="st-n">9</span>
+<span class="st-k">print</span>(max(a, b, c))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">9</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="jattygu">
     <h2>Өзің шығарып көр</h2>
@@ -236,8 +244,8 @@ if b &gt; m:
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>

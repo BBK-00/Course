@@ -5,6 +5,8 @@
 'use strict';
 const { el, esc } = window.L, E = window.PyEngine4;
 const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Толық код пен экран: assets/python-strings.js іске қосылғанда салынады */
+window.codeRuns = window.codeRuns || [];
 const typeChip = t => el('span', { class:'p4-ty ' + t, text:t });
 
 /* ---------- 1. Операторлар кестесі + калькулятор ---------- */
@@ -18,7 +20,7 @@ const OPS = [
   ['**', 'Дәреже', 'Санның дәрежесін есептейді', 'Python-да дәреже ** арқылы жазылады. ^ белгісі басқа іс жасайды.']
 ];
 function ops(host){
-  let sel = 3;
+  let sel = 3; const code = el('div');
   const ia = el('input', { type:'text', inputmode:'decimal', value:'10', 'aria-label':'a саны', autocomplete:'off', maxlength:'12' }), ib = el('input', { type:'text', inputmode:'decimal', value:'3', 'aria-label':'b саны', autocomplete:'off', maxlength:'12' });
   const quick = el('div', { class:'p4-quick' }, el('span', { text:'Тез таңдау:' }));
   [['10', '3'], ['10', '2'], ['7', '2'], ['-7', '2'], ['5', '0'], ['2.5', '2']].forEach(([x, y]) => quick.append(el('button', { type:'button', class:'pl-chipbtn', text:x + ' және ' + y, onclick:() => { ia.value = x; ib.value = y; run(); } })));
@@ -42,10 +44,12 @@ function ops(host){
       tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = i; run(); } });
       body.append(tr);
     });
+    let out, bad = false; try { out = E.fmt(E.binop(OPS[sel][0], x, y)); } catch (e) { out = e.kind; bad = true; }
+    window.codeRuns.push([code, ['a = ' + E.fmt(x), 'b = ' + E.fmt(y), 'print(a ' + OPS[sel][0] + ' b)'], out, bad]);
     tip.innerHTML = '<b>' + esc(OPS[sel][0]) + ' · ' + esc(OPS[sel][1]) + '.</b> ' + esc(OPS[sel][3]);
   }
   ia.addEventListener('input', run); ib.addEventListener('input', run);
-  host.append(el('div', { class:'p4-ins' }, [el('label', {}, [el('span', { text:'a =' }), ia]), el('label', {}, [el('span', { text:'b =' }), ib])]), quick, msg, el('div', { class:'p4-twrap' }, table), tip);
+  host.append(el('div', { class:'p4-ins' }, [el('label', {}, [el('span', { text:'a =' }), ia]), el('label', {}, [el('span', { text:'b =' }), ib])]), quick, msg, el('div', { class:'p4-twrap' }, table), tip, code);
   run();
 }
 
@@ -98,7 +102,7 @@ const AUG = [
   ['//', 'a = (a // b)', 'a //= b', 'a-ның b-ға бөлгендегі бүтін бөлігі a-ға жазылады.'], ['**', 'a = (a ** b)', 'a **= b', 'a b-ші дәрежеге шығарылады.']
 ];
 function aug(host){
-  let sel = 1;
+  let sel = 1; const code = el('div');
   const ia = el('input', { type:'text', inputmode:'decimal', value:'10', 'aria-label':'a бастапқы мәні', autocomplete:'off', maxlength:'12' }), ib = el('input', { type:'text', inputmode:'decimal', value:'3', 'aria-label':'b мәні', autocomplete:'off', maxlength:'12' });
   const msg = el('p', { class:'p4-msg', role:'status' }), tip = el('p', { class:'p4-tip', role:'status' }), body = el('tbody');
   const th = t => el('th', { text:t });
@@ -119,10 +123,12 @@ function aug(host){
       tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = i; run(); } });
       body.append(tr);
     });
+    let out, bad = false; try { out = E.fmt(AUG[sel][0] === '=' ? y : E.binop(AUG[sel][0], x, y)); } catch (e) { out = e.kind; bad = true; }
+    window.codeRuns.push([code, ['a = ' + E.fmt(x), 'b = ' + E.fmt(y), AUG[sel][2], 'print(a)'], out, bad]);
     tip.innerHTML = '<b>' + esc(AUG[sel][2]) + '</b> — бұл <code>' + esc(AUG[sel][1]) + '</code> дегенмен бірдей. ' + esc(AUG[sel][3]);
   }
   ia.addEventListener('input', run); ib.addEventListener('input', run);
-  host.append(el('div', { class:'p4-ins' }, [el('label', {}, [el('span', { text:'a =' }), ia]), el('label', {}, [el('span', { text:'b =' }), ib])]), msg, el('div', { class:'p4-twrap' }, table), tip);
+  host.append(el('div', { class:'p4-ins' }, [el('label', {}, [el('span', { text:'a =' }), ia]), el('label', {}, [el('span', { text:'b =' }), ib])]), msg, el('div', { class:'p4-twrap' }, table), tip, code);
   run();
 }
 

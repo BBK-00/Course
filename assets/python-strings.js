@@ -15,8 +15,6 @@
   };
   const chars = s => Array.from(s);
   const quote = s => '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\t/g, '\\t') + '"';
-  const code = (...kids) => h('code', { class: 'st-live' }, ...kids);
-  const result = () => h('output', { class: 'st-result', 'aria-live': 'polite' });
   const field = (label, value, max, oninput, extra) => {
     const input = h('input', { type: 'text', value, maxlength: max, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', ...extra });
     input.addEventListener('input', () => oninput(input.value));
@@ -72,6 +70,22 @@
     copyable(pre, () => lines.join('\n'));
     return holder.firstChild;
   }
+  /* Толық код және оның дәл астында экранға шығатыны. out: мәтін, null — ештеңе шықпайды.
+     opt: bad — соңғы жолы қате хабары, given — input() үшін енгізілген жолдар, marks — код жолдарының белгісі */
+  function program() {
+    const src = h('div'), given = h('p', { class: 'st-given' }), screen = h('pre', { class: 'st-screen', 'aria-label': 'Экранға шығатыны', 'aria-live': 'polite' });
+    const node = h('div', { class: 'st-run' }, src, given, screen);
+    return { node, set(lines, out, opt = {}) {
+      node.hidden = !lines;
+      if (!lines) return;
+      const blank = out === null || out === '';
+      src.replaceChildren(source(lines, opt.marks));
+      given.hidden = !opt.given;
+      if (opt.given) given.replaceChildren('Енгізілгені: ', ...opt.given.flatMap((v, i) => [i ? ' және ' : null, v === '' ? 'бос жол' : h('code', {}, v)]).filter(Boolean));
+      screen.textContent = out === null ? 'Экранға ештеңе шықпайды' : out === '' ? 'Экранға бос жол шығады' : out;
+      screen.classList.toggle('empty', blank); screen.classList.toggle('bad', !!opt.bad);
+    } };
+  }
 
   /* 17-сабақтағы алғашқы үш көрініс бір сөзбен жұмыс істейді */
   let shared = 'Python';
@@ -98,68 +112,73 @@
   const upperOnly = s => /\p{Lu}/u.test(s) && !/\p{Ll}/u.test(s);
   const lowerOnly = s => /\p{Ll}/u.test(s) && !/\p{Lu}/u.test(s);
   const splitWords = s => s.split(/\s+/).filter(Boolean);
-  const pyList = list => '[' + list.map(x => x.includes("'") && !x.includes('"') ? '"' + x + '"' : "'" + x.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'").join(', ') + ']';
+  /* Python мәтінді тізім ішінде және қате хабарында осылай көрсетеді */
+  const repr = s => {
+    const q = s.includes("'") && !s.includes('"') ? '"' : "'";
+    return q + s.replace(/\\/g, '\\\\').replace(q === "'" ? /'/g : /(?!)/g, "\\'") + q;
+  };
+  const pyList = list => '[' + list.map(repr).join(', ') + ']';
 
-  const extra = window.LessonDemos ? window.LessonDemos({ h, chars, quote, code, result, field, choose, beads, source }) : {};
+  const extra = window.LessonDemos ? window.LessonDemos({ h, chars, quote, field, choose, beads, source, program, repr }) : {};
   const demos = {
     ...extra,
     string(root) {
-      const view = h('div'), out = result();
+      const view = h('div'), run = program(), why = h('p', { class: 'st-why' });
       const paint = () => {
         const list = chars(shared), spaces = list.filter(c => c === ' ').length;
         view.replaceChildren(list.length ? beads(shared) : h('p', { class: 'st-empty' }, 'Бос жол: жіп бар, моншақ жоқ.'));
-        out.replaceChildren(code('len(' + quote(shared) + ')'), h('b', {}, String(list.length)), h('span', {}, spaces ? 'Оның ішінде бос орын (␣): ' + spaces + '.' : 'Бос орын қосып көр, ол да саналады.'));
+        run.set(['s = ' + quote(shared), 'print(len(s))'], String(list.length));
+        why.textContent = spaces ? 'Оның ішінде бос орын (␣): ' + spaces + '.' : 'Бос орын қосып көр, ол да саналады.';
       };
-      root.append(field('Өз сөзіңді жаз', shared, 16, setShared), view, out);
+      root.append(field('Өз сөзіңді жаз', shared, 16, setShared), view, run.node, why);
       followers.push(paint); paint();
     },
     input(root) {
       let a = '10', b = '20';
-      const text = h('b'), sum = h('b');
-      const int = v => /^\s*[+-]?\d+\s*$/.test(v) ? BigInt(v.trim().replace('+', '')) : null;
+      const run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
+      const int = v => /^\s*[+-]?\d+(_\d+)*\s*$/.test(v) ? BigInt(v.trim().replace(/[+_]/g, '')) : null;
       const paint = () => {
-        text.textContent = a + b || '(бос жол)';
-        const x = int(a), y = int(b);
-        sum.textContent = x === null || y === null ? 'ValueError' : String(x + y);
-        sum.classList.toggle('bad', x === null || y === null);
+        const x = int(a), y = int(b), wrong = x === null ? a : y === null ? b : null;
+        run.set(['a = input()', 'b = input()', 'print(a + b)', 'print(int(a) + int(b))'],
+          a + b + '\n' + (wrong === null ? x + y : 'ValueError: invalid literal for int() with base 10: ' + repr(wrong)), { given: [a, b], bad: wrong !== null });
+        why.textContent = 'Бірінші print мәтіндерді қатар жалғады. ' + (wrong === null ? 'Екіншісі сандарды қосты.' : 'Екіншісі қате берді: int() санға ұқсамайтын мәтінді айналдыра алмайды.');
       };
-      root.append(h('div', { class: 'st-fields' }, field('a = input()', a, 8, v => { a = v; paint(); }), field('b = input()', b, 8, v => { b = v; paint(); })),
-        h('div', { class: 'st-versus', 'aria-live': 'polite' },
-          h('div', {}, code('print(a + b)'), text, h('span', {}, 'Мәтіндер қатар жалғанды')),
-          h('div', {}, code('print(int(a) + int(b))'), sum, h('span', {}, 'Сандар қосылды'))));
+      root.append(h('div', { class: 'st-fields' }, field('Бірінші енгізілгені', a, 8, v => { a = v; paint(); }), field('Екінші енгізілгені', b, 8, v => { b = v; paint(); })), run.node, why);
       paint();
     },
     index(root) {
       let at = 2, expr = null;
-      const view = h('div'), out = result();
+      const view = h('div'), run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
       const paint = () => {
         const list = chars(shared), n = list.length;
         const wrong = at < 0 || at >= n;
         const active = document.activeElement, refocus = view.contains(active);
         view.replaceChildren(n ? beads(shared, { index: true, neg: true, state: i => i === at ? 'on' : '', onpick: i => { at = i; expr = null; pick.clear(); paint(); } }) : h('p', { class: 'st-empty' }, 'Жол бос, алатын таңба жоқ.'));
         if (refocus && view.querySelectorAll('button')[at]) view.querySelectorAll('button')[at].focus();
-        if (wrong) out.replaceChildren(code(expr || 's[' + at + ']'), h('b', { class: 'bad' }, 'IndexError'), h('span', {}, n ? 'Ең соңғы индекс ' + (n - 1) + '. ' + at + '-індексте моншақ жоқ.' : 'Бос жолда бірде-бір индекс жоқ.'));
-        else out.replaceChildren(code(expr || 's[' + at + ']'), h('b', {}, list[at] === ' ' ? '␣' : list[at]), h('span', {}, 'Сол моншақ: ', h('code', {}, 's[' + at + ']'), ' немесе ', h('code', {}, 's[' + (at - n) + ']')));
+        run.set(['s = ' + quote(shared), 'print(' + (expr || 's[' + at + ']') + ')'], wrong ? 'IndexError: string index out of range' : list[at], { bad: wrong });
+        why.replaceChildren(...(wrong ? [n ? 'Ең соңғы индекс ' + (n - 1) + '. ' + at + '-індексте моншақ жоқ.' : 'Бос жолда бірде-бір индекс жоқ.']
+          : [list[at] === ' ' ? 'Экранға бос орын шықты. ' : '', 'Сол моншақ: ', h('code', {}, 's[' + at + ']'), ' немесе ', h('code', {}, 's[' + (at - n) + ']')]));
       };
       const presets = [['s[0]', () => 0], ['s[-1]', n => n - 1], ['s[len(s) - 1]', n => n - 1], ['s[len(s) // 2]', n => Math.floor(n / 2)], ['s[len(s)]', n => n]];
       const pick = choose(presets.map(p => p[0]), i => { at = presets[i][1](chars(shared).length); expr = presets[i][0]; paint(); }, 'Дайын жазылымдар', -1);
-      root.append(view, out, pick.bar);
+      root.append(pick.bar, view, run.node, why);
       followers.push(() => { at = Math.max(0, Math.min(at, chars(shared).length - 1)); expr = null; pick.clear(); paint(); }); paint();
     },
     slice(root) {
       const box = label => h('input', { type: 'text', 'aria-label': label, maxlength: 3, autocomplete: 'off', placeholder: ' ' });
       const inputs = [box('start, басы'), box('stop, соңы'), box('step, қадам')];
-      const view = h('div'), out = result(), why = h('p', { class: 'st-why' });
+      const view = h('div'), run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
       const paint = () => {
-        const raw = inputs.map(i => i.value.trim()), list = chars(shared), n = list.length;
-        if (raw.some(v => v && !/^-?\d+$/.test(v))) { out.replaceChildren(h('b', { class: 'bad' }, 'Бүтін сан жаз немесе бос қалдыр')); why.textContent = ''; return; }
+        const raw = inputs.map(i => i.value.trim().replace(/^(-?)0+(?=\d)/, '$1')), list = chars(shared), n = list.length;
+        if (raw.some(v => v && !/^-?\d+$/.test(v))) { run.set(null); why.textContent = 'Бүтін сан жаз немесе бос қалдыр.'; return; }
+        const lines = ['s = ' + quote(shared), 'print(s[' + raw[0] + ':' + raw[1] + (raw[2] ? ':' + raw[2] : '') + '])'];
         const [start, stop, st] = raw.map(v => v === '' ? null : Number(v)), step = st === null ? 1 : st;
-        if (step === 0) { view.replaceChildren(beads(shared, { index: true, neg: true, state: () => 'dim' })); out.replaceChildren(h('b', { class: 'bad' }, 'ValueError')); why.textContent = 'Қадам нөл бола алмайды.'; return; }
+        if (step === 0) { view.replaceChildren(beads(shared, { index: true, neg: true, state: () => 'dim' })); run.set(lines, 'ValueError: slice step cannot be zero', { bad: true }); why.textContent = 'Қадам нөл бола алмайды.'; return; }
         const taken = sliceIndexes(n, start, stop, step), set = new Set(taken);
         const edge = stop === null ? null : stop < 0 ? stop + n : stop;
         view.replaceChildren(beads(shared, { index: true, neg: true, state: i => (set.has(i) ? 'on' : 'dim') + (i === edge ? ' stop' : '') }));
         const text = taken.map(i => list[i]).join('');
-        out.replaceChildren(h('b', {}, text === '' ? '""' : text.replace(/ /g, '␣')));
+        run.set(lines, text);
         why.textContent = taken.length ? 'Алынған индекстер: ' + taken.join(', ') + '.' + (edge !== null && edge >= 0 && edge < n ? ' Қызыл сызықтағы ' + edge + '-индекс кірмейді.' : '') + (step < 0 ? ' Қадам теріс, сондықтан оңнан солға жүреді.' : '') : 'Бұл аралықта таңба жоқ, нәтиже — бос жол. Қате шықпайды.';
       };
       inputs.forEach(i => i.addEventListener('input', () => { pick.clear(); paint(); }));
@@ -167,11 +186,11 @@
       const pick = choose(presets.map(p => p[3] + '  ' + p[4]), i => { inputs.forEach((el, k) => { el.value = presets[i][k]; }); paint(); }, 'Жаттап алуға қажет кесінділер');
       [...pick.bar.children].forEach((b, i) => b.replaceChildren(h('code', {}, presets[i][3]), h('span', {}, presets[i][4])));
       pick.bar.classList.add('two');
-      root.append(h('div', { class: 'st-slice' }, h('span', {}, 's['), inputs[0], h('span', {}, ':'), inputs[1], h('span', {}, ':'), inputs[2], h('span', {}, ']')), view, out, why, pick.bar);
+      root.append(h('div', { class: 'st-slice' }, h('span', {}, 's['), inputs[0], h('span', {}, ':'), inputs[1], h('span', {}, ':'), inputs[2], h('span', {}, ']')), view, run.node, why, pick.bar);
       followers.push(paint); pick.start();
     },
     rebuild(root) {
-      const view = h('div'), out = result();
+      const view = h('div'), run = program(), note = h('p', { class: 'st-why', 'aria-live': 'polite' });
       const plans = [
         ['s[0] = "J"', null],
         ['s = "J" + s[1:]', [['J', '"J"', 'new'], ['ython', 's[1:]', 'on']], 'Ескі жіптен ython бөлігі алынды, алдына жаңа J тізілді.'],
@@ -181,26 +200,29 @@
         const [expr, parts, why] = plans[i];
         if (!parts) {
           view.replaceChildren(beads('Python', { index: true, state: k => k === 0 ? 'bad' : '' }));
-          out.replaceChildren(code(expr), h('b', { class: 'bad' }, 'TypeError'), h('span', {}, 'P орнынан қозғалмайды, жол сол күйінде қалды.'));
+          run.set(['s = "Python"', expr, 'print(s)'], "TypeError: 'str' object does not support item assignment", { bad: true });
+          note.textContent = 'P орнынан қозғалмайды. Бағдарлама екінші жолда тоқтады, print орындалмады.';
         } else {
           view.replaceChildren(h('div', { class: 'st-parts' }, parts.map(([t, from, state]) => h('div', {}, beads(t, { state: () => state }), h('code', {}, from)))));
-          out.replaceChildren(code('print(s)'), h('b', {}, parts.map(x => x[0]).join('')), h('span', {}, why));
+          run.set(['s = "Python"', expr, 'print(s)'], parts.map(x => x[0]).join(''));
+          note.textContent = why;
         }
       }, 'Екі тәсіл');
-      root.append(pick.bar, view, out); pick.start();
+      root.append(pick.bar, view, run.node, note); pick.start();
     },
     palindrome(root) {
-      const view = h('div', { class: 'st-mirror' }), out = result();
+      const view = h('div', { class: 'st-mirror' }), run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
       const paint = s => {
         const a = chars(s.toLowerCase()), b = [...a].reverse(), same = i => a[i] === b[i] ? 'on' : 'bad', ok = a.join('') === b.join('');
         view.replaceChildren(h('code', {}, 's'), beads(a.join(''), { state: same }), h('code', {}, 's[::-1]'), beads(b.join(''), { state: same }));
-        out.replaceChildren(h('b', { class: ok ? '' : 'bad' }, ok ? 'Палиндром' : 'Палиндром емес'), h('span', {}, ok ? 'Барлық жұп сәйкес келді.' : 'Қызыл жұптар сәйкес емес.'));
+        run.set(['s = ' + quote(s) + '.lower()', 'if s == s[::-1]:', '    print("Палиндром")', 'else:', '    print("Палиндром емес")'], ok ? 'Палиндром' : 'Палиндром емес', { marks: ok ? ['', '', '', 'rest', 'rest'] : ['', '', 'rest', '', ''] });
+        why.textContent = ok ? 'Барлық жұп сәйкес келді.' : 'Қызыл жұптар сәйкес емес.';
       };
       const input = field('Сөз', 'Қазақ', 14, paint);
       const words = ['Қазақ', 'ШАЛАШ', 'level', '121', 'Алматы'];
       const pick = choose(words, i => { input.querySelector('input').value = words[i]; paint(words[i]); }, 'Дайын сөздер');
       input.addEventListener('input', () => pick.clear());
-      root.append(input, pick.bar, view, out); pick.start();
+      root.append(input, pick.bar, view, run.node, why); pick.start();
     },
     trace(root, tabs) {
       let tab = 0, k = 0, timer = null;
@@ -244,7 +266,7 @@
         return extra.grid(f.grid, { row, col, state: (r, c) => (f.new || []).some(x => x[0] === r && x[1] === c) ? 'new' : r === row && (col === null || c === col) ? 'now' : seen.has(r + ',' + c) ? 'on' : '' });
       }
       /* Экран биіктігі соңғы кадрға сай, қадам сайын бет секірмейді */
-      screen.style.minHeight = 'calc(' + Math.max(...tabs.map(t => t.frames.at(-1).out.split('\n').length)) * 1.55 + 'em + 24px)';
+      screen.style.minHeight = 'calc(' + Math.max(...tabs.map(t => t.frames.at(-1).out.split('\n').length)) * 1.55 + 'em + 48px)';
       const pick = choose(tabs.map(t => t.name), load, 'Мысалды таңда');
       if (tabs.length > 1) root.append(pick.bar);
       root.append(view, h('div', { class: 'st-lab' }, h('div', {}, src, given), h('div', {}, vars, note, screen)), h('div', { class: 'st-steps' }, back, next, play, count));
@@ -254,30 +276,37 @@
     },
 
     case(root) {
-      let s = 'Hello World', m = 0;
+      /* Бастапқы мәтінді бес әдістің әрқайсысы көзге көрінетіндей өзгертеді */
+      let s = 'hello WORLD', m = 0;
       const swap = t => chars(t).map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join('');
-      const list = [['upper', t => t.toUpperCase(), 'бәрі бас әріп'], ['lower', t => t.toLowerCase(), 'бәрі кіші әріп'], ['capitalize', cap, 'тек бірінші әріп үлкен'], ['title', title, 'әр сөз бас әріптен'], ['swapcase', swap, 'үлкені кіші, кішісі үлкен']];
-      const name = h('mark'), out = result(), after = h('b'), res = h('b'), why = h('span');
-      const paint = () => { name.textContent = list[m][0]; after.textContent = s; res.textContent = list[m][1](s); why.textContent = list[m][2]; };
-      const pick = choose(list.map(x => x[0] + '()'), i => { m = i; paint(); }, 'Әдіс');
-      out.append(h('span', {}, 'Қайтарғаны'), res, why);
-      root.append(field('s', s, 24, v => { s = v; paint(); }), pick.bar,
-        h('div', { class: 'st-anatomy' }, h('div', {}, h('code', {}, 's'), h('span', {}, 'қай жол')), h('div', {}, h('code', {}, '.'), h('span', {}, 'нүкте')), h('div', {}, h('code', {}, name), h('span', {}, 'қай бұйрық')), h('div', {}, h('code', {}, '()'), h('span', {}, 'орында'))),
-        out, h('div', { class: 'st-result quiet' }, h('span', {}, 's өзі'), after, h('span', {}, 'өзгерген жоқ')));
+      const list = [['upper', t => t.toUpperCase(), 'барлық әріпті бас әріпке айналдырады'], ['lower', t => t.toLowerCase(), 'барлық әріпті кіші әріпке айналдырады'], ['capitalize', cap, 'тек бірінші әріпті үлкен қылып, қалғанын кішірейтеді'], ['title', title, 'әр сөзді бас әріптен бастайды, қалған әріптерін кішірейтеді'], ['swapcase', swap, 'үлкен әріпті кіші, кіші әріпті үлкен қылады']];
+      const run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
+      const paint = () => {
+        const [name, fn, text] = list[m];
+        run.set(['s = ' + quote(s), 'print(s.' + name + '())', 'print(s)'], fn(s) + '\n' + s, { marks: ['', 'now'] });
+        why.replaceChildren(h('code', {}, name + '()'), ' ' + text + '. Экрандағы екінші жол — s өзі, ол өзгерген жоқ.');
+      };
+      const pick = choose(list.map(x => x[0] + '()'), i => { m = i; paint(); }, 'Әдіс', 3);
+      root.append(field('s мәтіні', s, 24, v => { s = v; paint(); }), pick.bar, run.node, why);
       pick.start();
     },
     find(root) {
       const text = 'banana', needles = ['a', 'n', 'na', 'x'], methods = ['find', 'rfind', 'index', 'count'];
       let needle = 'na', method = 'find', timer = null;
-      const view = h('div'), out = result(), why = h('p', { class: 'st-why' });
-      const run = h('button', { type: 'button', class: 'btn primary', onclick: () => scan() }, 'Іздеу');
+      const view = h('div'), run = program(), why = h('p', { class: 'st-why' });
+      const start = h('button', { type: 'button', class: 'btn primary', onclick: () => scan() }, 'Қалай іздейтінін көру');
       const show = (at, hits) => view.replaceChildren(beads(text, { index: true, state: i => (hits.some(p => i >= p && i < p + needle.length) ? 'on ' : '') + (at !== null && i >= at && i < at + needle.length ? 'now' : '') }));
-      function reset() { clearInterval(timer); run.disabled = false; show(null, []); out.replaceChildren(code('s.' + method + '(' + quote(needle) + ')'), h('span', {}, '«Іздеу» батырмасын бас.')); why.textContent = ''; }
+      function reset() {
+        clearInterval(timer); start.disabled = false; show(null, []);
+        const at = method === 'rfind' ? text.lastIndexOf(needle) : text.indexOf(needle), lost = at < 0 && method === 'index';
+        run.set(['s = ' + quote(text), 'print(s.' + method + '(' + quote(needle) + '))'], lost ? 'ValueError: substring not found' : String(method === 'count' ? text.split(needle).length - 1 : at), { bad: lost });
+        why.textContent = 'Батырманы бассаң, Python осы жауапты қалай тапқанын қадамдап көрсетеді.';
+      }
       function scan() {
         clearInterval(timer);
         const back = method === 'rfind', last = text.length - needle.length, hits = [];
         let at = back ? last : 0;
-        run.disabled = true;
+        start.disabled = true;
         const step = () => {
           if (at < 0 || at > last) return done();
           const ok = text.startsWith(needle, at);
@@ -288,116 +317,131 @@
           at += method === 'count' && ok ? needle.length : back ? -1 : 1;
         };
         const done = () => {
-          clearInterval(timer); run.disabled = false;
-          const none = !hits.length, value = method === 'count' ? hits.length : none ? (method === 'index' ? 'ValueError' : -1) : hits[0];
+          clearInterval(timer); start.disabled = false;
           show(null, hits);
-          out.replaceChildren(code('s.' + method + '(' + quote(needle) + ')'), h('b', { class: none && method === 'index' ? 'bad' : '' }, String(value)), h('span', {}, none ? 'Жол соңына дейін қаралды, табылмады.' : method === 'count' ? 'Табылған сайын санап, соңына дейін жүрді.' : back ? 'Оң жақтан іздеді, индексі бәрібір солдан саналады.' : 'Бірінші табылған жерден әрі бармайды.'));
+          why.textContent = !hits.length ? 'Жол соңына дейін қаралды, табылмады.' : method === 'count' ? 'Табылған сайын санап, соңына дейін жүрді.' : back ? 'Оң жақтан іздеді, индексі бәрібір солдан саналады.' : 'Бірінші табылған жерден әрі бармайды.';
         };
-        step(); if (run.disabled) timer = setInterval(step, 700);
+        step(); if (start.disabled) timer = setInterval(step, 700);
       }
       const a = choose(methods.map(m => m + '()'), i => { method = methods[i]; reset(); }, 'Әдіс'), b = choose(needles.map(quote), i => { needle = needles[i]; reset(); }, 'Нені іздейміз', 2);
-      root.append(h('div', { class: 'st-choices' }, a.bar, b.bar), view, run, out, why); a.start(); b.start();
+      root.append(h('div', { class: 'st-choices' }, a.bar, b.bar), run.node, view, start, why); a.start(); b.start();
     },
     replace(root) {
-      const get = {}, view = h('div', { class: 'st-swap', 'aria-live': 'polite' }), line = code(), why = h('p', { class: 'st-why' });
+      const get = {}, view = h('div', { class: 'st-swap', 'aria-live': 'polite' }), run = program(), why = h('p', { class: 'st-why' });
       const names = [['s', 's', 26], ['old', 'ескісі', 12], ['new', 'жаңасы', 12], ['max', 'неше рет', 2]];
       const paint = () => {
         const s = get.s.value, old = get.old.value, fresh = get.new.value, lim = get.max.value.trim();
         const max = /^\d+$/.test(lim) ? Number(lim) : Infinity;
-        line.textContent = 's.replace(' + quote(old) + ', ' + quote(fresh) + (max === Infinity ? '' : ', ' + max) + ')';
         const before = h('p'), after = h('p'); let i = 0, n = 0;
-        if (!old) { view.replaceChildren(h('p', {}, s)); why.textContent = 'Ауыстырылатын бөлікті жаз.'; return; }
+        if (!old) { view.replaceChildren(h('p', {}, s)); run.set(null); why.textContent = 'Ауыстырылатын бөлікті жаз.'; return; }
         while (i < s.length) {
           if (n < max && s.startsWith(old, i)) { before.append(h('del', {}, old.replace(/ /g, '␣'))); if (fresh) after.append(h('ins', {}, fresh.replace(/ /g, '␣'))); i += old.length; n++; }
           else { before.append(s[i]); after.append(s[i]); i++; }
         }
         view.replaceChildren(before, after);
+        run.set(['s = ' + quote(s), 'print(s.replace(' + quote(old) + ', ' + quote(fresh) + (max === Infinity ? '' : ', ' + max) + '))'], after.textContent.replace(/␣/g, ' '));
         why.textContent = !n ? (max === 0 ? 'Нөл рет ауыстыру — ештеңе өзгермейді.' : 'Ондай бөлік жоқ, жол өзгеріссіз қайтады.') : n + ' рет ауысты.' + (fresh ? '' : ' Орнына бос жол келді, яғни өшті.');
       };
       const presets = [['Мен Java үйренемін', 'Java', 'Python', '', 'Сөзді ауыстыру'], ['banana', 'a', 'o', '', 'Барлық әріпті'], ['banana', 'a', 'o', '1', 'Тек біріншісін'], ['banana', 'a', '', '', 'Әріпті өшіру'], ['Hello World', ' ', '', '', 'Бос орынды өшіру']];
       const pick = choose(presets.map(p => p[4]), i => { names.forEach(([k], j) => { get[k].value = presets[i][j]; }); paint(); }, 'Мысалдар');
       const fields = names.map(([k, label, max]) => { const f = field(label, '', max, () => { pick.clear(); paint(); }); get[k] = f.querySelector('input'); return f; });
-      root.append(pick.bar, h('div', { class: 'st-fields four' }, fields), h('div', { class: 'st-result' }, line), view, why); pick.start();
+      root.append(pick.bar, h('div', { class: 'st-fields four' }, fields), view, run.node, why); pick.start();
     },
     strip(root) {
-      const text = '   Hello World   ', view = h('div'), out = result();
-      const list = [['strip', 1, 1], ['lstrip', 1, 0], ['rstrip', 0, 1]];
-      const pick = choose(['s', ...list.map(x => 's.' + x[0] + '()')], i => {
-        const [, l, r] = list[i - 1] || ['', 0, 0];
+      const text = '   Hello World   ', view = h('div'), run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
+      const list = [['s', 0, 0, 'Екі шетінде үш-үштен бос орын бар, олар да саналады.'], ['s.strip()', 1, 1, 'Екі шеті де тазарды: 17 таңбадан 11 қалды.'], ['s.lstrip()', 1, 0, 'Тек сол жағы тазарды: 17 таңбадан 14 қалды.'], ['s.rstrip()', 0, 1, 'Тек оң жағы тазарды: 17 таңбадан 14 қалды.']];
+      const pick = choose(list.map(x => x[0]), i => {
+        const [expr, l, r, words] = list[i];
         view.replaceChildren(beads(text, { state: k => k < 3 && l || k >= text.length - 3 && r ? 'gone' : '' }));
         const res = text.slice(l ? 3 : 0, r ? -3 : undefined);
-        out.replaceChildren(h('b', {}, quote(res).replace(/ /g, '␣')), h('span', {}, 'Ұзындығы ' + res.length + (i ? ', бұрын ' + text.length + ' болған.' : '. Екі шетінде үш-үштен бос орын бар.')));
-      }, 'Тазалау');
-      root.append(pick.bar, view, out); pick.start();
+        run.set(['s = ' + quote(text), 'print(' + expr + ')', 'print(len(' + expr + '))'], res + '\n' + res.length);
+        why.textContent = words;
+      }, 'Тазалау', 1);
+      root.append(pick.bar, view, run.node, why); pick.start();
     },
     checks(root) {
       const tests = [['isdigit', 'Тек цифр ма?', s => /^\p{Nd}+$/u.test(s)], ['isalpha', 'Тек әріп пе?', isAlpha], ['isalnum', 'Әріп пен цифр ғана ма?', s => /^[\p{L}\p{Nd}]+$/u.test(s)], ['isspace', 'Тек бос орын ба?', s => /^\s+$/.test(s)], ['isupper', 'Әріптері үлкен бе?', upperOnly], ['islower', 'Әріптері кіші ме?', lowerOnly], ['istitle', 'Әр сөз бас әріптен бе?', s => /\p{L}/u.test(s) && title(s) === s]];
       const cells = tests.map(([name, ask]) => h('li', {}, h('code', {}, name + '()'), h('span', {}, ask), h('b')));
-      const paint = s => tests.forEach(([, , fn], i) => { const ok = fn(s); cells[i].className = ok ? 'yes' : ''; cells[i].lastChild.textContent = ok ? 'True' : 'False'; });
+      const run = program();
+      const paint = s => {
+        const answers = tests.map(([, , fn], i) => { const ok = fn(s); cells[i].className = ok ? 'yes' : ''; return cells[i].lastChild.textContent = ok ? 'True' : 'False'; });
+        run.set(['s = ' + quote(s), ...tests.map(([name]) => 'print("' + name + ':", s.' + name + '())')], tests.map(([name], i) => name + ': ' + answers[i]).join('\n'));
+      };
       const samples = ['Python3', '12345', '12a', 'HELLO', 'Hello World', 'Python!', '   ', ''];
       const input = field('s', '', 18, v => { pick.clear(); paint(v); });
       const pick = choose(samples.map(s => s.trim() ? s : s ? '␣␣␣' : 'бос жол'), i => { input.querySelector('input').value = samples[i]; paint(samples[i]); }, 'Мысалдар');
-      root.append(input, pick.bar, h('ul', { class: 'st-lamps', 'aria-live': 'polite' }, cells)); pick.start();
+      root.append(input, pick.bar, h('ul', { class: 'st-lamps', 'aria-live': 'polite' }, cells), run.node); pick.start();
     },
     files(root) {
       const files = ['esep_1.py', 'esep_2.py', 'esep.txt', 'Python.py', 'foto.jpg', 'tizim.txt'];
       const rules = [['f.endswith(".py")', f => f.endsWith('.py')], ['f.endswith(".txt")', f => f.endsWith('.txt')], ['f.startswith("esep")', f => f.startsWith('esep')], ['f.startswith("Py")', f => f.startsWith('Py')]];
       const list = files.map(f => h('li', {}, f));
-      const pick = choose(rules.map(r => r[0]), i => list.forEach((li, k) => { li.className = rules[i][1](files[k]) ? 'yes' : ''; li.setAttribute('aria-label', files[k] + (li.className ? ', сәйкес' : ', сәйкес емес')); }), 'Шарт');
-      root.append(pick.bar, h('ul', { class: 'st-files' }, list)); pick.start();
+      const run = program();
+      const pick = choose(rules.map(r => r[0]), i => {
+        const [cond, test] = rules[i];
+        list.forEach((li, k) => { li.className = test(files[k]) ? 'yes' : ''; li.setAttribute('aria-label', files[k] + (li.className ? ', сәйкес' : ', сәйкес емес')); });
+        run.set(['files = [', ...files.map(f => '    ' + quote(f) + ','), ']', 'for f in files:', '    if ' + cond + ':', '        print(f)'], files.filter(test).join('\n'));
+      }, 'Шарт');
+      root.append(pick.bar, h('ul', { class: 'st-files' }, list), run.node); pick.start();
     },
 
     split(root) {
       const seps = [[null, 'split()'], [',', 'split(",")'], ['-', 'split("-")'], [' ', 'split(" ")']];
       let sep = 0;
-      const view = h('div', { class: 'st-segments' }), out = result();
+      const view = h('div', { class: 'st-segments' }), run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
       const paint = () => {
         const s = box.value, d = seps[sep][0], parts = d === null ? splitWords(s) : s.split(d);
         view.replaceChildren(...parts.map((t, i) => h('div', {}, t ? beads(t, { state: () => 'on' }) : h('p', { class: 'st-empty' }, 'бос жол'), h('code', {}, '[' + i + ']'))));
-        out.replaceChildren(code('s.' + seps[sep][1]), h('b', {}, pyList(parts)), h('span', {}, parts.length === 1 && s ? 'Бөлгіш табылмады, тізімде бір ғана бөлік.' : 'Тізімде ' + parts.length + ' бөлік бар.'));
+        run.set(['s = ' + quote(s), 'print(s.' + seps[sep][1] + ')'], pyList(parts));
+        why.textContent = parts.length === 1 && s ? 'Бөлгіш табылмады, тізімде бір ғана бөлік.' : 'Тізімде ' + parts.length + ' бөлік бар.';
       };
       const samples = [['Мен Python үйренемін', 0, 'Сөйлем'], ['алма,алмұрт,өрік', 1, 'Үтірмен'], ['2026-12-23', 2, 'Күн'], ['бір  екі', 0, 'Қос бос орын']];
       const f = field('s', '', 26, () => { sample.clear(); paint(); }), box = f.querySelector('input');
       const how = choose(seps.map(s => s[1]), i => { sep = i; paint(); }, 'Бөлгіш', 0);
       const sample = choose(samples.map(s => s[2]), i => { box.value = samples[i][0]; how.bar.children[samples[i][1]].click(); }, 'Мысалдар');
-      root.append(sample.bar, f, how.bar, view, out); sample.start();
+      root.append(sample.bar, f, how.bar, view, run.node, why); sample.start();
     },
     join(root) {
       const parts = ['Мен', 'Python', 'үйренемін'], glue = ['-', ' ', ', ', '', ' + '];
-      const view = h('div', { class: 'st-tied' }), out = result();
+      const view = h('div', { class: 'st-tied' }), run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
       const pick = choose(glue.map(quote), i => {
         const g = glue[i].replace(/ /g, '␣');
         view.replaceChildren(...parts.flatMap((t, k) => [k ? h('i', {}, g) : null, h('span', {}, t)]).filter(Boolean));
-        out.replaceChildren(code(quote(glue[i]) + '.join(parts)'), h('b', {}, parts.join(glue[i])), h('span', {}, glue[i] ? 'Үш бөліктің арасында екі түйін бар.' : 'Бөлгіш бос, бөліктер арасыз жалғанды.'));
+        run.set(['parts = [' + parts.map(quote).join(', ') + ']', 'print(' + quote(glue[i]) + '.join(parts))'], parts.join(glue[i]));
+        why.textContent = glue[i] ? 'Үш бөліктің арасында екі түйін бар.' : 'Бөлгіш бос, бөліктер арасыз жалғанды.';
       }, 'Бөлгіш');
-      root.append(h('p', { class: 'st-given' }, h('code', {}, 'parts = ' + pyList(parts))), pick.bar, view, out); pick.start();
+      root.append(pick.bar, view, run.node, why); pick.start();
     },
     escape(root) {
-      const area = h('textarea', { rows: 3, maxlength: 120, spellcheck: 'false', 'aria-label': 'Тырнақша ішіндегі мәтін' }), screen = h('pre', { class: 'st-screen', 'aria-live': 'polite', 'aria-label': 'Экран' }), why = h('p', { class: 'st-why' });
+      const area = h('textarea', { rows: 3, maxlength: 120, spellcheck: 'false', 'aria-label': 'Тырнақша ішіндегі мәтін' }), run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
       area.value = 'Аты\\tЖасы\\nАли\\t18';
       const map = { n: '\n', t: '\t', '"': '"', "'": "'", '\\': '\\' };
       const paint = () => {
         const s = area.value.replace(/\n/g, '');
         const bare = s.replace(/\\[\s\S]/g, '').includes('"'), tail = /(^|[^\\])(\\\\)*\\$/.test(s);
-        screen.classList.toggle('bad', bare || tail);
-        if (bare || tail) { screen.textContent = 'SyntaxError'; why.textContent = bare ? 'Жалаң " мәтінді ерте жауып тастады. Алдына \\ қой.' : 'Соңындағы жалғыз \\ жабатын тырнақшаны «жұтып» қойды.'; return; }
-        screen.textContent = s.replace(/\\([nt"'\\])/g, (_, c) => map[c]); why.textContent = 'Кодта бір қатар, экранда ' + screen.textContent.split('\n').length + ' қатар.';
+        if (bare || tail) { run.set(['print("' + s + '")'], 'SyntaxError', { bad: true }); why.textContent = bare ? 'Жалаң " мәтінді ерте жауып тастады. Алдына \\ қой.' : 'Соңындағы жалғыз \\ жабатын тырнақшаны «жұтып» қойды.'; return; }
+        if (/[^nt"'\\]/.test(s.replace(/\\([\s\S])|[^\\]/g, '$1'))) { run.set(null); why.textContent = 'Мұнда тек \\n, \\t, \\", \\\' және \\\\ белгілерін қолдан.'; return; }
+        const text = s.replace(/\\([nt"'\\])/g, (_, c) => map[c]);
+        run.set(['print("' + s + '")'], text); why.textContent = 'Кодта бір қатар, экранда ' + text.split('\n').length + ' қатар.';
       };
       area.addEventListener('input', paint);
       const keys = ['\\n', '\\t', '\\"', '\\\\'].map(k => h('button', { type: 'button', class: 'st-pick', onclick: () => { area.setRangeText(k, area.selectionStart, area.selectionEnd, 'end'); area.focus(); paint(); } }, h('code', {}, k)));
-      root.append(h('div', { class: 'st-picks', role: 'group', 'aria-label': 'Арнайы таңба қосу' }, keys), h('div', { class: 'st-lab' }, h('div', { class: 'st-type' }, h('span', {}, 'print("'), area, h('span', {}, '")')), h('div', {}, screen, why))); paint();
+      root.append(h('div', { class: 'st-picks', role: 'group', 'aria-label': 'Арнайы таңба қосу' }, keys), h('label', { class: 'st-field' }, h('span', {}, 'Тырнақша ішіндегі мәтін'), area), run.node, why); paint();
     },
     fstring(root) {
-      const a = h('mark'), b = h('mark'), v1 = h('ins'), v2 = h('ins');
-      const name = field('name', 'Али', 14, v => { v1.textContent = v; }), age = field('age', '18', 3, v => { v2.textContent = v; }, { inputmode: 'numeric' });
-      a.textContent = '{name}'; b.textContent = '{age}'; v1.textContent = 'Али'; v2.textContent = '18';
-      root.append(h('div', { class: 'st-fields' }, name, age), h('div', { class: 'st-swap', 'aria-live': 'polite' }, h('p', { class: 'mono' }, 'f"Менің атым ', a, ', ', b, ' жастамын."'), h('p', {}, 'Менің атым ', v1, ', ', v2, ' жастамын.')));
+      let name = 'Али', age = '18';
+      const run = program(), why = h('p', { class: 'st-why', 'aria-live': 'polite' });
+      const paint = () => {
+        run.set(['name = ' + quote(name), 'age = ' + (/^(0|[1-9]\d*)$/.test(age) ? age : quote(age)), 'print(f"Менің атым {name}, {age} жастамын.")'], 'Менің атым ' + name + ', ' + age + ' жастамын.');
+        why.replaceChildren(h('code', {}, '{name}'), ' орнына ', h('mark', {}, name || 'бос жол'), ', ', h('code', {}, '{age}'), ' орнына ', h('mark', {}, age || 'бос жол'), ' түсті.');
+      };
+      root.append(h('div', { class: 'st-fields' }, field('name', name, 14, v => { name = v; paint(); }), field('age', age, 3, v => { age = v; paint(); }, { inputmode: 'numeric' })), run.node, why); paint();
     },
     digits(root) {
-      const x = 3.1415926, out = result(), range = h('input', { type: 'range', min: 0, max: 6, value: 2 });
-      const paint = () => { out.replaceChildren(code('f"{x:.' + range.value + 'f}"'), h('b', {}, x.toFixed(range.value)), h('span', {}, 'x = 3.1415926 өзі өзгермейді.')); };
+      const x = 3.1415926, run = program(), range = h('input', { type: 'range', min: 0, max: 6, value: 2 });
+      const paint = () => run.set(['x = 3.1415926', 'print(f"{x:.' + range.value + 'f}")', 'print(x)'], x.toFixed(range.value) + '\n' + x);
       range.addEventListener('input', paint);
-      root.append(h('label', { class: 'st-field' }, h('span', {}, 'Нүктеден кейінгі цифр саны'), range), out); paint();
+      root.append(h('label', { class: 'st-field' }, h('span', {}, 'Нүктеден кейінгі цифр саны'), range), run.node, h('p', { class: 'st-why' }, 'Екінші жол — x өзі. Дөңгелектеу оны өзгертпейді.')); paint();
     },
   };
 
@@ -419,4 +463,14 @@
     root.replaceChildren();
     demos[root.dataset.demo](root, parsed);
   });
+
+  /* Қолмен жасалған сабақтар (4, 7, 9, 10, 12) толық код пен экранды осы кезек арқылы сұрайды:
+     (window.codeRuns = window.codeRuns || []).push([орны, жолдар, шығатыны, қате ме]) */
+  const show = ([host, lines, out, bad]) => {
+    if (!host.codeRun) { host.codeRun = program(); host.classList.add('python-strings', 'st-runbox'); host.append(host.codeRun.node); }
+    host.codeRun.set(lines, out, { bad });
+  };
+  const waiting = window.codeRuns || [];
+  window.codeRuns = { push: show };
+  waiting.forEach(show);
 })();

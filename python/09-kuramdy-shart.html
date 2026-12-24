@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 <link rel="stylesheet" href="/assets/py-work.css?v=20261106-queue">
 <!-- extra-css:start -->
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 <!-- extra-css:end -->
 </head>
 <body class="student-lesson pl p4 p9">
@@ -93,9 +93,9 @@
 <span class="st-k">else</span>:
     <span class="st-k">print</span>(<span class="st-s">&quot;Бөлмейміз&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Бөлмейміз</pre></div><p class="st-p">Ретін ауыстырсақ, не болады?</p><div class="st-bugs"><details><summary><code>b = <span class="st-n">0</span>
 <span class="st-k">if</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span> <span class="st-k">and</span> b != <span class="st-n">0</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code><span>ZeroDivisionError</span></summary><div><p class="st-p">Бөлу тексеруден бұрын орындалып қойды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>b = <span class="st-n">0</span>
+    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code><span>ZeroDivisionError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ZeroDivisionError: division by zero</pre><p class="st-p">Бөлу тексеруден бұрын орындалып қойды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>b = <span class="st-n">0</span>
 <span class="st-k">if</span> b != <span class="st-n">0</span> <span class="st-k">and</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code></pre></div></details></div><p class="st-note"><code>and</code> пен <code>or</code> аралас келсе, <code>and</code> бірінші орындалады. Басқа рет керек болса, жақша қой: <code>(a or b) and c</code>.</p></div>
+    <span class="st-k">print</span>(<span class="st-s">&quot;Иә&quot;</span>)</code></pre><pre class="st-screen empty">Экранға ештеңе шықпайды</pre></div></div></details></div><p class="st-note"><code>and</code> пен <code>or</code> аралас келсе, <code>and</code> бірінші орындалады. Басқа рет керек болса, жақша қой: <code>(a or b) and c</code>.</p></div>
 <!-- extra:end -->
   <div class="pl-next"><button type="button" class="btn primary big" data-go="task">Тапсырмаларға өту →</button></div>
 </section>
@@ -113,7 +113,7 @@
 <script src="../assets/py-bool.js"></script>
 <script src="../assets/python-practice.js?v=3"></script>
 <script src="../assets/py-demos-common.js?v=20261111-practice"></script>
-<script src="../assets/py-demos9.js?v=20261108"></script>
+<script src="../assets/py-demos9.js?v=20261224"></script>
 <script>
 (function(){
 const { $ } = L;
@@ -139,7 +139,7 @@ PyDemos9.mount({ hero:$('#pHero'), truth:$('#pTruth'), plane:$('#pPlane'), bug:$
 <script>Join.mount({title:document.title});PyWork.mount({topic:"P9",tasks:document.getElementById("pyTasks"),summary:document.getElementById("pySum"),summaryBtn:document.getElementById("pySumBtn")});</script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <!-- extra-js:start -->
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <!-- extra-js:end -->
 </body>
 </html>

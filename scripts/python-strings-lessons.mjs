@@ -89,7 +89,7 @@ const lesson17 = () => ({
       + mistakes([
         { bad: 'print("Age " + 18)', error: 'TypeError', why: 'Мәтін мен сан тікелей қосылмайды. Санды алдымен `str()` арқылы мәтінге айналдыр.', fix: 'print("Age " + str(18))' },
         { setup: 's = "Python"\n', bad: 'print(s[len(s)])', error: 'IndexError', why: '`len(s)` 6-ға тең, ал соңғы индекс 5.', fix: 'print(s[-1])' },
-        { setup: 's = "Python"\n', bad: 's[0] = "A"', error: 'TypeError', why: 'Жолдың таңбасын орнында ауыстыруға болмайды.', fix: 's = "A" + s[1:]' },
+        { setup: 's = "Python"\n', bad: 's[0] = "A"', error: 'TypeError', why: 'Жолдың таңбасын орнында ауыстыруға болмайды.', fix: 's = "A" + s[1:]\nprint(s)' },
         { setup: 's = "Python"\n', bad: 'print(s[::0])', error: 'ValueError', why: 'Нөл қадаммен ешқайда жылжымайсың.', fix: 'print(s[::1])' },
         { setup: 's = "Python"\n', bad: 'print(s.len())', error: 'AttributeError', why: '`len` — функция, жолдың әдісі емес.', fix: 'print(len(s))' },
       ])],
@@ -126,7 +126,7 @@ const lesson18 = () => ({
     ['qateler', 'Неге дұрыс істемейді?', p('Мұндағы үш қатеде Python ештеңе хабарламайды. Ондай қатені табу қиынырақ.')
       + mistakes([
         { setup: 's = "python"\n', bad: 'print(s.upper)', why: 'Жақша жоқ, сондықтан әдіс шақырылмады. Экранға оның сипаттамасы шығады.', fix: 'print(s.upper())' },
-        { setup: 's = "banana"\n', bad: 's.replace("a", "o")', why: 'Жаңа жол жасалды, бірақ еш жерге сақталмады. s бұрынғыдай.', fix: 's = s.replace("a", "o")' },
+        { setup: 's = "banana"\n', bad: 's.replace("a", "o")\nprint(s)', why: 'Жаңа жол жасалды, бірақ еш жерге сақталмады. s бұрынғыдай.', fix: 's = s.replace("a", "o")\nprint(s)' },
         { setup: 's = "banana"\n', bad: 'print(s.index("x"))', error: 'ValueError', why: '`index()` таппаса, бағдарламаны тоқтатады. Бар-жоғы белгісіз болса, `find()` қолдан.', fix: 'print(s.find("x"))' },
         { setup: 's = "banana"\n', bad: 'print(s[s.find("x")])', why: '`find()` -1 қайтарды, ал `s[-1]` — соңғы таңба. Бөтен әріп шығады.', fix: 'if "x" in s:\n    print(s[s.find("x")])' },
         { setup: 's = "2026"\n', bad: 'print(s.replace(2, 3))', error: 'TypeError', why: '`replace()` мәтін күтеді, сан емес.', fix: 'print(s.replace("2", "3"))' },
@@ -162,7 +162,7 @@ const lesson19 = () => ({
         { bad: 'print(",".join([1, 2]))', error: 'TypeError', why: '`join()` тек мәтін бөліктерін қабылдайды.', fix: 'print(",".join(["1", "2"]))' },
         { setup: 'p = ["а", "б"]\n', bad: 'print(p.join("-"))', error: 'AttributeError', why: 'Орындары ауысып кеткен. `join()` бөлгішке тиесілі, тізімге емес.', fix: 'print("-".join(p))' },
         { setup: 'name = "Али"\n', bad: 'print("Сәлем, {name}")', why: 'Алдында `f` жоқ, сондықтан жақша сол күйінде шығады.', fix: 'print(f"Сәлем, {name}")' },
-        { bad: 'a, b = "7".split()', error: 'ValueError', why: 'Бөлік біреу, ал айнымалы екеу.', fix: 'a, b = "7 8".split()' },
+        { bad: 'a, b = "7".split()', error: 'ValueError', why: 'Бөлік біреу, ал айнымалы екеу.', fix: 'a, b = "7 8".split()\nprint(a, b)' },
         { setup: 'p = "4 5".split()\n', bad: 'print(p[0] + p[1])', why: '`split()` мәтін береді, сондықтан 45 шығады. Қосу үшін санға айналдыр.', fix: 'print(int(p[0]) + int(p[1]))' },
       ])],
     ['shpargalka', 'Жолдар бойынша шпаргалка', sheet([

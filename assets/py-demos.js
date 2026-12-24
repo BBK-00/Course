@@ -77,16 +77,20 @@ function syntax(host){
 }
 
 /* ---------- 3. Салыстыру амалдары ---------- */
+/* Толық код пен экран: assets/python-strings.js іске қосылғанда салынады */
+window.codeRuns = window.codeRuns || [];
 function ops(host){
   const O = [['==', 'тең', '5 == 5', 'True'], ['!=', 'тең емес', '5 != 5', 'False'], ['>', 'үлкен', '7 > 3', 'True'], ['<', 'кіші', '2 < 1', 'False'], ['>=', 'үлкен не тең', '18 >= 18', 'True'], ['<=', 'кіші не тең', '9 <= 4', 'False']];
-  const g = el('div', { class:'pl-flips' });
+  const g = el('div', { class:'pl-flips' }), code = el('div');
+  const show = ([sign, , ex, r]) => { const [x, y] = ex.split(' ' + sign + ' '); window.codeRuns.push([code, ['x = ' + x, 'y = ' + y, 'print(x ' + sign + ' y)'], r]); };
   O.forEach(([s, n, ex, r]) => {
     const b = el('button', { type:'button', class:'pl-flip', 'aria-label':s + ' — ' + n + '. Мысалды көру үшін бас.' }, el('span', { class:'pl-fi' }, [
       el('span', { class:'pl-ff' }, [el('b', { class:'pl-op', text:s }), el('small', { text:n })]),
       el('span', { class:'pl-fb ' + (r === 'True' ? 'ok' : 'bad') }, [el('code', { text:ex }), el('b', { text:r })])]));
-    b.addEventListener('click', () => b.classList.toggle('on')); g.append(b);
+    b.addEventListener('click', () => { b.classList.toggle('on'); show([s, n, ex, r]); }); g.append(b);
   });
-  host.append(g, el('div', { class:'pl-warn' }, [el('b', { text:'!' }), el('span', { html:'<b>Есіңде болсын.</b> Бір <code>=</code> таңбасы айнымалыға мән береді (<code>x = 5</code>). Салыстыру үшін екі <code>==</code> жазылады (<code>x == 5</code>).' })]));
+  show(O[0]);
+  host.append(g, code, el('div', { class:'pl-warn' }, [el('b', { text:'!' }), el('span', { html:'<b>Есіңде болсын.</b> Бір <code>=</code> таңбасы айнымалыға мән береді (<code>x = 5</code>). Салыстыру үшін екі <code>==</code> жазылады (<code>x == 5</code>).' })]));
 }
 
 /* ---------- 4. Интерактивті мысалдар ---------- */

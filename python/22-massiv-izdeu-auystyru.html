@@ -14,8 +14,8 @@
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=2">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=1">
+<link rel="stylesheet" href="/assets/python-strings.css?v=3">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -196,29 +196,29 @@ p = []
   <section class="st-sec" id="qateler">
     <h2>Қай жерде қате?</h2>
     <p>Алғашқы екеуі ғана қате хабарын береді.</p><div class="st-bugs"><details><summary><code>a = [<span class="st-n">2</span>, <span class="st-n">5</span>]
-<span class="st-k">print</span>(a.index(<span class="st-n">3</span>))</code><span>ValueError</span></summary><div><p>Тізімде 3 жоқ.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">5</span>]
-<span class="st-k">print</span>(<span class="st-n">3</span> <span class="st-k">in</span> a)</code></pre></div></details><details><summary><code>a = [<span class="st-n">2</span>, <span class="st-n">5</span>]
+<span class="st-k">print</span>(a.index(<span class="st-n">3</span>))</code><span>ValueError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: 3 is not in list</pre><p>Тізімде 3 жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">5</span>]
+<span class="st-k">print</span>(<span class="st-n">3</span> <span class="st-k">in</span> a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">False</pre></div></div></details><details><summary><code>a = [<span class="st-n">2</span>, <span class="st-n">5</span>]
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-k">len</span>(a)):
     <span class="st-k">if</span> a[i] &gt; a[i + <span class="st-n">1</span>]:
-        <span class="st-k">print</span>(i)</code><span>IndexError</span></summary><div><p>Соңғы элементтің оң жақ көршісі жоқ. Цикл бір қадам ерте бітуі керек.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">5</span>]
+        <span class="st-k">print</span>(i)</code><span>IndexError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndexError: list index out of range</pre><p>Соңғы элементтің оң жақ көршісі жоқ. Цикл бір қадам ерте бітуі керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">5</span>]
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-k">len</span>(a) - <span class="st-n">1</span>):
     <span class="st-k">if</span> a[i] &gt; a[i + <span class="st-n">1</span>]:
-        <span class="st-k">print</span>(i)</code></pre></div></details><details><summary><code>a = [<span class="st-n">4</span>, <span class="st-n">6</span>, <span class="st-n">9</span>]
+        <span class="st-k">print</span>(i)</code></pre><pre class="st-screen empty">Экранға ештеңе шықпайды</pre></div></div></details><details><summary><code>a = [<span class="st-n">4</span>, <span class="st-n">6</span>, <span class="st-n">9</span>]
 p = -<span class="st-n">1</span>
-<span class="st-k">print</span>(a[p])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Мән табылмады, бірақ <code>a[-1]</code> соңғы элементті шығарды.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">4</span>, <span class="st-n">6</span>, <span class="st-n">9</span>]
+<span class="st-k">print</span>(a[p])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">9</pre><p>Мән табылмады, бірақ <code>a[-1]</code> соңғы элементті шығарды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">4</span>, <span class="st-n">6</span>, <span class="st-n">9</span>]
 p = -<span class="st-n">1</span>
 <span class="st-k">if</span> p != -<span class="st-n">1</span>:
     <span class="st-k">print</span>(a[p])
 <span class="st-k">else</span>:
-    <span class="st-k">print</span>(<span class="st-s">&quot;Жоқ&quot;</span>)</code></pre></div></details><details><summary><code>a = [<span class="st-n">2</span>, <span class="st-n">9</span>, <span class="st-n">4</span>]
-<span class="st-k">print</span>(max(a))</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Ең үлкенінің орны керек еді, ал бұл оның мәні.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">9</span>, <span class="st-n">4</span>]
-<span class="st-k">print</span>(a.index(max(a)))</code></pre></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>, <span class="st-n">4</span>]
+    <span class="st-k">print</span>(<span class="st-s">&quot;Жоқ&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Жоқ</pre></div></div></details><details><summary><code>a = [<span class="st-n">2</span>, <span class="st-n">9</span>, <span class="st-n">4</span>]
+<span class="st-k">print</span>(max(a))</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">9</pre><p>Ең үлкенінің орны керек еді, ал бұл оның мәні.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">2</span>, <span class="st-n">9</span>, <span class="st-n">4</span>]
+<span class="st-k">print</span>(a.index(max(a)))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1</pre></div></div></details><details><summary><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>, <span class="st-n">4</span>]
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">4</span>):
     a[i], a[<span class="st-n">3</span> - i] = a[<span class="st-n">3</span> - i], a[i]
-<span class="st-k">print</span>(a)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>Әр жұп екі рет алмасып, бұрынғы орнына қайтты.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>, <span class="st-n">4</span>]
+<span class="st-k">print</span>(a)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">[1, 2, 3, 4]</pre><p>Әр жұп екі рет алмасып, бұрынғы орнына қайтты.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>, <span class="st-n">4</span>]
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">4</span> // <span class="st-n">2</span>):
     a[i], a[<span class="st-n">3</span> - i] = a[<span class="st-n">3</span> - i], a[i]
-<span class="st-k">print</span>(a)</code></pre></div></details></div>
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[4, 3, 2, 1]</pre></div></div></details></div>
   </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
@@ -390,8 +390,8 @@ for i in range(len(a)):
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=1"></script>
-<script src="/assets/python-strings.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-strings.js?v=3"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>

@@ -31,13 +31,13 @@ export const lesson2 = () => ({
       ['print(type("True").__name__)', 'str', 'Тырнақша бар болса, ішінде не тұрса да мәтін.'],
     ]),
     bugs('Себебін тап та, ашып тексер.', [
-      { bad: '2score = 7', error: 'SyntaxError', why: 'Ат цифрдан басталмайды.', fix: 'score2 = 7' },
-      { bad: 'my name = "Дана"', error: 'SyntaxError', why: 'Аттың ішінде бос орын болмайды. Сөздерді `_` арқылы жалға.', fix: 'my_name = "Дана"' },
-      { bad: 'name = Дана', error: 'NameError', why: 'Тырнақшасыз Дана — айнымалы аты, ал ондай айнымалы жоқ.', fix: 'name = "Дана"' },
+      { bad: '2score = 7', error: 'SyntaxError', why: 'Ат цифрдан басталмайды.', fix: 'score2 = 7\nprint(score2)' },
+      { bad: 'my name = "Дана"', error: 'SyntaxError', why: 'Аттың ішінде бос орын болмайды. Сөздерді `_` арқылы жалға.', fix: 'my_name = "Дана"\nprint(my_name)' },
+      { bad: 'name = Дана', error: 'NameError', why: 'Тырнақшасыз Дана — айнымалы аты, ал ондай айнымалы жоқ.', fix: 'name = "Дана"\nprint(name)' },
       { bad: 'print(score)\nscore = 8', error: 'NameError', why: 'Айнымалы мән берілмей тұрып қолданылды. Python жоғарыдан төмен оқиды.', fix: 'score = 8\nprint(score)' },
-      { bad: '5 = x', error: 'SyntaxError', why: 'Сол жақта ат, оң жақта мән тұрады.', fix: 'x = 5' },
+      { bad: '5 = x', error: 'SyntaxError', why: 'Сол жақта ат, оң жақта мән тұрады.', fix: 'x = 5\nprint(x)' },
       { setup: 'age = 15\n', bad: 'print("Жас: " + age)', error: 'TypeError', why: 'Мәтін мен сан `+` арқылы жалғанбайды. `print()` ішінде үтірмен бөліп жаз.', fix: 'print("Жас:", age)' },
-      { bad: 'for = 3', error: 'SyntaxError', why: '`for`, `if`, `True` сияқты кілт сөздер ат бола алмайды.', fix: 'count = 3' },
+      { bad: 'for = 3', error: 'SyntaxError', why: '`for`, `if`, `True` сияқты кілт сөздер ат бола алмайды.', fix: 'count = 3\nprint(count)' },
     ]),
     practice([
       ['Жеңіл', [['Атыңды, жасыңды және бойыңды үш айнымалыға сақтап, бір жолға шығар.', 'Аты — str, жасы — int, метрмен берілген бойы — float. `print()` ішінде үтірмен бөл.'], ['Сол үш айнымалының типін шығар.', 'Әрқайсысына `type()` қолдан.']]],
@@ -79,7 +79,7 @@ export const lesson3 = () => ({
     ]),
     bugs('Бәрі де енгізу кезінде жиі кездеседі.', [
       { bad: 'age = input()\nprint(age + 1)', input: '15', error: 'TypeError', why: 'age — мәтін, оған сан қосылмайды.', fix: 'age = int(input())\nprint(age + 1)' },
-      { bad: 'n = int(input()', input: '7', error: 'SyntaxError', why: 'Екі жақша ашылды, біреуі ғана жабылды.', fix: 'n = int(input())' },
+      { bad: 'n = int(input()', input: '7', error: 'SyntaxError', why: 'Екі жақша ашылды, біреуі ғана жабылды.', fix: 'n = int(input())\nprint(n)' },
       { bad: 'print(int("2.5"))', error: 'ValueError', why: '`int()` нүктесі бар мәтінді қабылдамайды.', fix: 'print(float("2.5"))' },
       { bad: 'print(float("2,5"))', error: 'ValueError', why: 'Python-да бөлшек үтірмен емес, нүктемен жазылады.', fix: 'print(float("2.5"))' },
       { bad: 'print(int("он"))', error: 'ValueError', why: '`int()` сөзді емес, цифрларды түсінеді. Сондықтан `input("Санды цифрмен жаз: ")` деп ескерткен дұрыс.', fix: 'print(int("10"))' },
@@ -171,7 +171,7 @@ export const lesson6 = () => ({
       ['print(583 // 10 % 10)', '8', '583 // 10 = 58, ал 58-дің соңғы цифры — 8.'],
     ]),
     bugs('Соңғы екеуін мысалды қолмен тексергенде ғана байқайсың.', [
-      { bad: 'area = w * h\nw = 6\nh = 4', error: 'NameError', why: 'Формула мәндерден бұрын тұр.', fix: 'w = 6\nh = 4\narea = w * h' },
+      { bad: 'area = w * h\nw = 6\nh = 4', error: 'NameError', why: 'Формула мәндерден бұрын тұр.', fix: 'w = 6\nh = 4\narea = w * h\nprint(area)' },
       { bad: 'print(2 (3 + 6))', error: 'TypeError', why: 'Математикада көбейту белгісі түсіп қалады, Python-да әрқашан жазылады.', fix: 'print(2 * (3 + 6))' },
       { bad: 'a, b = 4, 6\nprint(a + b / 2)', why: 'Тек b екіге бөлінді, 7.0 шықты. Орташасы 5.0 болуы керек.', fix: 'a, b = 4, 6\nprint((a + b) / 2)' },
       { bad: 'price = input()\nprint(price * 2)', input: '50', why: '50 енгізсең, 5050 шығады: price — мәтін.', fix: 'price = int(input())\nprint(price * 2)' },
