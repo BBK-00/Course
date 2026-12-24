@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=2">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#izdeu">Сызықтық іздеу</a><a href="#nusqa">Бірінші, соңғы, барлығы</a><a href="#daiyn">Дайын құралдар</a><a href="#min">Ең кішісінің орны</a><a href="#almasu">Екі элементті алмастыру</a><a href="#keri">Тізімді орнында аудару</a><a href="#surypta">Алмастыру арқылы сұрыптау</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#izdeu">Сызықтық іздеу</a><a href="#nusqa">Бірінші, соңғы, барлығы</a><a href="#daiyn">Дайын құралдар</a><a href="#min">Ең кішісінің орны</a><a href="#almasu">Екі элементті алмастыру</a><a href="#keri">Тізімді орнында аудару</a><a href="#surypta">Алмастыру арқылы сұрыптау</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="izdeu">
     <h2>Сызықтық іздеу</h2>
     <p>Досыңның пәтер нөмірін ұмытсаң, есіктерді бір-бірлеп қағасың. Сызықтық іздеу де солай: элементтерді басынан бастап салыстырамыз. Табылса, индексін сақтап, <code>break</code> арқылы тоқтаймыз.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Табылды","code":["a = [\u003cspan class=\"st-n\">7\u003c/span>, \u003cspan class=\"st-n\">4\u003c/span>, \u003cspan class=\"st-n\">9\u003c/span>, \u003cspan class=\"st-n\">4\u003c/span>]","x = \u003cspan class=\"st-n\">4\u003c/span>","p = -\u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">for\u003c/span> i \u003cspan class=\"st-k\">in\u003c/span> \u003cspan class=\"st-k\">range\u003c/span>(\u003cspan class=\"st-k\">len\u003c/span>(a)):","    \u003cspan class=\"st-k\">if\u003c/span> a[i] == x:","        p = i","        break","\u003cspan class=\"st-k\">print\u003c/span>(p)"],"frames":[{"line":1,"vars":[],"out":"","note":"Қайдан іздейміз.","cells":["7","4","9","4"],"at":[]},{"line":2,"vars":[["x","4"]],"out":"","note":"Нені іздейміз.","cells":["7","4","9","4"],"at":[],"new":[]},{"line":3,"vars":[["x","4"],["p","-1"]],"out":"","note":"«Әзірге табылмады» деген белгі.","cells":["7","4","9","4"],"at":[],"new":[]},{"line":4,"vars":[["x","4"],["i","0"],["p","-1"]],"out":"","note":"Кезекті мән: i = 0.","cells":["7","4","9","4"],"at":[0],"new":[]},{"line":5,"vars":[["x","4"],["i","0"],["p","-1"],["a[i] == x","False"]],"out":"","note":"Шарт жалған, ішін өткіземіз.","cells":["7","4","9","4"],"at":[0],"new":[]},{"line":4,"vars":[["x","4"],["i","1"],["p","-1"]],"out":"","note":"Кезекті мән: i = 1.","cells":["7","4","9","4"],"at":[1],"new":[]},{"line":5,"vars":[["x","4"],["i","1"],["p","-1"],["a[i] == x","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз.","cells":["7","4","9","4"],"at":[1],"new":[]},{"line":6,"vars":[["x","4"],["i","1"],["p","1"]],"out":"","note":"Табылды, орнын сақтаймыз: 1.","cells":["7","4","9","4"],"at":[1],"new":[]},{"line":7,"vars":[["x","4"],["i","1"],["p","1"]],"out":"","note":"Әрі қарай қараудың қажеті жоқ.","cells":["7","4","9","4"],"at":[1],"new":[]},{"line":8,"vars":[["x","4"],["i","1"],["p","1"]],"out":"1","note":"Нәтиже экранға шықты.","cells":["7","4","9","4"],"at":[],"new":[]}]},{"name":"Табылмады","code":["a = [\u003cspan class=\"st-n\">7\u003c/span>, \u003cspan class=\"st-n\">4\u003c/span>, \u003cspan class=\"st-n\">9\u003c/span>]","x = \u003cspan class=\"st-n\">5\u003c/span>","p = -\u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">for\u003c/span> i \u003cspan class=\"st-k\">in\u003c/span> \u003cspan class=\"st-k\">range\u003c/span>(\u003cspan class=\"st-k\">len\u003c/span>(a)):","    \u003cspan class=\"st-k\">if\u003c/span> a[i] == x:","        p = i","        break","\u003cspan class=\"st-k\">print\u003c/span>(p)"],"frames":[{"line":1,"vars":[],"out":"","note":"Қайдан іздейміз.","cells":["7","4","9"],"at":[]},{"line":2,"vars":[["x","5"]],"out":"","note":"Нені іздейміз.","cells":["7","4","9"],"at":[],"new":[]},{"line":3,"vars":[["x","5"],["p","-1"]],"out":"","note":"«Әзірге табылмады» деген белгі.","cells":["7","4","9"],"at":[],"new":[]},{"line":4,"vars":[["x","5"],["i","0"],["p","-1"]],"out":"","note":"Кезекті мән: i = 0.","cells":["7","4","9"],"at":[0],"new":[]},{"line":5,"vars":[["x","5"],["i","0"],["p","-1"],["a[i] == x","False"]],"out":"","note":"Шарт жалған, ішін өткіземіз.","cells":["7","4","9"],"at":[0],"new":[]},{"line":4,"vars":[["x","5"],["i","1"],["p","-1"]],"out":"","note":"Кезекті мән: i = 1.","cells":["7","4","9"],"at":[1],"new":[]},{"line":5,"vars":[["x","5"],["i","1"],["p","-1"],["a[i] == x","False"]],"out":"","note":"Шарт жалған, ішін өткіземіз.","cells":["7","4","9"],"at":[1],"new":[]},{"line":4,"vars":[["x","5"],["i","2"],["p","-1"]],"out":"","note":"Кезекті мән: i = 2.","cells":["7","4","9"],"at":[2],"new":[]},{"line":5,"vars":[["x","5"],["i","2"],["p","-1"],["a[i] == x","False"]],"out":"","note":"Шарт жалған, ішін өткіземіз.","cells":["7","4","9"],"at":[2],"new":[]},{"line":4,"vars":[["x","5"],["i","2"],["p","-1"]],"out":"","note":"Мәндер таусылды, бұл цикл аяқталды.","cells":["7","4","9"],"at":[],"new":[]},{"line":8,"vars":[["x","5"],["i","2"],["p","-1"]],"out":"-1","note":"p өзгерген жоқ: -1 «жоқ» дегенді білдіреді.","cells":["7","4","9"],"at":[],"new":[]}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Неге -1? Іздеу 0, 1, 2 сияқты индекс береді, сондықтан -1 жауаппен шатаспайды. Бірақ оны индекс ретінде қолданба: <code>a[-1]</code> — соңғы элемент.</p>
@@ -220,10 +220,6 @@ p = -<span class="st-n">1</span>
     a[i], a[<span class="st-n">3</span> - i] = a[<span class="st-n">3</span> - i], a[i]
 <span class="st-k">print</span>(a)</code></pre></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>Берілген сан тізімде бар ма? «Иә» не «Жоқ» деп шығар.<details><summary>Кеңес</summary><p><code>in</code> жеткілікті.</p></details></li><li>Бірінші және соңғы элементті алмастыр.<details><summary>Кеңес</summary><p>Индекстері 0 және -1.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>Бірінші теріс санның индексін тап. Жоқ болса, -1 шығар.<details><summary>Кеңес</summary><p>Шарты <code>a[i] &lt; 0</code>, табылса <code>break</code>.</p></details></li><li>Ең үлкен элементті соңғы орынға апар.<details><summary>Кеңес</summary><p>Индексін тап та, соңғысымен алмастыр.</p></details></li><li>Көрші элементтерді жұптап алмастыр: [1, 2, 3, 4] → [2, 1, 4, 3].<details><summary>Кеңес</summary><p><code>range(0, len(a) - 1, 2)</code>.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Ең кіші мен ең үлкен элементтің орнын алмастыр.<details><summary>Кеңес</summary><p>Алдымен екі индексті де тап, сосын бір-ақ рет алмастыр.</p></details></li><li>Сұрыпталған тізімнен екіге бөліп ізде.<details><summary>Кеңес</summary><p>Ортасын қара: іздеген сан кіші болса, сол жартысы, үлкен болса, оң жартысы қалады.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code class="st-multi">p = -1
@@ -235,7 +231,155 @@ for i in range(len(a)):
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="22"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="22"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Сан бар ма?</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x тізімде болса «Иә», болмаса «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7
+2</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>in операторы жеткілікті.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Санның индексі</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x-тің алғаш кездескен индексін шығар. Тізімде болмаса, -1 шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 9
+9</pre></div><div><b>Шығыс</b><pre>1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Индекспен арала. Табылған жерде break қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Соңғы индексі</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x-тің соңғы кездескен индексін шығар. Тізімде болмаса, -1 шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 9 1
+9</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>break керек емес: соңғы табылғаны айнымалыда қалады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Барлық индексі</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x тізімде кемінде бір рет бар. Оның барлық индексін бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5 3 5 5 1
+5</pre></div><div><b>Шығыс</b><pre>0 2 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Табылған индекстерді жаңа тізімге жина.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Ең үлкенінің индексі</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Ең үлкен санның индексін шығар. Ондай сан бірнешеу болса, біріншісінің индексін ал.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 9</pre></div><div><b>Шығыс</b><pre>1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>max() мәнді береді, index() сол мәннің орнын табады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Алғашқы жұп сан</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Алғаш кездескен жұп санды шығар. Жұп сан болмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7 3 8 4</pre></div><div><b>Шығыс</b><pre>8</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Табылған санды жауапқа сақтап, циклді break арқылы тоқтат.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Шеткілерді алмастыру</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Бірінші және соңғы санның орнын ауыстырып, тізімді бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>7 9 2 4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бір жолмен жазуға болады: a[0], a[-1] = a[-1], a[0].</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Екі орынды алмастыру</h4>
+        <p>Бірінші жолда сандар, екінші жолда i және j индекстері берілген. Осы екі индексте тұрған сандардың орнын ауыстырып, тізімді шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7
+1 3</pre></div><div><b>Шығыс</b><pre>4 7 2 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Индекстерді бір жолдан split() арқылы оқы.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Санды ауыстыру</h4>
+        <p>Бірінші жолда сандар, екінші жолда x және y берілген. x-ке тең барлық санды y-ке ауыстырып, тізімді шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5 3 5 1
+5 0</pre></div><div><b>Шығыс</b><pre>0 3 0 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Индекспен арала: a[i] == x болса, a[i] = y.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Ең кішісін басына шығару</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Сандар қайталанбайды. Ең кіші санды бірінші санмен алмастырып, тізімді шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>2 9 4 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен ең кішісінің индексін тап.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Бірінші теріс сан</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Бірінші теріс санның индексін шығар. Теріс сан болмаса, -1 шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 -2 7 -5</pre></div><div><b>Шығыс</b><pre>2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Шарты a[i] &lt; 0. Табылған жерде тоқта.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Ең үлкенін соңына апару</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Сандар қайталанбайды. Ең үлкен санды соңғы санмен алмастырып, тізімді шығар. Индексті циклмен өзің тап.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>4 7 2 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Мәнін емес, индексін сақта: a[i] &gt; a[k] болса, k = i.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Көршілерді алмастыру</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Көршілес сандарды жұптап алмастыр: 0 мен 1, 2 мен 3, осылай жалғаса береді. Сандар саны тақ болса, соңғысы орнында қалады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1 2 3 4 5</pre></div><div><b>Шығыс</b><pre>2 1 4 3 5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>range(0, len(a) - 1, 2) қадамымен жүр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Ең жақын сан</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x-ке ең жақын санды шығар. Қашықтығы бірдей болса, тізімде бұрын тұрғанын таңда.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 14
+10</pre></div><div><b>Шығыс</b><pre>9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қашықтық: abs(a[i] - x). Қатаң кіші болғанда ғана жаңарт.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Орнында аудару</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Тізімді кері айналдырып шығар. Кесінді мен reverse() қолданба, тек элементтерді алмастыр.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1 2 3 4 5</pre></div><div><b>Шығыс</b><pre>5 4 3 2 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a[i] мен a[len(a) - 1 - i] алмасады. Цикл тізімнің жартысына дейін ғана жүреді.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Екі шекті алмастыру</h4>
+        <p>Бір жолда кемінде екі сан берілген, сандар қайталанбайды. Ең кіші және ең үлкен санның орнын ауыстырып, тізімді шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>4 2 9 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі индексті де алдын ала тап, содан кейін бір-ақ рет алмастыр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Екіге бөліп іздеу</h4>
+        <p>Бірінші жолда өсу ретімен тұрған, қайталанбайтын сандар, екінші жолда x берілген. x-тің индексін шығар, болмаса -1 шығар. Әр қадамда іздеу аймағын екі есе қысқарт.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1 3 5 7 9 11
+9</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі шекараны ұста. Ортадағы сан x-тен кіші болса, сол шекараны, үлкен болса, оң шекараны жылжыт.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Сұрыптау қадамдары</h4>
+        <p>Бір жолда кемінде екі сан берілген, сандар қайталанбайды. Тізімді таңдау арқылы сұрыпта: i-қадамда i-ден бастап ең кіші санды тауып, i-орындағымен алмастыр. Соңғы элементтен басқа әр қадамнан кейін тізімді жеке жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>2 9 4 7
+2 4 9 7
+2 4 7 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Сыртқы цикл i орнын, ішкі цикл ең кішісінің индексін табады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Қосындысы k болатын жұп</h4>
+        <p>Бірінші жолда сандар, екінші жолда k берілген. Қосындысы k-ға тең екі санның i &lt; j индекстерін шығар. Бірнеше жұп болса, i ең кішісін, ол тең болса, j ең кішісін таңда. Ондай жұп болмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7
+11</pre></div><div><b>Шығыс</b><pre>0 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі цикл керек, ішкісі i + 1-ден басталады. Алғашқы табылған жұпты ғана сақта.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Нөлдерді соңына жылжыту</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Барлық нөлді тізімнің соңына жылжыт, қалған сандардың реті сақталсын. Жаңа тізім құрмай, алмастыру арқылы орында.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>0 4 0 9 2</pre></div><div><b>Шығыс</b><pre>4 9 2 0 0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Келесі нөл емес сан қойылатын орынды k айнымалысында ұста.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/21-tizim-adisteri">Алдыңғы сабақ</a>
@@ -249,7 +393,6 @@ for i in range(len(a)):
 <script src="/assets/python-lessons.js?v=1"></script>
 <script src="/assets/python-strings.js?v=2"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=2">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#keste">Тізімдердің тізімі</a><a href="#indeks">Алдымен жол, сосын баған</a><a href="#aralau">Кестені аралау</a><a href="#shygaru">Кестені әдемі шығару</a><a href="#engizu">Кестені пернетақтадан оқу</a><a href="#nol">Нөлдік кесте және * 2 тұзағы</a><a href="#shart">Шартпен іздеу</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#keste">Тізімдердің тізімі</a><a href="#indeks">Алдымен жол, сосын баған</a><a href="#aralau">Кестені аралау</a><a href="#shygaru">Кестені әдемі шығару</a><a href="#engizu">Кестені пернетақтадан оқу</a><a href="#nol">Нөлдік кесте және * 2 тұзағы</a><a href="#shart">Шартпен іздеу</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="keste">
     <h2>Тізімдердің тізімі</h2>
     <p>Кинотеатрдағы орынды екі сан анықтайды: қатар және орын. Екі өлшемді массив те солай құрылған. Сыртқы тізімнің әр элементі — бір жол, ол да тізім.</p><div class="st-rows"><div><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>, <span class="st-n">6</span>],</code></div><div><code>     [<span class="st-n">1</span>, <span class="st-n">3</span>, <span class="st-n">5</span>]]</code></div><div><code><span class="st-k">print</span>(<span class="st-k">len</span>(a))</code><output>2</output></div><div><code><span class="st-k">print</span>(<span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code><output>3</output></div><div><code><span class="st-k">print</span>(a[<span class="st-n">1</span>])</code><output>[1, 3, 5]</output></div><div><code><span class="st-k">print</span>(a[<span class="st-n">1</span>][<span class="st-n">2</span>])</code><output>5</output></div></div>
@@ -232,10 +232,6 @@ a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n"
         <span class="st-k">print</span>(x, end=<span class="st-s">&quot; &quot;</span>)
     <span class="st-k">print</span>()</code></pre></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>3 × 3 кесте жасап, ортасындағы элементті шығар.<details><summary>Кеңес</summary><p>Екі индексі де 1.</p></details></li><li>Кестенің барлық жұп элементін шығар.<details><summary>Кеңес</summary><p>Екі цикл және бір if.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>n × m кестені оқып, барлық теріс элементті 0-ге ауыстыр.<details><summary>Кеңес</summary><p>Өзгерту үшін индекспен арала.</p></details></li><li>Берілген санның бірінші орнын (жол мен бағанын) тап.<details><summary>Кеңес</summary><p><code>break</code> тек ішкі циклді тоқтатады, сондықтан «табылды» белгісін де ұста.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Көбейту кестесін n × n тізім етіп құр.<details><summary>Кеңес</summary><p><code>a[r][c] = (r + 1) * (c + 1)</code>.</p></details></li><li>Шахмат тақтасын құр: 0 мен 1 кезектесіп тұрсын.<details><summary>Кеңес</summary><p><code>(r + c) % 2</code>.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>a = [[1, 2], [3, 4]]</code></td><td>2 × 2 кесте</td></tr><tr><td><code>a[r]</code></td><td>Бүкіл жол</td></tr><tr><td><code>a[r][c]</code></td><td>Бір элемент: жол, баған</td></tr><tr><td><code class="st-multi">for row in a:
@@ -245,7 +241,197 @@ a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n"
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="23"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="23"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Ұяшықты шығару</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r және c индекстері берілген, екеуі де 0-ден басталады. Сол ұяшықтағы санды шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 2 3
+4 5 6
+1 2</pre></div><div><b>Шығыс</b><pre>6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен жол, содан кейін баған: a[r][c].</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Ортасындағы сан</h4>
+        <p>Бірінші жолда тақ n саны, келесі n жолда n × n кесте берілген. Дәл ортасындағы санды шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3
+1 2 3
+4 5 6
+7 8 9</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі индексі де n // 2.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Бір жолын шығару</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r индексі берілген. Кестенің r индексті жолын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 2 3
+4 5 6
+1</pre></div><div><b>Шығыс</b><pre>4 5 6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a[r] бүкіл жолды тізім түрінде береді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Соңғы баған</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы бағандағы сандарды бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 2 3
+4 5 6</pre></div><div><b>Шығыс</b><pre>3 6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолдың соңғы элементі: row[-1].</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Ұяшықты өзгерту</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r, c және x берілген. r-жол, c-бағандағы санды x-ке ауыстырып, кестені шығар. Индекстер 0-ден басталады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 2 3
+4 5 6
+0 1 9</pre></div><div><b>Шығыс</b><pre>1 9 3
+4 5 6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Меншіктеу үлгісі: a[r][c] = x. Содан кейін жолдарды print(*row) арқылы шығар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Бірдей санмен толтыру</h4>
+        <p>Бір жолда n, m және x берілген. n жол, m бағаннан тұратын, барлық ұяшығы x болатын кестені шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3 7</pre></div><div><b>Шығыс</b><pre>7 7 7
+7 7 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Кестені генератормен құр: [[x] * m for i in range(n)].</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Жұп сандар</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Кестеде кемінде бір жұп сан бар. Барлық жұп санды солдан оңға, жоғарыдан төмен ретімен бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 2 3
+4 5 6</pre></div><div><b>Шығыс</b><pre>2 4 6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі цикл және бір if. Жұп сандарды жаңа тізімге жина.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Теріс сандар саны</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Кестеде неше теріс сан бар екенін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 -2 3
+-4 5 -6</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Санауышты екі циклдің алдында 0-ге теңе.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Кестеде бар ма?</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда x берілген. x кестеде болса «Иә», болмаса «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 2 3
+4 5 6
+5</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолға x in row шартын қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Барлығын бірге арттыру</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Әр санға 1 қосып, кестені шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 2 3
+4 5 6</pre></div><div><b>Шығыс</b><pre>2 3 4
+5 6 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Өзгерту үшін индекспен арала: a[r][c] += 1.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Теріс сандарды нөлдеу</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Барлық теріс санды 0-ге ауыстырып, кестені шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 -2 3
+-4 5 -6</pre></div><div><b>Шығыс</b><pre>1 0 3
+0 5 0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі индекспен арала, шарты a[r][c] &lt; 0.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Санның орны</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда x берілген. x-тің алғаш кездескен орнын, жол мен баған индексін, бос орын арқылы шығар. Кестені жоғарыдан төмен, солдан оңға қара. x болмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3
+1 7 3
+7 5 6
+7</pre></div><div><b>Шығыс</b><pre>0 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>break тек ішкі циклді тоқтатады, сондықтан «табылды» белгісін де ұста.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Ретімен толтыру</h4>
+        <p>Бір жолда n және m берілген. n × m кестені 1-ден бастап солдан оңға, жоғарыдан төмен өсетін сандармен толтырып шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>2 3</pre></div><div><b>Шығыс</b><pre>1 2 3
+4 5 6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Санауышты әр ұяшықтан кейін бірге арттыр немесе r * m + c + 1 формуласын қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Көбейту кестесі</h4>
+        <p>n саны берілген. n × n көбейту кестесін құрып шығар: бірінші ұяшықта 1, соңғысында n × n.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>1 2 3
+2 4 6
+3 6 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a[r][c] = (r + 1) * (c + 1), себебі индекстер 0-ден басталады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Шахмат тақтасы</h4>
+        <p>Бір жолда n және m берілген. 0 мен 1 шахмат тақтасындай кезектесетін n × m кестені шығар. Сол жақ жоғарғы бұрышта 0 тұрады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3 4</pre></div><div><b>Шығыс</b><pre>0 1 0 1
+1 0 1 0
+0 1 0 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>(r + c) % 2 мәніне қара.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Рамка</h4>
+        <p>Бір жолда n және m берілген. Шеті 1, іші 0 болатын n × m кестені шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 5</pre></div><div><b>Шығыс</b><pre>1 1 1 1 1
+1 0 0 0 1
+1 0 0 0 1
+1 1 1 1 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Ұяшық шетте тұр, егер r бірінші не соңғы жол немесе c бірінші не соңғы баған болса.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Жылан жүрісі</h4>
+        <p>Бір жолда n және m берілген. n × m кестені 1-ден бастап жылан ізімен толтыр: бірінші жол солдан оңға, екіншісі оңнан солға, одан әрі кезектеседі. Кестені шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3 4</pre></div><div><b>Шығыс</b><pre>1 2 3 4
+8 7 6 5
+9 10 11 12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолды әдеттегідей толтырып, жолдың индексі тақ болса, оны [::-1] арқылы аудар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Кинотеатр</h4>
+        <p>Бірінші жолда n және m, келесі n жолда залдың орындары берілген: 0 бос, 1 бос емес. Соңғы жолда k берілген. Қатар тұрған k бос орны бар алғашқы қатардың нөмірін шығар, қатарлар 1-ден саналады. Ондай қатар болмаса, 0 шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3 4
+0 1 0 1
+1 0 0 1
+0 0 0 0
+2</pre></div><div><b>Шығыс</b><pre>2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр қатарда бос орындарды қатар сана. Бос емес орынға жеткенде санауышты 0-ге түсір.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Сапёр</h4>
+        <p>Бірінші жолда n және m, келесі n жолда алаң берілген: 1 мина, 0 бос ұяшық. Кестені қайта шығар: минаның орнына -1, бос ұяшыққа көрші сегіз ұяшықтағы миналардың санын жаз.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3 3
+1 0 0
+0 0 0
+0 0 1</pre></div><div><b>Шығыс</b><pre>-1 1 0
+1 2 1
+0 1 -1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр бос ұяшықтың айналасын r - 1-ден r + 1-ге, c - 1-ден c + 1-ге дейін арала. Индекс кестеден шығып кетпеуін тексер.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Крестик-нолик</h4>
+        <p>Үш жолда ойын алаңы берілген, әр жолда бос орынмен бөлінген үш таңба: X, O немесе бос ұяшық үшін нүкте. Бір таңба жолды, бағанды немесе диагональды толтырса, соны шығар. Ешкім жеңбесе, «Жоқ» деп шығар. Екі ойыншы қатар жеңбейді.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>X O O
+. X O
+. . X</pre></div><div><b>Шығыс</b><pre>X</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Барлық сегіз сызықты бір тізімге жина: 3 жол, 3 баған, 2 диагональ. Әрқайсысында үш таңба тең бе, сол нүкте емес пе, соны тексер.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/22-massiv-izdeu-auystyru">Алдыңғы сабақ</a>
@@ -259,7 +445,6 @@ a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n"
 <script src="/assets/python-lessons.js?v=1"></script>
 <script src="/assets/python-strings.js?v=2"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=2">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#adister">Тізімге бұйрық беру</a><a href="#qosu">Қосудың үш жолы</a><a href="#oshiru">Өшіру: мәні бойынша ма, орны бойынша ма?</a><a href="#suryptau">sort() ма, sorted() ма?</a><a href="#generator">Тізім генераторы</a><a href="#koshirme">b = a көшірме емес</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#adister">Тізімге бұйрық беру</a><a href="#qosu">Қосудың үш жолы</a><a href="#oshiru">Өшіру: мәні бойынша ма, орны бойынша ма?</a><a href="#suryptau">sort() ма, sorted() ма?</a><a href="#generator">Тізім генераторы</a><a href="#koshirme">b = a көшірме емес</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="adister">
     <h2>Тізімге бұйрық беру</h2>
     <p>Әдіс тізімнің <b>өзін</b> өзгертеді. Бұл жолдардан басты айырмасы: онда әдіс жаңа жол қайтаратын. Батырмаларды ретімен басып, тізімнің қалай өзгеретінін бақыла.</p><div class="st-demo" data-demo="methods"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Көп әдіс <code>None</code> қайтарады, өйткені жұмысын тізімнің ішінде бітіреді. <code>pop()</code>, <code>index()</code>, <code>count()</code>, <code>copy()</code> ғана нәтиже береді.</p>
@@ -220,10 +220,6 @@ a.sort()</code></pre></div></details><details><summary><code>a = [<span class="s
 a = [x <span class="st-k">for</span> x <span class="st-k">in</span> a <span class="st-k">if</span> x != <span class="st-n">2</span>]
 <span class="st-k">print</span>(a)</code></pre></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>1-ден 10-ға дейінгі сандардың квадраттарынан тізім құр.<details><summary>Кеңес</summary><p><code>range(1, 11)</code> және генератор.</p></details></li><li>Тізімнің ең үлкен үш элементін шығар.<details><summary>Кеңес</summary><p>Кему ретімен сұрыпта, сосын кесінді ал.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>Екі тізімді біріктіріп, өсу ретімен шығар.<details><summary>Кеңес</summary><p><code>sorted(a + b)</code>.</p></details></li><li>Тізімнен теріс сандарды алып таста.<details><summary>Кеңес</summary><p>Аралап жүріп өшірме, жаңа тізім құр.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Қайталанатын элементтерді алып таста, реті сақталсын.<details><summary>Кеңес</summary><p>Нәтижеде жоқ элементті ғана қос: <code>if x not in b</code>.</p></details></li><li>Тізімді бір орынға оңға жылжыт: [1, 2, 3] → [3, 1, 2].<details><summary>Кеңес</summary><p><code>pop()</code> қайтарған мәнді <code>insert()</code> арқылы басына қой.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>append(x)</code>, <code>insert(i, x)</code></td><td>Соңына қосу, i-орынға қосу</td></tr><tr><td><code>extend(b)</code></td><td>Басқа тізімді жалғау</td></tr><tr><td><code>pop()</code>, <code>pop(i)</code></td><td>Соңғысын не i-орындағысын алу</td></tr><tr><td><code>remove(x)</code></td><td>Бірінші x мәнін өшіру</td></tr><tr><td><code>sort()</code>, <code>reverse()</code></td><td>Сұрыптау, ретін аудару</td></tr><tr><td><code>sorted(a)</code></td><td>Сұрыпталған жаңа тізім</td></tr><tr><td><code>count(x)</code>, <code>index(x)</code></td><td>Саны, бірінші орны</td></tr><tr><td><code>a.copy()</code></td><td>Нағыз көшірме</td></tr><tr><td><code>[x * 2 for x in a if x &gt; 0]</code></td><td>Генератор: өрнек, цикл, шарт</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Әдіс тізімнің өзін өзгертеді. a = a.sort() деп жазба.</p></aside>
@@ -231,7 +227,161 @@ a = [x <span class="st-k">for</span> x <span class="st-k">in</span> a <span clas
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="21"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="21"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Соңына қосу</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x санын тізімнің соңына қосып, тізімді бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2
+7</pre></div><div><b>Шығыс</b><pre>4 9 2 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>append() тізімнің өзін өзгертеді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Басына қосу</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x санын тізімнің басына қойып, тізімді бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2
+7</pre></div><div><b>Шығыс</b><pre>7 4 9 2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>insert() екі мән алады: индекс және элемент.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Алғашқы кездескенін өшіру</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x тізімде бар және тізімде кемінде екі сан бар. x-тің алғаш кездескенін өшіріп, тізімді бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 9
+9</pre></div><div><b>Шығыс</b><pre>4 2 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>remove() мәні бойынша тек біріншісін өшіреді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Соңғысын алу</h4>
+        <p>Бір жолда кемінде екі сан берілген. Соңғы санды тізімнен алып таста. Бірінші жолға алынған санды, екінші жолға қалған тізімді шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2</pre></div><div><b>Шығыс</b><pre>2
+4 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>pop() өшірген мәнін қайтарады, оны айнымалыға сақта.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Өсу ретімен</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Сандарды өсу ретімен бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>2 4 7 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>sort() тізімнің өзін сұрыптайды, sorted() жаңа тізім береді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Кему ретімен</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Сандарды кему ретімен бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>9 7 4 2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>sort() ішіне reverse=True жаз.</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Үздік үш нәтиже</h4>
+        <p>Жарыстағы ұпайлар бір жолда берілген, кемінде үшеу. Ең жоғары үш нәтижені кему ретімен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>70 95 60 88 91</pre></div><div><b>Шығыс</b><pre>95 91 88</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Кему ретімен сұрыпта, содан кейін a[:3] кесіндісін ал.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Квадраттар тізімі</h4>
+        <p>n натурал саны берілген. 1-ден n-ге дейінгі сандардың квадраттарын бір жолға шығар. Тізімді генератор арқылы құр.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5</pre></div><div><b>Шығыс</b><pre>1 4 9 16 25</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Генератордың үлгісі: [x ** 2 for x in range(...)].</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Неше рет кездеседі</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x тізімде неше рет кездесетінін шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5 3 5 5 1
+5</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>count() әдісі тізімде де бар.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Екі тізімді біріктіру</h4>
+        <p>Екі жолда екі тізім берілген. Екеуінің барлық санын өсу ретімен бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2
+7 1</pre></div><div><b>Шығыс</b><pre>1 2 4 7 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Тізімдерді + белгісімен қос, содан кейін сұрыпта.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Теріс сандарды алып тастау</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Теріс сандарды алып тастап, қалғанын бір жолға шығар. Ештеңе қалмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 -9 -2 7 0</pre></div><div><b>Шығыс</b><pre>4 7 0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Аралап жүріп өшірме. Шарты бар генератормен жаңа тізім құр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Барлық сәйкестікті өшіру</h4>
+        <p>Бірінші жолда сандар, екінші жолда x берілген. x-ке тең барлық санды өшіріп, қалғанын бір жолға шығар. Ештеңе қалмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5 3 5 5 1
+5</pre></div><div><b>Шығыс</b><pre>3 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>remove() тек біреуін өшіреді. x-ке тең емес сандарды жаңа тізімге жинаған оңай.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Ортақ сандар</h4>
+        <p>Екі жолда екі тізім берілген, әр тізімнің ішінде сандар қайталанбайды. Екеуінде де бар сандарды өсу ретімен шығар. Ортақ сан болмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>7 4 9 2
+2 5 7</pre></div><div><b>Шығыс</b><pre>2 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші тізімнің әр санын екіншісінен in арқылы ізде.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Бір орынға жылжыту</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Соңғы санды тізімнің басына көшіріп, қалғанын бір орынға оңға жылжыт. Нәтижені бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1 2 3 4</pre></div><div><b>Шығыс</b><pre>4 1 2 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>pop() қайтарған мәнді insert() арқылы басына қой.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Төрешілер бағасы</h4>
+        <p>Төрешілердің бағалары бір жолда берілген, кемінде үшеу. Бір ең жоғары және бір ең төмен бағаны алып тастап, қалғанының орташасын үтірден кейін екі таңбамен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>8 10 7 9 6</pre></div><div><b>Шығыс</b><pre>8.00</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Сұрыптағаннан кейін шеткі екеуі артық: a[1:-1].</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Қайталанбайтын тізім</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Қайталанған сандарды алып таста: әр санның алғаш кездескені ғана қалады, реті сақталады. Нәтижені бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5 3 5 1 3</pre></div><div><b>Шығыс</b><pre>5 3 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Нәтижеде әлі жоқ санды ғана қос: if x not in b.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Командалар</h4>
+        <p>Бастапқыда тізім бос. Бірінші жолда n, келесі n жолда командалар берілген: «add x» санды соңына қосады, «del» соңғы санды өшіреді, «rev» тізімді кері айналдырады. Бос тізімге «del» берілмейді. Соңында тізімді бір жолға шығар, бос болса «Бос» деп жаз.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5
+add 4
+add 9
+add 2
+rev
+del</pre></div><div><b>Шығыс</b><pre>2 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолды split() арқылы бөл. Бірінші бөлік команданың аты, екіншісі саны.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Өз орнына қою</h4>
+        <p>Бірінші жолда өсу ретімен тұрған сандар, екінші жолда x берілген. x санын рет бұзылмайтындай орынға қойып, тізімді шығар. sort() мен sorted() қолданба.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1 4 6 9
+5</pre></div><div><b>Шығыс</b><pre>1 4 5 6 9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>x-тен үлкен немесе тең бірінші санның индексін тап та, insert() қолдан. Ондай сан болмаса, x соңына барады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Жиілік кестесі</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Әр түрлі сан үшін бір жолға санның өзін және оның неше рет кездесетінін шығар. Сандар өсу ретімен тұрсын.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5 3 5 1 3 5</pre></div><div><b>Шығыс</b><pre>1 1
+3 2
+5 3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен қайталанбайтын тізім құрып, сұрыпта. Содан кейін бастапқы тізімге count() қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Сұрыпталған екі тізім</h4>
+        <p>Екі жолда өсу ретімен тұрған екі тізім берілген. Оларды өсу реті сақталатындай бір тізімге біріктір. sort() мен sorted() қолданба.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1 4 9
+2 3 10 12</pre></div><div><b>Шығыс</b><pre>1 2 3 4 9 10 12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі тізімге екі индекс ұста. Әр қадамда кішісін алып, сол индексті жылжыт. Біреуі біткенде екіншісінің қалғанын қос.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/20-bir-olshemdi-massiv">Алдыңғы сабақ</a>
@@ -245,7 +395,6 @@ a = [x <span class="st-k">for</span> x <span class="st-k">in</span> a <span clas
 <script src="/assets/python-lessons.js?v=1"></script>
 <script src="/assets/python-strings.js?v=2"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>

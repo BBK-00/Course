@@ -9,7 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="../assets/python-practice.css?v=1">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=2">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
@@ -154,7 +154,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#tizim">Массив не үшін керек?</a><a href="#indeks">Индекс және кесінді</a><a href="#ozgertu">Тізім өзгереді, жол өзгермейді</a><a href="#cikl">Аралаудың екі жолы</a><a href="#engizu">Тізімді пернетақтадан оқу</a><a href="#esep">Дайын функциялар</a><a href="#qolmen">Сол есептер цикл арқылы</a><a href="#amal">Тізімдерге арналған амалдар</a><a href="#qateler">Қай жерде қате?</a><a href="#jattygu">Өзің шығарып көр</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#tizim">Массив не үшін керек?</a><a href="#indeks">Индекс және кесінді</a><a href="#ozgertu">Тізім өзгереді, жол өзгермейді</a><a href="#cikl">Аралаудың екі жолы</a><a href="#engizu">Тізімді пернетақтадан оқу</a><a href="#esep">Дайын функциялар</a><a href="#qolmen">Сол есептер цикл арқылы</a><a href="#amal">Тізімдерге арналған амалдар</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
   <section class="st-sec" id="tizim">
     <h2>Массив не үшін керек?</h2>
     <p>30 оқушының балын сақтау үшін 30 айнымалы ашпаймыз. Бәрін бір қатарға тізіп, бір ат береміз. Мұндай қатар массив деп аталады. Python-да оның орнына <b>тізім</b> (<code>list</code>) қолданамыз. Элементтер тік жақшада үтірмен бөлінеді.</p><div class="st-rows"><div><code>scores = [<span class="st-n">12</span>, <span class="st-n">15</span>, <span class="st-n">18</span>]</code></div><div><code>names = [<span class="st-s">&quot;Аян&quot;</span>, <span class="st-s">&quot;Дана&quot;</span>]</code></div><div><code>empty = []</code></div><div><code><span class="st-k">print</span>(scores)</code><output>[12, 15, 18]</output></div><div><code><span class="st-k">print</span>(<span class="st-k">len</span>(scores), <span class="st-k">len</span>(empty))</code><output>3 0</output></div><div><code><span class="st-k">print</span>(<span class="st-k">type</span>(scores))</code><output>&lt;class &#39;list&#39;&gt;</output></div></div>
@@ -214,10 +214,6 @@ s = <span class="st-n">0</span>
 <span class="st-k">print</span>(a[<span class="st-n">0</span>] + a[<span class="st-n">1</span>])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p>4 пен 5 енгізсең, 45 шығады: <code>split()</code> мәтіндер береді.</p><p class="st-fix">Дұрысы:</p><pre class="st-src"><code>a = list(map(<span class="st-k">int</span>, <span class="st-k">input</span>().split()))
 <span class="st-k">print</span>(a[<span class="st-n">0</span>] + a[<span class="st-n">1</span>])</code></pre></div></details></div>
   </section>
-  <section class="st-sec" id="jattygu">
-    <h2>Өзің шығарып көр</h2>
-    <div class="st-tasks"><div><h3>Жеңіл</h3><ol><li>Тізімнің бірінші және соңғы элементінің қосындысын тап.<details><summary>Кеңес</summary><p>Индекстері 0 және -1.</p></details></li><li>Тізімді кері ретпен шығар.<details><summary>Кеңес</summary><p>Қадамы -1 кесінді.</p></details></li></ol></div><div><h3>Орташа</h3><ol><li>Орташадан үлкен элементтерді шығар.<details><summary>Кеңес</summary><p>Алдымен орташаны тап, сосын екінші рет арала.</p></details></li><li>Барлық теріс элементті 0-ге ауыстыр.<details><summary>Кеңес</summary><p>Өзгерту үшін индекс керек.</p></details></li><li>Жұп индексте тұрған элементтердің қосындысын тап.<details><summary>Кеңес</summary><p><code>sum(a[::2])</code> немесе <code>range(0, len(a), 2)</code>.</p></details></li></ol></div><div><h3>Күрделі</h3><ol><li>Екінші ең үлкен элементті тап.<details><summary>Кеңес</summary><p>Екі айнымалы ұста: ең үлкені және одан кейінгісі.</p></details></li><li>Тізім өсу ретімен тұр ма?<details><summary>Кеңес</summary><p>Көршілес жұптарды салыстыр: <code>a[i] &gt; a[i + 1]</code> болса, реті бұзылған. i соңғы индекске жетпеуі керек.</p></details></li></ol></div></div>
-  </section>
   <section class="st-sec" id="shpargalka">
     <h2>Шпаргалка</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>a = [4, 8, 6]</code></td><td>Тізім жасау</td></tr><tr><td><code>a[0]</code>, <code>a[-1]</code></td><td>Бірінші, соңғы элемент</td></tr><tr><td><code>a[1] = 9</code></td><td>Элементті өзгерту</td></tr><tr><td><code>a[1:3]</code></td><td>Кесінді: жаңа тізім</td></tr><tr><td><code>len(a)</code>, <code>sum(a)</code></td><td>Саны, қосындысы</td></tr><tr><td><code>max(a)</code>, <code>min(a)</code></td><td>Ең үлкені, ең кішісі</td></tr><tr><td><code>for x in a:</code></td><td>Мәндерді аралау</td></tr><tr><td><code>for i in range(len(a)):</code></td><td>Индекстерді аралау</td></tr><tr><td><code>list(map(int, input().split()))</code></td><td>Бір жолдан сандар оқу</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>n элементтің соңғы индексі n - 1. Элементті өзгерту үшін индекс керек.</p></aside>
@@ -225,7 +221,146 @@ s = <span class="st-n">0</span>
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
   <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="20"><div class="t6-card">Тест жүктелуде…</div></div></section>
-  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pp-practice" data-python-practice="20"></div></section>
+  <section class="v6-pane" id="task" role="tabpanel" hidden><div class="pk">
+    <h2>Есептер</h2>
+    <section class="pk-level">
+      <h3>A деңгейі <small>негізгі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-1" value="1">
+        <h4><span class="pk-num" aria-hidden="true">1.</span> Саны мен қосындысы</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Неше сан бар екенін және олардың қосындысын бос орын арқылы шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2</pre></div><div><b>Шығыс</b><pre>3 15</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>len() және sum() функциялары дайын тұр.</p></details>
+      </li>
+      <li class="pk-task" id="esep-2" value="2">
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Шеткі екі сан</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Бірінші және соңғы санның қосындысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 6</pre></div><div><b>Шығыс</b><pre>10</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Индекстері 0 және -1.</p></details>
+      </li>
+      <li class="pk-task" id="esep-3" value="3">
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Кері ретпен шығару</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Сандарды соңғысынан бастап бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2</pre></div><div><b>Шығыс</b><pre>2 9 4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қадамы -1 кесінді ал. print(*a) тізімді жақшасыз шығарады.</p></details>
+      </li>
+      <li class="pk-task" id="esep-4" value="4">
+        <h4><span class="pk-num" aria-hidden="true">4.</span> Ең үлкені мен ең кішісі</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Ең үлкен және ең кіші санның айырмасын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 6</pre></div><div><b>Шығыс</b><pre>7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>max() және min() функцияларын қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-5" value="5">
+        <h4><span class="pk-num" aria-hidden="true">5.</span> Орташа балл</h4>
+        <p>Оқушының бағалары бір жолда бос орынмен берілген. Орташа бағаны үтірден кейін екі таңбамен шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 5 5</pre></div><div><b>Шығыс</b><pre>4.67</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қосындыны санына бөл, пішімі :.2f.</p></details>
+      </li>
+      <li class="pk-task" id="esep-6" value="6">
+        <h4><span class="pk-num" aria-hidden="true">6.</span> Нөмірі бойынша элемент</h4>
+        <p>Бірінші жолда сандар, екінші жолда k берілген. Тізімнің k-ші санын шығар. Мұнда санау 1-ден басталады, k сандардың санынан аспайды.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 6
+3</pre></div><div><b>Шығыс</b><pre>2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Индекс 0-ден басталады, сондықтан a[k - 1].</p></details>
+      </li>
+      <li class="pk-task" id="esep-7" value="7">
+        <h4><span class="pk-num" aria-hidden="true">7.</span> Алғашқы үш сан</h4>
+        <p>Бір жолда кемінде үш сан берілген. Алғашқы үшеуін бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 6 1</pre></div><div><b>Шығыс</b><pre>4 9 2</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a[:3] кесіндісі жаңа тізім береді.</p></details>
+      </li>
+      <li class="pk-task" id="esep-8" value="8">
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Екі есе арттыру</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Әр санды екіге көбейтіп, бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2</pre></div><div><b>Шығыс</b><pre>8 18 4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Элементті өзгерту үшін индекспен арала: a[i] *= 2.</p></details>
+      </li>
+      <li class="pk-task" id="esep-9" value="9">
+        <h4><span class="pk-num" aria-hidden="true">9.</span> Жұп сандар</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Олардың ішінде кемінде бір жұп сан бар. Жұп сандарды бастапқы ретімен бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7 6</pre></div><div><b>Шығыс</b><pre>4 2 6</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Жұп сандарды append() арқылы жаңа тізімге жина.</p></details>
+      </li>
+      <li class="pk-task" id="esep-10" value="10">
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Жұп индекстегі сандар</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. 0, 2, 4, ... индекстерінде тұрған сандардың қосындысын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7 6</pre></div><div><b>Шығыс</b><pre>12</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>a[::2] кесіндісін ал.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>B деңгейі <small>орташа есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-11" value="11">
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Теріс сандарды нөлдеу</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Барлық теріс санды 0-ге ауыстырып, тізімді бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 -9 2 -1</pre></div><div><b>Шығыс</b><pre>4 0 2 0</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Өзгерту үшін индекспен арала: a[i] = 0.</p></details>
+      </li>
+      <li class="pk-task" id="esep-12" value="12">
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Орташадан жоғары</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Орташа мәннен үлкен сандарды бастапқы ретімен бір жолға шығар. Ондай сан болмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>9 7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен орташаны тап, содан кейін тізімді екінші рет арала.</p></details>
+      </li>
+      <li class="pk-task" id="esep-13" value="13">
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Межеден өткендер</h4>
+        <p>Бірінші жолда оқушылардың балдары, екінші жолда k өту балы берілген. Балы k-дан кем емес оқушылардың санын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>55 80 49 50 91
+50</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Кем емес деген &gt;= белгісі.</p></details>
+      </li>
+      <li class="pk-task" id="esep-14" value="14">
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Оң, теріс, нөл</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Оң сандардың, теріс сандардың және нөлдердің санын осы ретпен бос орын арқылы шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 -9 0 7 -1 2</pre></div><div><b>Шығыс</b><pre>3 2 1</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Үш санауыш және if, elif, else керек.</p></details>
+      </li>
+      <li class="pk-task" id="esep-15" value="15">
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Ең үлкен тақ сан</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Тақ сандардың ең үлкенін шығар. Тақ сан болмаса, «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 12 7</pre></div><div><b>Шығыс</b><pre>9</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен тақ сандарды жеке тізімге жина. Тізім бос болса, max() қате береді.</p></details>
+      </li>
+      </ol>
+    </section>
+    <section class="pk-level">
+      <h3>C деңгейі <small>күрделі есептер</small></h3>
+      <ol class="pk-list">
+      <li class="pk-task" id="esep-16" value="16">
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Екінші ең үлкен сан</h4>
+        <p>Бір жолда кемінде екі сан берілген, сандар қайталанбайды. Мәні бойынша екінші ең үлкенін тап. Тізімді сұрыптама.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4 9 2 7</pre></div><div><b>Шығыс</b><pre>7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Екі айнымалы ұста: ең үлкені және одан кейінгісі. Жаңа ең үлкені табылса, ескісі екінші орынға түседі.</p></details>
+      </li>
+      <li class="pk-task" id="esep-17" value="17">
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Өсу реті</h4>
+        <p>Бір жолда кемінде екі сан берілген. Әр сан алдыңғысынан қатаң үлкен болса «Иә», әйтпесе «Жоқ» деп шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>1 4 6 9</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Көршілес жұптарды салыстыр. Бір жұп бұзылса, жауабы белгілі.</p></details>
+      </li>
+      <li class="pk-task" id="esep-18" value="18">
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Жиналған сома</h4>
+        <p>Әр күні жиналған ақша бір жолда берілген. Әр күннің соңында барлығы қанша жиналғанын бір жолға шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>100 50 200</pre></div><div><b>Шығыс</b><pre>100 150 350</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Қосындыны бір айнымалыда ұстап, әр қадамда жаңа тізімге қос.</p></details>
+      </li>
+      <li class="pk-task" id="esep-19" value="19">
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Ең үлкен өзгеріс</h4>
+        <p>Күндік температуралар бір жолда берілген, кемінде екі күн. Көршілес екі күннің арасындағы ең үлкен айырманы тап. Айырма теріс болмайды.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>10 12 5 6</pre></div><div><b>Шығыс</b><pre>7</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Айырманың теріс таңбасын алып тастау үшін abs() қолдан.</p></details>
+      </li>
+      <li class="pk-task" id="esep-20" value="20">
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Ең ұзын өсу</h4>
+        <p>Бір жолда бос орынмен бөлінген бүтін сандар берілген. Қатар тұрған және әрқайсысы алдыңғысынан қатаң үлкен сандардың ең ұзын тізбегін тап. Оның ұзындығын шығар.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5 1 3 7 2 4</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
+        <details class="pk-hint"><summary>Кеңес</summary><p>Өсу жалғасса, санауышты бірге арттыр. Бұзылса, санауышты қайтадан 1-ге теңе.</p></details>
+      </li>
+      </ol>
+    </section>
+  </div></section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
     <a class="btn " href="/python/19-bolu-biriktiru-pishim">Алдыңғы сабақ</a>
@@ -239,7 +374,6 @@ s = <span class="st-n">0</span>
 <script src="/assets/python-lessons.js?v=1"></script>
 <script src="/assets/python-strings.js?v=2"></script>
 <script src="../assets/v6-lesson.js?v=20261224"></script>
-<script src="../assets/python-practice.js?v=3"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
 <script src="/assets/python-course-shell.js?v=8"></script>
