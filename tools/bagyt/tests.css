@@ -1,0 +1,51 @@
+nav{gap:clamp(12px,1.45vw,24px)}
+.tests{max-width:1080px;margin:auto}
+.tests .sectionhead{margin-top:4px}
+.tests h1{margin-bottom:0}
+.testlayout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+.fields,.subrow{background:white;border:1px solid var(--border);border-radius:17px;padding:16px}
+.fields h3{font-size:18px;padding:8px 12px 14px}
+.fields a{display:flex;justify-content:flex-start;gap:12px;padding:11px 12px;font-size:15px;color:var(--gray);border-radius:10px}
+.fields .chosen,.fields a:hover{background:var(--pale);color:var(--teal)}
+.examintro,.testcall{padding:28px 32px;border-radius:20px;background:linear-gradient(115deg,#e1f8ee,#e3f2fa);margin-bottom:26px}
+.examintro h2{margin:10px 0 0}
+.examintro p{margin:8px 0 18px}
+.subrow,.testcall,.examlinks{display:flex;align-items:center;gap:16px}
+.examlinks{flex-wrap:wrap}
+.subrow{margin:12px 0;width:100%;justify-content:flex-start;font-size:16px}
+.subrow span{border-radius:12px;padding:10px;background:#eef5f8;color:#35536a;font-weight:800}
+.subrow small{display:block}
+.subrow a,.subrow>.lucide:last-child,.testcall>a{margin-left:auto}
+.subrow a{font-size:14px}
+.testcall{margin:30px 0}
+.testcall p{margin:6px 0 0}
+.knowledge h2{font-size:24px;overflow-wrap:anywhere}
+.knowledge .options button{overflow-wrap:anywhere}
+.knowledge .options span{flex-shrink:0}
+.knowledge .options button:last-child{border-style:dashed}
+.trackpicker{display:none}
+.subjectgo{width:100%}
+.unitexam{font-size:14px;margin-bottom:16px}
+.reviewtest{max-width:860px}
+.reviewtest>.line{margin-bottom:20px}
+.reviewtest>.sectionhead{margin-top:26px}
+.answer{color:#006f61;background:#e9f7f2;border-radius:10px;padding:10px 14px;margin:12px 0 18px;overflow-wrap:anywhere}
+.reviewtest .stepbox{overflow-wrap:anywhere}
+.reviewtest .line{flex-wrap:wrap}
+.reviewtest .line a{overflow-wrap:anywhere;text-align:left}
+.speed{flex-wrap:wrap}
+@media(min-width:926px) and (max-width:1110px){
+ nav{gap:10px}nav a{font-size:12px}.logo{font-size:20px}#account{gap:10px}#account .primary{padding:10px}
+}
+@media(max-width:800px){
+.fields{display:none}.testlayout{grid-template-columns:minmax(0,1fr)}
+.trackpicker{display:block;width:100%;margin-bottom:14px}
+.testcall,.subrow{flex-wrap:wrap;gap:10px}
+.testcall>a{margin:0}
+.testcall,.examintro{padding:20px}
+.subrow{padding:14px}.subrow div{max-width:80%}
+.subrow a{margin-left:auto}
+.knowledge h2{font-size:20px}
+.knowledge .line{flex-wrap:wrap}
+}
+@media print{.reviewtest .stepbox a{display:block}.reviewtest .stepbox a:after{content:attr(href);display:block;font-size:11px}}
