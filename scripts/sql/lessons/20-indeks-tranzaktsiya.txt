@@ -1,0 +1,249 @@
+title: Индекс, транзакция, сақтық көшірме
+short: Жылдам іздеу, сенімді өзгеріс, экспорт пен импорт
+lead: База кішкентай кезде бәрі жылдам. Клиент саны жүз мыңға жеткенде үш нәрсе керек болады: жылдамдық, сенімділік және көшірме.
+db: dukan
+
+## indeks | Индекс деген не?
+Қалың кітаптан бір сөзді іздегенде екі жол бар: бәрін басынан ақтару немесе соңындағы әліпбилік көрсеткішке қарау. Базадағы **индекс** — дәл сондай көрсеткіш.
+
+Индекс реттелген, сондықтан база әр қадамда іздеу аймағын екіге бөледі. Қадамдап көр:
+
+@demo index
+
+Бағанға индекс былай қосылады:
+
+```sql
+CREATE INDEX idx_name ON products (name);
+DESCRIBE products;
+```
+
+`Key` бағанында `MUL` пайда болды: бұл бағанда индекс бар, мәні қайталана алады. Іздеу сұранысы өзгермейді, индексті база өзі қолданады.
+
+## olsheu | Айырмасын өлшейік
+200 000 клиенті бар кестеден телефон бойынша бір адамды іздедік. Нақты өлшеудің нәтижесі:
+
+| | Қаралған жол | Уақыты |
+|---|---|---|
+| Индекссіз | 200 000 | 0,086 секунд |
+| Индекспен | 1 | 0,0004 секунд |
+
+Базаның қалай іздейтінін `EXPLAIN` көрсетеді. Оны сұраныстың алдына жаз да, phpMyAdmin-де орында:
+
+```sql static
+EXPLAIN SELECT name FROM clients WHERE phone = '87010150000';
+```
+
+Жауабында екі бағанға қара:
+
+| Баған | Индекссіз | Индекспен |
+|---|---|---|
+| `key` | `NULL` | `idx_phone` |
+| `rows` | `200000` | `1` |
+
+## qashan | Қай бағанға қою керек?
+
+| Керек | Керек емес |
+|---|
+| Жиі ізделетін баған: телефон, пошта | Ешқашан ізделмейтін баған |
+| `ORDER BY` ішінде жиі тұратын баған | Екі-үш қана мәні бар баған |
+| Кестелерді қосатын баған | Бірнеше жүз жолы бар кесте |
+
+Бастапқы кілтке, `UNIQUE` бағанға және сыртқы кілтке индекс өзі қойылады.
+
+! Индекс тегін емес. Жол қосылған сайын база көрсеткішті де жаңартады, сондықтан әр бағанға индекс қойма. `LIKE '%сөз'` үлгісіне индекс көмектеспейді: сөздің басы белгісіз.
+
+Керек болмаса, оны алып тастауға болады:
+
+```sql
+CREATE INDEX idx_name ON products (name);
+DROP INDEX idx_name ON products;
+DESCRIBE products;
+```
+
+## tranz | Транзакция: не бәрі, не ештеңе
+Айда Бекке 3000 теңге аударады. Бұл — екі нұсқау: бірінен азайту, екіншісіне қосу. Екеуінің арасында жарық өшсе, ақша жоғалады. **Транзакция** екеуін бөлінбейтін бір жұмысқа айналдырады.
+
+@demo transfer
+
+| Нұсқау | Мағынасы |
+|---|
+| `START TRANSACTION;` | Осыдан бастап өзгерістер уақытша |
+| `COMMIT;` | Бәрі дұрыс, біржола сақта |
+| `ROLLBACK;` | Бәрін бұрынғы қалпына қайтар |
+
+Ойдағыдай аяқталған аударым:
+
+```sql @bank
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 3000 WHERE name = 'Айда';
+UPDATE accounts SET balance = balance + 3000 WHERE name = 'Бек';
+COMMIT;
+SELECT * FROM accounts;
+```
+
+Ортасында қате байқалса, `ROLLBACK` бәрін қайтарады:
+
+```sql @bank
+START TRANSACTION;
+UPDATE accounts SET balance = balance - 3000 WHERE name = 'Айда';
+SELECT name, balance FROM accounts;
+ROLLBACK;
+SELECT name, balance FROM accounts;
+```
+
+Бірінші кестеде ақша азайған, екіншісінде бастапқы қалпында.
+
+! `CREATE`, `ALTER`, `DROP` сияқты нұсқаулар транзакцияны өзі аяқтап жібереді, оларды `ROLLBACK` қайтара алмайды.
+
+phpMyAdmin-де транзакцияның барлық нұсқауын бір рет басып, бірге орында. Бөлек-бөлек жіберсең, әрқайсысы жеке байланыспен кетіп, транзакция үзіліп қалады.
+
+## koshirme | Сақтық көшірме
+Қате `DELETE`, бұзылған диск, вирус — себебі көп, амалы біреу: көшірме.
+
+@pma Көшірме жасау
+1. Сол жақтан базаны таңда.
+2. «Экспорт» бөлімін аш.
+3. Форматы SQL екенін тексеріп, «Экспорт» батырмасын бас.
+4. Жүктелген `.sql` файлын басқа дискіге немесе бұлтқа сақта.
+
+Қалпына келтіру үшін бос база құр, оны таңда, «Импорт» бөлімінен файлды көрсетіп, «Импорт» батырмасын бас.
+
+### Пәрмен жолы арқылы
+Үлкен базаға осы тәсіл ыңғайлы. XAMPP терезесіндегі «Shell» батырмасын басып, мынаны жаз:
+
+```txt
+mysqldump -u root dukan > dukan_koshirme.sql
+```
+
+Кері қайтару:
+
+```txt
+mysql -u root dukan < dukan_koshirme.sql
+```
+
+Көшірме — кәдімгі мәтін. Ішін ашсаң, өзіңе таныс `CREATE TABLE` мен `INSERT INTO` нұсқауларын көресің.
+
+! Көшірмені бір рет болса да қалпына келтіріп көр. Тексерілмеген көшірме — көшірме емес.
+
+## qauip | Пайдаланушы және құқық
+`root` — базаның толық иесі. Сайт оған `root` арқылы қосылса, қателік бүкіл базаны жоюы мүмкін. Нақты сайтқа бөлек пайдаланушы құрып, керек құқығын ғана береді:
+
+```sql static
+CREATE USER 'dukan_sait'@'localhost' IDENTIFIED BY 'күшті-құпиясөз';
+GRANT SELECT, INSERT, UPDATE, DELETE ON dukan.* TO 'dukan_sait'@'localhost';
+```
+
+Бұл пайдаланушы деректі оқып, өзгерте алады, бірақ кестені жоя алмайды. Мұны phpMyAdmin-де орында.
+
+## qate | Жиі кететін қателер
+
+@bug Индекстің қай кестеде екені жазылмаған.
+```sql
+CREATE INDEX idx_city (city);
+```
+```sql
+CREATE INDEX idx_city ON customers (city);
+```
+
+@bug COMMIT жасалғаннан кейін ROLLBACK ештеңені қайтармайды.
+```sql @bank
+START TRANSACTION;
+UPDATE accounts SET balance = 0;
+COMMIT;
+ROLLBACK;
+SELECT * FROM accounts;
+```
+```sql @bank
+START TRANSACTION;
+UPDATE accounts SET balance = 0;
+ROLLBACK;
+SELECT * FROM accounts;
+```
+
+@bug Қайталанған мәні бар бағанға UNIQUE индекс қойылмайды: Алматы екі рет кездеседі.
+```sql
+CREATE UNIQUE INDEX idx_city ON customers (city);
+```
+```sql
+CREATE INDEX idx_city ON customers (city);
+```
+
+## boljam | Алдын ала болжа
+
+@guess ROLLBACK өшірілген жолдарды қайтарды.
+```sql @bank
+START TRANSACTION;
+DELETE FROM accounts;
+ROLLBACK;
+SELECT COUNT(*) FROM accounts;
+```
+@guess Сыртқы кілті бар customer_id бағанына индекс өзі қойылған, сондықтан Key ішінде MUL тұр.
+```sql
+DESCRIBE orders;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Индекс қосу | `CREATE INDEX idx_a ON t (a);` |
+| Индексті алу | `DROP INDEX idx_a ON t;` |
+| Іздеу жолын көру | `EXPLAIN SELECT ...` |
+| Транзакция | `START TRANSACTION; ... COMMIT;` |
+| Бәрін қайтару | `ROLLBACK;` |
+| Көшірме | `mysqldump -u root база > файл.sql` |
+
+@tip Индекс іздеуді жылдамдатады, транзакция жартылай өзгерістен қорғайды, көшірме бәрінен қорғайды.
+
+%% setup bank
+CREATE DATABASE d20;
+USE d20;
+CREATE TABLE accounts (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT NULL, balance INT NOT NULL);
+INSERT INTO accounts (name, balance) VALUES ('Айда', 10000), ('Бек', 2000), ('Сая', 7000);
+
+%% tasks mektep
+A|Телефон индексі|`students` кестесінің `phone` бағанына `idx_phone` индексін қой.|CREATE INDEX ... ON ...|CREATE INDEX idx_phone ON students (phone); >> DESCRIBE students;
+A|Қала индексі|`students` кестесінің `city` бағанына `idx_city` индексін қой.|ON students (city)|CREATE INDEX idx_city ON students (city); >> DESCRIBE students;
+A|Қайталанбас индекс|Үйірме атауы қайталанбауы керек. `clubs` кестесінің `title` бағанына `idx_title` деген UNIQUE индекс қой.|CREATE UNIQUE INDEX|CREATE UNIQUE INDEX idx_title ON clubs (title); >> DESCRIBE clubs;
+A@bank|Бірінші аударым|Саядан Бекке 1000 теңгені транзакциямен аудар.|START TRANSACTION, екі UPDATE, COMMIT|START TRANSACTION;\nUPDATE accounts SET balance = balance - 1000 WHERE name = 'Сая';\nUPDATE accounts SET balance = balance + 1000 WHERE name = 'Бек';\nCOMMIT; >> SELECT name, balance FROM accounts; !!COMMIT
+A@bank|Қайтарып ал|Транзакция баста, барлық шотты өшір, сосын бәрін қайтар. Соңында шоттарды шығар.|ROLLBACK|START TRANSACTION;\nDELETE FROM accounts;\nROLLBACK;\nSELECT * FROM accounts; !!ROLLBACK
+A|Сақтау нұсқауы|Транзакцияны біржола сақтайтын бір сөзді жаз.|C әрпінен басталады.|=COMMIT
+A|Іздеу жолы|Базаның сұранысты қалай орындайтынын көрсететін сөз қайсы?|SELECT алдына жазылады.|=EXPLAIN
+A|Қайсысында бар?|Кестенің қай бағанына индекс әрқашан өзі қойылады: `id` (бастапқы кілт) ме, әлде `name` ме?|Бастапқы кілт.|=id
+A|Көшірме бөлімі|phpMyAdmin-де базаның көшірмесін қай бөлім жасайды?|«Импорт» емес.|=Экспорт;Export
+A|Неше қадам?|1000 реттелген мәннің ішінен екіге бөліп іздесек, ең көп дегенде неше қадам керек?|2 × 2 × 2 ... қанша рет көбейтсе, 1000-нан асады?|=10
+B|Екі бағанға бір индекс|Пән мен күн бойынша бірге жиі іздейміз. `marks` кестесіне `idx_subject_day` индексін екі бағанға (`subject`, `day`) қой.|ON marks (subject, day)|CREATE INDEX idx_subject_day ON marks (subject, day); >> DESCRIBE marks;
+B|Индексті ауыстыр|`students` кестесінің `name` бағанына `idx_a` индексін қой, сосын оны алып таста да, орнына `class` бағанына `idx_class` қой.|CREATE, DROP, CREATE|CREATE INDEX idx_a ON students (name);\nDROP INDEX idx_a ON students;\nCREATE INDEX idx_class ON students (class); >> DESCRIBE students;
+B@bank|Комиссиямен|Айда Бекке 5000 теңге аударады, банк Айдадан қосымша 100 теңге ұстайды. Үш шоттың қалдығын дұрыс өзгерт: Бекке тек 5000 түседі.|Айдадан 5100 алынады.|START TRANSACTION;\nUPDATE accounts SET balance = balance - 5100 WHERE name = 'Айда';\nUPDATE accounts SET balance = balance + 5000 WHERE name = 'Бек';\nCOMMIT; >> SELECT name, balance FROM accounts; !!START\s+TRANSACTION
+B@dukan|Сату — бір транзакция|3-нөмірлі адам (Дана) 2 Нан алды. Бір транзакцияда: `orders` ішіне тапсырыс қос (нөмірі 7, күні 2026-12-24), `order_items` ішіне (7, 1, 2) жаз, Нанның санын 2-ге азайт.|Үш нұсқау және COMMIT|START TRANSACTION;\nINSERT INTO orders (id, customer_id, order_date) VALUES (7, 3, '2026-12-24');\nINSERT INTO order_items VALUES (7, 1, 2);\nUPDATE products SET stock = stock - 2 WHERE id = 1;\nCOMMIT; >> SELECT o.customer_id, o.order_date, i.product_id, i.qty, p.stock FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.id = 7; !!COMMIT
+B|Қай бағанға?|`orders` кестесінде миллион жол бар. Күнде «соңғы аптаның тапсырыстары» ізделеді. Қай бағанға индекс қояр едің: `id`, `status` әлде `order_date`?|WHERE ішінде қай баған тұрады?|=order_date
+C@bank|Ақша жетпесе|Үш адам да 5000 теңгелік билет алмақ. Бір UPDATE жаз: ақшасы жететін шоттан 5000 алынсын, жетпейтін шотқа тиіспесін.|WHERE balance >= 5000|UPDATE accounts SET balance = balance - 5000 WHERE balance >= 5000; >> SELECT name, balance FROM accounts;
+C@bank|Жартысын қайтар|Айдаға 500 теңге қосып, COMMIT жаса. Содан кейін жаңа транзакцияда барлығын нөлге теңестіріп, ROLLBACK жаса. Соңында Айдада 10500 болуы керек.|Екі бөлек транзакция|START TRANSACTION;\nUPDATE accounts SET balance = balance + 500 WHERE name = 'Айда';\nCOMMIT;\nSTART TRANSACTION;\nUPDATE accounts SET balance = 0;\nROLLBACK; >> SELECT name, balance FROM accounts; !!ROLLBACK
+C|Өз компьютеріңде өлше|phpMyAdmin-де 100 000 жолы бар кесте құрып, іздеуді индекспен және индекссіз салыстыр. Толтыру үшін: `INSERT INTO clients (phone) SELECT CONCAT('8701', LPAD(seq, 7, '0')) FROM seq_1_to_100000;`|EXPLAIN арқылы rows бағанына қара.|~Индекссіз rows шамамен 100000, индекспен 1 болады. key бағанында индекстің аты шығуы керек.
+C|Апаттан кейін|`mektep` базасын экспортта. Сосын жаңа `mektep2` базасын құрып, көшірмені соған импортта. Екі базадағы оқушы санын салыстыр.|Импорттан бұрын mektep2 базасын таңда.|~SELECT COUNT(*) FROM mektep2.students; жауабы 12 болуы керек. Көшірме файлының ішінде USE mektep; деген жол болса, оны алып таста.
+C|Шектеулі пайдаланушы|phpMyAdmin-де `oqyrman` деген пайдаланушы құр. Ол `mektep` базасын тек оқи алсын, ештеңе өзгерте алмасын.|GRANT SELECT ON mektep.*|~Нұсқаулар: CREATE USER 'oqyrman'@'localhost' IDENTIFIED BY '...'; GRANT SELECT ON mektep.* TO 'oqyrman'@'localhost'; Осы пайдаланушымен кірсең, SELECT жұмыс істеп, DELETE қате беруі керек.
+
+%% test 10
+t|Индекс не үшін керек?||Іздеуді жылдамдату үшін|Деректі құпиялау үшін|Орын үнемдеу үшін|Кестені көшіру үшін|Индекс — кітап соңындағы көрсеткіш сияқты.
+t|Индекстің кемшілігі қандай?||Жол қосу мен өзгерту сәл баяулайды|SELECT жұмыс істемейді|Дерек жоғалады|Кестеде бір ғана индекс бола алады|База көрсеткішті де жаңартып отырады.
+t|Қай бағанға индекс өзі қойылады?||Бастапқы кілтке|Барлық бағанға|Мәтін бағандарына|Ешқайсысына|PRIMARY KEY мен UNIQUE бағандарда индекс бар.
+t|Транзакция дегеніміз не?||Бірге орындалатын, бөлінбейтін нұсқаулар тобы|Кестенің көшірмесі|Жылдам іздеу тәсілі|Ақша сақтайтын кесте|Не бәрі орындалады, не ештеңе өзгермейді.
+t|COMMIT не істейді?||Өзгерістерді біржола сақтайды|Бәрін қайтарады|Транзакцияны бастайды|Кестені өшіреді|COMMIT болмайынша өзгеріс уақытша.
+t|ROLLBACK не істейді?||Транзакциядағы өзгерістерді қайтарады|Өзгерістерді сақтайды|Базаны көшіреді|Индексті өшіреді|Кесте START TRANSACTION алдындағы қалпына келеді.
+t|EXPLAIN не көрсетеді?||База сұранысты қалай орындайтынын|Кестенің көшірмесін|Қатенің себебін|Пайдаланушылар тізімін|Онда қолданылған индекс пен қаралатын жол саны бар.
+t|EXPLAIN жауабында rows саны 200000 тұр. Бұл нені білдіреді?||База шамамен сонша жолды қарап шығады|Жауапта сонша жол бар|Сұраныс сонша секунд жүреді|Сонша қате бар|Іздейтін бағанға индекс керек болуы мүмкін.
+t|Ақша аударуға транзакция не үшін керек?||Екі өзгеріс те орындалуы немесе екеуі де орындалмауы үшін|Аударым тезірек болуы үшін|Банк атын жасыру үшін|Индекс құру үшін|Жартысында үзілсе, ақша жоғалмайды.
+t|Базаның көшірмесін қалай жасаймыз?||phpMyAdmin → «Экспорт»|SELECT COPY|«Структура» бөлімі|DROP DATABASE|Жүктелген .sql файлында барлық кесте мен дерек болады.
+t|Нақты сайт базаға неге root арқылы қосылмауы керек?||root барлық базаны өшіре алады|root баяу жұмыс істейді|root тек оқи алады|root мәтінді оқымайды|Сайтқа керек құқығы ғана бар бөлек пайдаланушы беріледі.
+t|LIKE '%50' үлгісіне индекс неге көмектеспейді?||Сөздің басы белгісіз|LIKE тек сандарға арналған|Индекс 50 жолдан аспайды|% белгісі қате|Көрсеткіш сөздің басынан бастап реттелген.
+c||[goods] START TRANSACTION;\nDELETE FROM goods;\nROLLBACK;\nSELECT COUNT(*) FROM goods;|4|0|NULL|Қате #1146|Өшіру қайтарылды, төрт жол орнында.
+c||[goods] START TRANSACTION;\nUPDATE goods SET price = 1 WHERE id = 1;\nCOMMIT;\nROLLBACK;\nSELECT price FROM goods WHERE id = 1;|1|180|0|NULL|COMMIT-тен кейін қайтаратын ештеңе жоқ.
+c||[goods] START TRANSACTION;\nUPDATE goods SET stock = stock - 5 WHERE id = 1;\nSELECT stock FROM goods WHERE id = 1;|35|40|5|NULL|Транзакция ішінде өз өзгерісіміз көрінеді: 40 - 5.
+c||[goods] START TRANSACTION;\nINSERT INTO goods VALUES (5, 'Тұз', 100, 9);\nROLLBACK;\nSELECT name FROM goods WHERE id = 5;|Бос нәтиже|Тұз|NULL|Қате #1054|Қосылған жол қайтарылды.
+c|Қандай жауап шығады?|[goods] CREATE INDEX a ON goods (name);\nCREATE INDEX a ON goods (price);|Қате #1061|0|4|Бос нәтиже|Мұндай атпен индекс бұрыннан бар.
+e|Индекс қосатын дұрыс кодты таңда.||CREATE INDEX idx_phone ON clients (phone);|CREATE INDEX clients (phone);|ADD INDEX phone TO clients;|INDEX ON clients phone;|CREATE INDEX, аты, ON, кесте, жақшада баған.
+e|Транзакцияның дұрыс басталуын таңда.||START TRANSACTION;|OPEN TRANSACTION;|TRANSACTION ON;|COMMIT TRANSACTION START;|Содан кейін нұсқаулар, соңында COMMIT немесе ROLLBACK.
+t|mysqldump қандай файл жасайды?||CREATE TABLE мен INSERT INTO жазылған мәтін|Сурет|Орындалатын бағдарлама|Excel кестесі|Оны кез келген мәтін редакторымен ашуға болады.
+t|Көшірмені не үшін қалпына келтіріп көру керек?||Оның шынымен жұмыс істейтініне көз жеткізу үшін|Базаны жылдамдату үшін|Индекс жаңарту үшін|Орын босату үшін|Бұзылған көшірме апат кезінде көмектеспейді.
+t|50 жолы бар шағын кестеге индекс қою пайдалы ма?||Айтарлықтай пайдасы жоқ|Иә, 200 есе жылдамдайды|Иә, онсыз SELECT істемейді|Жоқ, дерек бұзылады|Кесте шағын болса, база бәрін бірден оқып шығады.

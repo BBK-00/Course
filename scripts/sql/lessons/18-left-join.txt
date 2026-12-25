@@ -1,0 +1,217 @@
+title: Жұбы жоқтарды көрсету: LEFT JOIN
+short: LEFT JOIN, NULL арқылы іздеу, көпке көп
+lead: INNER JOIN тапсырысы жоқ адамды көрсетпейді. Ал бізге кейде дәл сол адамдар керек: оларға жеңілдік ұсынғымыз келуі мүмкін.
+db: dukan
+
+## left | LEFT JOIN деген не?
+`LEFT JOIN` **сол жақтағы** кестенің барлық жолын қалдырады. Жұбы табылмаса, оң жақтың бағандарына `NULL` қойылады. Сол жақ — `FROM` сөзінен кейін тұрған кесте.
+
+```sql
+SELECT c.name, o.id AS tapsyrys, o.order_date
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+ORDER BY c.id, o.id;
+```
+
+Соңғы жолды қара: Сәуле Тілеуова шықты, бірақ тапсырысының орнында `NULL` тұр.
+
+@demo join {"start":1}
+
+@flow LEFT JOIN қадамдары
+```sql
+SELECT c.name, o.id
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL
+```
+
+## zhoq | Жұбы жоқтарды табу
+Жоғарыдағы екі қадамнан дайын тәсіл шығады. «Ештеңе сатып алмаған адамдар»:
+
+```sql
+SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;
+```
+
+Дәл осылай бірде-бір рет сатылмаған тауарды табамыз:
+
+```sql
+SELECT p.name, p.price
+FROM products p
+LEFT JOIN order_items i ON i.product_id = p.id
+WHERE i.order_id IS NULL;
+```
+
+Бұл тәсіл жиі керек болады: баға алмаған оқушы, ешкім жазылмаған үйірме, пікірі жоқ тауар.
+
+## sanau | Нөлді де санау
+Әр адамның тапсырыс санын шығарайық, тапсырысы жоқтарда 0 тұрсын:
+
+```sql
+SELECT c.name, COUNT(o.id) AS sany
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY sany DESC, c.name;
+```
+
+! Мұнда `COUNT(*)` емес, `COUNT(o.id)` жазылады. `COUNT(*)` жолды санайды, ал Сәуленің де бір жолы бар. `COUNT(o.id)` тек мәні бар тапсырысты санайды.
+
+Қосындыда `NULL` шықса, оны `IFNULL` нөлге айналдырады:
+
+```sql
+SELECT p.name, IFNULL(SUM(i.qty), 0) AS satyldy
+FROM products p
+LEFT JOIN order_items i ON i.product_id = p.id
+GROUP BY p.id, p.name
+ORDER BY satyldy DESC, p.name;
+```
+
+## on-where | Шарт қайда тұрады?
+Бұл — ең қиын жері. Желтоқсандағы тапсырыстарды қосқымыз келеді, бірақ адамдардың бәрі қалсын. Шарт `ON` ішінде тұруы керек:
+
+```sql
+SELECT c.name, o.id AS zheltoqsan
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+                  AND o.order_date >= '2026-12-01'
+ORDER BY c.id;
+```
+
+Сол шартты `WHERE` ішіне жазсақ, `NULL` тұрған жолдар шарттан өтпей, алынып тасталады:
+
+```sql
+SELECT c.name, o.id AS zheltoqsan
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.order_date >= '2026-12-01'
+ORDER BY c.id;
+```
+
+| Шарттың орны | Нәтиже |
+|---|
+| `ON` ішінде | Сол жақтың бәрі қалады, жұбы ғана іріктеледі |
+| `WHERE` ішінде | Дайын жолдар іріктеледі, `NULL` тұрғандары кетеді |
+
+## right | RIGHT JOIN
+`RIGHT JOIN` оң жақтағы кестенің бәрін қалдырады. Мына екі сұраныстың жауабы бірдей:
+
+```sql
+SELECT c.name, o.id
+FROM orders o
+RIGHT JOIN customers c ON o.customer_id = c.id
+WHERE o.id IS NULL;
+```
+
+Іс жүзінде көбіне `LEFT JOIN` қолданылады: бәрі қалуы керек кестені бірінші жазасың да, шатаспайсың.
+
+## kop | Көпке көп байланыста
+Аралық кесте болса, екі рет қатар `LEFT JOIN` жасалады. Әр тапсырысқа қанша тауар түрі кірді?
+
+```sql
+SELECT o.id, c.name, COUNT(i.product_id) AS tur, SUM(i.qty) AS dana
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+LEFT JOIN order_items i ON i.order_id = o.id
+GROUP BY o.id, c.name;
+```
+
+`JOIN` мен `LEFT JOIN` бір сұраныста қатар тұра береді. Әр тапсырыстың иесі міндетті түрде бар, сондықтан оған кәдімгі `JOIN` жеткілікті.
+
+## qate | Жиі кететін қателер
+
+@bug COUNT(*) тапсырысы жоқ адамға да 1 деп жазады.
+```sql
+SELECT c.name, COUNT(*) AS sany FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c.id = 5 GROUP BY c.id, c.name;
+```
+```sql
+SELECT c.name, COUNT(o.id) AS sany FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c.id = 5 GROUP BY c.id, c.name;
+```
+
+@bug NULL-ды теңдікпен тексеруге болмайды.
+```sql
+SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id = NULL;
+```
+```sql
+SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;
+```
+
+@bug LEFT JOIN шартсыз жазылмайды, ON міндетті.
+```sql
+SELECT c.name FROM customers c LEFT JOIN orders o;
+```
+```sql
+SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id;
+```
+
+## boljam | Алдын ала болжа
+
+@guess Алты тапсырыс және тапсырысы жоқ бір адам: 6 + 1 = 7.
+```sql
+SELECT COUNT(*) FROM customers c LEFT JOIN orders o ON o.customer_id = c.id;
+```
+@guess Енді сол жақта тапсырыстар тұр. Әр тапсырыстың иесі бар, сондықтан артық жол қосылмайды.
+```sql
+SELECT COUNT(*) FROM orders o LEFT JOIN customers c ON o.customer_id = c.id;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Бәрін қалдыру | `FROM a LEFT JOIN b ON b.a_id = a.id` |
+| Жұбы жоқтар | `... WHERE b.id IS NULL` |
+| Нөлмен санау | `COUNT(b.id)` |
+| Нөлмен қосу | `IFNULL(SUM(b.x), 0)` |
+| Жұпты іріктеу | `ON b.a_id = a.id AND b.x > 5` |
+
+@tip Бәрі көрінуі керек кестені FROM-нан кейін жаз. Жұбы жоқтарды WHERE ... IS NULL табады.
+
+%% tasks mektep
+A|Бәрі шықсын|Барлық оқушының аты мен бағаларын шығар (`name`, `mark`). Бағасы жоқтар да көрінсін.|students s LEFT JOIN marks m|SELECT s.name, m.mark FROM students s LEFT JOIN marks m ON m.student_id = s.id;
+A|Бағасы жоқтар|Бірде-бір баға алмаған оқушылардың атын шығар.|WHERE m.id IS NULL|SELECT s.name FROM students s LEFT JOIN marks m ON m.student_id = s.id WHERE m.id IS NULL;
+A|Бос үйірме|Ешкім жазылмаған үйірменің атын тап.|clubs c LEFT JOIN members m|SELECT c.title FROM clubs c LEFT JOIN members m ON m.club_id = c.id WHERE m.club_id IS NULL;
+A|Үйірмеге бармайтындар|Ешбір үйірмеге жазылмаған оқушылардың аты мен сыныбын шығар.|members ішінде жұбы жоқтар|SELECT s.name, s.class FROM students s LEFT JOIN members m ON m.student_id = s.id WHERE m.student_id IS NULL;
+A|Мүшелер саны|Әр үйірменің аты мен мүше санын (`sany`) шығар. Бос үйірмеде 0 тұрсын.|COUNT(m.student_id)|SELECT c.title, COUNT(m.student_id) AS sany FROM clubs c LEFT JOIN members m ON m.club_id = c.id GROUP BY c.id, c.title;
+A|Баға саны|Әр оқушының аты мен баға санын (`sany`) шығар, бағасы жоқтарда 0.|COUNT(m.id)|SELECT s.name, COUNT(m.id) AS sany FROM students s LEFT JOIN marks m ON m.student_id = s.id GROUP BY s.id, s.name;
+A@dukan|Сатылмаған тауар|«Дүкен» базасынан бірде-бір рет сатылмаған тауардың атын тап.|products LEFT JOIN order_items|SELECT p.name FROM products p LEFT JOIN order_items i ON i.product_id = p.id WHERE i.product_id IS NULL;
+A@dukan|Адам мен күн|Барлық сатып алушының аты мен тапсырыс күнін шығар, тапсырысы жоқтар да көрінсін.|customers LEFT JOIN orders|SELECT c.name, o.order_date FROM customers c LEFT JOIN orders o ON o.customer_id = c.id;
+A|Қай жақ?|`FROM a LEFT JOIN b` жазуында қай кестенің барлық жолы қалады? Бір әріппен жаз.|Сол жақтағы.|=a
+A|Жұбы жоқ болса|LEFT JOIN жұп таппаса, оң жақ бағандарға не жазылады?|Төрт әріп.|=NULL
+B|Тек физика|Барлық оқушының аты мен физикадан алған бағасын шығар. Физикадан бағасы жоқтарда NULL тұрсын.|Пән шартын ON ішіне жаз.|SELECT s.name, m.mark FROM students s LEFT JOIN marks m ON m.student_id = s.id AND m.subject = 'Физика'; !!LEFT
+B|Орташасы жоқ та бар|Әр оқушының аты мен орташа бағасын (`orta`) шығар. Бағасы жоқтарда 0 тұрсын.|IFNULL(AVG(m.mark), 0)|SELECT s.name, IFNULL(AVG(m.mark), 0) AS orta FROM students s LEFT JOIN marks m ON m.student_id = s.id GROUP BY s.id, s.name;
+B|Үйірме тізімі|Барлық үйірменің аты мен оған баратын оқушылардың атын шығар: `title`, `name`. Бос үйірме де көрінсін.|Қатарынан екі LEFT JOIN|SELECT c.title, s.name FROM clubs c LEFT JOIN members m ON m.club_id = c.id LEFT JOIN students s ON m.student_id = s.id;
+B|Сынып белсенділігі|Әр сыныптан неше оқушы кемінде бір үйірмеге барады? `class`, `sany`. Ешкім бармайтын сыныпта 0 тұрсын.|COUNT(DISTINCT m.student_id)|SELECT s.class, COUNT(DISTINCT m.student_id) AS sany FROM students s LEFT JOIN members m ON m.student_id = s.id GROUP BY s.class;
+B@dukan|Тауар табысы|Әр тауардың аты мен сатылымнан түскен ақшасын (`tabys`) шығар. Сатылмағанында 0 тұрсын, көбінен азына қарай.|IFNULL(SUM(i.qty * p.price), 0)|SELECT p.name, IFNULL(SUM(i.qty * p.price), 0) AS tabys FROM products p LEFT JOIN order_items i ON i.product_id = p.id GROUP BY p.id, p.name ORDER BY tabys DESC;
+C|Информатикасы жоқтар|Информатикадан баға алмаған оқушылардың атын шығар. Басқа пәннен бағасы болуы мүмкін.|ON ішінде пән, WHERE ішінде IS NULL|SELECT s.name FROM students s LEFT JOIN marks m ON m.student_id = s.id AND m.subject = 'Информатика' WHERE m.id IS NULL;
+C|Екі санақ қатар|Әр оқушының баға саны (`baga`) мен үйірме санын (`uiirme`) бір кестеде шығар. Абайла: екі кестені қатар қосқанда жолдар көбейіп кетеді.|COUNT(DISTINCT m.id), COUNT(DISTINCT b.club_id)|SELECT s.name, COUNT(DISTINCT m.id) AS baga, COUNT(DISTINCT b.club_id) AS uiirme FROM students s LEFT JOIN marks m ON m.student_id = s.id LEFT JOIN members b ON b.student_id = s.id GROUP BY s.id, s.name;
+C@dukan|Желтоқсандағы адамдар|Барлық сатып алушының аты мен 2026 жылғы желтоқсандағы тапсырыс санын (`sany`) шығар. Болмаса 0.|Күн шарты ON ішінде.|SELECT c.name, COUNT(o.id) AS sany FROM customers c LEFT JOIN orders o ON o.customer_id = c.id AND o.order_date BETWEEN '2026-12-01' AND '2026-12-31' GROUP BY c.id, c.name;
+C@dukan|Нан алмағандар|Ешқашан `Нан` сатып алмаған адамдардың атын шығар. Тапсырысы мүлде жоқ адам да кіреді.|Нан алған жолдарды LEFT JOIN арқылы қос, топтап, COUNT = 0 болғанын қалдыр.|SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id LEFT JOIN order_items i ON i.order_id = o.id LEFT JOIN products p ON p.id = i.product_id AND p.name = 'Нан' GROUP BY c.id, c.name HAVING COUNT(p.id) = 0;
+C|Толық анықтама|Әр оқушыға бір жол: аты, орташа бағасы (`orta`, бір таңбаға дейін, жоқ болса `баға жоқ`), сынып. Сыныбы, сосын аты бойынша реттелсін.|IFNULL(ROUND(AVG(m.mark), 1), 'баға жоқ')|SELECT s.name, IFNULL(ROUND(AVG(m.mark), 1), 'баға жоқ') AS orta, s.class FROM students s LEFT JOIN marks m ON m.student_id = s.id GROUP BY s.id, s.name, s.class ORDER BY s.class, s.name;
+
+%% test 10
+t|LEFT JOIN қай кестенің барлық жолын қалдырады?||FROM-нан кейін тұрған кестенің|JOIN-нан кейін тұрған кестенің|Екеуінің де|Ешқайсысының|Сол жақ — бірінші жазылған кесте.
+t|Жұбы табылмаса, оң жақ бағандарда не тұрады?||NULL|0|Бос мәтін|Қате|Жұп жоқ, демек мәні белгісіз.
+t|Жұбы жоқ жолдарды қай шарт табады?||WHERE b.id IS NULL|WHERE b.id = 0|WHERE b.id = NULL|HAVING b.id|LEFT JOIN-нан кейін оң жақтың кілті NULL болғандарды аламыз.
+t|Тапсырысы жоқ адамға 0 шығу үшін не жазылады?||COUNT(o.id)|COUNT(*)|SUM(*)|MAX(o.id)|COUNT(o.id) NULL мәндерді санамайды.
+c||[shop] SELECT c.name, s.total FROM clients c LEFT JOIN sales s ON s.client_id = c.id;|Асан, 5000\nАсан, 3000\nӘсел, 7000\nБолат, NULL|Асан, 5000\nАсан, 3000\nӘсел, 7000|Асан, 8000\nӘсел, 7000\nБолат, 0|Болат, NULL|Болаттың сатылымы жоқ, бірақ LEFT JOIN оны қалдырды.
+c||[shop] SELECT COUNT(*) FROM clients c LEFT JOIN sales s ON s.client_id = c.id;|4|3|9|6|Үш сатылым және жұбы жоқ Болат.
+c||[shop] SELECT c.name FROM clients c LEFT JOIN sales s ON s.client_id = c.id WHERE s.id IS NULL;|Болат|Асан\nӘсел|Бос нәтиже|NULL|Сатылымы жоқ жалғыз клиент — Болат.
+c||[shop] SELECT c.name, COUNT(s.id) FROM clients c LEFT JOIN sales s ON s.client_id = c.id GROUP BY c.id, c.name;|Асан, 2\nӘсел, 1\nБолат, 0|Асан, 2\nӘсел, 1\nБолат, 1|Асан, 2\nӘсел, 1|Асан, 1\nӘсел, 1\nБолат, 0|COUNT(s.id) Болатқа 0 береді.
+c||[shop] SELECT COUNT(*) FROM clients c LEFT JOIN sales s ON s.client_id = c.id WHERE c.id = 3;|1|0|NULL|3|Болаттың бір жолы бар, COUNT(*) соны санады.
+c||[shop] SELECT c.name, s.total FROM clients c LEFT JOIN sales s ON s.client_id = c.id AND s.total > 6000\nORDER BY c.id;|Асан, NULL\nӘсел, 7000\nБолат, NULL|Әсел, 7000|Асан, 5000\nӘсел, 7000\nБолат, NULL|Асан, NULL\nБолат, NULL|Шарт ON ішінде, сондықтан барлық клиент қалады.
+c||[shop] SELECT c.name, s.total FROM clients c LEFT JOIN sales s ON s.client_id = c.id WHERE s.total > 6000;|Әсел, 7000|Асан, NULL\nӘсел, 7000\nБолат, NULL|Асан, 5000\nӘсел, 7000|Бос нәтиже|WHERE ішіндегі шарт NULL тұрған жолдарды алып тастайды.
+c||[shop] SELECT IFNULL(SUM(s.total), 0) FROM clients c LEFT JOIN sales s ON s.client_id = c.id WHERE c.name = 'Болат';|0|NULL|15000|Бос нәтиже|Қосынды NULL болды, IFNULL оны 0-ге айналдырды.
+c||[shop] SELECT COUNT(*) FROM sales s LEFT JOIN clients c ON s.client_id = c.id;|3|4|9|2|Сол жақта сатылымдар, олардың бәрінің иесі бар.
+c||[shop] SELECT c.name FROM sales s RIGHT JOIN clients c ON s.client_id = c.id WHERE s.id IS NULL;|Болат|Асан\nӘсел|Бос нәтиже|Асан\nӘсел\nБолат|RIGHT JOIN оң жақтағы clients кестесінің бәрін қалдырады.
+t|«Барлық адам көрінсін, бірақ тек желтоқсандағы тапсырысымен» — күн шарты қайда тұрады?||ON ішінде|WHERE ішінде|ORDER BY ішінде|SELECT ішінде|WHERE ішінде тұрса, тапсырысы жоқтар алынып тасталады.
+t|Барлық тапсырыстың иесі бар болса, оған қай JOIN жеткілікті?||INNER JOIN|LEFT JOIN|RIGHT JOIN|Ешқайсысы|Жұбы жоқ жол болмайды, екеуінің нәтижесі бірдей.
+e|Ешкім жазылмаған үйірмені табатын кодты таңда.||FROM clubs c LEFT JOIN members m ON m.club_id = c.id WHERE m.club_id IS NULL|FROM clubs c JOIN members m ON m.club_id = c.id WHERE m.club_id IS NULL|FROM members m LEFT JOIN clubs c ON m.club_id = c.id WHERE c.id IS NULL|FROM clubs c LEFT JOIN members m WHERE NULL|Барлық үйірмені қалдырып, жұбы жоғын аламыз.
+t|RIGHT JOIN мен LEFT JOIN байланысы қандай?||Кестелердің орнын ауыстырса, бірдей нәтиже береді|RIGHT JOIN жылдамырақ|LEFT JOIN тек сандарға|Ешқандай байланысы жоқ|a LEFT JOIN b және b RIGHT JOIN a — бір нәрсе.
+t|LEFT JOIN бар сұраныста ON шартын жазбаса не болады?||Қате шығады|Барлық жұп шығады|Бос нәтиже шығады|Тек сол жақ шығады|LEFT JOIN үшін ON міндетті.
+t|Екі «көп» кестені қатар қосқанда санақ неге көбейіп кетеді?||Олардың жолдары өзара жұпталып, қайталанады|База қателеседі|NULL көбейеді|Кілттер өзгереді|Мұндайда COUNT(DISTINCT ...) көмектеседі.
+c||[shop] SELECT c.name, IFNULL(s.total, 'жоқ') FROM clients c LEFT JOIN sales s ON s.client_id = c.id WHERE c.id > 1;|Әсел, 7000\nБолат, жоқ|Әсел, 7000|Болат, жоқ|Әсел, 7000\nБолат, NULL|Болатта NULL болды, IFNULL оны «жоқ» деп ауыстырды.
+t|Бірде-бір рет сатылмаған тауарды табу үшін FROM-нан кейін қай кесте тұрады?||Тауарлар|Сатылымдар|Сатып алушылар|Кез келгені|Бәрі қалуы керек кесте сол жақта болады.

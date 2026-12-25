@@ -1,0 +1,338 @@
+title: Толық жоба: қосу, өзгерту, өшіру
+short: POST форма, тексеру, сату транзакциясы, қорытынды жоба
+lead: Соңғы сабақта бәрін біріктіреміз. Тауар қосатын, өзгертетін, өшіретін және сататын кішкентай дүкен жүйесін жасаймыз.
+db: dukan
+
+## zhospar | Қандай файлдар керек?
+Дерекпен жасалатын төрт негізгі әрекет бар: қосу, оқу, өзгерту, өшіру. Сайттардың көбі осы төртеуінен құралады.
+
+| Файл | Не істейді | SQL |
+|---|---|---|
+| `db.php` | Базаға қосылады | |
+| `index.php` | Тізім мен іздеу | `SELECT` |
+| `add.php` | Жаңа тауар қосады | `INSERT` |
+| `edit.php` | Тауарды өзгертеді | `UPDATE` |
+| `delete.php` | Тауарды өшіреді | `DELETE` |
+| `sell.php` | Тауар сатады | Транзакция |
+
+`db.php` мен `style.css` өткен сабақта дайын болды. Барлық файл `C:\xampp\htdocs\dukan` бумасында жатады.
+
+@demo route {"nodes":[["Форма","Аты мен бағасы жазылды"],["add.php","Мәндерді тексереді"],["MySQL","INSERT орындалады"]],"steps":[[0,"Пайдаланушы форманы толтырып, «Сақтау» батырмасын басты."],[1,"Мәндер add.php файлына POST арқылы келді. PHP оларды тексерді."],[2,"Мәндер дұрыс. INSERT орындалып, жаңа жол пайда болды."],[1,"add.php браузерді тізім бетіне қайта жіберді."],[0,"Тізімде жаңа тауар тұр."]]}
+
+## get-post | GET пен POST
+
+| | GET | POST |
+|---|---|---|
+| Мәндер қайда | Мекенжайда: `?q=нан` | Сұраныстың ішінде, көрінбейді |
+| Не үшін | Іздеу, бетті ашу | Қосу, өзгерту, өшіру |
+| PHP-де | `$_GET['q']` | `$_POST['name']` |
+
+Деректі өзгертетін әрекет әрқашан POST арқылы жіберіледі. Әйтпесе сілтемені ашқан адам байқамай тауар өшіріп қоюы мүмкін.
+
+## qosu | Тауар қосу
+Бір файлда екі жұмыс бар: форманы көрсету және жіберілген мәнді сақтау.
+
+```php add.php
+<?php
+require 'db.php';
+
+$qate = '';
+$name = trim($_POST['name'] ?? '');
+$price = (int) ($_POST['price'] ?? 0);
+$stock = (int) ($_POST['stock'] ?? 0);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($name === '') {
+        $qate = 'Тауардың атын жаз.';
+    } elseif ($price <= 0 || $stock < 0) {
+        $qate = 'Бағасы нөлден үлкен, саны теріс емес болсын.';
+    } else {
+        $s = $db->prepare('INSERT INTO products (name, price, stock, added) VALUES (?, ?, ?, CURDATE())');
+        $s->execute([$name, $price, $stock]);
+        header('Location: index.php');
+        exit;
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <title>Жаңа тауар</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Жаңа тауар</h1>
+  <?php if ($qate): ?><p class="qate"><?= $qate ?></p><?php endif; ?>
+  <form method="post">
+    <label>Аты <input name="name" value="<?= htmlspecialchars($name) ?>"></label>
+    <label>Бағасы <input name="price" type="number" value="<?= $price ?>"></label>
+    <label>Саны <input name="stock" type="number" value="<?= $stock ?>"></label>
+    <button>Сақтау</button>
+    <a href="index.php">Артқа</a>
+  </form>
+</body>
+</html>
+```
+
+@img php-qosu.webp | 900 | 400 | Атын жазбай сақтасақ, форма қатені айтады, ал жазылған баға жоғалмайды.
+
+| Жазу | Мағынасы |
+|---|
+| `trim` | Мәтіннің екі шетіндегі бос орынды алады |
+| `(int)` | Мәнді бүтін санға айналдырады |
+| `$_SERVER['REQUEST_METHOD']` | Бет ашылды ма (GET), форма жіберілді ме (POST) |
+| `header('Location: ...')` | Браузерді басқа бетке жібереді |
+| `exit` | Осы жерде тоқтайды |
+
+Сақтағаннан кейін басқа бетке жіберу маңызды. Әйтпесе бетті жаңартқан сайын сол тауар қайта қосыла береді.
+
+! Браузердегі тексеруге сенуге болмайды, оны айналып өту оңай. Мәнді міндетті түрде PHP-де тексер.
+
+## ozgertu | Тауарды өзгерту
+Бет `edit.php?id=3` түрінде ашылады. Алдымен тауардың қазіргі мәндері оқылып, формаға қойылады:
+
+```php edit.php
+<?php
+require 'db.php';
+
+$id = (int) ($_GET['id'] ?? 0);
+
+$s = $db->prepare('SELECT * FROM products WHERE id = ?');
+$s->execute([$id]);
+$t = $s->fetch();
+
+if (!$t) {
+    exit('Мұндай тауар жоқ.');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $s = $db->prepare('UPDATE products SET name = ?, price = ?, stock = ? WHERE id = ?');
+    $s->execute([trim($_POST['name']), (int) $_POST['price'], (int) $_POST['stock'], $id]);
+    header('Location: index.php');
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <title>Тауарды өзгерту</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Тауарды өзгерту</h1>
+  <form method="post">
+    <label>Аты <input name="name" value="<?= htmlspecialchars($t['name']) ?>" required></label>
+    <label>Бағасы <input name="price" type="number" min="1" value="<?= $t['price'] ?>" required></label>
+    <label>Саны <input name="stock" type="number" min="0" value="<?= $t['stock'] ?>" required></label>
+    <button>Сақтау</button>
+    <a href="index.php">Артқа</a>
+  </form>
+</body>
+</html>
+```
+
+`?` белгілері рет-ретімен толтырылады: бірінші `?` — аты, екіншісі — бағасы, үшіншісі — саны, соңғысы — нөмірі. `WHERE id = ?` ұмытылса, барлық тауар бірден өзгеріп кетеді.
+
+## oshiru | Тауарды өшіру
+
+```php delete.php
+<?php
+require 'db.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    exit('Бұл бет тек форма арқылы ашылады.');
+}
+
+try {
+    $s = $db->prepare('DELETE FROM products WHERE id = ?');
+    $s->execute([(int) $_POST['id']]);
+    header('Location: index.php');
+} catch (PDOException $e) {
+    exit('Бұл тауар сатылған, сондықтан оны өшіруге болмайды.');
+}
+```
+
+`try` ішіндегі код қате берсе, `catch` бөлігі орындалады. Сатылған тауарды сыртқы кілт қорғап тұр, база оны өшірмейді:
+
+```sql err
+DELETE FROM products WHERE id = 1;
+```
+
+Пайдаланушы түсініксіз ағылшынша хабардың орнына өзімізге түсінікті сөйлем көреді.
+
+## satu | Сату: үш өзгеріс бірден
+Сату кезінде үш нәрсе болады: тапсырыс құрылады, оған тауар жазылады, қоймадағы саны азаяды. Біреуі орындалмай қалса, есеп шатасады. Сондықтан транзакция керек:
+
+```php sell.php
+<?php
+require 'db.php';
+
+$id = (int) ($_POST['id'] ?? 0);
+$sany = 1;
+$adam = 1;
+
+$db->beginTransaction();
+
+$s = $db->prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?');
+$s->execute([$sany, $id, $sany]);
+
+if ($s->rowCount() === 0) {
+    $db->rollBack();
+    exit('Қоймада бұл тауар жоқ.');
+}
+
+$s = $db->prepare('INSERT INTO orders (customer_id, order_date) VALUES (?, CURDATE())');
+$s->execute([$adam]);
+$tapsyrys = $db->lastInsertId();
+
+$s = $db->prepare('INSERT INTO order_items (order_id, product_id, qty) VALUES (?, ?, ?)');
+$s->execute([$tapsyrys, $id, $sany]);
+
+$db->commit();
+header('Location: index.php');
+```
+
+| Жазу | Мағынасы |
+|---|
+| `beginTransaction()` | `START TRANSACTION` |
+| `rowCount()` | Неше жол өзгергенін айтады |
+| `rollBack()` | Бәрін қайтарады |
+| `lastInsertId()` | Жаңа қосылған жолдың нөмірі |
+| `commit()` | Бәрін сақтайды |
+
+`AND stock >= ?` шарты қоймада жоқ тауардың сатылып кетуінен сақтайды. Қарапайым болуы үшін мұнда сатып алушы әрқашан 1-нөмірлі адам, саны — бір дана.
+
+## tizim | Бәрін біріктіретін тізім
+Енді тізім бетіне сілтемелер мен батырмаларды қосамыз. Бұл — `index.php` файлының соңғы нұсқасы:
+
+```php index.php
+<?php
+require 'db.php';
+
+$q = trim($_GET['q'] ?? '');
+
+$s = $db->prepare('SELECT * FROM products WHERE name LIKE ? ORDER BY name');
+$s->execute(['%' . $q . '%']);
+$tauarlar = $s->fetchAll();
+?>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <title>Дүкен</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Тауарлар</h1>
+  <form>
+    <input name="q" value="<?= htmlspecialchars($q) ?>" placeholder="Тауар аты">
+    <button>Іздеу</button>
+    <a class="batyrma" href="add.php">Жаңа тауар</a>
+  </form>
+  <table>
+    <tr><th>Аты</th><th>Бағасы</th><th>Саны</th><th></th><th></th><th></th></tr>
+    <?php foreach ($tauarlar as $t): ?>
+      <tr>
+        <td><?= htmlspecialchars($t['name']) ?></td>
+        <td><?= $t['price'] ?> ₸</td>
+        <td><?= $t['stock'] ?></td>
+        <td><a href="edit.php?id=<?= $t['id'] ?>">Өзгерту</a></td>
+        <td>
+          <form method="post" action="sell.php">
+            <button name="id" value="<?= $t['id'] ?>">Сату</button>
+          </form>
+        </td>
+        <td>
+          <form method="post" action="delete.php" onsubmit="return confirm('Өшіреміз бе?')">
+            <button name="id" value="<?= $t['id'] ?>">Өшіру</button>
+          </form>
+        </td>
+      </tr>
+    <?php endforeach; ?>
+  </table>
+</body>
+</html>
+```
+
+@img php-dukan.webp | 900 | 840 | Дайын жүйе: іздеу, қосу, өзгерту, сату және өшіру.
+
+Құттықтаймын! Енді сен деректер базасын құрып, оған сұраныс жазып, сайтқа қоса аласың.
+
+## ari | Интернетке шығармас бұрын
+- `root` орнына құқығы шектеулі пайдаланушы аш, оған құпиясөз қой.
+- Тауарды өзгерту мен өшіру тек жүйеге кірген қызметкерге ашық болсын.
+- Құпиясөзді базаға ашық жазба. Оны `password_hash` арқылы сақтап, `password_verify` арқылы тексер.
+- Базаның көшірмесін күн сайын жасап тұр.
+
+## qate | Жиі кететін қателер
+
+| Не болды | Себебі | Түзетуі |
+|---|---|---|
+| Бетті жаңартқан сайын тауар қосылады | `header('Location: ...')` жоқ | Сақтаған соң басқа бетке жібер |
+| `Headers already sent` | `<?php` алдында бос орын не мәтін бар | Файл дәл `<?php` деп басталсын |
+| Барлық тауар бірдей болып қалды | `UPDATE` ішінде `WHERE` ұмытылған | `WHERE id = ?` қос |
+| `Invalid parameter number` | `?` саны мен мән саны тең емес | Екеуін санап шық |
+| Форма жіберілді, бірақ `$_POST` бос | Формада `method="post"` немесе өрісте `name` жоқ | HTML-ді тексер |
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Форма жіберілді ме | `$_SERVER['REQUEST_METHOD'] === 'POST'` |
+| Қосу | `prepare('INSERT INTO t (a, b) VALUES (?, ?)')` |
+| Өзгерту | `prepare('UPDATE t SET a = ? WHERE id = ?')` |
+| Өшіру | `prepare('DELETE FROM t WHERE id = ?')` |
+| Жаңа нөмір | `$db->lastInsertId()` |
+| Басқа бетке жіберу | `header('Location: index.php'); exit;` |
+| Транзакция | `beginTransaction()`, `commit()`, `rollBack()` |
+
+@tip Тексер, prepare арқылы сақта, басқа бетке жібер. Қосу да, өзгерту де, өшіру де осы үш қадамнан тұрады.
+
+%% tasks dukan
+A|Қосу сұранысы|Форма `Өшіргіш`, 60, 100 деген мәндерді жіберді. Базаға баратын INSERT жаз: `name`, `price`, `stock`.|INSERT INTO products (...) VALUES (...)|INSERT INTO products (name, price, stock) VALUES ('Өшіргіш', 60, 100); >> SELECT name, price, stock FROM products WHERE id > 10;
+A|Өзгерту сұранысы|`edit.php?id=9` беті Судың бағасын 220, санын 80 етті. UPDATE жаз.|WHERE id = 9|UPDATE products SET price = 220, stock = 80 WHERE id = 9; >> SELECT name, price, stock FROM products;
+A|Өшіру сұранысы|4-нөмірлі тауар ешқашан сатылмаған. Оны өшіретін сұранысты жаз.|DELETE FROM ... WHERE|DELETE FROM products WHERE id = 4; >> SELECT id, name FROM products;
+A|Қоймадан азайту|9-нөмірлі тауардан 1 дана сатылды. Саны жеткілікті болса ғана азайтатын UPDATE жаз.|stock = stock - 1 ... AND stock >= 1|UPDATE products SET stock = stock - 1 WHERE id = 9 AND stock >= 1; >> SELECT id, stock FROM products; !!AND
+A|POST мәні|Формада `<input name="phone">` тұр. PHP-де POST мәнін қалай оқимыз?|$_POST[...]|=$_POST['phone'];$_POST["phone"]
+A|Жаңа нөмір|INSERT-тен кейін жаңа жолдың нөмірін беретін әдісті жаз.|last-тан басталады.|=lastInsertId;lastInsertId()
+A|Қай тәсіл?|Тауарды өшіретін форма GET пе, POST па?|Деректі өзгертеді.|=POST
+A|Неше сұрақ белгісі?|`INSERT INTO t (a, b, c) VALUES (...)` ішіне неше `?` жазылады?|Әр бағанға біреу.|=3;үш
+A|Бос орынды кес|Мәтіннің басы мен соңындағы бос орынды алып тастайтын PHP функциясын жаз.|Төрт әріп.|=trim;trim()
+A|Бірінші іске қосу|Алты файлды `htdocs\dukan` бумасына сақтап, жаңа тауар қос.|Мекенжай: http://localhost/dukan/|~Тауар тізімде де, phpMyAdmin-дегі products кестесінде де көрінуі керек.
+B|Телефон қосу|Жаңа сатып алушыны қос: `Арман Жұмабек`, `Тараз`, `87055556677`. Сосын оның нөмірімен 2026-12-24 күніне тапсырыс жаз. Нөмірін LAST_INSERT_ID() арқылы ал.|VALUES (LAST_INSERT_ID(), '2026-12-24')|INSERT INTO customers (name, city, phone) VALUES ('Арман Жұмабек', 'Тараз', '87055556677');\nINSERT INTO orders (customer_id, order_date) VALUES (LAST_INSERT_ID(), '2026-12-24'); >> SELECT c.name, c.city, c.phone, o.order_date FROM customers c JOIN orders o ON o.customer_id = c.id WHERE c.id > 5; !!LAST_INSERT_ID
+B|Санат өрісі|`add.php` мен `edit.php` беттеріне санат таңдайтын `<select>` қос.|Санаттар тізімін SELECT DISTINCT арқылы базадан ал.|~INSERT ішінде category бағаны мен төртінші ? пайда болуы керек. Сақталған тауардың санаты phpMyAdmin-де көрінеді.
+B|Өзгертуді де тексер|`edit.php` файлында бос ат пен теріс баға тексерілмейді. `add.php` үлгісімен тексеру қос.|$qate айнымалысы|~Атын өшіріп, сақтап көр: базадағы ат өзгермей, бетте қызыл хабарлама шығуы керек. Браузер жібермей қойса, required сөзін уақытша алып таста.
+B|Сату транзакциясы|SQL арқылы сат: 2-нөмірлі адам 5 Су (9-нөмір) алды, тапсырыс нөмірі 7, күні 2026-12-24. Қойманы да азайт.|Үш өзгеріс, бір транзакция|START TRANSACTION;\nUPDATE products SET stock = stock - 5 WHERE id = 9 AND stock >= 5;\nINSERT INTO orders (id, customer_id, order_date) VALUES (7, 2, '2026-12-24');\nINSERT INTO order_items (order_id, product_id, qty) VALUES (7, 9, 5);\nCOMMIT; >> SELECT o.customer_id, i.product_id, i.qty, p.stock FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.id = 7; !!COMMIT
+B|Қате қайда?|`$s = $db->prepare('UPDATE products SET price = ? WHERE id = ?'); $s->execute([$id, $price]);` Код қатесіз орындалады, бірақ нәтижесі дұрыс емес. Не шатасқан? Бір сөзбен жаз.|Бірінші ? қай мәнді күтеді?|=реті;рет;орны;мәндердің реті
+C|Сатушы таңдасын|`sell.php` үшін бөлек форма жаса: сатып алушы тізімнен таңдалсын, саны жазылсын. Қоймада жетпесе, «Қоймада тек N дана бар» деген хабар шықсын.|Тізімді customers кестесінен ал.|~Қоймадағыдан көп сан жазып көр: тапсырыс құрылмай, қойма өзгермеуі керек. orders кестесінде артық жол жоғын тексер.
+C|Айлық есеп|`esep.php` бетіне керек сұраныс: әр айдағы тапсырыс саны (`tapsyrys`) және түскен ақша (`tabys`). Бағандары: `zhyl`, `ai`, `tapsyrys`, `tabys`.|COUNT(DISTINCT o.id)|SELECT YEAR(o.order_date) AS zhyl, MONTH(o.order_date) AS ai, COUNT(DISTINCT o.id) AS tapsyrys, SUM(i.qty * p.price) AS tabys FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON i.product_id = p.id GROUP BY YEAR(o.order_date), MONTH(o.order_date);
+C|Кіру беті|`users` кестесін (`login`, `password_hash`) құрып, кіру бетін жаса. Кірмеген адам `add.php`, `edit.php`, `delete.php` беттерін аша алмасын.|session_start(), password_hash, password_verify|~Базада құпиясөздің өзі емес, $2y$ деп басталатын ұзын мәтін тұруы керек. Жүйеге кірмей add.php ашсаң, кіру бетіне жіберілуің керек.
+C|Өшірмей жасыру|Сатылған тауар өшпейді, бірақ тізімнен кетуі керек. `products` кестесіне `hidden` бағанын қос (бүтін сан, міндетті, әдепкі 0) және 7-нөмірлі тауарды жасыр.|ALTER TABLE, сосын UPDATE|ALTER TABLE products ADD hidden INT NOT NULL DEFAULT 0;\nUPDATE products SET hidden = 1 WHERE id = 7; >> SELECT id, name, hidden FROM products;
+C|Қорытынды жоба|Өз тақырыбыңды таңда: кітапхана, спорт клубы, мектеп журналы немесе кафе. Базасын құр және PHP бетін жаса. Кемінде үш кесте, екі сыртқы кілт, тізім, іздеу, қосу, өзгерту, өшіру және бір есеп беті болсын.|Алдымен қағазға кестелер мен байланыстарын сал.|~Тексеру тізімі: әр кестеде бастапқы кілт бар; байланыс «Дизайнер» бөлімінде көрінеді; мәндер тек ? арқылы барады; мәтін htmlspecialchars арқылы шығады; қате енгізгенде бет бұзылмайды; базаның .sql көшірмесі сақталған.
+
+%% test 10
+t|Жаңа тауар қосатын форма қай әдіспен жіберіледі?||POST|GET|SELECT|LINK|Деректі өзгертетін әрекет POST арқылы жіберіледі.
+t|Іздеу формасы неге GET қолданады?||Ол деректі өзгертпейді, сілтемесін сақтауға болады|GET жылдамырақ сақтайды|POST іздей алмайды|GET құпия|?q=нан мекенжайын досыңа жібере аласың.
+t|header('Location: index.php') не істейді?||Браузерді басқа бетке жібереді|Файлды көшіреді|Базаға қосылады|Бет тақырыбын жазады|Одан кейін exit жазылады.
+t|Сақтағаннан кейін басқа бетке неге жібереміз?||Бетті жаңартқанда жол қайта қосылмауы үшін|Бет әдемі болуы үшін|База жабылуы үшін|Құпиясөз үшін|Әйтпесе браузер форманы қайта жібереді.
+t|Мәнді неге PHP-де де тексереміз?||Браузердегі тексеруді айналып өтуге болады|PHP тезірек|Браузер сандарды білмейді|SQL тексере алмайды|Сервер келген мәнге ешқашан бірден сенбеуі керек.
+t|(int) $_POST['price'] не істейді?||Мәнді бүтін санға айналдырады|Мәнді өшіреді|Бағаны базаға жазады|Мәтінді бас әріп етеді|Форма мәндері әрқашан мәтін болып келеді.
+t|lastInsertId() не қайтарады?||Соңғы қосылған жолдың нөмірін|Соңғы өшірілген жолды|Жол санын|Кесте атын|Оны тапсырыс құрамын жазуға қолдандық.
+t|rowCount() UPDATE-тен кейін 0 берді. Бұл нені білдіреді?||Ешбір жол өзгермеді|Қате шықты|Кесте бос|Баға 0 болды|Біздің кодта бұл — қоймада тауар жетпейді деген белгі.
+t|try ... catch не үшін керек?||Қате шықса, оны ұстап, түсінікті хабар беру үшін|Кодты жылдамдату үшін|Базаға қосылу үшін|Кестені реттеу үшін|Бет ағылшынша қатемен бұзылып қалмайды.
+t|Сату кодында транзакция не үшін керек?||Үш өзгеріс бірге орындалуы үшін|Баға төмендеуі үшін|Тізім реттелуі үшін|Форма әдемі болуы үшін|Біреуі орындалмаса, бәрі қайтады.
+t|UPDATE ... WHERE id = ? ішінен WHERE бөлігі ұмытылса, не болады?||Барлық тауар бірдей өзгереді|Қате шығады|Ештеңе өзгермейді|Бірінші тауар ғана өзгереді|Шарт болмаса, нұсқау бүкіл кестеге әсер етеді.
+t|Құпиясөз базада қалай сақталады?||password_hash жасаған мәтін түрінде|Ашық мәтін түрінде|Сан түрінде|Мүлде сақталмайды|База ұрланса да, құпиясөздің өзі көрінбейді.
+t|delete.php файлы GET арқылы ашылса, біздің код не істейді?||Хабар шығарып, тоқтайды|Тауарды өшіреді|Барлық кестені өшіреді|Тауар қосады|REQUEST_METHOD тексеріледі.
+t|«Invalid parameter number» қатесі қашан шығады?||? саны мен берілген мән саны тең болмаса|Кесте аты қате болса|MySQL өшіп тұрса|Мән теріс болса|Әр ? белгісіне бір мән керек.
+t|stock >= ? шарты нені болдырмайды?||Қоймада жоқ тауардың сатылуын|Тауардың қосылуын|Бағаның өсуін|Екі адамның кіруін|Саны жетпесе, UPDATE ешбір жолды өзгертпейді.
+e|Қауіпсіз INSERT кодын таңда.||$s = $db->prepare('INSERT INTO t (a) VALUES (?)');\n$s->execute([$a]);|$db->query("INSERT INTO t (a) VALUES ('$a')");|$db->prepare("INSERT INTO t (a) VALUES ($a)");|$db->execute('INSERT INTO t', $a);|Мән кодтан бөлек жіберіледі.
+e|Форма жіберілгенін тексеретін шартты таңда.||if ($_SERVER['REQUEST_METHOD'] === 'POST')|if ($_GET === 'POST')|if (method == post)|if ($db->post())|Бет алғаш ашылғанда әдіс GET болады.
+e|Өзгерту сұранысына мәндердің дұрыс реті қайсысы? prepare('UPDATE t SET a = ?, b = ? WHERE id = ?')||execute([$a, $b, $id])|execute([$id, $a, $b])|execute([$b, $a, $id])|execute([$a, $b])|Мәндер ? белгілерінің ретімен беріледі.
+t|Дерекпен жасалатын төрт негізгі әрекет қайсы?||Қосу, оқу, өзгерту, өшіру|Ашу, жабу, көшіру, басып шығару|Қосу, азайту, көбейту, бөлу|Іздеу, реттеу, топтау, біріктіру|INSERT, SELECT, UPDATE, DELETE.
+t|Сатылған тауар неге өшпейді?||Оған order_items кестесінен сыртқы кілт сілтеп тұр|PHP рұқсат бермейді|Тауардың аты ұзын|DELETE тек бір рет жұмыс істейді|Әйтпесе ескі тапсырыстар нені сатқанын білмей қалар еді.
+c|Екінші INSERT-те LAST_INSERT_ID() не береді?|[goods] CREATE TABLE zh (id INT AUTO_INCREMENT PRIMARY KEY, a INT);\nINSERT INTO zh (a) VALUES (50);\nINSERT INTO zh (a) VALUES (60);\nSELECT LAST_INSERT_ID();|2|1|60|50|Соңғы қосылған жолдың нөмірі — 2.
+c||[goods] UPDATE goods SET stock = stock - 1 WHERE id = 3 AND stock >= 1;\nSELECT stock FROM goods WHERE id = 3;|0|-1|1|NULL|Шай қоймада жоқ, шарт орындалмай, саны өзгермеді.

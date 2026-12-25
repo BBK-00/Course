@@ -1,0 +1,215 @@
+title: Есептеу: COUNT, SUM, AVG, MIN, MAX
+short: Санау, қосынды, орташа, ең кіші, ең үлкен
+lead: «Барлығы неше тауар бар?», «Орташа баға қанша?» — мұндай сұраққа бүкіл кесте емес, бір ғана сан жауап береді. Оны бес есептеу функциясы табады.
+db: dukan
+
+## bes | Бес функция
+Өткен функциялар әр жолға бөлек жұмыс істейтін. Бұл бесеуі **көп жолды бір санға** айналдырады. Оларды **агрегат функциялар** деп атайды.
+
+| Функция | Не табады |
+|---|
+| `COUNT(*)` | Жолдар саны |
+| `SUM(a)` | Қосынды |
+| `AVG(a)` | Орташа мән |
+| `MIN(a)` | Ең кіші мән |
+| `MAX(a)` | Ең үлкен мән |
+
+```sql
+SELECT COUNT(*) AS sany,
+       MIN(price) AS arzany,
+       MAX(price) AS qymbaty,
+       AVG(price) AS ortasha
+FROM products;
+```
+
+Он тауардан бір жол ғана шықты. Қадамдап қара: барлық жол бір топқа жиналып, сол топтан бір жол есептеледі.
+
+@flow Орташа баға
+```sql
+SELECT AVG(price) AS ortasha
+FROM products
+```
+@flow Шартпен санау
+```sql
+SELECT COUNT(*) AS sany, SUM(stock) AS barlygy
+FROM products
+WHERE category = 'Кеңсе'
+```
+
+## where | Шартпен есептеу
+Алдымен `WHERE` жолдарды іріктейді, содан кейін ғана есеп шығады:
+
+```sql
+SELECT COUNT(*) AS tagam_sany, AVG(price) AS ortasha
+FROM products
+WHERE category = 'Тағам';
+```
+
+`SUM` ішіне өрнек те жазуға болады. Қоймадағы барлық тауардың құны:
+
+```sql
+SELECT SUM(price * stock) AS qoima_quny
+FROM products;
+```
+
+Орташа мән көбіне ұзын бөлшек болып шығады. Оны `ROUND` дөңгелектейді:
+
+```sql
+SELECT ROUND(AVG(price)) AS ortasha
+FROM products;
+```
+
+## count | COUNT-тың үш түрі
+
+| Жазу | Нені санайды |
+|---|
+| `COUNT(*)` | Барлық жолды |
+| `COUNT(phone)` | phone мәні бар жолдарды, `NULL` саналмайды |
+| `COUNT(DISTINCT city)` | Әртүрлі қалалар санын |
+
+```sql
+SELECT COUNT(*) AS adam,
+       COUNT(phone) AS telefony_bar,
+       COUNT(DISTINCT city) AS qala
+FROM customers;
+```
+
+Бес адам, оның үшеуінің телефоны бар, қаласы төрт түрлі.
+
+## null | NULL есепке кірмейді
+`SUM`, `AVG`, `MIN`, `MAX` функциялары `NULL` мәнді аттап өтеді. Орташа балл тек балы барлар бойынша шығады. Мына кестеде үш адам бар, біреуінің балы белгісіз:
+
+```sql @bal
+SELECT * FROM t;
+SELECT AVG(ball) AS ortasha, SUM(ball) AS qosyndy, COUNT(*) AS adam
+FROM t;
+```
+
+150 / 2 = 75. База 3-ке емес, 2-ге бөлді. Белгісіз балл 0 деп саналсын десең, оны ашық айту керек:
+
+```sql @bal
+SELECT AVG(IFNULL(ball, 0)) AS ortasha FROM t;
+```
+
+! Сай жол мүлде болмаса, `COUNT` 0 береді, ал `SUM`, `AVG`, `MIN`, `MAX` — `NULL`.
+
+## kun-matin | Күн мен мәтінге де болады
+`MIN` мен `MAX` күнге де, мәтінге де жұмыс істейді. Алғашқы және соңғы тапсырыс күні:
+
+```sql
+SELECT MIN(order_date) AS algashqy,
+       MAX(order_date) AS songy
+FROM orders;
+```
+
+## shartty-sanau | Бір сұраныста екі санақ
+Шарттың мәні 1 немесе 0 болатыны есіңде ме? Сол бірлерді қоссақ, шартқа сай жолдар саны шығады:
+
+```sql
+SELECT SUM(stock > 0) AS bar,
+       SUM(stock = 0) AS tausylgan
+FROM products;
+```
+
+## qate | Жиі кететін қателер
+
+@bug Агрегат функцияны WHERE ішінде қолдануға болмайды: ол кезде жолдар әлі саналмаған. Ең қымбат тауарды реттеп табамыз.
+```sql
+SELECT name FROM products WHERE price = MAX(price);
+```
+```sql
+SELECT name, price FROM products ORDER BY price DESC LIMIT 1;
+```
+
+@bug name бағаны мен MAX(price) бір-біріне қатысты емес. База 12500 теңгенің жанына кездейсоқ бір атты қойды: Нан мұндай бағаға сатылмайды.
+```sql
+SELECT name, MAX(price) FROM products;
+```
+```sql
+SELECT name, price FROM products ORDER BY price DESC LIMIT 1;
+```
+
+@bug COUNT пен жақшаның арасында бос орын болмауы керек.
+```sql
+SELECT COUNT (*) FROM products;
+```
+```sql
+SELECT COUNT(*) FROM products;
+```
+
+## boljam | Алдын ала болжа
+
+@guess Мұндай санат жоқ. Санау нөл береді, ал жоқ нәрсенің қосындысы — белгісіз.
+```sql
+SELECT COUNT(*), SUM(price) FROM products WHERE category = 'Ойыншық';
+```
+@guess Алматы екі рет кездеседі, бірақ әртүрлі қала ретінде бір рет саналады.
+```sql
+SELECT COUNT(city), COUNT(DISTINCT city) FROM customers;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Жол саны | `COUNT(*)` |
+| Мәні барлардың саны | `COUNT(a)` |
+| Әртүрлі мәндер саны | `COUNT(DISTINCT a)` |
+| Қосынды, орташа | `SUM(a)`, `AVG(a)` |
+| Ең кіші, ең үлкен | `MIN(a)`, `MAX(a)` |
+| Шартқа сайлар саны | `SUM(a > 10)` |
+
+@tip Агрегат функция көп жолдан бір сан жасайды және NULL-ды есепке алмайды. Оның жанына жай баған жазба.
+
+%% setup bal
+CREATE DATABASE d14;
+USE d14;
+CREATE TABLE t (aty VARCHAR(20), ball INT);
+INSERT INTO t VALUES ('Аян', 90), ('Бота', 60), ('Санжар', NULL);
+
+%% tasks mektep
+A|Неше оқушы?|Мектептегі оқушылар санын тап.|COUNT(*)|SELECT COUNT(*) FROM students;
+A|Орташа балл|Оқушылардың орташа балын тап.|AVG(score)|SELECT AVG(score) FROM students;
+A|Ең жоғары балл|Ең жоғары балл қанша? Тек санды шығар.|MAX(score)|SELECT MAX(score) FROM students;
+A|Төмені мен жоғарысы|Бір сұраныспен ең төменгі балды `eng_az`, ең жоғарысын `eng_kop` деп шығар.|MIN, MAX|SELECT MIN(score) AS eng_az, MAX(score) AS eng_kop FROM students;
+A|Алматылықтар саны|Алматыдан неше оқушы бар?|WHERE city = 'Алматы'|SELECT COUNT(*) FROM students WHERE city = 'Алматы';
+A|Телефоны барлар|Неше оқушының телефоны бар? WHERE қолданба.|COUNT(phone)|SELECT COUNT(phone) FROM students;
+A|Бағалар қосындысы|1-нөмірлі оқушының барлық бағасының қосындысын тап.|SUM(mark), WHERE student_id = 1|SELECT SUM(mark) FROM marks WHERE student_id = 1;
+A|Неше қала?|Оқушылар неше әртүрлі қаладан келген?|COUNT(DISTINCT city)|SELECT COUNT(DISTINCT city) FROM students; !!DISTINCT
+A|Соңғы баға күні|Ең соңғы баға қай күні қойылған?|MAX(day)|SELECT MAX(day) FROM marks;
+A|Дөңгелек орташа|Барлық бағаның орташасын бір таңбаға дейін дөңгелектеп шығар.|ROUND(AVG(mark), 1)|SELECT ROUND(AVG(mark), 1) FROM marks;
+B|Математика есебі|Математикадан неше баға қойылған (`sany`) және орташасы қанша (`orta`, екі таңбаға дейін)?|WHERE subject = 'Математика'|SELECT COUNT(*) AS sany, ROUND(AVG(mark), 2) AS orta FROM marks WHERE subject = 'Математика';
+B|Неше адам баға алды?|`marks` кестесінде неше әртүрлі оқушының бағасы бар?|COUNT(DISTINCT student_id)|SELECT COUNT(DISTINCT student_id) FROM marks;
+B|Балл айырмасы|Ең жоғары балл мен ең төменгі балдың айырмасын `aiyrma` деген атпен шығар.|MAX(score) - MIN(score)|SELECT MAX(score) - MIN(score) AS aiyrma FROM students;
+B|Телефоны жоқтар|Телефоны жоқ оқушылар санын WHERE қолданбай тап, бағаны `zhoq`.|COUNT(*) - COUNT(phone)|SELECT COUNT(*) - COUNT(phone) AS zhoq FROM students;
+B|Үздіктер мен қалғандары|Бір сұраныспен балы 80-нен төмен еместер санын (`zhogary`) және 80-нен төмендер санын (`tomen`) шығар.|SUM(score >= 80), SUM(score < 80)|SELECT SUM(score >= 80) AS zhogary, SUM(score < 80) AS tomen FROM students;
+C|Белгісізді нөл деп сана|Балы жоқ оқушыны 0 балл деп есептеп, мектептің орташа балын екі таңбаға дейін шығар.|AVG(IFNULL(score, 0))|SELECT ROUND(AVG(IFNULL(score, 0)), 2) FROM students;
+C|Пайызы|Барлық бағаның неше пайызы 9 және 10? Бір таңбаға дейін дөңгелекте, бағаны `paiyz`.|SUM(mark >= 9) / COUNT(*) * 100|SELECT ROUND(SUM(mark >= 9) / COUNT(*) * 100, 1) AS paiyz FROM marks;
+C|Орташаны қолмен|AVG қолданбай, 6-нөмірлі оқушының орташа бағасын тап.|Қосындыны санға бөл.|SELECT SUM(mark) / COUNT(*) FROM marks WHERE student_id = 6; !!SUM
+C@dukan|Қойма есебі|«Дүкен» базасынан қоймада бар тауарлар бойынша бір жол шығар: тауар түрлерінің саны (`tur`), жалпы дана (`dana`), жалпы құны (`qun`).|WHERE stock > 0|SELECT COUNT(*) AS tur, SUM(stock) AS dana, SUM(price * stock) AS qun FROM products WHERE stock > 0;
+C|Жас айырмасы|Ең үлкен оқушы мен ең кіші оқушының туған күндерінің арасы неше күн?|DATEDIFF(MAX(birth), MIN(birth))|SELECT DATEDIFF(MAX(birth), MIN(birth)) FROM students;
+
+%% test 10
+t|COUNT(*) нені санайды?||Барлық жолды|Барлық бағанды|Тек NULL мәндерді|Сандардың қосындысын|COUNT(*) — жолдар саны.
+t|Орташа мәнді қай функция табады?||AVG|SUM|MID|COUNT|AVG — average, орташа.
+t|SUM(price) не береді?||Бағалардың қосындысын|Бағалардың санын|Ең үлкен бағаны|Орташа бағаны|SUM — қосынды.
+t|COUNT(phone) пен COUNT(*) айырмасы неде?||COUNT(phone) NULL мәндерді санамайды|COUNT(phone) телефондарды қосады|Айырмасы жоқ|COUNT(*) тек NULL-ды санайды|Баған аты жазылса, мәні бар жолдар ғана саналады.
+t|Агрегат функцияны WHERE ішінде қолдануға бола ма?||Жоқ, WHERE есептеуден бұрын орындалады|Иә, әрқашан|Тек COUNT-ты|Тек MAX-ты|WHERE кезінде топ әлі жиналмаған.
+c||[goods] SELECT COUNT(*) FROM goods;|4|3|97|Нан|Кестеде төрт жол бар.
+c||[goods] SELECT MAX(price) FROM goods;|900|Шай|520|2050|Ең үлкен баға — 900.
+c||[goods] SELECT MIN(stock) FROM goods;|0|15|Шай|NULL|Шайдың саны 0.
+c||[goods] SELECT SUM(stock) FROM goods;|77|97|4|40|40 + 15 + 0 + 22 = 77.
+c||[pupils] SELECT COUNT(score) FROM pupils;|3|4|247|NULL|Сараның балы NULL, ол саналмайды.
+c||[pupils] SELECT COUNT(DISTINCT city) FROM pupils;|3|4|2|1|Алматы, Астана, Шымкент — үш қала.
+c||[pupils] SELECT SUM(score) FROM pupils;|247|NULL|82.3333|3|85 + 92 + 70 = 247, NULL есепке кірмейді.
+c||[pupils] SELECT COUNT(*) FROM pupils WHERE score > 100;|0|NULL|Бос нәтиже|4|Сай жол болмаса, COUNT нөл береді.
+c||[pupils] SELECT SUM(score) FROM pupils WHERE city = 'Орал';|NULL|0|Бос нәтиже|247|Сай жол болмаса, SUM нәтижесі NULL болады.
+c||[goods] SELECT COUNT(*) FROM goods WHERE price > 500;|2|1420|3|4|Шай мен Қант — екі тауар.
+c||[pupils] SELECT AVG(score) FROM pupils WHERE city = 'Алматы';|77.5000|155|77|2|(85 + 70) / 2 = 77.5.
+c||[goods] SELECT MAX(price) - MIN(price) FROM goods;|720|900|180|1080|900 - 180 = 720.
+c||[goods] SELECT SUM(price > 500) FROM goods;|2|1420|4|500|Шарттың мәні 1 немесе 0, бірлердің қосындысы 2.
+c|Қандай жауап шығады?|[goods] SELECT name FROM goods WHERE price = MAX(price);|Қате #1111|Шай|900|Бос нәтиже|Агрегат функция WHERE ішінде тұра алмайды.
+e|Ең қымбат тауардың атын дұрыс табатын кодты таңда.||SELECT name FROM goods ORDER BY price DESC LIMIT 1;|SELECT name FROM goods WHERE MAX(price);|SELECT MAX(name) FROM goods;|SELECT name, MAX(price) FROM goods;|Реттеп, бірінші жолды аламыз.
+t|Он оқушының екеуінің балы NULL. AVG(score) қосындыны нешеге бөледі?||8|10|2|12|NULL мәндер есепке кірмейді.
+c||[pupils] SELECT MIN(name) FROM pupils;|Айдар|Сара|70|Дана|Мәтінде MIN әліпби бойынша біріншісін береді.

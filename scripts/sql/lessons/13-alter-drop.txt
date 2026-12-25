@@ -1,0 +1,224 @@
+title: Кестенің құрылысын өзгерту
+short: ALTER TABLE, DROP, TRUNCATE
+lead: Кесте құрып, дерек толтырдың. Сосын оған тағы бір баған керек екені белгілі болды. Кестені қайта құрудың қажеті жоқ, ALTER TABLE оны ішіндегі дерегімен бірге өзгертеді.
+db: dukan
+
+## ne | Дерек пен құрылыс
+Өткен сабақта жолдардағы **деректі** өзгерттік. Енді кестенің **құрылысын**, яғни бағандарын өзгертеміз.
+
+| Нені өзгертеміз | Нұсқау |
+|---|
+| Жолдардағы мән | `UPDATE` |
+| Кестенің бағандары | `ALTER TABLE` |
+
+## add | Баған қосу
+Дүкенге тауардың штрих-коды керек болды:
+
+```sql
+ALTER TABLE products
+ADD barcode VARCHAR(13);
+SELECT id, name, barcode FROM products LIMIT 3;
+```
+
+Жаңа баған ең соңына қосылады, бар жолдарда мәні `NULL` болады. Әдепкі мән берсең, бар жолдарға да сол мән жазылады:
+
+```sql
+ALTER TABLE products
+ADD unit VARCHAR(10) NOT NULL DEFAULT 'дана' AFTER name;
+SELECT id, name, unit FROM products LIMIT 3;
+```
+
+`AFTER name` — «name бағанынан кейін қой» деген сөз. Ең басына қою үшін `FIRST` жазылады.
+
+## modify | Бағанның типін өзгерту
+`MODIFY` бағанның атын қалдырып, типі мен ережесін жаңартады. Бағаны тиынымен сақтайтын болдық:
+
+```sql
+ALTER TABLE products
+MODIFY price DECIMAL(10,2) NOT NULL;
+SELECT name, price FROM products LIMIT 3;
+```
+
+! `MODIFY` ішіне бағанның **толық** сипаттамасын жаз. `NOT NULL` деген ереже болып, оны қайта жазбасаң, ереже жойылып кетеді.
+
+Типті кішірейтуде абай бол. Ұзын мәтін жаңа шекке сыймаса, соңы қиылады:
+
+```sql
+ALTER TABLE products
+MODIFY name VARCHAR(5) NOT NULL;
+SELECT name FROM products WHERE id IN (4, 7);
+```
+
+## change | Атын өзгерту
+`CHANGE` бағанның ескі атын, сосын жаңа атын және толық типін жазуды талап етеді:
+
+```sql
+ALTER TABLE customers
+CHANGE phone tel VARCHAR(20);
+DESCRIBE customers;
+```
+
+Кестенің өзінің атын `RENAME TO` өзгертеді:
+
+```sql
+ALTER TABLE products
+RENAME TO goods;
+SHOW TABLES;
+```
+
+! Баған немесе кесте атын өзгертсең, сайттағы ескі атпен жазылған сұраныстар бірден жұмысын тоқтатады. Сондықтан атты басында ойланып қойған дұрыс.
+
+## drop | Бағанды жою
+
+```sql
+ALTER TABLE customers
+DROP birth;
+DESCRIBE customers;
+```
+
+Бағанмен бірге ондағы барлық дерек жойылады.
+
+## shart | Шектеу мен индекс қосу
+Кесте дайын болса да, жаңа ереже қоса аласың. Бір пошта екі адамға тіркелмесін:
+
+```sql
+ALTER TABLE customers
+ADD email VARCHAR(100) UNIQUE;
+DESCRIBE customers;
+```
+
+Бар дерек ережеге сай келмесе, база оны қостырмайды. Екі адам Алматыдан, сондықтан қаланы қайталанбас ету мүмкін емес:
+
+```sql err
+ALTER TABLE customers ADD UNIQUE (city);
+```
+
+## tazalau | DELETE, TRUNCATE, DROP
+Үш нұсқау да «өшіреді», бірақ айырмасы үлкен:
+
+| Нұсқау | Не өшеді | WHERE бола ма | Нөмірлер |
+|---|---|---|---|
+| `DELETE FROM t` | Жолдар | Иә | Жалғаса береді |
+| `TRUNCATE TABLE t` | Барлық жол | Жоқ | Қайтадан 1-ден басталады |
+| `DROP TABLE t` | Кестенің өзі | Жоқ | Кесте жоқ |
+
+Айырмасын көрейік. `DELETE`-тен кейін жаңа жол 4-нөмірді алады:
+
+```sql @qala
+DELETE FROM cities;
+INSERT INTO cities (name) VALUES ('Ақтау');
+SELECT * FROM cities;
+```
+
+`TRUNCATE`-тен кейін нөмір 1-ден басталады:
+
+```sql @qala
+TRUNCATE TABLE cities;
+INSERT INTO cities (name) VALUES ('Ақтау');
+SELECT * FROM cities;
+```
+
+## pma | Батырмалармен өзгерту
+Осы өзгерістерді «Структура» бетінде де жасауға болады.
+
+@pma Кестенің құрылысын өзгерту
+1. Сол жақтан кестені таңдап, «Структура» бөлімін аш.
+2. Баған қосу үшін тізімнің астындағы «Добавить» өрісіне баған санын жаз да, «Вперёд» бас. Аты мен типін толтырып, «Сохранить» бас.
+3. Типін немесе атын өзгерту үшін сол баған тұсындағы «Изменить» сілтемесін бас.
+4. Бағанды жою үшін «Удалить» сілтемесін бас.
+5. Кестені босату немесе жою үшін «Операции» бөлімінің төменгі жағындағы «Очистить таблицу (TRUNCATE)» немесе «Удалить таблицу (DROP)» сілтемесін бас.
+
+@img pma-structura.webp | 1280 | 520 | «Структура» беті: баған қосу, өзгерту және жою.
+
+## qate | Жиі кететін қателер
+
+@bug Баған қосқанда типін ұмытып кеткен.
+```sql
+ALTER TABLE products ADD color;
+```
+```sql
+ALTER TABLE products ADD color VARCHAR(20);
+```
+
+@bug CHANGE екі ат күтеді: ескісі және жаңасы. Аты өзгермесе, MODIFY жаз.
+```sql
+ALTER TABLE products CHANGE stock BIGINT;
+```
+```sql
+ALTER TABLE products MODIFY stock BIGINT NOT NULL DEFAULT 0;
+```
+
+@bug Мұндай баған бұрыннан бар.
+```sql
+ALTER TABLE products ADD price INT;
+```
+```sql
+ALTER TABLE products ADD old_price INT;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Баған қосу | `ALTER TABLE t ADD a INT;` |
+| Орнын көрсету | `ADD a INT AFTER b` |
+| Типін өзгерту | `ALTER TABLE t MODIFY a VARCHAR(50);` |
+| Атын өзгерту | `ALTER TABLE t CHANGE a b INT;` |
+| Бағанды жою | `ALTER TABLE t DROP a;` |
+| Кесте атын өзгерту | `ALTER TABLE t RENAME TO t2;` |
+| Жолдарды тазалау | `TRUNCATE TABLE t;` |
+
+@tip MODIFY мен CHANGE ішіне бағанның толық сипаттамасын жаз, әйтпесе ескі ережесі жойылады.
+
+%% setup qala
+CREATE DATABASE d13;
+USE d13;
+CREATE TABLE cities (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT NULL);
+INSERT INTO cities (name) VALUES ('Алматы'), ('Астана'), ('Тараз');
+
+%% tasks mektep
+A|Пошта бағаны|`students` кестесіне 100 таңбалық `email` бағанын қос.|ALTER TABLE ... ADD|ALTER TABLE students ADD email VARCHAR(100); >> DESCRIBE students;
+A|Үйірме күні|`clubs` кестесіне 20 таңбалық `weekday` бағанын қос, әдепкі мәні `дүйсенбі` болсын.|DEFAULT 'дүйсенбі'|ALTER TABLE clubs ADD weekday VARCHAR(20) DEFAULT 'дүйсенбі'; >> SELECT title, weekday FROM clubs;
+A|Ұзынырақ ат|`clubs` кестесіндегі `title` бағанын 120 таңбалық, міндетті ет.|MODIFY title VARCHAR(120) NOT NULL|ALTER TABLE clubs MODIFY title VARCHAR(120) NOT NULL; >> DESCRIBE clubs;
+A|Аты өзгерсін|`students` кестесіндегі `phone` бағанының атын `tel` деп өзгерт, типі 20 таңбалық мәтін болып қалсын.|CHANGE phone tel VARCHAR(20)|ALTER TABLE students CHANGE phone tel VARCHAR(20); >> DESCRIBE students;
+A|Артық баған|`clubs` кестесінен `room` бағанын жой.|DROP room|ALTER TABLE clubs DROP room; >> SELECT * FROM clubs;
+A|Кестенің жаңа аты|`marks` кестесінің атын `grades` деп өзгерт.|RENAME TO|ALTER TABLE marks RENAME TO grades; >> SHOW TABLES;
+A@qala|Басынан баста|`cities` кестесін TRUNCATE арқылы тазалап, `Орал` қаласын қос. Нөмірі 1 болуы керек.|Екі нұсқау.|TRUNCATE TABLE cities;\nINSERT INTO cities (name) VALUES ('Орал'); >> SELECT * FROM cities;
+A@qala|Халқы|`cities` кестесіне `people` деген бүтін сан бағанын `id` бағанынан кейін қос.|AFTER id|ALTER TABLE cities ADD people INT AFTER id; >> DESCRIBE cities;
+A|Қай нұсқау?|Кестенің құрылысын өзгертетін екі сөзден тұратын нұсқауды жаз.|Бірінші сөзі ALTER.|=ALTER TABLE
+A|Кестенің өзін жоятын|DELETE, TRUNCATE, DROP. Қайсысы кестенің өзін де жояды?|Ол базаны да жоя алады.|=DROP;DROP TABLE
+B|Екі өзгеріс қатар|Бір ALTER ішінде екі өзгеріс жасауға болады, олар үтірмен бөлінеді. `clubs` кестесіне `fee` (бүтін сан, міндетті, әдепкі мәні 0) бағанын қос және `teacher` бағанын жой.|ADD ..., DROP ...|ALTER TABLE clubs ADD fee INT NOT NULL DEFAULT 0, DROP teacher; >> SELECT * FROM clubs;
+B|Баға бөлшек болсын|`marks` кестесіндегі `mark` бағанын `DECIMAL(4,1)` типіне өзгерт, міндетті болып қалсын. Сосын 1-нөмірлі бағаны 9.5 ет.|Алдымен MODIFY, сосын UPDATE|ALTER TABLE marks MODIFY mark DECIMAL(4,1) NOT NULL;\nUPDATE marks SET mark = 9.5 WHERE id = 1; >> SELECT id, subject, mark FROM marks WHERE id <= 3;
+B|Қайталанбас ат|Екі үйірменің аты бірдей болмауы керек. `clubs` кестесінің `title` бағанына қайталанбау ережесін қос.|ADD UNIQUE (title)|ALTER TABLE clubs ADD UNIQUE (title); >> DESCRIBE clubs;
+B|Толтырып үлгер|`students` кестесіне `level` бағанын (10 таңба) қосып, балы 80-нен төмен емес оқушыларға `жоғары` деп жаз.|ADD, сосын UPDATE ... WHERE|ALTER TABLE students ADD level VARCHAR(10);\nUPDATE students SET level = 'жоғары' WHERE score >= 80; >> SELECT name, score, level FROM students;
+B|Қандай ереже жоғалды?|`title VARCHAR(50) NOT NULL` бағанына `MODIFY title VARCHAR(80)` орындалды. Қандай ереже жойылып кетті? Екі сөзбен жаз.|MODIFY сипаттаманы толық ауыстырады.|=NOT NULL
+C|Аты мен тегін бөл|`students` кестесіне 50 таңбалық `surname` бағанын қосып, оған тегін жаз. Тегі — аты-жөннің соңғы сөзі.|SUBSTRING_INDEX(name, ' ', -1)|ALTER TABLE students ADD surname VARCHAR(50);\nUPDATE students SET surname = SUBSTRING_INDEX(name, ' ', -1); >> SELECT name, surname FROM students;
+C|Жақсы ат|`marks` кестесіндегі `day` бағанын `marked_at` деп өзгерт, типі `DATE`, міндетті. Сосын `teacher` бағанын (100 таңба) `subject` бағанынан кейін қос.|CHANGE, сосын ADD ... AFTER|ALTER TABLE marks CHANGE day marked_at DATE NOT NULL;\nALTER TABLE marks ADD teacher VARCHAR(100) AFTER subject; >> DESCRIBE marks;
+C|Шарт қосу|`marks` кестесіне баға 1 мен 10 аралығында болуы керек деген тексеру қос.|ADD CHECK (mark BETWEEN 1 AND 10)|ALTER TABLE marks ADD CHECK (mark BETWEEN 1 AND 10);\nINSERT INTO marks (student_id, subject, mark, day) VALUES (1, 'Химия', 10, '2026-12-01'); >> SELECT subject, mark FROM marks WHERE student_id = 1; !!CHECK
+C|Неге өшпейді?|`TRUNCATE TABLE clubs;` орындасаң, база қате береді. Себебі қай кестеде? Кестенің атын жаз.|clubs кестесіне сілтейтін сыртқы кілт қайда?|=members
+C|Өз кестеңді жетілдір|Өз компьютеріңде бұрын құрған кестеңе үш өзгеріс жаса: баған қос, біреуінің типін өзгерт, біреуінің атын ауыстыр. Әр қадамнан кейін DESCRIBE орында.|phpMyAdmin-нің «Структура» бөлімі де осы нұсқауларды өзі жазып береді.|~Деректердің орнында тұрғанын SELECT арқылы тексер. Ескі ережелер (NOT NULL, DEFAULT) жоғалмағанын DESCRIBE көрсетеді.
+
+%% test 10
+t|Кестенің бағандарын өзгертетін нұсқау қайсысы?||ALTER TABLE|UPDATE|INSERT|SELECT|ALTER — «өзгерт», ол кестенің құрылысына әсер етеді.
+t|UPDATE пен ALTER TABLE айырмасы қандай?||UPDATE — деректі, ALTER — құрылысты өзгертеді|UPDATE жаңа, ALTER ескі|ALTER тек сандарға арналған|Айырмасы жоқ|Жолдағы мән мен кестенің бағандары — екі бөлек нәрсе.
+t|Жаңа баған қосылғанда бар жолдарда қандай мән тұрады?||NULL немесе әдепкі мән|Кездейсоқ мән|Алдыңғы бағанның мәні|Жолдар өшіп қалады|DEFAULT берілсе, сол мән, берілмесе NULL жазылады.
+t|AFTER name нені білдіреді?||Баған name бағанынан кейін тұрады|name бағаны өшеді|Баған кейін қосылады|name атын өзгертеді|Орны көрсетілмесе, баған ең соңына қосылады.
+t|MODIFY мен CHANGE айырмасы неде?||CHANGE атын да өзгертеді|MODIFY бағанды жояды|CHANGE тек мәтінге арналған|MODIFY баған қосады|MODIFY тек сипаттамасын, CHANGE атын да, сипаттамасын да өзгертеді.
+t|TRUNCATE TABLE не істейді?||Барлық жолды өшіріп, нөмірді басынан бастайды|Кестені жояды|Бір жолды өшіреді|Бағандарды өшіреді|Кесте қалады, бірақ бос болады.
+t|DROP TABLE мен DELETE айырмасы неде?||DROP кестенің өзін жояды|DELETE кестені жояды|DROP бір жолды өшіреді|Айырмасы жоқ|DELETE-тен кейін бос кесте қалады, DROP-тан кейін кесте болмайды.
+t|WHERE жазуға қайсысында болады?||DELETE|TRUNCATE|DROP TABLE|Үшеуінде де|Тек DELETE жолдарды таңдап өшіре алады.
+c||[goods] ALTER TABLE goods ADD color VARCHAR(10);\nSELECT color FROM goods WHERE id = 1;|NULL|color|0|Бос нәтиже|Жаңа бағанның мәні әлі берілмеген.
+c||[goods] ALTER TABLE goods ADD unit VARCHAR(10) DEFAULT 'кг';\nSELECT name, unit FROM goods WHERE id = 4;|Қант, кг|Қант, NULL|Қант, unit|кг|Әдепкі мән бар жолдарға да жазылды.
+c|Қандай жауап шығады?|[goods] ALTER TABLE goods ADD price INT;|Қате #1060|0|4|Бос нәтиже|1060 — мұндай баған бұрыннан бар.
+c|Қандай жауап шығады?|[goods] ALTER TABLE goods DROP stock;\nSELECT stock FROM goods;|Қате #1054|40|NULL|0|stock бағаны жойылды, оны таңдауға болмайды.
+c||[goods] ALTER TABLE goods MODIFY name VARCHAR(2);\nSELECT name FROM goods WHERE id = 4;|Қа|Қант|NULL|нт|Екі таңбадан артығы қиылып қалды.
+c|Қандай жауап шығады?|[goods] ALTER TABLE goods RENAME TO items;\nSELECT * FROM goods;|Қате #1146|4|0|Бос нәтиже|goods деген кесте енді жоқ, оның аты items.
+c||[goods] TRUNCATE TABLE goods;\nSELECT name FROM goods;|Бос нәтиже|NULL|0|Қате #1146|Кесте бар, бірақ жолдары өшті.
+c||[goods] ALTER TABLE goods CHANGE price baga INT;\nSELECT baga FROM goods WHERE id = 2;|450|price|NULL|Қате #1054|Бағанның аты ғана өзгерді, мәні сақталды.
+e|age бағанын қосатын дұрыс кодты таңда.||ALTER TABLE t ADD age INT;|ALTER TABLE t age INT ADD;|UPDATE t ADD age INT;|INSERT INTO t age INT;|ALTER TABLE, кесте аты, ADD, баған сипаттамасы.
+e|city бағанын жоятын дұрыс кодты таңда.||ALTER TABLE t DROP city;|DELETE city FROM t;|DROP city FROM t;|UPDATE t DROP city;|Баған — кестенің құрылысы, сондықтан ALTER керек.
+t|Баған атын өзгертудің қаупі қандай?||Ескі атпен жазылған сұраныстар жұмыс істемей қалады|Барлық дерек өшеді|База баяулайды|Кестенің аты да өзгереді|Сайт кодындағы атауларды да жаңарту керек болады.
+t|Қаласы қайталанған кестеге UNIQUE (city) қосылса, не болады?||База қате шығарып, қоспайды|Қайталанған жолдар өшеді|Қала аттары өзгереді|Ереже үнсіз қосылады|Бар дерек ережеге сай келмейді.
+t|VARCHAR(100) бағанын VARCHAR(10)-ға кішірейтудің қаупі неде?||Ұзын мәтіннің соңы қиылуы мүмкін|Сандар өзгереді|Кесте аты өзгереді|Кілт жойылады|Жаңа шекке сыймаған таңбалар жоғалады.
+t|Бір ALTER TABLE ішінде екі өзгерісті қалай жазамыз?||Үтірмен бөліп|AND арқылы|Нүктелі үтірмен|Мүмкін емес|Мысалы: ADD a INT, DROP b.

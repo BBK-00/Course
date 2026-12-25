@@ -1,0 +1,216 @@
+title: Дайын функциялар
+short: Мәтін, сан, күн, IF және CASE
+lead: Базаның ішінде жүздеген дайын функция бар: әріптерді бас әріпке айналдырады, санды дөңгелектейді, екі күннің арасын есептейді. Ең керектерін үйренесің.
+db: dukan
+
+## ne | Функция деген не?
+**Функция** — мән алып, жаңа мән қайтаратын дайын құрал. Аты жазылады, жақшаның ішіне мән беріледі. Python-дағы `len()` сияқты.
+
+```sql
+SELECT name, UPPER(name) AS bas_arip, CHAR_LENGTH(name) AS uzyndyq
+FROM products
+LIMIT 4;
+```
+
+Функция кестенің өзін өзгертпейді, тек нәтижені өңдейді.
+
+## matin | Мәтін функциялары
+
+| Функция | Не істейді | Мысал | Нәтиже |
+|---|---|---|---|
+| `CONCAT(a, b)` | Біріктіреді | `CONCAT('Нан', '!')` | Нан! |
+| `UPPER`, `LOWER` | Бас әріп, кіші әріп | `UPPER('нан')` | НАН |
+| `CHAR_LENGTH(a)` | Таңба саны | `CHAR_LENGTH('Сүт')` | 3 |
+| `LEFT(a, n)` | Басынан n таңба | `LEFT('Дәптер', 3)` | Дәп |
+| `RIGHT(a, n)` | Соңынан n таңба | `RIGHT('Дәптер', 3)` | тер |
+| `REPLACE(a, x, y)` | x орнына y қояды | `REPLACE('8-777', '-', '')` | 8777 |
+| `TRIM(a)` | Шеткі бос орынды алып тастайды | `TRIM('  Нан ')` | Нан |
+
+Бағаны әдемі етіп шығарайық:
+
+```sql
+SELECT CONCAT(name, ' — ', price, ' ₸') AS baga
+FROM products
+WHERE price < 500;
+```
+
+! `LENGTH` деген функция да бар, бірақ ол таңбаны емес, байтты санайды. Қазақ әрпі екі байт алады, сондықтан `LENGTH('Сүт')` 6 береді. Таңба керек болса, `CHAR_LENGTH` жаз.
+
+`CONCAT` ішіндегі бір мән `NULL` болса, бүкіл нәтиже `NULL` болады. Мұндайда `IFNULL` көмектеседі:
+
+```sql
+SELECT CONCAT(name, ', тел: ', phone) AS a,
+       CONCAT(name, ', тел: ', IFNULL(phone, 'жоқ')) AS b
+FROM customers
+LIMIT 3;
+```
+
+## san | Сан функциялары
+
+| Функция | Не істейді | Мысал | Нәтиже |
+|---|---|---|---|
+| `ROUND(a, n)` | Үтірден кейін n цифр қалдырады | `ROUND(3.146, 2)` | 3.15 |
+| `CEIL(a)` | Жоғары қарай бүтінге | `CEIL(2.1)` | 3 |
+| `FLOOR(a)` | Төмен қарай бүтінге | `FLOOR(2.9)` | 2 |
+| `ABS(a)` | Таңбасын алып тастайды | `ABS(-5)` | 5 |
+
+Тауарларға 12 пайыз жеңілдік жасап, бүтін теңгеге дейін дөңгелектейік:
+
+```sql
+SELECT name, price, ROUND(price * 0.88) AS zhana
+FROM products
+WHERE category = 'Сусын';
+```
+
+## kun | Күн функциялары
+
+| Функция | Не береді |
+|---|
+| `CURDATE()` | Бүгінгі күн |
+| `NOW()` | Қазіргі күн мен уақыт |
+| `YEAR(d)`, `MONTH(d)`, `DAY(d)` | Жылы, айы, күні |
+| `DATEDIFF(a, b)` | Екі күннің арасы, күнмен |
+| `DATE_ADD(d, INTERVAL 7 DAY)` | Күнге 7 күн қосады |
+| `TIMESTAMPDIFF(YEAR, a, b)` | Екі күннің арасы, толық жылмен |
+| `DATE_FORMAT(d, '%d.%m.%Y')` | Күнді керек түрде жазады |
+
+Күнді бізге үйреншікті түрде шығарайық:
+
+```sql
+SELECT id,
+       DATE_FORMAT(order_date, '%d.%m.%Y') AS kuni,
+       DATE_ADD(order_date, INTERVAL 5 DAY) AS zhetkizu
+FROM orders;
+```
+
+Адам жылдың басында неше жаста болғанын табайық. Жасты бөлек баған қылып сақтаудың қажеті жоқ, ол әр жылы өзгереді. Туған күні сақталса, жасы қашанда есептеледі:
+
+```sql
+SELECT name, birth,
+       TIMESTAMPDIFF(YEAR, birth, '2026-01-01') AS zhasy
+FROM customers;
+```
+
+Бүгінгі жасы керек болса, соңғы күннің орнына `CURDATE()` жаз.
+
+## if | Шарт бойынша мән: IF, CASE
+Екі нұсқаның бірін таңдау үшін `IF(шарт, иә болса, жоқ болса)` жазылады:
+
+```sql
+SELECT name, stock,
+       IF(stock > 0, 'бар', 'таусылды') AS kuyi
+FROM products
+LIMIT 5;
+```
+
+Нұсқа екеуден көп болса, `CASE` ыңғайлы. База шарттарды жоғарыдан төмен қарай тексеріп, бірінші сай келгенін алады:
+
+```sql
+SELECT name, price,
+  CASE
+    WHEN price < 200 THEN 'арзан'
+    WHEN price < 1000 THEN 'орташа'
+    ELSE 'қымбат'
+  END AS bagasy
+FROM products;
+```
+
+`CASE` міндетті түрде `END` сөзімен жабылады.
+
+## qayda | Функцияны қайда жазуға болады?
+Функция `SELECT` ішінде ғана емес, `WHERE` мен `ORDER BY` ішінде де жұмыс істейді. Атауы ең ұзын үш тауар:
+
+```sql
+SELECT name, CHAR_LENGTH(name) AS uzyndyq
+FROM products
+ORDER BY CHAR_LENGTH(name) DESC, name
+LIMIT 3;
+```
+
+Жазда туған сатып алушылар:
+
+```sql
+SELECT name, birth
+FROM customers
+WHERE MONTH(birth) IN (6, 7, 8);
+```
+
+## qate | Жиі кететін қателер
+
+@bug MySQL-де + белгісі мәтінді жалғамайды, оны санға айналдырмақ болады. Жалғау үшін CONCAT керек.
+```sql
+SELECT 'Нан' + ' жаңа';
+```
+```sql
+SELECT CONCAT('Нан', ' жаңа');
+```
+
+@bug CASE соңында END жазылмаған.
+```sql
+SELECT name, CASE WHEN price < 200 THEN 'арзан' ELSE 'қымбат' AS b FROM products;
+```
+```sql
+SELECT name, CASE WHEN price < 200 THEN 'арзан' ELSE 'қымбат' END AS b FROM products LIMIT 2;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Мәтін жалғау | `CONCAT(a, ' ', b)` |
+| Таңба саны | `CHAR_LENGTH(a)` |
+| Дөңгелектеу | `ROUND(a, 2)` |
+| Бүгін | `CURDATE()` |
+| Арасы неше күн | `DATEDIFF(кейінгі, бұрынғы)` |
+| Әдемі күн | `DATE_FORMAT(d, '%d.%m.%Y')` |
+| Екі нұсқа | `IF(шарт, a, b)` |
+| Көп нұсқа | `CASE WHEN ... THEN ... ELSE ... END` |
+
+@tip Мәтін CONCAT арқылы жалғанады. Ішінде NULL болса, IFNULL қос.
+
+%% tasks mektep
+A|Бас әріппен|Үйірмелердің атын бас әріппен шығар, бағанды `aty` деп ата.|UPPER(title)|SELECT UPPER(title) AS aty FROM clubs;
+A|Атының ұзындығы|Оқушылардың аты-жөні мен оның таңба санын (`uzyndyq`) шығар.|CHAR_LENGTH(name)|SELECT name, CHAR_LENGTH(name) AS uzyndyq FROM students;
+A|Аты және сыныбы бірге|«Айдар Сейітов (9А)» түрінде шығар, бағанды `oqushy` деп ата.|CONCAT(name, ' (', class, ')')|SELECT CONCAT(name, ' (', class, ')') AS oqushy FROM students;
+A|Дөңгелекте|Оқушылардың аты мен 7-ге бөлінген балын бір таңбаға дейін дөңгелектеп шығар, аты `b`.|ROUND(score / 7, 1)|SELECT name, ROUND(score / 7, 1) AS b FROM students;
+A|Туған жылы|Оқушылардың аты мен туған жылын (`zhyly`) шығар.|YEAR(birth)|SELECT name, YEAR(birth) AS zhyly FROM students;
+A|Әдемі күн|Бағалардың пәнін және күнін `03.11.2026` түрінде (`kuni`) шығар.|DATE_FORMAT(day, '%d.%m.%Y')|SELECT subject, DATE_FORMAT(day, '%d.%m.%Y') AS kuni FROM marks;
+A|Алғашқы әріп|Оқушы атының бірінші әрпін `arip` деген атпен шығар. Жанында толық аты тұрсын.|LEFT(name, 1)|SELECT LEFT(name, 1) AS arip, name FROM students;
+A|Өтті ме?|Оқушының аты, балы және `natije` бағанын шығар: балы 50-ден төмен емес болса `өтті`, әйтпесе `өтпеді`.|IF(score >= 50, 'өтті', 'өтпеді')|SELECT name, score, IF(score >= 50, 'өтті', 'өтпеді') AS natije FROM students;
+A|Қыста туғандар|Желтоқсан, қаңтар, ақпан айларында туған оқушылардың аты мен туған күнін шығар.|MONTH(birth) IN (12, 1, 2)|SELECT name, birth FROM students WHERE MONTH(birth) IN (12, 1, 2);
+A|Арасы неше күн?|2026 жылдың 1 қыркүйегі мен 25 желтоқсанының арасында неше күн барын базаға есептет.|DATEDIFF, кейінгі күн бірінші.|SELECT DATEDIFF('2026-12-25', '2026-09-01');
+B|Деңгейі|Оқушының аты, балы және `dengey`: 90 және одан жоғары — `үздік`, 70 және одан жоғары — `жақсы`, қалғаны — `орташа`. Балы жоқ оқушы шықпасын.|CASE WHEN ... END, WHERE score IS NOT NULL|SELECT name, score, CASE WHEN score >= 90 THEN 'үздік' WHEN score >= 70 THEN 'жақсы' ELSE 'орташа' END AS dengey FROM students WHERE score IS NOT NULL;
+B|Телефонды жасыру|Телефоны бар оқушының аты мен телефонының соңғы төрт цифрын `***0001` түрінде шығар, бағаны `tel`.|CONCAT('***', RIGHT(phone, 4))|SELECT name, CONCAT('***', RIGHT(phone, 4)) AS tel FROM students WHERE phone IS NOT NULL;
+B|Неше жаста?|2026 жылдың 1 қыркүйегінде әр оқушы неше жаста болғанын тап: аты мен `zhasy`.|TIMESTAMPDIFF(YEAR, birth, '2026-09-01')|SELECT name, TIMESTAMPDIFF(YEAR, birth, '2026-09-01') AS zhasy FROM students;
+B|Мұғалім жайлы сөйлем|Әр үйірмеге сөйлем құра: «Шахмат: Гүлнар Әлиқызы». Мұғалімі жоқ болса, «Волейбол: тағайындалмаған» болсын. Бағанды `malimet` деп ата.|IFNULL мұғалімге қойылады.|SELECT CONCAT(title, ': ', IFNULL(teacher, 'тағайындалмаған')) AS malimet FROM clubs;
+B|Қайта тапсыру күні|5 және одан төмен бағалардың пәнін, күнін және сол күннен 14 күн кейінгі қайта тапсыру күнін (`qaita`) шығар.|DATE_ADD(day, INTERVAL 14 DAY)|SELECT subject, day, DATE_ADD(day, INTERVAL 14 DAY) AS qaita FROM marks WHERE mark <= 5;
+C|Тек тегі|Аты-жөн «Айдар Сейітов» түрінде сақталған. Тек тегін `tegi` деген атпен шығар, жанында толық аты тұрсын.|SUBSTRING_INDEX(name, ' ', -1) соңғы бос орыннан кейінгі бөлікті береді.|SELECT name, SUBSTRING_INDEX(name, ' ', -1) AS tegi FROM students;
+C|Логин жаса|Әр оқушыға логин жаса: сыныбының кіші әріппен жазылуы, астыңғы сызық, үш таңбалы нөмірі. Мысалы: `9а_001`. Нөмірдің алдын нөлмен толтыру үшін `LPAD(id, 3, '0')` қолдан. Аты мен `login` шықсын.|CONCAT(LOWER(class), '_', LPAD(id, 3, '0'))|SELECT name, CONCAT(LOWER(class), '_', LPAD(id, 3, '0')) AS login FROM students;
+C|Аты ең ұзын оқушылар|Аты-жөні ең ұзын үш оқушыны шығар: аты мен `uzyndyq`. Ұзындығы бірдей болса, нөмірі кішісі бірінші тұрсын.|ORDER BY CHAR_LENGTH(name) DESC, id|SELECT name, CHAR_LENGTH(name) AS uzyndyq FROM students ORDER BY CHAR_LENGTH(name) DESC, id LIMIT 3;
+C@dukan|Жеткізу жағдайы|«Дүкен» базасынан тапсырыстың нөмірін, `03.12.2026` түріндегі күнін (`kuni`) және `habar` бағанын шығар: күйі `жеткізілді` болса — `Рақмет!`, `жолда` болса — `Күте тұрыңыз`, қалғанында — `Дайындалып жатыр`.|CASE status WHEN 'жеткізілді' THEN ...|SELECT id, DATE_FORMAT(order_date, '%d.%m.%Y') AS kuni, CASE WHEN status = 'жеткізілді' THEN 'Рақмет!' WHEN status = 'жолда' THEN 'Күте тұрыңыз' ELSE 'Дайындалып жатыр' END AS habar FROM orders;
+C@dukan|Бағасы тоғызбен бітсін|«Дүкен» базасынан бағасы 500 теңгеден қымбат тауарларға жаңа баға (`zhana`) ұсын: бағаға 10 пайыз қосып, жүздікке дейін жоғары дөңгелектеп, 10 теңгені азайт. Мысалы, 1200 → 1320 → 1400 → 1390. Аты, ескі бағасы, жаңасы шықсын.|CEIL(price * 1.1 / 100) * 100 - 10|SELECT name, price, CEIL(price * 1.1 / 100) * 100 - 10 AS zhana FROM products WHERE price > 500;
+
+%% test 10
+t|CONCAT не істейді?||Мәтіндерді біріктіреді|Санды дөңгелектейді|Жолдарды санайды|Күнді қосады|CONCAT('а', 'б') нәтижесі — аб.
+t|Мәтіндегі таңба санын қай функция береді?||CHAR_LENGTH|ROUND|LENGTH_ALL|COUNTER|CHAR_LENGTH таңбаны санайды, LENGTH байтты санайды.
+t|Бүгінгі күнді қай функция береді?||CURDATE()|TODAY_DATE()|GETDAY()|DAY()|CURDATE — қазіргі күн.
+t|CASE өрнегі қай сөзбен аяқталады?||END|STOP|ELSE|CLOSE|END жазылмаса, қате шығады.
+c||[goods] SELECT CONCAT(name, '!') FROM goods WHERE id = 1;|Нан!|Нан|name!|!Нан|Атына леп белгісі жалғанды.
+c||[goods] SELECT ROUND(3.146, 2);|3.15|3.14|3.1|3|Үтірден кейін екі цифр қалады, үшіншісі 6 болғандықтан жоғары дөңгелектенеді.
+c||[goods] SELECT CEIL(4.1);|5|4|4.1|0|CEIL жоғары қарай бүтінге дөңгелектейді.
+c||[goods] SELECT FLOOR(4.9);|4|5|4.9|0|FLOOR төмен қарай бүтінге дөңгелектейді.
+c||[goods] SELECT CHAR_LENGTH('Дәптер');|6|12|5|7|Сөзде алты әріп бар.
+c||[goods] SELECT LEFT('Алматы', 3);|Алм|аты|Алматы|3|LEFT мәтіннің басынан алады.
+c||[goods] SELECT RIGHT('Астана', 2);|на|Ас|Астана|ан|RIGHT мәтіннің соңынан алады.
+c||[goods] SELECT YEAR('2026-12-24');|2026|12|24|2026-12|YEAR күннің жылын береді.
+c||[goods] SELECT DATEDIFF('2026-12-10', '2026-12-01');|9|10|-9|1|10 мен 1-нің айырмасы 9 күн.
+c||[goods] SELECT DATE_ADD('2026-12-30', INTERVAL 3 DAY);|2027-01-02|2026-12-33|2026-12-27|2027-01-03|База ай мен жылдың ауысуын өзі есептейді.
+c||[goods] SELECT name, IF(stock > 0, 'бар', 'жоқ') FROM goods WHERE id = 3;|Шай, жоқ|Шай, бар|жоқ|Шай, 0|Шайдың саны 0, шарт орындалмады.
+c||[goods] SELECT CONCAT('Баға: ', NULL);|NULL|Баға: |Баға: NULL|0|CONCAT ішінде NULL болса, бәрі NULL болады.
+c||[pupils] SELECT CASE WHEN score > 90 THEN 'A' WHEN score > 80 THEN 'B' ELSE 'C' END FROM pupils WHERE id = 1;|B|A|C|85|85 балл 90-нан үлкен емес, бірақ 80-нен үлкен.
+c||[pupils] SELECT CASE WHEN score > 80 THEN 'B' WHEN score > 90 THEN 'A' ELSE 'C' END FROM pupils WHERE id = 2;|B|A|C|92|Бірінші сай шарт алынады: 92 саны 80-нен үлкен, сондықтан B.
+c||[goods] SELECT DATE_FORMAT('2026-12-05', '%d.%m.%Y');|05.12.2026|2026.12.05|12.05.2026|5.12.26|%d — күн, %m — ай, %Y — төрт цифрлы жыл.
+c||[goods] SELECT REPLACE('8-777-11', '-', '');|877711|8-777-11|8 777 11|-|Сызықшаның орнына бос мәтін қойылды.
+t|MySQL-де мәтіндерді + белгісімен жалғауға бола ма?||Жоқ, CONCAT керек|Иә, әрқашан|Тек қысқа мәтінді|Тек бас әріпті|+ белгісі мәтінді санға айналдырып қосады.
+t|Неге жастың орнына туған күнді сақтаған дұрыс?||Жас әр жылы өзгереді, туған күн өзгермейді|Туған күн қысқа жазылады|Жас — мәтін|Базада жас сақтауға тыйым салынған|Туған күннен жасты кез келген уақытта есептейміз.

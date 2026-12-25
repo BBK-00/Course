@@ -6,11 +6,13 @@
   if (!root) return;
   const lesson = Number(root.dataset.pyTest || location.pathname.split('/').pop().slice(0,2)) || 1;
   root.id = 'mint-exam';
-  const key = 'bbk-python-'+String(lesson).padStart(2,'0')+'-exam-v2';
-  const seenKey = 'bbk-python-'+String(lesson).padStart(2,'0')+'-exam-seen';
+  /* Басқа курс (SQL) өз қорын data-bank, атауын data-course арқылы береді */
+  const course = root.dataset.course || 'Python', slug = 'bbk-'+course.toLowerCase()+'-', bankPath = root.dataset.bank || '/assets/python-test/';
+  const key = slug+String(lesson).padStart(2,'0')+'-exam-v2';
+  const seenKey = slug+String(lesson).padStart(2,'0')+'-exam-seen';
   let bank;
   try {
-    const response = await fetch('/assets/python-test/'+String(lesson).padStart(2,'0')+'.json', {cache:'no-cache'});
+    const response = await fetch(bankPath+String(lesson).padStart(2,'0')+'.json', {cache:'no-cache'});
     if (!response.ok) throw Error('Question bank unavailable');
     bank = await response.json();
   } catch {
@@ -22,7 +24,7 @@
   const duration = count * 60 * 1000;
   const categoryNames = {c:'Код',e:'Қатені табу',t:'Теория'};
   const pane = root.closest('[role=tabpanel],.pl-pane');
-  if (lesson !== 1 && pane) {
+  if ((lesson !== 1 || root.dataset.bank) && pane) {
     const sync = () => document.body.classList.toggle('mint-testing', !pane.hidden);
     new MutationObserver(sync).observe(pane,{attributes:true,attributeFilter:['hidden']});
     sync();
@@ -49,6 +51,8 @@
   };
   const seconds = ms => (ms/1000).toFixed(1).replace('.',',')+' с';
   const resultLabels = {right:'Дұрыс',wrong:'Қате',blank:'Жауапсыз'};
+  /* Сұрақ кестеге қатысты болса, кесте кодтың үстінде тұрады */
+  const tables = q => q.tables ? el('div',{class:'exam-tables'},q.tables.map(t=>{const box=el('div',{},el('b',{},t.name)),view=el('div',{});view.innerHTML=window.SqlView.table(t.cols,t.rows);box.append(view);return box;})) : null;
   let state=null, tick=null, last=Date.now();
   function save(){try{sessionStorage.setItem(key,JSON.stringify(state));}catch{}}
   function restore(){
@@ -98,11 +102,11 @@
     clearInterval(tick);
     root.replaceChildren(el('section',{class:'exam-welcome'},
       el('div',{class:'exam-welcome-icon','aria-hidden':'true'},'✓'),
-      el('div',{class:'exam-kicker'},'PYTHON · '+lesson+'-САБАҚ'),
+      el('div',{class:'exam-kicker'},course.toUpperCase()+' · '+lesson+'-САБАҚ'),
       el('h2',{},'Тақырыптық тест'),
       el('p',{},'Осы сабақ бойынша біліміңді тексер.'),
       el('div',{class:'exam-welcome-metrics'},el('div',{},el('strong',{},String(count)),el('small',{},'сұрақ')),el('div',{},el('strong',{},count+' мин'),el('small',{},'жалпы уақыт')),el('div',{},el('strong',{},'4'),el('small',{},'жауап, біреуі дұрыс'))),
-      el('ul',{class:'exam-instructions'},el('li',{},'Кодтың нәтижесі, қатені табу және теория сұрақтары араласып келеді.'),el('li',{},'Жауап берген соң дұрыс не қате екені мен түсіндірмесі бірден шығады.'),el('li',{},'Әр тапсырған сайын сұрақтар мен жауаптардың орны ауысады.'),el('li',{},'Соңында әр сұраққа кеткен уақыт диаграммасы көрсетіледі.')),
+      el('ul',{class:'exam-instructions'},el('li',{},''+(root.dataset.bank?'Сұраныстың':'Кодтың')+' нәтижесі, қатені табу және теория сұрақтары араласып келеді.'),el('li',{},'Жауап берген соң дұрыс не қате екені мен түсіндірмесі бірден шығады.'),el('li',{},'Әр тапсырған сайын сұрақтар мен жауаптардың орны ауысады.'),el('li',{},'Соңында әр сұраққа кеткен уақыт диаграммасы көрсетіледі.')),
       button('Тестті бастау →',start,'exam-btn primary')));
   }
   function activateTimer(){
@@ -145,7 +149,7 @@
     root.replaceChildren(el('div',{class:'exam-live'},
       el('header',{class:'exam-top'},el('div',{},el('b',{},'Тақырыптық тест'),el('small',{},answered()+' / '+count+' жауап берілді')),el('div',{class:'exam-timer'},el('small',{},'Қалған уақыт'),el('strong',{id:'exam-timer'},time(state.deadline-Date.now()))),button('Тестті аяқтау',confirmFinish,'exam-btn exam-finish')),
       el('div',{class:'exam-progress'},el('span',{style:'width:'+answered()/count*100+'%'})),
-      el('div',{class:'exam-layout'},el('article',{class:'exam-question'},el('div',{class:'exam-question-head'},el('span',{},(i+1)+' / '+count+'-сұрақ'),flag),el('h2',{},q.prompt),q.code?el('pre',{class:'exam-code'},q.code):null,options,explanation,el('div',{class:'exam-question-foot'},previous,next)),
+      el('div',{class:'exam-layout'},el('article',{class:'exam-question'},el('div',{class:'exam-question-head'},el('span',{},(i+1)+' / '+count+'-сұрақ'),flag),el('h2',{},q.prompt),tables(q),q.code?el('pre',{class:'exam-code'},q.code):null,options,explanation,el('div',{class:'exam-question-foot'},previous,next)),
       el('aside',{class:'exam-navigator'},el('h3',{},'Сұрақтар'),nav,el('div',{class:'exam-nav-legend'},el('span',{},el('i',{class:'legend-right'}),'Дұрыс'),el('span',{},el('i',{class:'legend-wrong'}),'Қате'),el('span',{},el('i',{class:'legend-empty'}),'Жауапсыз'),el('span',{},el('i',{class:'legend-flag'}),'Кейін қарау'))))));
   }
   function confirmFinish(){
@@ -218,7 +222,7 @@
     const question = el('article',{class:'exam-question',id:'exam-current-review'},
       el('div',{class:'exam-question-head'},el('span',{},(index+1)+' / '+count+'-сұрақ'),
         el('div',{class:'exam-review-meta'},el('span',{class:'exam-status '+status},({right:'✓ ',wrong:'× ',blank:'— '})[status]+resultLabels[status]),el('small',{},seconds(state.times[index])))),
-      el('h2',{},q.prompt),q.code?el('pre',{class:'exam-code'},q.code):null,options,explanation,
+      el('h2',{},q.prompt),tables(q),q.code?el('pre',{class:'exam-code'},q.code):null,options,explanation,
       el('div',{class:'exam-question-foot'},previous,next));
     const panel = el('aside',{class:'exam-navigator exam-result-navigator'},el('h3',{},'Сұрақтар'),navigation,
       el('div',{class:'exam-nav-legend'},el('span',{},el('i',{class:'legend-right'}),'Дұрыс'),el('span',{},el('i',{class:'legend-wrong'}),'Қате'),el('span',{},el('i',{class:'legend-empty'}),'Жауапсыз')),

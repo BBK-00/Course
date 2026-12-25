@@ -1,0 +1,215 @@
+title: Реттеу және шектеу: ORDER BY, LIMIT
+short: Өсу, кему, алғашқы N жол, беттеу
+lead: «Ең арзан бес тауар», «соңғы үш тапсырыс» — мұндай сұрақтарға екі нұсқау жауап береді: ORDER BY реттейді, LIMIT керегін ғана қалдырады.
+db: dukan
+
+## order | Реттеу
+`ORDER BY` — «... бойынша реттеп бер» деген сөз. Арзанынан қымбатына қарай:
+
+```sql
+SELECT name, price
+FROM products
+ORDER BY price;
+```
+
+Кері ретпен, қымбатынан арзанына қарай шығару үшін `DESC` қосылады:
+
+```sql
+SELECT name, price
+FROM products
+ORDER BY price DESC;
+```
+
+| Сөз | Реті | Толық аты |
+|---|
+| `ASC` | Өсу ретімен, жазбаса да болады | ascending |
+| `DESC` | Кему ретімен | descending |
+
+! `ORDER BY` жазылмаса, база жолдарды қандай ретпен шығаратынына кепілдік бермейді. Рет маңызды болса, оны өзің жаз.
+
+## turler | Мәтінді және күнді реттеу
+Мәтін әліпби ретімен, күн ертесінен кешіне қарай реттеледі. Ең соңғы тапсырыстар бірінші тұрсын:
+
+```sql
+SELECT id, order_date, status
+FROM orders
+ORDER BY order_date DESC;
+```
+
+Енді мәтінді реттеп көрейік:
+
+```sql
+SELECT name FROM products
+ORDER BY name;
+```
+
+! «Қалам» ең соңына түсіп қалды. Базаның бұл баптауы қазақ әліпбиін толық білмейді: «қ», «ғ», «ұ» сияқты әріптерді «я» әрпінен кейін қояды. Дерек дұрыс, тек реті өзгеше.
+
+`NULL` мәндер өсу ретінде ең басында, кему ретінде ең соңында тұрады.
+
+## eki | Екі баған бойынша
+Алдымен санаты, бір санаттың ішінде бағасы бойынша реттейік. Бағандар үтірмен бөлінеді, әрқайсысының өз бағыты болады:
+
+```sql
+SELECT category, name, price
+FROM products
+ORDER BY category, price DESC;
+```
+
+База алдымен бірінші бағанға қарайды. Онда мәндер тең болса ғана екіншісіне қарайды.
+
+## limit | Алғашқы бірнеше жол
+`LIMIT 3` — «тек үш жол көрсет». Ең қымбат үш тауар:
+
+```sql
+SELECT name, price
+FROM products
+ORDER BY price DESC
+LIMIT 3;
+```
+
+Қадамдап қара. `LIMIT` ең соңында, реттелген жолдарға қолданылады:
+
+@flow Ең қымбат үшеу
+```sql
+SELECT name, price
+FROM products
+ORDER BY price DESC
+LIMIT 3
+```
+@flow Шартпен бірге
+```sql
+SELECT name, stock
+FROM products
+WHERE stock > 0
+ORDER BY stock
+LIMIT 4
+```
+
+Ең үлкен немесе ең кіші **бір** жол керек болса, `LIMIT 1` жазасың.
+
+## offset | Беттерге бөлу
+Интернет дүкенде тауарлар бет-бетімен көрсетіледі. Ол үшін басынан бірнеше жолды аттап өту керек. Мұны `OFFSET` жасайды. Әр бетте 4 тауардан болса, екінші бет:
+
+```sql
+SELECT id, name
+FROM products
+ORDER BY id
+LIMIT 4 OFFSET 4;
+```
+
+| Бет | Код |
+|---|
+| 1 | `LIMIT 4 OFFSET 0` |
+| 2 | `LIMIT 4 OFFSET 4` |
+| 3 | `LIMIT 4 OFFSET 8` |
+
+Есептеу оңай: `OFFSET = (бет − 1) × беттегі жол саны`.
+
+## ret | Бөліктердің реті
+Бір сұраныста бірнеше бөлік болса, олар әрқашан осы ретпен жазылады:
+
+```txt
+SELECT бағандар
+FROM кесте
+WHERE шарт
+ORDER BY баған
+LIMIT сан;
+```
+
+## qate | Жиі кететін қателер
+
+@bug LIMIT ORDER BY-дан бұрын жазылған. Алдымен реттейміз, сосын шектейміз.
+```sql
+SELECT name FROM products LIMIT 3 ORDER BY price;
+```
+```sql
+SELECT name FROM products ORDER BY price LIMIT 3;
+```
+
+@bug DESC тек соңғы бағанға әсер етеді. Санаты да кері ретпен керек болса, оған бөлек DESC жазылады.
+```sql
+SELECT category, name FROM products WHERE stock > 20 ORDER BY category, name DESC;
+```
+```sql
+SELECT category, name FROM products WHERE stock > 20 ORDER BY category DESC, name DESC;
+```
+
+@bug ORDER BY жоқ. Үш жол шықты, бірақ олар ең қымбаттары емес, кестедегі алғашқы үшеуі.
+```sql
+SELECT name, price FROM products LIMIT 3;
+```
+```sql
+SELECT name, price FROM products ORDER BY price DESC LIMIT 3;
+```
+
+## boljam | Алдын ала болжа
+
+@guess Бағасы бойынша екінші қымбат тауар: бірінші жолды аттап өтіп, бір жол алдық.
+```sql
+SELECT name FROM products ORDER BY price DESC LIMIT 1 OFFSET 1;
+```
+@guess Есептелген бағанның атымен де реттеуге болады.
+```sql
+SELECT name, price * stock AS qory FROM products ORDER BY qory DESC LIMIT 2;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Өсу ретімен | `ORDER BY a` |
+| Кему ретімен | `ORDER BY a DESC` |
+| Екі баған бойынша | `ORDER BY a, b DESC` |
+| Алғашқы 5 жол | `LIMIT 5` |
+| Ең үлкені | `ORDER BY a DESC LIMIT 1` |
+| 3-бет, 10 жолдан | `LIMIT 10 OFFSET 20` |
+
+@tip Реті: WHERE, ORDER BY, LIMIT. Алдымен іріктейміз, сосын реттейміз, соңында шектейміз.
+
+%% tasks mektep
+A|Балл бойынша|Оқушылардың аты мен балын балының өсу ретімен шығар.|ORDER BY score|SELECT name, score FROM students ORDER BY score;
+A|Үздіктен бастап|Балы белгілі оқушылардың аты мен балын жоғарысынан төменіне қарай шығар.|WHERE score IS NOT NULL ORDER BY score DESC|SELECT name, score FROM students WHERE score IS NOT NULL ORDER BY score DESC;
+A|Ең үлкені|Ең үлкен оқушы (бұрын туған) кім? Аты мен туған күнін шығар.|birth өсу ретімен, LIMIT 1|SELECT name, birth FROM students ORDER BY birth LIMIT 1;
+A|Үздік үштік|Балы ең жоғары үш оқушының аты мен балын шығар.|DESC, LIMIT 3|SELECT name, score FROM students ORDER BY score DESC LIMIT 3;
+A|Соңғы бағалар|Ең соңғы қойылған екі бағаның пәнін, бағасын, күнін шығар.|ORDER BY day DESC LIMIT 2|SELECT subject, mark, day FROM marks ORDER BY day DESC LIMIT 2;
+A|Бөлме бойынша|Бөлмесі бар үйірмелерді бөлме нөмірінің өсу ретімен шығар: аты мен бөлмесі.|WHERE room IS NOT NULL|SELECT title, room FROM clubs WHERE room IS NOT NULL ORDER BY room;
+A|Алғашқы бесеу|Нөмірі бойынша алғашқы бес оқушының нөмірі мен атын шығар.|ORDER BY id LIMIT 5|SELECT id, name FROM students ORDER BY id LIMIT 5;
+A|Ең төмен балл|Балы ең төмен оқушының аты мен балын шығар. Балы жоқ оқушы саналмайды.|NULL өсу ретінде бірінші тұрады, оны алып таста.|SELECT name, score FROM students WHERE score IS NOT NULL ORDER BY score LIMIT 1;
+A|Күні кері|1-нөмірлі оқушының бағаларын соңғысынан бастап шығар: пәні, бағасы, күні.|WHERE student_id = 1|SELECT subject, mark, day FROM marks WHERE student_id = 1 ORDER BY day DESC;
+A|Қай сөз?|Кему ретімен реттейтін сөзді жаз.|descending сөзінің қысқасы.|=DESC
+B|Екі деңгейлі рет|Оқушылардың сыныбын, атын, балын шығар. Алдымен `class` бойынша, бір сыныптың ішінде балы жоғарыдан төмен қарай тұрсын.|ORDER BY class, score DESC|SELECT class, name, score FROM students ORDER BY class, score DESC;
+B|Екінші бет|Оқушылар тізімі бір бетте 5 адамнан көрсетіледі. Екінші бетті шығар: нөмірі мен аты, нөмірі бойынша реттелген.|LIMIT 5 OFFSET 5|SELECT id, name FROM students ORDER BY id LIMIT 5 OFFSET 5;
+B|Екінші орын|Балы бойынша екінші орындағы оқушының аты мен балын шығар.|Бір жолды аттап өт.|SELECT name, score FROM students ORDER BY score DESC LIMIT 1 OFFSET 1;
+B|Алматының үздігі|Алматыдан келген оқушылардың ішінен балы ең жоғарысын тап: аты мен балы.|WHERE, ORDER BY, LIMIT|SELECT name, score FROM students WHERE city = 'Алматы' ORDER BY score DESC LIMIT 1;
+B|OFFSET есебі|Бір бетте 12 тауар. 5-бетті шығару үшін OFFSET қанша болуы керек?|(5 − 1) × 12|=48
+C|Математика жарысы|Математикадан қойылған бағаларды жоғарысынан бастап шығар: `student_id`, `mark`, `day`. Бағасы бірдей болса, ертерек қойылғаны бірінші, күні де бірдей болса, `student_id` кішісі бірінші тұрсын.|ORDER BY mark DESC, day, student_id|SELECT student_id, mark, day FROM marks WHERE subject = 'Математика' ORDER BY mark DESC, day, student_id;
+C|Белгісіздер соңында|Барлық оқушыны балы өсу ретімен шығар (аты мен балы), бірақ балы белгісіз оқушы ең соңында тұрсын.|ORDER BY score IS NULL, score: шарттың мәні 0 немесе 1 болады.|SELECT name, score FROM students ORDER BY score IS NULL, score;
+C@dukan|Қойма құны бойынша|«Дүкен» базасынан қоймадағы құны (`price * stock`, аты `qory`) ең үлкен үш тауардың атын және құнын шығар.|ORDER BY qory DESC LIMIT 3|SELECT name, price * stock AS qory FROM products ORDER BY qory DESC LIMIT 3;
+C@dukan|Арзан сусын|«Дүкен» базасынан қоймада бар сусындардың ішінен ең арзан екеуінің аты мен бағасын шығар.|Екі шарт, реттеу, шектеу.|SELECT name, price FROM products WHERE category = 'Сусын' AND stock > 0 ORDER BY price LIMIT 2;
+C|Соңғы бет|12 оқушыны бір бетте 5 адамнан көрсетсек, соңғы бет нешінші және онда неше адам болады? Сол бетті шығар: нөмірі мен аты.|Үшінші бет: OFFSET 10|SELECT id, name FROM students ORDER BY id LIMIT 5 OFFSET 10;
+
+%% test 10
+t|ORDER BY не істейді?||Жолдарды реттейді|Жолдарды өшіреді|Бағандарды таңдайды|Кестені құрады|ORDER BY — «бойынша ретте».
+t|DESC сөзі ORDER BY ішінде нені білдіреді?||Кему ретімен|Өсу ретімен|Кездейсоқ ретпен|Сипаттама|DESC — descending, үлкенінен кішісіне қарай.
+t|Бағыт жазылмаса, ORDER BY қалай реттейді?||Өсу ретімен|Кему ретімен|Реттемейді|Қате шығарады|ASC — әдепкі бағыт.
+t|LIMIT 5 нені білдіреді?||Ең көбі бес жол шығару|Бесінші жолды шығару|Бес баған шығару|Бес жолды өшіру|LIMIT жол санын шектейді.
+t|OFFSET 10 не істейді?||Алғашқы он жолды аттап өтеді|Он жол шығарады|Оныншы бағанды жасырады|Он рет қайталайды|OFFSET — қанша жолды өткізіп жіберу керегі.
+c||[goods] SELECT name FROM goods ORDER BY price;|Нан\nСүт\nҚант\nШай|Шай\nҚант\nСүт\nНан|Нан\nСүт\nШай\nҚант|Қант\nНан\nСүт\nШай|180, 450, 520, 900 — өсу реті.
+c||[goods] SELECT name FROM goods ORDER BY price DESC LIMIT 1;|Шай|Нан|Қант|Сүт|Кему ретіндегі бірінші жол — ең қымбаты.
+c||[goods] SELECT name FROM goods ORDER BY price LIMIT 1;|Нан|Шай|Сүт|Қант|Өсу ретіндегі бірінші жол — ең арзаны.
+c||[goods] SELECT name FROM goods ORDER BY price DESC LIMIT 1 OFFSET 1;|Қант|Шай|Сүт|Нан|Ең қымбатын аттап, екіншісін алдық.
+c||[pupils] SELECT name FROM pupils ORDER BY score LIMIT 1;|Сара|Ержан|Дана|Айдар|NULL өсу ретінде ең басында тұрады.
+c||[pupils] SELECT name FROM pupils ORDER BY score DESC LIMIT 2;|Дана\nАйдар|Айдар\nДана|Сара\nДана|Ержан\nСара|92 және 85 — ең жоғары екі балл.
+c||[goods] SELECT name FROM goods WHERE stock > 0 ORDER BY stock LIMIT 1;|Сүт|Шай|Нан|Қант|Шайдың саны 0, ол шартпен алынып тасталды. Қалғанының ең азы — Сүт.
+c||[pupils] SELECT name FROM pupils ORDER BY city, name DESC;|Ержан\nАйдар\nДана\nСара|Айдар\nЕржан\nДана\nСара|Сара\nДана\nЕржан\nАйдар|Сара\nДана\nАйдар\nЕржан|Алматыда екеу бар, олардың аттары кері ретпен тұрады.
+c|Қандай жауап шығады?|[goods] SELECT name FROM goods LIMIT 2 ORDER BY price;|Қате #1064|Нан\nСүт|Шай\nҚант|Бос нәтиже|LIMIT сұраныстың ең соңында тұруы керек.
+c||[goods] SELECT id FROM goods ORDER BY id LIMIT 2 OFFSET 2;|3\n4|2\n3|1\n2|4|Алғашқы екі жолды аттап, келесі екеуін алдық.
+c||[goods] SELECT id FROM goods ORDER BY id LIMIT 3 OFFSET 3;|4|3\n4|1\n2\n3|Бос нәтиже|Үш жолдан кейін бір ғана жол қалды.
+e|Сұраныс бөліктерінің дұрыс реті қайсысы?||FROM, WHERE, ORDER BY, LIMIT|FROM, ORDER BY, WHERE, LIMIT|FROM, LIMIT, WHERE, ORDER BY|LIMIT, FROM, WHERE, ORDER BY|Іріктейміз, реттейміз, шектейміз.
+t|Бір бетте 20 тауар. 3-бетке қандай OFFSET керек?||40|60|20|3|(3 − 1) × 20 = 40.
+t|ORDER BY a, b DESC жазуында DESC қай бағанға әсер етеді?||Тек b бағанына|Тек a бағанына|Екеуіне де|Ешқайсысына|Әр бағанның бағыты бөлек жазылады.
+t|ORDER BY жазылмаса, жолдардың реті қандай болады?||Кепілдік жоқ, кез келген болуы мүмкін|Әрқашан әліпби ретімен|Әрқашан бағасы бойынша|Әрқашан кері|Рет маңызды болса, ORDER BY жаз.
+t|«Соңғы бес тапсырыс» қалай табылады?||ORDER BY kuni DESC LIMIT 5|ORDER BY kuni LIMIT 5|LIMIT 5 DESC|WHERE kuni = 5|Күні кему ретімен тұрса, соңғылары басында болады.
+c||[goods] SELECT name, price * stock AS q FROM goods ORDER BY q DESC LIMIT 1;|Қант, 11440|Нан, 7200|Сүт, 6750|Шай, 0|520 * 22 = 11440 — ең үлкен көбейтінді.

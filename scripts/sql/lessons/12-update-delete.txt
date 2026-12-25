@@ -1,0 +1,208 @@
+title: Өзгерту және өшіру: UPDATE, DELETE
+short: SET, WHERE және қауіпсіз жұмыс реті
+lead: Баға өседі, тауар таусылады, адам мекенжайын ауыстырады. Бұл сабақта бар жолды өзгертуді, керексізін өшіруді және бәрін бүлдіріп алмаудың жолын үйренесің.
+db: dukan
+
+## update | Жолды өзгерту
+`UPDATE` кестенің атын, `SET` жаңа мәнді, `WHERE` қай жол өзгеретінін айтады. Нанның бағасын 200 теңге етейік:
+
+```sql
+UPDATE products
+SET price = 200
+WHERE id = 1;
+SELECT id, name, price FROM products WHERE id = 1;
+```
+
+Бірнеше бағанды бірден өзгертуге болады, оларды үтірмен бөлесің:
+
+```sql
+UPDATE products
+SET price = 500, stock = 30
+WHERE name = 'Сүт';
+SELECT name, price, stock FROM products WHERE name = 'Сүт';
+```
+
+## esep | Ескі мәннен есептеу
+Жаңа мәнді ескісінен есептеп шығаруға болады. Қоймаға 15 шай келіп түсті:
+
+```sql
+UPDATE products
+SET stock = stock + 15
+WHERE name = 'Шай';
+SELECT name, stock FROM products WHERE name = 'Шай';
+```
+
+Кеңсе тауарларының бәрін 10 пайызға қымбаттатайық:
+
+```sql
+UPDATE products
+SET price = price * 1.1
+WHERE category = 'Кеңсе';
+SELECT name, price FROM products WHERE category = 'Кеңсе';
+```
+
+`WHERE` қанша жолға сай келсе, сонша жол өзгереді. База «3 жол өзгерді» деп жауап береді.
+
+## delete | Жолды өшіру
+`DELETE` жолды түгел өшіреді. Бір бағанды ғана өшіру деген болмайды, сондықтан баған аты жазылмайды:
+
+```sql
+DELETE FROM products
+WHERE id = 4;
+SELECT id, name FROM products WHERE id BETWEEN 3 AND 6;
+```
+
+4-нөмір бос қалды. База оны қайта пайдаланбайды, келесі жаңа тауар 11-нөмірді алады. Бұл дұрыс: ескі нөмір басқа тауарға ауысып кетсе, есеп шатасады.
+
+Бір бағандағы мәнді ғана жою керек болса, оны `NULL` етесің:
+
+```sql
+UPDATE customers
+SET phone = NULL
+WHERE id = 1;
+SELECT name, phone FROM customers WHERE id = 1;
+```
+
+## where | WHERE ұмытылса
+Мына кодты қара. Бір тауардың бағасын өзгерткіміз келді, бірақ шартты ұмытып кеттік:
+
+```sql
+UPDATE products SET price = 200;
+SELECT name, price FROM products;
+```
+
+Барлық тауар 200 теңге болып кетті. Ескі бағаларды база есінде сақтамайды. `DELETE FROM products;` деп жазсақ, кесте бос қалар еді.
+
+### Қауіпсіз жұмыс реті
+1. Алдымен сол шартпен `SELECT` жаз: қай жолдарға әсер ететінін көр.
+2. Дұрыс болса, сол `WHERE` шартын өзгертпей, `UPDATE` немесе `DELETE` нұсқауына қой.
+3. Қанша жол өзгергенін қара. Күткен санмен сәйкес пе?
+
+```sql
+SELECT id, name, stock FROM products WHERE stock = 0;
+DELETE FROM products WHERE stock = 0;
+```
+
+@pma Бір жолды қолмен өзгерту
+1. Сол жақтан кестені бассаң, «Обзор» беті ашылады.
+2. Керек жолдың басындағы «Изменить» сілтемесін бас, мәнін түзетіп, «Вперёд» бас.
+3. Жолды өшіру үшін «Удалить» сілтемесін бас. Шыққан терезеде `DELETE` коды көрінеді, дұрыс болса, «OK» бас.
+
+@img pma-ozgertu.webp | 1280 | 560 | «Обзор» беті: әр жолдың басында «Изменить» және «Удалить» тұрады.
+
+! Маңызды базада жұмыс істер алдында «Экспорт» бөлімінен көшірме жаса. Көшірме болса, қатені түзетуге болады.
+
+## baylanys | База өшірмей қойса
+Айгерім Серікованың үш тапсырысы бар. Оны өшірсек, тапсырыстар иесіз қалады. Сондықтан база рұқсат бермейді:
+
+```sql err
+DELETE FROM customers WHERE id = 1;
+```
+
+Бұл — сыртқы кілттің қорғанысы. Алдымен тапсырыстарын өшіру керек немесе адамды өшірмей, «белсенді емес» деп белгілеп қойған дұрыс. Толығырақ 16-сабақта.
+
+Тапсырысы жоқ адам еркін өшеді:
+
+```sql
+DELETE FROM customers WHERE id = 5;
+SELECT id, name FROM customers;
+```
+
+## qate | Жиі кететін қателер
+
+@bug SET ішінде екі мәнді AND арқылы жазуға болмайды. База оны «500 және stock = 30 ма?» деген бір шарт деп түсініп, бағаға 0 жазып қояды.
+```sql
+UPDATE products SET price = 500 AND stock = 30 WHERE id = 2;
+SELECT name, price, stock FROM products WHERE id = 2;
+```
+```sql
+UPDATE products SET price = 500, stock = 30 WHERE id = 2;
+SELECT name, price, stock FROM products WHERE id = 2;
+```
+
+@bug DELETE сөзінен кейін жұлдызша жазылмайды: жол бәрібір түгел өшеді.
+```sql
+DELETE * FROM products WHERE id = 4;
+```
+```sql
+DELETE FROM products WHERE id = 4;
+```
+
+@bug UPDATE сөзінен кейін FROM жазылмайды, бірден кестенің аты тұрады.
+```sql
+UPDATE FROM products SET price = 200 WHERE id = 1;
+```
+```sql
+UPDATE products SET price = 200 WHERE id = 1;
+```
+
+## boljam | Алдын ала болжа
+
+@guess Шартқа сай жол жоқ. Бұл қате емес: база жұмысын істеді, бірақ өзгертетін ештеңе таппады.
+```sql
+UPDATE products SET price = 999 WHERE id = 77;
+```
+@guess Бағасы бұрыннан 180 болған. Жаңа мән ескісімен бірдей, сондықтан база өзгерген жоқ деп санайды.
+```sql
+UPDATE products SET price = 180 WHERE id = 1;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Мәнді өзгерту | `UPDATE t SET a = 5 WHERE id = 1;` |
+| Бірнеше баған | `SET a = 5, b = 'x'` |
+| Ескісінен есептеу | `SET stock = stock - 1` |
+| Мәнді тазалау | `SET a = NULL` |
+| Жолды өшіру | `DELETE FROM t WHERE id = 1;` |
+| Алдын ала тексеру | `SELECT * FROM t WHERE ...;` |
+
+@tip UPDATE мен DELETE жазғанда бірінші WHERE жаз, қалғанын содан кейін толтыр.
+
+%% tasks mektep
+A|Баланы көтер|5-нөмірлі оқушының балын 65 ет.|UPDATE students SET score = 65 WHERE id = 5|UPDATE students SET score = 65 WHERE id = 5; >> SELECT id, name, score FROM students WHERE id <= 6;
+A|Бөлмесі ауысты|Шахмат үйірмесі 207-бөлмеге көшті. Кестені түзет.|WHERE title = 'Шахмат'|UPDATE clubs SET room = 207 WHERE title = 'Шахмат'; >> SELECT title, room FROM clubs;
+A|Мұғалім келді|Волейбол үйірмесіне `Ерік Жақсылық` деген мұғалім келді, бөлмесі 5. Екеуін де жаз.|SET teacher = ..., room = ...|UPDATE clubs SET teacher = 'Ерік Жақсылық', room = 5 WHERE title = 'Волейбол'; >> SELECT * FROM clubs;
+A|Барлығына бонус|9А сыныбындағы әр оқушының балына 3 қос.|SET score = score + 3|UPDATE students SET score = score + 3 WHERE class = '9А'; >> SELECT name, score FROM students WHERE class = '9А';
+A|Бағаны өшір|13-нөмірлі баға қате қойылған. Оны `marks` кестесінен өшір.|DELETE FROM marks WHERE id = 13|DELETE FROM marks WHERE id = 13; >> SELECT id, student_id, subject, mark FROM marks WHERE id > 10;
+A|Үйірмеден шықты|1-нөмірлі оқушы 2-нөмірлі үйірмеден шықты. `members` кестесінен сол жолды ғана өшір.|Екі шарт: student_id және club_id|DELETE FROM members WHERE student_id = 1 AND club_id = 2; >> SELECT student_id, club_id FROM members;
+A|Телефоны өшті|3-нөмірлі оқушы телефонын сақтамауды сұрады. Мәнін бос қалдыр.|SET phone = NULL|UPDATE students SET phone = NULL WHERE id = 3; >> SELECT id, name, phone FROM students WHERE id <= 4;
+A|Қала аты|Базадағы `Тараз` деген қаланы `Тараз қаласы` деп өзгерт.|WHERE city = 'Тараз'|UPDATE students SET city = 'Тараз қаласы' WHERE city = 'Тараз'; >> SELECT name, city FROM students WHERE city LIKE 'Тараз%';
+A|Керек сөз|UPDATE ішінде жаңа мән қай сөзден кейін жазылады?|Үш әріп.|=SET
+A|Неше жол?|`DELETE FROM clubs WHERE id = 100;` орындалса, неше жол өшеді?|Ондай үйірме жоқ.|=0;нөл
+B|Шекті балл|Балы 60-тан төмен оқушылардың бәріне 60 балл қой.|WHERE score < 60|UPDATE students SET score = 60 WHERE score < 60; >> SELECT name, score FROM students;
+B|Белгісізді толтыр|Телефоны белгісіз барлық оқушыға `жоқ` деген мәтін жаз.|WHERE phone IS NULL|UPDATE students SET phone = 'жоқ' WHERE phone IS NULL; >> SELECT name, phone FROM students;
+B|Сынып көшті|Оқу жылы бітті: 11А сыныбын `бітірді` емес, `11Ә` деп, ал 10А сыныбын `11А` деп өзгерту керек. Реті маңызды: алдымен қайсысын өзгертесің?|Алдымен 11А → 11Ә, сосын 10А → 11А. Керісінше болса, екеуі қосылып кетеді.|UPDATE students SET class = '11Ә' WHERE class = '11А';\nUPDATE students SET class = '11А' WHERE class = '10А'; >> SELECT name, class FROM students WHERE id >= 5;
+B|Ескі жазулар|2026 жылдың 5 қарашасына дейін (5-і кірмейді) қойылған бағаларды өшір.|WHERE day < '2026-11-05'|DELETE FROM marks WHERE day < '2026-11-05'; >> SELECT id, subject, day FROM marks;
+B|Балл 100-ден аспасын|Барлық оқушыға 10 балл қос, бірақ 100-ден асып кетпесін.|LEAST(score + 10, 100) екеуінің кішісін береді.|UPDATE students SET score = LEAST(score + 10, 100); >> SELECT name, score FROM students;
+C|Екі қадамда өшір|1-нөмірлі үйірме («Робототехника») жабылды. Алдымен оның мүшелерін, сосын үйірменің өзін өшір.|members ішінде club_id = 1|DELETE FROM members WHERE club_id = 1;\nDELETE FROM clubs WHERE id = 1; >> SELECT c.id, c.title, COUNT(m.student_id) AS sany FROM clubs c LEFT JOIN members m ON m.club_id = c.id GROUP BY c.id, c.title;
+C|Шартты бонус|Бір ғана UPDATE жаз: балы 90-нан төмен емес оқушыға 2, қалғанына 5 балл қосылсын.|SET score = score + IF(score >= 90, 2, 5)|UPDATE students SET score = score + IF(score >= 90, 2, 5); >> SELECT name, score FROM students;
+C|Ең төмен екі баға|`marks` кестесінен ең төмен екі бағаны өшір. DELETE соңына да ORDER BY мен LIMIT жазуға болады.|DELETE FROM marks ORDER BY mark LIMIT 2|DELETE FROM marks ORDER BY mark LIMIT 2; >> SELECT id, subject, mark FROM marks ORDER BY mark, id;
+C|Екі оқушының орнын ауыстыр|1 мен 2-нөмірлі оқушылардың сыныбы дұрыс, бірақ телефоны шатасқан: 1-ші оқушының телефоны шын мәнінде 2-шінікі, ал 1-шінікі белгісіз. Түзет.|Екі UPDATE: алдымен 2-шіге нөмірді жаз, сосын 1-шінікін NULL ет.|UPDATE students SET phone = '87771110001' WHERE id = 2;\nUPDATE students SET phone = NULL WHERE id = 1; >> SELECT id, name, phone FROM students WHERE id <= 2;
+C|Қауіпсіз тазалау|Өз компьютеріңде `mektep` базасының көшірмесін «Экспорт» арқылы сақта. Сосын `DELETE FROM marks;` орындап, кестенің босағанын көр. Соңында көшірмеден қалпына келтір.|Қалпына келтіру үшін «Импорт» бөлімін қолдан.|~`SELECT * FROM marks;` алдымен 16 жол көрсетеді, өшіргеннен кейін бос болады, импорттан кейін қайтадан 16 жол шығуы керек.
+
+%% test 10
+t|UPDATE не істейді?||Бар жолдағы мәнді өзгертеді|Жаңа жол қосады|Кесте құрады|Жолды өшіреді|UPDATE — жаңарту.
+t|UPDATE ішінде жаңа мән қай сөзден кейін жазылады?||SET|VALUES|INTO|AS|Мысалы: SET price = 200.
+t|WHERE жазылмаған UPDATE не істейді?||Барлық жолды өзгертеді|Ештеңе өзгертпейді|Бірінші жолды өзгертеді|Қате шығарады|Шарт болмаса, нұсқау бүкіл кестеге әсер етеді.
+t|WHERE жазылмаған DELETE не істейді?||Барлық жолды өшіреді|Кестенің өзін жояды|Соңғы жолды өшіреді|Қате шығарады|Кесте қалады, бірақ ішінде жол болмайды.
+t|UPDATE алдында қандай сұраныс жазған дұрыс?||Сол шартпен SELECT|Жаңа CREATE TABLE|Сол шартпен DELETE|DROP TABLE|SELECT қай жолдарға әсер ететінін алдын ала көрсетеді.
+c||[goods] UPDATE goods SET price = 200 WHERE id = 1;\nSELECT price FROM goods WHERE id = 1;|200|180|380|NULL|Нанның бағасы 180-нен 200-ге өзгерді.
+c||[goods] UPDATE goods SET stock = stock + 5 WHERE name = 'Сүт';\nSELECT stock FROM goods WHERE name = 'Сүт';|20|15|5|stock + 5|15 болған, 5 қосылды.
+c||[goods] DELETE FROM goods WHERE price > 500;\nSELECT name FROM goods;|Нан\nСүт|Шай\nҚант|Нан\nСүт\nҚант|Бос нәтиже|900 және 520 теңгелік екі тауар өшті.
+c|Неше жол өшеді?|[goods] DELETE FROM goods WHERE id = 50;|0|1|4|50|Ондай жол жоқ, бұл қате емес.
+c|Неше жол өзгереді?|[goods] UPDATE goods SET stock = 0 WHERE price < 1000;|3|4|1|0|Төртеуінің бағасы да 1000-нан аз, бірақ Шайдың саны бұрыннан 0.
+c||[pupils] UPDATE pupils SET city = 'Тараз' WHERE id = 4;\nSELECT name, city FROM pupils WHERE id = 4;|Сара, Тараз|Сара, Шымкент|Тараз|Бос нәтиже|4-нөмірлі оқушының қаласы ауысты.
+c|Қандай жауап шығады?|[goods] DELETE * FROM goods WHERE id = 1;|Қате #1064|1|0|Бос нәтиже|DELETE сөзінен кейін бірден FROM жазылады.
+c||[goods] UPDATE goods SET price = 100, stock = 7 WHERE id = 3;\nSELECT price, stock FROM goods WHERE id = 3;|100, 7|900, 0|100, 0|900, 7|SET ішінде екі баған үтірмен бөлінді.
+c||[goods] DELETE FROM goods;\nSELECT name FROM goods;|Бос нәтиже|NULL|0|Қате #1146|Кесте қалды, бірақ ішінде бірде-бір жол жоқ.
+e|3-нөмірлі тауарды өшіретін кодты таңда.||DELETE FROM goods WHERE id = 3;|DELETE goods id = 3;|DROP goods WHERE id = 3;|UPDATE goods DELETE 3;|DELETE FROM, кесте аты, WHERE.
+e|Телефонды «белгісіз» етудің дұрыс жолын таңда.||UPDATE t SET phone = NULL WHERE id = 1;|DELETE phone FROM t WHERE id = 1;|UPDATE t SET phone IS NULL WHERE id = 1;|UPDATE t SET phone WHERE id = 1;|SET ішінде мән беру белгісі — =.
+t|DELETE бір бағандағы мәнді ғана өшіре ала ма?||Жоқ, ол жолды түгел өшіреді|Иә, баған атын жазса болды|Иә, тек сандарды|Тек соңғы бағанды|Бір мәнді тазалау үшін UPDATE ... SET a = NULL жазылады.
+t|Тапсырысы бар сатып алушыны база неге өшірмейді?||Сыртқы кілт тапсырыстарды иесіз қалдырмайды|Сатып алушы кестесі құпия|DELETE адамдарға жұмыс істемейді|Аты ұзын болғандықтан|Басқа кестеде оған сілтейтін жолдар бар.
+t|4-нөмірлі жол өшті. Кейін қосылған жолдың нөмірі 4 бола ма?||Жоқ, база келесі жаңа нөмірді береді|Иә, бос нөмірді толтырады|Иә, егер ол соңғысы болмаса|Нөмірі 0 болады|AUTO_INCREMENT тек алға қарай өседі.
+c||[goods] UPDATE goods SET price = price * 2 WHERE stock = 0;\nSELECT name, price FROM goods WHERE id = 3;|Шай, 1800|Шай, 900|Шай, 0|Шай, 2|Саны 0 болатын тек Шай, оның бағасы екі еселенді.
+t|Маңызды кестені өзгертер алдында не істеген дұрыс?||Көшірмесін экспорттап алу|Компьютерді өшіру|Кестені жою|Кілтті алып тастау|Көшірме болса, қатені қалпына келтіруге болады.
+c||[pupils] UPDATE pupils SET score = score + 10;\nSELECT score FROM pupils WHERE id = 4;|NULL|10|0|Қате #1064|Белгісіз санға 10 қосылса да, белгісіз болып қалады.

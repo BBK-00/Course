@@ -1,0 +1,211 @@
+title: Кестелерді біріктіру: INNER JOIN
+short: ON шарты, бүркеншік ат, үш кестені қосу
+lead: Деректі бірнеше кестеге бөліп сақтадық. Енді оларды қайта біріктіріп, «кім қашан не сатып алды» деген толық жауап аламыз.
+db: dukan
+
+## nege | Неге біріктіреміз?
+Тапсырыстар кестесінде адамның аты жоқ, тек нөмірі тұр:
+
+```sql
+SELECT id, customer_id, order_date FROM orders;
+```
+
+1 деген кім? Оны білу үшін `customers` кестесіне қарау керек. `JOIN` осы жұмысты бізге істеп береді: әр тапсырысты өз иесімен жұптап, бір жолға қояды.
+
+@demo join
+
+## alghash | Бірінші JOIN
+
+```sql
+SELECT customers.name, orders.order_date
+FROM orders
+JOIN customers ON orders.customer_id = customers.id;
+```
+
+Бөлшектеп оқиық:
+
+| Бөлік | Мағынасы |
+|---|
+| `FROM orders` | Тапсырыстар кестесінен бастаймыз |
+| `JOIN customers` | Оған сатып алушылар кестесін қосамыз |
+| `ON orders.customer_id = customers.id` | Нөмірі бірдей жолдар жұп болады |
+| `customers.name` | «customers кестесінің name бағаны» |
+
+`ON` ішінде әдетте **сыртқы кілт** пен **бастапқы кілт** теңестіріледі. Қадамдап қара:
+
+@flow Тапсырыс пен адам
+```sql
+SELECT o.id, c.name, o.order_date
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+WHERE c.city = 'Алматы'
+```
+
+## alias | Қысқа ат
+Кестенің толық атын қайта-қайта жазбау үшін оған қысқа ат береміз. Әдетте бірінші әрпі алынады:
+
+```sql
+SELECT c.name, o.order_date, o.status
+FROM orders o
+JOIN customers c ON o.customer_id = c.id;
+```
+
+`id` екі кестеде де бар. Сондықтан оның алдына кестенің аты міндетті түрде жазылады: `o.id` немесе `c.id`.
+
+`JOIN` мен `INNER JOIN` — бір нұсқау. `INNER` сөзін жазбауға болады.
+
+## shart | Іріктеу, реттеу, топтау
+Біріктірілген кесте кәдімгі кесте сияқты: оны іріктеуге, реттеуге, топтауға болады. Әр адамның тапсырыс саны:
+
+```sql
+SELECT c.name, COUNT(*) AS tapsyrys_sany
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+GROUP BY c.id, c.name
+ORDER BY tapsyrys_sany DESC, c.name;
+```
+
+`c.id` бойынша да топтадық, өйткені аты-жөні бірдей екі адам болуы мүмкін.
+
+## ush | Үш кестені қосу
+5-тапсырыста қандай тауарлар бар? Нөмірлер `order_items` кестесінде, атаулар `products` кестесінде:
+
+```sql
+SELECT p.name, i.qty, p.price, i.qty * p.price AS summa
+FROM order_items i
+JOIN products p ON i.product_id = p.id
+WHERE i.order_id = 5;
+```
+
+Енді төрт кестені тізбектеп қосайық. Әр `JOIN` тағы бір кесте қосады:
+
+```sql
+SELECT o.id, c.name AS kim, p.name AS ne, i.qty AS sany
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+JOIN order_items i ON i.order_id = o.id
+JOIN products p ON i.product_id = p.id
+WHERE o.order_date >= '2026-12-01'
+ORDER BY o.id, p.name;
+```
+
+Осыған дейінгі білгенің осында қосылды. Әр тапсырыстың жалпы құны:
+
+```sql
+SELECT o.id, c.name, SUM(i.qty * p.price) AS baglasy
+FROM orders o
+JOIN customers c ON o.customer_id = c.id
+JOIN order_items i ON i.order_id = o.id
+JOIN products p ON i.product_id = p.id
+GROUP BY o.id, c.name
+ORDER BY baglasy DESC;
+```
+
+! Ұзын сұранысты бірден жазба. Бір `JOIN` қос, орында, нәтижесін көр, сосын келесісін қос.
+
+## zhup | Жұбы жоқ жол шықпайды
+`INNER JOIN` екі жақта да жұбы бар жолдарды ғана қалдырады. Базада бес адам бар, бірақ мына тізімде төртеу:
+
+```sql
+SELECT DISTINCT c.name
+FROM customers c
+JOIN orders o ON o.customer_id = c.id;
+```
+
+Сәуле Тілеуова ештеңе сатып алмаған, сондықтан ол жоқ. Оны да көрсетуді келесі сабақта үйренеміз.
+
+## qate | Жиі кететін қателер
+
+@bug ON ұмытылған. Әр тапсырыс әр адаммен жұпталып, 6 × 5 = 30 жол шықты.
+```sql
+SELECT o.id, c.name FROM orders o JOIN customers c;
+```
+```sql
+SELECT o.id, c.name FROM orders o JOIN customers c ON o.customer_id = c.id;
+```
+
+@bug id екі кестеде де бар, база қайсысы керек екенін білмейді.
+```sql
+SELECT id, name FROM orders o JOIN customers c ON o.customer_id = c.id;
+```
+```sql
+SELECT o.id, c.name FROM orders o JOIN customers c ON o.customer_id = c.id;
+```
+
+@bug Кілттер шатасқан: тапсырыс нөмірі адам нөмірімен теңестірілді. Қате шықпайды, бірақ жауап өтірік.
+```sql
+SELECT o.id, c.name FROM orders o JOIN customers c ON o.id = c.id;
+```
+```sql
+SELECT o.id, c.name FROM orders o JOIN customers c ON o.customer_id = c.id;
+```
+
+## boljam | Алдын ала болжа
+
+@guess Алты тапсырыс бар, әрқайсысының бір иесі бар. Сондықтан алты жұп шығады.
+```sql
+SELECT COUNT(*) FROM orders o JOIN customers c ON o.customer_id = c.id;
+```
+@guess Сәуленің тапсырысы жоқ, жұп табылмады. Нәтиже бос.
+```sql
+SELECT c.name, o.id FROM customers c JOIN orders o ON o.customer_id = c.id WHERE c.id = 5;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Екі кестені қосу | `FROM a JOIN b ON a.b_id = b.id` |
+| Қысқа ат | `FROM orders o` |
+| Кестесін көрсету | `o.id`, `c.name` |
+| Үш кесте | `... JOIN c ON b.c_id = c.id` |
+| Әр адамға санау | `GROUP BY c.id, c.name` |
+
+@tip JOIN әр жолды өз жұбымен бір қатарға қояды. ON ішінде сыртқы кілт пен негізгі кілтті теңестір.
+
+%% tasks mektep
+A|Кімнің бағасы?|Әр бағаның жанына оқушының атын қой. Бағандары: `name`, `subject`, `mark`.|JOIN students s ON m.student_id = s.id|SELECT s.name, m.subject, m.mark FROM marks m JOIN students s ON m.student_id = s.id;
+A|Математика бағалары|Математикадан баға алған оқушылардың аты мен бағасын шығар.|WHERE m.subject = 'Математика'|SELECT s.name, m.mark FROM marks m JOIN students s ON m.student_id = s.id WHERE m.subject = 'Математика';
+A|Үйірмеге жазылғандар|`members` пен `clubs` кестелерін қосып, оқушы нөмірі (`student_id`) мен үйірме атын (`title`) шығар.|ON m.club_id = c.id|SELECT m.student_id, c.title FROM members m JOIN clubs c ON m.club_id = c.id;
+A|Айдардың бағалары|`Айдар Сейітов` алған пәндер мен бағаларды шығар: `subject`, `mark`.|WHERE s.name = ...|SELECT m.subject, m.mark FROM marks m JOIN students s ON m.student_id = s.id WHERE s.name = 'Айдар Сейітов';
+A|10А бағалары|10А сыныбы оқушыларының аты, пәні және бағасы керек.|WHERE s.class = '10А'|SELECT s.name, m.subject, m.mark FROM marks m JOIN students s ON m.student_id = s.id WHERE s.class = '10А';
+A|Үздік бағалар|10 деген баға алған оқушының аты мен пәнін аты бойынша әліпби ретімен шығар.|WHERE m.mark = 10 ORDER BY s.name, m.subject|SELECT s.name, m.subject FROM marks m JOIN students s ON m.student_id = s.id WHERE m.mark = 10 ORDER BY s.name, m.subject;
+A|Қашан қосылды?|Оқушының аты мен үйірмеге қосылған күнін шығар: `name`, `joined`.|members пен students|SELECT s.name, m.joined FROM members m JOIN students s ON m.student_id = s.id;
+A@dukan|Тауар атаулары|«Дүкен» базасындағы 2-тапсырыстың тауарлары мен санын шығар: `name`, `qty`.|order_items пен products|SELECT p.name, i.qty FROM order_items i JOIN products p ON i.product_id = p.id WHERE i.order_id = 2;
+A|Шарт сөзі|Екі кестенің қай бағандары тең болу керегі қай сөзден кейін жазылады?|Екі әріп.|=ON
+A|Неше жол?|3 жолы бар кесте мен 4 жолы бар кестені ON шартынсыз қоссақ, неше жол шығады?|Әрқайсысы әрқайсысымен жұпталады.|=12
+B|Үш кесте|Кім қай үйірмеге барады? Оқушының аты (`name`) мен үйірме атын (`title`) шығар.|members → students, members → clubs|SELECT s.name, c.title FROM members m JOIN students s ON m.student_id = s.id JOIN clubs c ON m.club_id = c.id;
+B|Оқушының орташасы|Бағасы бар әр оқушының аты мен орташа бағасын (`orta`) шығар.|GROUP BY s.id, s.name|SELECT s.name, AVG(m.mark) AS orta FROM marks m JOIN students s ON m.student_id = s.id GROUP BY s.id, s.name;
+B|Үйірме мүшелерінің саны|Мүшесі бар әр үйірменің аты мен мүше санын (`sany`) көбінен азына қарай шығар. Саны тең болса, аты бойынша тұрсын.|GROUP BY c.id, c.title ORDER BY sany DESC, c.title|SELECT c.title, COUNT(*) AS sany FROM members m JOIN clubs c ON m.club_id = c.id GROUP BY c.id, c.title ORDER BY sany DESC, c.title;
+B|Сынып пен пән|Әр сыныптың математикадан орташа бағасын шығар: `class`, `orta`.|WHERE, сосын GROUP BY s.class|SELECT s.class, AVG(m.mark) AS orta FROM marks m JOIN students s ON m.student_id = s.id WHERE m.subject = 'Математика' GROUP BY s.class;
+B@dukan|Кім не алды?|Айгерім Серікова сатып алған тауарлардың атауын қайталамай шығар.|Төрт кесте және DISTINCT|SELECT DISTINCT p.name FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items i ON i.order_id = o.id JOIN products p ON i.product_id = p.id WHERE c.name = 'Айгерім Серікова';
+C@dukan|Адамның шығыны|Әр сатып алушы барлығы қанша теңгеге тауар алды? `name`, `barlygy`, көбінен азына қарай.|SUM(i.qty * p.price)|SELECT c.name, SUM(i.qty * p.price) AS barlygy FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items i ON i.order_id = o.id JOIN products p ON i.product_id = p.id GROUP BY c.id, c.name ORDER BY barlygy DESC;
+C|Белсенді оқушылар|Екі немесе одан көп үйірмеге баратын оқушылардың аты мен үйірме санын (`sany`) шығар.|HAVING COUNT(*) >= 2|SELECT s.name, COUNT(*) AS sany FROM members m JOIN students s ON m.student_id = s.id GROUP BY s.id, s.name HAVING COUNT(*) >= 2;
+C|Сыныптастар|Кестені өзімен-өзі қос: бір сыныпта оқитын оқушылардың жұптарын шығар (`a_name`, `b_name`). Әр жұп бір рет қана кездессін.|students a JOIN students b ON a.class = b.class AND a.id < b.id|SELECT a.name AS a_name, b.name AS b_name FROM students a JOIN students b ON a.class = b.class AND a.id < b.id;
+C|Робототехника үздіктері|Робототехникаға баратын және информатикадан бағасы бар оқушылардың аты мен сол бағасын шығар.|Төрт кесте: members, clubs, students, marks|SELECT s.name, k.mark FROM members m JOIN clubs c ON m.club_id = c.id JOIN students s ON m.student_id = s.id JOIN marks k ON k.student_id = s.id WHERE c.title = 'Робототехника' AND k.subject = 'Информатика';
+C@dukan|Санат табысы|Әр санаттың сатылымнан түскен ақшасын есепте: `category`, `tabys`. Санаты белгісіз тауарлар кірмесін, көбінен азына қарай.|order_items JOIN products, WHERE category IS NOT NULL|SELECT p.category, SUM(i.qty * p.price) AS tabys FROM order_items i JOIN products p ON i.product_id = p.id WHERE p.category IS NOT NULL GROUP BY p.category ORDER BY tabys DESC;
+
+%% test 10
+t|JOIN не істейді?||Екі кестенің жолдарын шарт бойынша жұптайды|Екі базаны қосады|Екі бағанды қосып есептейді|Кестенің көшірмесін жасайды|Жұп жолдар бір қатарға қойылады.
+t|ON ішіне не жазылады?||Жұптасу шарты|Кестенің аты|Баған тізімі|Жол саны|Мысалы: o.customer_id = c.id.
+t|JOIN мен INNER JOIN айырмасы неде?||Айырмасы жоқ|INNER JOIN баяу|JOIN барлық жолды қалдырады|INNER JOIN тек екі бағанға|INNER сөзін жазбауға болады.
+t|INNER JOIN жұбы жоқ жолды не істейді?||Нәтижеге қоспайды|NULL-мен толтырады|Өшіріп тастайды|Қате шығарады|Екі жақта да жұбы бар жолдар ғана шығады.
+t|FROM orders o деген жазуда o не?||Кестенің қысқа аты|Баған аты|База аты|Жол саны|Кейін o.id деп жазуға болады.
+c||[shop] SELECT clients.name, sales.total FROM sales JOIN clients ON sales.client_id = clients.id;|Асан, 5000\nАсан, 3000\nӘсел, 7000|Асан, 5000\nӘсел, 3000\nБолат, 7000|Асан, 8000\nӘсел, 7000|Асан\nӘсел\nБолат|Әр сатылым өз иесімен жұпталды.
+c||[shop] SELECT COUNT(*) FROM sales s JOIN clients c ON s.client_id = c.id;|3|9|2|6|Үш сатылымның әрқайсысында бір иесі бар.
+c||[shop] SELECT COUNT(*) FROM sales JOIN clients;|9|3|6|Қате #1064|ON болмаса, 3 × 3 = 9 жұп шығады.
+c||[shop] SELECT c.name, SUM(s.total) FROM sales s JOIN clients c ON s.client_id = c.id GROUP BY c.id, c.name;|Асан, 8000\nӘсел, 7000|Асан, 5000\nӘсел, 7000|Асан, 8000\nӘсел, 7000\nБолат, 0|15000|Асанның екі сатылымы қосылды, Болатта сатылым жоқ.
+c||[shop] SELECT c.name FROM clients c JOIN sales s ON s.client_id = c.id WHERE s.total = 7000;|Әсел|Асан|Болат|Бос нәтиже|7000 теңгелік сатылым 2-клиентке, Әселге тиесілі.
+c||[shop] SELECT c.name FROM clients c JOIN sales s ON s.client_id = c.id WHERE c.id = 3;|Бос нәтиже|Болат|NULL|Әсел|Болаттың сатылымы жоқ, жұп табылмады.
+c|Қандай жауап шығады?|[shop] SELECT id FROM sales s JOIN clients c ON s.client_id = c.id;|Қате #1052|1\n2\n3|Бос нәтиже|Қате #1146|id екі кестеде де бар, қайсысы керек екені белгісіз.
+c||[shop] SELECT DISTINCT c.name FROM clients c JOIN sales s ON s.client_id = c.id;|Асан\nӘсел|Асан\nАсан\nӘсел|Асан\nӘсел\nБолат|Болат|DISTINCT қайталанған Асанды бір рет қалдырды.
+c||[shop] SELECT c.name, COUNT(*) FROM sales s JOIN clients c ON s.client_id = c.id GROUP BY c.id, c.name HAVING COUNT(*) > 1;|Асан, 2|Асан, 1\nӘсел, 1|Әсел, 1|Бос нәтиже|Бірден көп сатылымы бар тек Асан.
+e|Дұрыс JOIN таңда.||FROM orders o JOIN customers c ON o.customer_id = c.id|FROM orders o JOIN customers c WHERE c.id|FROM orders AND customers ON id|JOIN orders, customers FROM id|FROM, бірінші кесте, JOIN, екінші кесте, ON шарты.
+e|Үш кестені қосатын бөлікті таңда.||FROM a JOIN b ON a.id = b.a_id JOIN c ON b.c_id = c.id|FROM a JOIN b JOIN c ON a, b, c|FROM a, JOIN b AND c ON id|FROM a JOIN (b, c) id|Әр JOIN-ның өз ON шарты болады.
+t|Төрт кестені қосу үшін әдетте неше JOIN керек?||3|4|2|1|Бірінші кесте FROM ішінде тұрады, қалған үшеуі JOIN арқылы қосылады.
+t|ON o.id = c.id деп шатастырсақ, не болады?||Қате шықпай, жұптар дұрыс болмайды|База қате шығарады|Нәтиже әрқашан бос болады|Кестелер бұзылады|Тапсырыс нөмірі мен адам нөмірі кездейсоқ теңеседі.
+t|WHERE мен ON айырмасы неде?||ON жұптайды, WHERE дайын жолдарды іріктейді|ON тек сандарға арналған|WHERE кестені қосады|Айырмасы жоқ|Алдымен кестелер бірігеді, сосын жолдар іріктеледі.
+t|Бағанның алдына кесте атын қашан жазу міндетті?||Сондай баған екі кестеде де болса|Әрқашан|Баған мән NULL болса|Тек ORDER BY ішінде|Мысалы, id екі кестеде де бар.
+c||[shop] SELECT s.id, c.name FROM sales s JOIN clients c ON s.client_id = c.id ORDER BY s.total LIMIT 1;|2, Асан|1, Асан|3, Әсел|3000, Асан|Ең аз сома — 3000, ол 2-нөмірлі сатылым.
+t|Кестені өзімен-өзі қосуға бола ма?||Иә, екі түрлі қысқа ат берсе|Жоқ|Тек бос болса|Тек phpMyAdmin-де|Мысалы: students a JOIN students b.

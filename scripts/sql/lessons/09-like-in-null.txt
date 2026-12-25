@@ -1,0 +1,214 @@
+title: LIKE, IN, BETWEEN және NULL
+short: Мәтіннен іздеу, тізім, аралық, бос мән
+lead: Іздеу жолағына екі-үш әріп жазсаң, сайт тауарды табады. Оның артында LIKE тұр. Осы сабақта шарттың тағы төрт түрін үйренесің.
+db: dukan
+
+## like | Мәтіннің бөлігімен іздеу
+`=` белгісі мәтін толық сәйкес болса ғана табады. Ал `LIKE` мәтіннің **бөлігі** бойынша іздейді. Ол екі арнайы таңбаны пайдаланады:
+
+| Таңба | Мағынасы |
+|---|
+| `%` | Кез келген таңбалар: көп те, біреу де, мүлде жоқ та болуы мүмкін |
+| `_` | Дәл бір кез келген таңба |
+
+Аты «С» әрпінен басталатын тауарлар:
+
+```sql
+SELECT name FROM products
+WHERE name LIKE 'С%';
+```
+
+Ішінде «ал» буыны бар тауарлар:
+
+```sql
+SELECT name FROM products
+WHERE name LIKE '%ал%';
+```
+
+Үлгіні өзің жазып көр. Сәйкес келген сөздер бірден боялады:
+
+@demo like
+
+| Үлгі | Нені табады |
+|---|
+| `'Ш%'` | Ш әрпінен басталатындар |
+| `'%р'` | р әрпімен аяқталатындар |
+| `'%око%'` | Ішінде «око» барлар |
+| `'___'` | Дәл үш таңбадан тұратындар |
+
+Керісінше іздеу үшін `NOT LIKE` жазылады.
+
+## in | Тізімнен табу: IN
+Бірнеше мәннің біреуі керек болса, `OR`-ды қайталай бермей, `IN` жазамыз:
+
+```sql
+SELECT name, city FROM customers
+WHERE city IN ('Алматы', 'Астана', 'Шымкент');
+```
+
+Бұл `city = 'Алматы' OR city = 'Астана' OR city = 'Шымкент'` деген сөз, бірақ әлдеқайда қысқа. Тізімге кірмейтіндері керек болса, `NOT IN` жазылады:
+
+```sql
+SELECT id, name FROM products
+WHERE id NOT IN (1, 2, 3, 4, 5);
+```
+
+## between | Аралық: BETWEEN
+`BETWEEN a AND b` — a мен b аралығы. **Екі шеті де кіреді.**
+
+```sql
+SELECT name, price FROM products
+WHERE price BETWEEN 200 AND 750;
+```
+
+Күндерге де қолданылады. Қараша айындағы тапсырыстар:
+
+```sql
+SELECT id, order_date FROM orders
+WHERE order_date BETWEEN '2026-11-01' AND '2026-11-30';
+```
+
+! Кіші сан бірінші тұруы керек. `BETWEEN 750 AND 200` деп жазсаң, бірде-бір жол шықпайды.
+
+## null | Бос мәнді табу
+`NULL` — «белгісіз» деген белгі. Белгісізді ештеңемен салыстыра алмайсың. Бір қораптың ішінде не бары белгісіз, екіншісінікі де белгісіз болса, «екеуі бірдей ме?» деген сұрақтың жауабы да белгісіз.
+
+Сондықтан `phone = NULL` деген шарт ешқашан орындалмайды:
+
+```sql
+SELECT name FROM customers
+WHERE phone = NULL;
+```
+
+Дұрысы — `IS NULL`:
+
+```sql
+SELECT name, phone FROM customers
+WHERE phone IS NULL;
+```
+
+Мәні барлары — `IS NOT NULL`:
+
+```sql
+SELECT name, phone FROM customers
+WHERE phone IS NOT NULL;
+```
+
+Салыстырудың нәтижесін өз көзіңмен көр:
+
+```sql
+SELECT NULL = NULL, NULL IS NULL, 5 > NULL, 5 + NULL;
+```
+
+## null-tuzaq | Тасада қалған жол
+Өткен сабақта «Тағам емес» тауарларды іздегенде Рюкзак шықпай қалған еді. Оның санаты `NULL`. Оны да көргің келсе, бөлек айту керек:
+
+```sql
+SELECT name, category FROM products
+WHERE category <> 'Тағам' OR category IS NULL;
+```
+
+NULL орнына басқа мәтін көрсету үшін `IFNULL` қолданылады:
+
+```sql
+SELECT name, IFNULL(phone, 'көрсетілмеген') AS telefon
+FROM customers;
+```
+
+## qate | Жиі кететін қателер
+
+@bug LIKE орнына = жазылған. Теңдік белгісі % таңбасын кәдімгі таңба деп түсінеді.
+```sql
+SELECT name FROM products WHERE name = 'С%';
+```
+```sql
+SELECT name FROM products WHERE name LIKE 'С%';
+```
+
+@bug NULL теңдік белгісімен салыстырылған.
+```sql
+SELECT name FROM products WHERE category = NULL;
+```
+```sql
+SELECT name FROM products WHERE category IS NULL;
+```
+
+@bug IN тізімі жақшаға алынбаған.
+```sql
+SELECT name FROM products WHERE id IN 1, 2, 3;
+```
+```sql
+SELECT name FROM products WHERE id IN (1, 2, 3);
+```
+
+## boljam | Алдын ала болжа
+
+@guess Астыңғы сызық — дәл бір таңба. Екі таңбадан тұратын жалғыз атау — Су.
+```sql
+SELECT name FROM products WHERE name LIKE '__';
+```
+@guess Шекаралардың екеуі де кіреді: 120 да, 200 де.
+```sql
+SELECT name, price FROM products WHERE price BETWEEN 120 AND 200;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Басталуы | `LIKE 'С%'` |
+| Ішінде бар | `LIKE '%сөз%'` |
+| Бір таңба | `LIKE '_а%'` |
+| Тізімнің бірі | `IN (1, 2, 3)` |
+| Аралық, шеттерімен | `BETWEEN 10 AND 20` |
+| Мәні жоқ, мәні бар | `IS NULL`, `IS NOT NULL` |
+| NULL орнына мәтін | `IFNULL(баған, 'мәтін')` |
+
+@tip NULL-ді теңдікпен іздеме, IS NULL деп жаз.
+
+%% tasks mektep
+A|А әрпінен|Аты А әрпінен басталатын оқушыларды шығар.|LIKE 'А%'|SELECT name FROM students WHERE name LIKE 'А%';
+A|Ова тегі|Тегі «ова» деп аяқталатын оқушыларды шығар.|LIKE '%ова'|SELECT name FROM students WHERE name LIKE '%ова';
+A|Барлық тоғыздар|Сыныбы 9-дан басталатын оқушылардың аты мен сыныбын шығар.|class LIKE '9%'|SELECT name, class FROM students WHERE class LIKE '9%';
+A|Телефоны жоқ|Телефоны белгісіз оқушылардың атын шығар.|IS NULL|SELECT name FROM students WHERE phone IS NULL;
+A|Телефоны бар|Телефоны бар оқушылардың аты мен телефонын шығар.|IS NOT NULL|SELECT name, phone FROM students WHERE phone IS NOT NULL;
+A|Үш қала|Астана, Тараз немесе Қарағандыдан келген оқушыларды IN арқылы шығар: аты мен қаласы.|city IN ('Астана', ...)|SELECT name, city FROM students WHERE city IN ('Астана', 'Тараз', 'Қарағанды'); !!\bIN\b
+A|Балл аралығы|Балы 70 пен 85 аралығындағы оқушылардың аты мен балын BETWEEN арқылы шығар.|BETWEEN 70 AND 85|SELECT name, score FROM students WHERE score BETWEEN 70 AND 85; !!BETWEEN
+A|Мұғалімі жоқ|Мұғалімі тағайындалмаған үйірменің атын тап.|teacher IS NULL|SELECT title FROM clubs WHERE teacher IS NULL;
+A|Нөмірлер тізімі|Нөмірі 1, 5 және 9 болатын оқушылардың нөмірі мен атын шығар.|id IN (1, 5, 9)|SELECT id, name FROM students WHERE id IN (1, 5, 9);
+A|Бір аптаның бағалары|2026 жылдың 3 қарашасынан 6 қарашасына дейінгі бағалардың пәнін, бағасын, күнін шығар.|day BETWEEN '...' AND '...'|SELECT subject, mark, day FROM marks WHERE day BETWEEN '2026-11-03' AND '2026-11-06';
+B|Оператор коды|Телефоны 8777 деп басталатын оқушылардың аты мен телефонын шығар.|LIKE '8777%'|SELECT name, phone FROM students WHERE phone LIKE '8777%';
+B|Екінші әрпі а|Атының екінші әрпі «а» болатын оқушыларды шығар.|Бірінші таңба — кез келген: '_а%'|SELECT name FROM students WHERE name LIKE '_а%';
+B|Екі пәннен басқа|Математика мен физикадан басқа пәндердің бағаларын шығар: пәні мен бағасы.|NOT IN|SELECT subject, mark FROM marks WHERE subject NOT IN ('Математика', 'Физика');
+B|Телефон көрсетілмеген|Оқушылардың атын және телефонын `telefon` деген атпен шығар. Телефоны жоқтарында `жоқ` деген сөз тұрсын.|IFNULL(phone, 'жоқ')|SELECT name, IFNULL(phone, 'жоқ') AS telefon FROM students;
+B|2010 жылғылар|2010 жылы туған оқушылардың аты мен туған күнін BETWEEN арқылы шығар.|'2010-01-01' мен '2010-12-31'|SELECT name, birth FROM students WHERE birth BETWEEN '2010-01-01' AND '2010-12-31';
+C|Балы төмендер, белгісізі де|Балы 75-тен төмен немесе балы мүлде жоқ оқушылардың аты мен балын шығар.|OR score IS NULL|SELECT name, score FROM students WHERE score < 75 OR score IS NULL;
+C|Үш шарт|Алматы немесе Астанадан келген, балы 60 пен 90 аралығындағы, телефоны бар оқушылардың атын, қаласын, балын шығар.|IN, BETWEEN, IS NOT NULL үшеуін AND қосады.|SELECT name, city, score FROM students WHERE city IN ('Алматы', 'Астана') AND score BETWEEN 60 AND 90 AND phone IS NOT NULL;
+C|Іздеу жолағы|Адам іздеу жолағына «ай» деп жазды. Аты-жөнінің кез келген жерінде осы екі әріп қатар келетін оқушыларды шығар.|LIKE '%ай%'. Бас әріп пен кіші әріп бірдей саналады.|SELECT name FROM students WHERE name LIKE '%ай%';
+C|Неше жол?|12 оқушының біреуінің балы NULL. `WHERE score > 50` шартына 10 оқушы сай, біреуі 45 балл. Ал `WHERE NOT score > 50` деп жазсақ, неше жол шығады?|NOT белгісізді «иә» етпейді.|=1;бір
+C@dukan|Санаты белгісіз тауар|«Дүкен» базасынан кеңсе тауарларынан басқасының бәрін шығар: аты мен санаты. Санаты белгісіз тауар да шығуы керек.|category <> 'Кеңсе' OR category IS NULL|SELECT name, category FROM products WHERE category <> 'Кеңсе' OR category IS NULL;
+
+%% test 10
+t|LIKE не істейді?||Мәтінді үлгімен салыстырады|Жолдарды санайды|Кестені көшіреді|Бағаларды қосады|LIKE мәтіннің бөлігі бойынша іздейді.
+t|% таңбасы LIKE ішінде нені білдіреді?||Кез келген таңбалар, болмауы да мүмкін|Пайыз|Дәл бір таңба|Бөлу қалдығы|% орнына кез келген ұзындықтағы мәтін тұра алады.
+t|_ таңбасы LIKE ішінде нені білдіреді?||Дәл бір таңба|Бос орын ғана|Кез келген сан|Мәтіннің соңы|Астыңғы сызық бір ғана таңбаның орнын алады.
+c||[goods] SELECT name FROM goods WHERE name LIKE '%т';|Сүт\nҚант|Сүт|Нан|Бос нәтиже|т әрпімен екі атау аяқталады.
+c||[goods] SELECT name FROM goods WHERE name LIKE '_а%';|Нан\nШай\nҚант|Нан|Нан\nШай|Бос нәтиже|Екінші әрпі «а» болатындар: Нан, Шай, Қант.
+c||[goods] SELECT name FROM goods WHERE name LIKE '____';|Қант|Нан\nСүт\nШай|Нан\nСүт\nШай\nҚант|Бос нәтиже|Төрт таңбадан тұратын бір ғана атау — Қант.
+c||[pupils] SELECT name FROM pupils WHERE city IN ('Астана', 'Шымкент');|Дана\nСара|Айдар\nЕржан|Дана|Сара|IN тізімдегі мәннің біріне тең жолдарды қалдырады.
+c||[goods] SELECT name FROM goods WHERE price BETWEEN 450 AND 520;|Сүт\nҚант|Сүт|Қант|Бос нәтиже|BETWEEN екі шетін де қосады.
+c||[goods] SELECT name FROM goods WHERE price BETWEEN 520 AND 450;|Бос нәтиже|Сүт\nҚант|Сүт|Қант|Үлкен сан бірінші тұрса, шарт орындалмайды.
+c||[pupils] SELECT name FROM pupils WHERE score IS NULL;|Сара|Бос нәтиже|NULL|Айдар\nДана\nЕржан|Балы белгісіз оқушы — Сара.
+c||[pupils] SELECT name FROM pupils WHERE score = NULL;|Бос нәтиже|Сара|NULL|Қате #1064|NULL-мен теңдік ешқашан «иә» болмайды.
+c||[goods] SELECT NULL IS NULL;|1|0|NULL|Бос нәтиже|IS NULL «мән жоқ па?» деп сұрайды, жауабы — иә, яғни 1.
+c||[goods] SELECT NULL = NULL;|NULL|1|0|Бос нәтиже|Белгісізді белгісізбен салыстырса, жауабы да белгісіз.
+c||[pupils] SELECT IFNULL(score, 0) FROM pupils WHERE id = 4;|0|NULL|4|Сара|IFNULL NULL орнына екінші мәнді береді.
+c||[goods] SELECT name FROM goods WHERE id NOT IN (1, 2, 3);|Қант|Нан\nСүт\nШай|Бос нәтиже|Шай|Тізімде жоқ нөмір — 4.
+e|Телефоны жоқ адамдарды табатын шартты таңда.||phone IS NULL|phone = NULL|phone = 'NULL'|phone LIKE NULL|Бос мән тек IS NULL арқылы ізделеді.
+e|«Аты Ш әрпінен басталады» деген шартты таңда.||name LIKE 'Ш%'|name LIKE '%Ш'|name = 'Ш%'|name IN 'Ш'|Ш әрпінен кейін кез келген таңбалар келе алады.
+t|city = 'А' OR city = 'Б' OR city = 'В' дегенді қалай қысқартамыз?||city IN ('А', 'Б', 'В')|city BETWEEN 'А', 'Б', 'В'|city LIKE 'АБВ'|city = ('А' + 'Б' + 'В')|IN — мәндер тізімі.
+c||[pupils] SELECT name FROM pupils WHERE score < 80 OR score IS NULL;|Ержан\nСара|Ержан|Сара|Айдар\nДана|Ержан 70 балл, Сараның балы жоқ.
+c||[pupils] SELECT name FROM pupils WHERE NOT score > 80;|Ержан|Ержан\nСара|Сара|Бос нәтиже|NOT белгісіз мәнді «иә» етпейді, Сара шықпайды.
+c||[goods] SELECT name FROM goods WHERE name = 'Н%';|Бос нәтиже|Нан|Н%|Қате #1064|= белгісі % таңбасын арнайы деп танымайды.
+t|BETWEEN 10 AND 20 аралығына 20 саны кіре ме?||Иә, екі шеті де кіреді|Жоқ, тек 19-ға дейін|Тек 10 кіреді|Екеуі де кірмейді|BETWEEN шекараларды қоса алады.

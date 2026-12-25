@@ -1,0 +1,276 @@
+title: Дерек қосу: INSERT
+short: Бір жол, бірнеше жол, NULL және қате дерек
+lead: Бос кесте — бос дәптер сияқты. Енді оған алғашқы жазуларды енгізіп, база нөмірді өзі қалай қоятынын көресің.
+db: dukon
+
+## bir-zhol | Бір жол қосу
+Жаңа жол `INSERT INTO` нұсқауымен қосылады. Алдымен баған аттарын, сосын `VALUES` сөзінен кейін мәндерді жазасың.
+
+```sql
+INSERT INTO products (name, price, stock)
+VALUES ('Нан', 180, 40);
+```
+
+База бірінші мәнді бірінші бағанға, екіншісін екіншісіне қояды:
+
+| Баған | `name` | `price` | `stock` |
+|---|---|---|---|
+| Мән | `'Нан'` | `180` | `40` |
+
+Жазудың үш ережесі бар:
+- мәтін мен күн **бір тырнақшаның** ішінде жазылады: `'Нан'`, `'2026-12-24'`;
+- сан тырнақшасыз жазылады: `180`;
+- бағандар саны мен мәндер саны бірдей болуы керек.
+
+### Қосылғанын көру
+Кестенің ішін көрсететін бір қысқа нұсқау керек болады: `SELECT * FROM кесте;`. Ол «кестенің бәрін көрсет» дегенді білдіреді. Осы сабақта оны тек тексеруге қолданамыз, ал толық мағынасын келесі сабақта үйренесің.
+
+```sql
+INSERT INTO products (name, price, stock)
+VALUES ('Нан', 180, 40);
+SELECT * FROM products;
+```
+
+Біз `id` бағанына ештеңе бермедік. Оған `AUTO_INCREMENT` қойылған, сондықтан база 1 санын өзі жазды.
+
+@pma Жол қосу
+1. Сол жақтан кестені таңдап, жоғарыдағы «Вставить» бөлімін аш.
+2. «Значение» өрістеріне мәндерді тырнақшасыз жаз. `id` өрісін бос қалдыр.
+3. «Вперёд» батырмасын бас. phpMyAdmin өзі жасаған `INSERT` кодын да көрсетеді.
+4. «Обзор» бөлімін ашып, жаңа жолды көр.
+
+@img pma-insert.webp | 1280 | 560 | «Вставить» беті: әр баған үшін бір өріс.
+
+## kop-zhol | Бірнеше жолды бірден қосу
+Әр жолға бөлек INSERT жазудың қажеті жоқ. Жақшаларды үтірмен бөліп тізе бересің:
+
+```sql
+INSERT INTO products (name, price, stock) VALUES
+('Сүт', 450, 25),
+('Шай', 1200, 18),
+('Дәптер', 120, 200);
+SELECT * FROM products;
+```
+
+Бұл жазу қысқа ғана емес, жылдам да: база үш рет емес, бір рет жұмыс істейді.
+
+## bagan-ataulary | Бағандардың реті
+Баған аттарын жазсаң, мәндерді кез келген ретпен бере аласың:
+
+```sql
+INSERT INTO products (price, stock, name)
+VALUES (90, 350, 'Қалам');
+SELECT * FROM products;
+```
+
+Баған аттарын мүлде жазбауға да болады. Бірақ онда барлық бағанға, кестедегі ретімен мән беру керек:
+
+```sql
+INSERT INTO products
+VALUES (10, 'Рюкзак', 12500, 5, '2026-11-01');
+SELECT * FROM products;
+```
+
+! Екінші тәсіл қауіпті. Кестеге кейін жаңа баған қосылса, бұл код бірден бұзылады. Баған аттарын әрқашан жазып үйрен.
+
+## bos | Берілмеген мәндер
+Барлық бағанға мән беру міндетті емес. Берілмеген бағанға не жазылатыны кестенің ережесіне байланысты:
+
+| Бағанның ережесі | Не жазылады |
+|---|
+| `AUTO_INCREMENT` | Келесі нөмір |
+| `DEFAULT мән` | Сол әдепкі мән |
+| Ереже жоқ | `NULL` |
+
+```sql
+INSERT INTO products (name, price)
+VALUES ('Калькулятор', 4500);
+SELECT * FROM products;
+```
+
+`stock` бағанына 0 жазылды, себебі кестеде `DEFAULT 0` тұр. `added` бағанында ереже жоқ, сондықтан ол `NULL` болды.
+
+«Белгісіз» деген мәнді өзің де жаза аласың. `NULL` тырнақшасыз жазылады:
+
+```sql
+INSERT INTO products (name, price, added)
+VALUES ('Су', 200, NULL);
+SELECT * FROM products;
+```
+
+## arnaiy | Тырнақша және бүгінгі күн
+Мәтіннің ішінде тырнақша болса, оны екі рет жазасың. Сонда база оны мәтіннің соңы деп ойламайды. Бүгінгі күнді `CURDATE()` береді:
+
+```sql
+INSERT INTO products (name, price, added)
+VALUES ('Кофе ''Арабика''', 3900, CURDATE());
+SELECT * FROM products;
+```
+
+## kuzet | База қатені қалай тоқтатады?
+Өткен сабақта бағандарға ереже қойып үйрендік. Енді олардың жұмысын көрейік. `users` кестесінде `email` қайталанбайды, ал `age` 7-ден кем болмайды. Ішінде `aida@mail.kz` поштасы бар адам тұр.
+
+Сол поштамен екінші адамды қосамыз:
+
+```sql @users err
+INSERT INTO users (email, age) VALUES ('aida@mail.kz', 20);
+```
+
+Жасы шартқа сай емес адам да өтпейді:
+
+```sql @users err
+INSERT INTO users (email, age) VALUES ('bala@mail.kz', 3);
+```
+
+Қате шыққаны — жақсы белгі. Базаға бұрыс дерек түспеді.
+
+### Ескертуді оқы
+XAMPP-та база кейде қате шығармай, тек **ескерту** береді. Сан бағанына мәтін жазсаң, ол 0 деп сақтайды:
+
+```sql @users
+CREATE TABLE baga (price INT);
+INSERT INTO baga VALUES ('арзан');
+SELECT * FROM baga;
+```
+
+Сондықтан дерек қосқан соң ескерту шықты ма, соны қарап, кестені тексеріп отыр.
+
+## qate | Жиі кететін қателер
+
+@bug Екі баған аталған, бірақ үш мән берілген. Саны бірдей болуы керек.
+```sql
+INSERT INTO products (name, price)
+VALUES ('Шоколад', 650, 60);
+```
+```sql
+INSERT INTO products (name, price, stock)
+VALUES ('Шоколад', 650, 60);
+```
+
+@bug Мәтін тырнақшасыз жазылған, сондықтан база оны баған аты деп ойлады.
+```sql
+INSERT INTO products (name, price)
+VALUES (Шоколад, 650);
+```
+```sql
+INSERT INTO products (name, price)
+VALUES ('Шоколад', 650);
+```
+
+@bug id мәні 1 болатын жол бар. Бастапқы кілт қайталанбайды.
+```sql
+INSERT INTO products (id, name, price) VALUES (1, 'Нан', 180);
+INSERT INTO products (id, name, price) VALUES (1, 'Сүт', 450);
+```
+```sql
+INSERT INTO products (name, price) VALUES ('Нан', 180);
+INSERT INTO products (name, price) VALUES ('Сүт', 450);
+```
+
+@bug Күн кері ретпен жазылған. База оны түсінбей, 0000-00-00 деп сақтады.
+```sql
+CREATE TABLE t (kun DATE);
+INSERT INTO t VALUES ('24.12.2026');
+SELECT * FROM t;
+```
+```sql
+CREATE TABLE t (kun DATE);
+INSERT INTO t VALUES ('2026-12-24');
+SELECT * FROM t;
+```
+
+@bug Мәтін ұзындыққа сыймай, соңы қиылып қалды. VARCHAR ұзындығын қормен ал.
+```sql
+CREATE TABLE t (qala VARCHAR(5));
+INSERT INTO t VALUES ('Қарағанды');
+SELECT * FROM t;
+```
+```sql
+CREATE TABLE t (qala VARCHAR(50));
+INSERT INTO t VALUES ('Қарағанды');
+SELECT * FROM t;
+```
+
+## boljam | Алдын ала болжа
+Кодты оқып, нәтижесін ойла да, жауабын аш.
+
+@guess Бірінші екі жолға 1 мен 2 берілді, үшіншісіне өзің 10 бердің. Келесісіне база ең үлкен нөмірден кейінгісін қояды.
+```sql
+INSERT INTO products (name, price) VALUES ('Нан', 180), ('Сүт', 450);
+INSERT INTO products (id, name, price) VALUES (10, 'Шай', 1200);
+INSERT INTO products (name, price) VALUES ('Су', 200);
+SELECT * FROM products;
+```
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Бір жол | `INSERT INTO t (a, b) VALUES (1, 'x');` |
+| Бірнеше жол | `... VALUES (1, 'x'), (2, 'y');` |
+| Кестені көру | `SELECT * FROM t;` |
+| Белгісіз мән | `NULL` |
+| Бүгінгі күн | `CURDATE()` |
+| Мәтін ішіндегі тырнақша | `'Кофе ''Арабика'''` |
+
+@tip Мәтін мен күн — тырнақшада, сан — тырнақшасыз. Баған аттарын әрқашан жаз.
+
+%% setup dukon
+CREATE DATABASE dukon;
+USE dukon;
+CREATE TABLE products (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, price INT NOT NULL, stock INT NOT NULL DEFAULT 0, added DATE);
+
+%% setup users
+@dukon
+CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(100) NOT NULL UNIQUE, age INT CHECK (age >= 7), city VARCHAR(50) DEFAULT 'Алматы');
+INSERT INTO users (email, age) VALUES ('aida@mail.kz', 15);
+
+%% tasks mektep
+A|Жаңа үйірме|`clubs` кестесіне үйірме қос: аты `Сурет`, мұғалімі `Әсем Нұрланқызы`, бөлмесі 210.|Бағандары: title, teacher, room. id-ді база өзі қояды.|INSERT INTO clubs (title, teacher, room) VALUES ('Сурет', 'Әсем Нұрланқызы', 210); >> SELECT * FROM clubs;
+A|Мұғалімі белгісіз|`clubs` кестесіне тек аты белгілі `Театр` үйірмесін қос.|Бір ғана баған аталады.|INSERT INTO clubs (title) VALUES ('Театр'); >> SELECT * FROM clubs;
+A|Жаңа оқушы|`students` кестесіне оқушы қос: `Арман Тұрсын`, сыныбы `9А`, қаласы `Алматы`.|name, class, city|INSERT INTO students (name, class, city) VALUES ('Арман Тұрсын', '9А', 'Алматы'); >> SELECT id, name, class, city FROM students WHERE id > 12;
+A|Туған күнімен|`students` кестесіне қос: `Бота Қайрат`, сыныбы `9Ә`, туған күні 2011 жылдың 4 сәуірі.|Күн '2011-04-04' түрінде жазылады.|INSERT INTO students (name, class, birth) VALUES ('Бота Қайрат', '9Ә', '2011-04-04'); >> SELECT name, class, birth FROM students WHERE id > 12;
+A|Екі үйірме бірден|Бір INSERT арқылы `clubs` кестесіне `Футбол` (бөлмесі 10) және `Ән` (бөлмесі 115) үйірмелерін қос.|Екі жақша, арасында үтір.|INSERT INTO clubs (title, room) VALUES ('Футбол', 10), ('Ән', 115); >> SELECT title, room FROM clubs;
+A|Баға қою|3-нөмірлі оқушыға `Математика` пәнінен 8 деген бағаны 2026 жылдың 1 желтоқсанымен қос.|marks: student_id, subject, mark, day|INSERT INTO marks (student_id, subject, mark, day) VALUES (3, 'Математика', 8, '2026-12-01'); >> SELECT student_id, subject, mark, day FROM marks WHERE student_id = 3;
+A|Үйірмеге жазылу|5-нөмірлі оқушыны 2-нөмірлі үйірмеге 2026 жылдың 15 қарашасында жазып қой.|members: student_id, club_id, joined|INSERT INTO members (student_id, club_id, joined) VALUES (5, 2, '2026-11-15'); >> SELECT * FROM members WHERE student_id = 5;
+A|Сұрақ|Мәндер тізімі қай сөзден кейін жазылады?|INSERT INTO ... ( ... ) ... ( ... )|=VALUES
+A|Нөмірі қандай?|`clubs` кестесінде 4 үйірме бар, id өзі өседі. Жаңа үйірме қосылса, оның id мәні қандай болады?|Ең үлкен нөмірден кейінгісі.|=5;бес
+A|Саны бірдей|`INSERT INTO clubs (title, room) VALUES (...)`. Жақша ішінде неше мән болуы керек?|Баған санымен тең.|=2;екі
+B|Үш оқушы|Бір нұсқаумен 11А сыныбына үш оқушы қос: `Дәурен Сапар` — 77 балл, `Еркежан Болат` — 91, `Зере Әмір` — балы белгісіз.|Белгісіз мән — NULL, тырнақшасыз.|INSERT INTO students (name, class, score) VALUES ('Дәурен Сапар', '11А', 77), ('Еркежан Болат', '11А', 91), ('Зере Әмір', '11А', NULL); >> SELECT name, class, score FROM students WHERE id > 12;
+B|Тырнақшалы ат|`clubs` кестесіне аты `Клуб 'Дебат'` болатын үйірме қос. Тырнақшалары сақталуы керек.|Ішкі тырнақша екі рет жазылады.|INSERT INTO clubs (title) VALUES ('Клуб ''Дебат'''); >> SELECT title FROM clubs WHERE id > 4;
+B|Қатені түзет|Код қате береді: `INSERT INTO clubs (title, room) VALUES ('Би', 120, 'Салтанат');` Салтанат — мұғалімнің аты. Дұрыс жаз.|Баған тізіміне teacher қосылуы керек, реті мәндермен бірдей болсын.|INSERT INTO clubs (title, room, teacher) VALUES ('Би', 120, 'Салтанат'); >> SELECT title, teacher, room FROM clubs WHERE id > 4;
+B|Бүгінгі баға|10-нөмірлі оқушыға `Математика` пәнінен 10 деген бағаны бүгінгі күнмен қос. Күнді қолмен жазба.|CURDATE()|INSERT INTO marks (student_id, subject, mark, day) VALUES (10, 'Математика', 10, CURDATE()); >> SELECT student_id, subject, mark, day = CURDATE() AS bugin FROM marks WHERE student_id = 10;
+B|Екі кестеге|`Сурет` үйірмесін (бөлмесі 210) қос та, оған 2-нөмірлі оқушыны 2026-12-05 күнімен жаз. Үйірменің нөмірі 5 болады.|Алдымен clubs, сосын members.|INSERT INTO clubs (title, room) VALUES ('Сурет', 210);\nINSERT INTO members (student_id, club_id, joined) VALUES (2, 5, '2026-12-05'); >> SELECT student_id, club_id, joined FROM members WHERE student_id = 2;
+C|Өз нөмірін бер|`clubs` кестесіне нөмірі 20 болатын `Гитара` үйірмесін қос. Сосын нөмірін айтпай `Дзюдо` үйірмесін қос.|Екіншісіне база 21 береді.|INSERT INTO clubs (id, title) VALUES (20, 'Гитара');\nINSERT INTO clubs (title) VALUES ('Дзюдо'); >> SELECT id, title FROM clubs WHERE id > 4;
+C|Қате нөмірі|`clubs` кестесінде нөмірі 1 болатын үйірме бар. Мына код қандай қате нөмірін береді: `INSERT INTO clubs (id, title) VALUES (1, 'Театр');`? Тек санын жаз.|Сабақтағы «Жиі кететін қателер» бөлімінде дәл осындай жағдай бар.|=1062;#1062
+C|Дәптерден базаға|Дәптердегі жазу: «Тимур Асан мен Ұлжан Рысбек 10Ә сыныбына келді. Тимурдың қаласы Тараз, телефоны 87051230000. Ұлжан туралы басқа дерек жоқ». Екеуін бір нұсқаумен қос.|Бағандар: name, class, city, phone. Жоқ деректің орнына NULL.|INSERT INTO students (name, class, city, phone) VALUES ('Тимур Асан', '10Ә', 'Тараз', '87051230000'), ('Ұлжан Рысбек', '10Ә', NULL, NULL); >> SELECT name, class, city, phone FROM students WHERE id > 12;
+C|Екі қатені түзет|Код дұрыс жұмыс істемейді: `INSERT INTO marks (student_id, subject, mark, day) VALUES (2, Физика, 9, '05.12.2026');` Күні — 2026 жылдың 5 желтоқсаны. Түзетіп орында.|Мәтін қалай жазылады? Күннің реті қандай?|INSERT INTO marks (student_id, subject, mark, day) VALUES (2, 'Физика', 9, '2026-12-05'); >> SELECT student_id, subject, mark, day FROM marks WHERE student_id = 2;
+C|Өз базаңды толтыр|4-сабақта өзің құрған кестеге кемінде 10 жол қос. Арасында бірнеше NULL болсын, бір жолда тырнақша кездессін.|Бір INSERT ішінде бірнеше жақша қолдан.|~SELECT * FROM кесте_аты деп орындағанда 10 жол көрінуі керек. Нөмірлері қайталанбасын, күндері 0000-00-00 болып қалмасын.
+
+%% test 10
+t|Кестеге жаңа жол қосатын нұсқау қайсысы?||INSERT INTO|ADD ROW|CREATE ROW|UPDATE|INSERT INTO — «ішіне енгіз».
+t|Мәндер тізімі қай сөзден кейін жазылады?||VALUES|DATA|WITH|ROWS|VALUES — «мәндер» деген сөз.
+e|Қай жазу дұрыс?||INSERT INTO t (a) VALUES ('Нан');|INSERT t VALUES a = 'Нан';|INSERT INTO t ('Нан') VALUES (a);|ADD INTO t (a) ('Нан');|Алдымен кесте мен бағандар, сосын VALUES және мәндер.
+t|Мәтін SQL-де қалай жазылады?||Бір тырнақшаның ішінде|Дөңгелек жақшада ғана|Тырнақшасыз|Квадрат жақшада|Мәтін 'Нан' түрінде жазылады.
+t|Санды тырнақшасыз жазу дұрыс па?||Иә, сан тырнақшасыз жазылады|Жоқ, сан қостырнақшада жазылады|Жоқ, сан сөзбен жазылады|Тек нөл тырнақшасыз жазылады|Мысалы: VALUES ('Нан', 180).
+t|AUTO_INCREMENT бағанына мән берілмесе, не болады?||База келесі нөмірді қояды|Қате шығады|NULL болып қалады|0 болып қалады|Нөмірді базаның өзі өсіреді.
+t|Ережесі жоқ бағанға мән берілмесе, не жазылады?||NULL|0|Бос орын|Алдыңғы жолдың мәні|Мән белгісіз болғандықтан, NULL тұрады.
+c||CREATE TABLE a (id INT, name VARCHAR(9));\nINSERT INTO a VALUES (5, 'Су');\nSELECT * FROM a;|5, Су|Су, 5|5|Су|Мәндер бағандардың ретімен қойылады: id — 5, name — Су.
+e|Осы нұсқау кестеге неше жол қосады?|INSERT INTO t (id, name)\nVALUES (5, 'Су'), (6, 'Май');|2|1|4|6|Әр жақша — бір жол.
+c|Қандай жауап шығады?|[goods] INSERT INTO goods (id, name) VALUES (5, 'Су', 200);|Қате #1136|1|0|Бос нәтиже|1136 — баған саны мен мән саны сәйкес емес.
+c|Қандай жауап шығады?|[goods] INSERT INTO goods (id, name) VALUES (1, 'Су');|Қате #1062|1|2|0|id мәні 1 болатын жол бар, кілт қайталанбайды.
+c|Қандай жауап шығады?|[goods] INSERT INTO goods (id, name) VALUES (5, Су);|Қате #1054|1|0|Су|Тырнақшасыз сөзді база баған аты деп іздейді.
+c||CREATE TABLE a (id INT, price INT);\nINSERT INTO a (id) VALUES (5);\nSELECT * FROM a;|5, NULL|5, 0|5|NULL, 5|Баға берілмеді, ережесі жоқ, сондықтан NULL.
+c||CREATE TABLE a (name VARCHAR(9), city VARCHAR(9));\nINSERT INTO a (city, name) VALUES ('Тараз', 'Али');\nSELECT * FROM a;|Али, Тараз|Тараз, Али|Али|NULL, NULL|Мәндер INSERT-те аталған бағандарға түседі: name — Али, city — Тараз.
+t|Бірнеше жолды бір INSERT арқылы қалай қосамыз?||Жақшаларды үтірмен бөлеміз|VALUES сөзін әр жолға қайталаймыз|Нүктелі үтірмен бөлеміз|Арасына сызықша қоямыз|VALUES (1,'a'), (2,'b') түрінде.
+t|Мәтін ішіндегі тырнақшаны қалай жазамыз?||Екі рет қатар|Бір рет, сол күйінде|Жақшаға алып|Мүлде жазуға болмайды|'Кофе ''Арабика''' деген жазу дұрыс оқылады.
+t|Бүгінгі күнді беретін функция қайсысы?||CURDATE()|TODAYS()|DATE_NEW()|DAY_IS()|CURDATE — current date, қазіргі күн.
+t|Баған аттарын жазбай INSERT жасаудың қаупі неде?||Кестеге жаңа баған қосылса, код бұзылады|Жолдар екі еселенеді|Кесте өшеді|Мәндер өзгеріп кетеді|Мәндер саны баған санына тең болмай қалады.
+t|INSERT INTO t (name, price) VALUES (180, 'Нан'); кодының кемшілігі неде?||Мәндердің реті бағандарға сәйкес емес|Нүктелі үтір артық|VALUES сөзі керек емес|Екі баған аз|Бірінші мән name бағанына түседі, ал ол — 180.
+t|NULL мәнін INSERT ішінде қалай жазамыз?||NULL, тырнақшасыз|'NULL'|0|''|Тырнақшада тұрса, ол төрт әріптен тұратын мәтін болып кетеді.
+t|'NULL' деп тырнақшада жазсақ, кестеде не сақталады?||Төрт әріптен тұратын мәтін|Бос мән|0 саны|Ештеңе сақталмайды|Тырнақшадағы жазу әрқашан мәтін. Бос мән үшін NULL тырнақшасыз жазылады.
+t|NOT NULL DEFAULT 0 бағанына мән берілмесе, не жазылады?||0|NULL|Қате шығады|1|Әдепкі мән 0 жазылады.
+c|XAMPP-тың әдеттегі режимінде не шығады?|CREATE TABLE a (n INT);\nINSERT INTO a VALUES ('нан');\nSELECT * FROM a;|0|нан|NULL|Қате #1064|Мәтін санға айналмай, 0 болып сақталады, тек ескерту шығады.
+c|Соңғы нұсқау қандай жауап береді?|CREATE TABLE a (e VARCHAR(20) UNIQUE);\nINSERT INTO a VALUES ('x');\nINSERT INTO a VALUES ('x');|Қате #1062|1|2|x|1062 — қайталанған мән туралы қате.
+c||CREATE TABLE a (t VARCHAR(3));\nINSERT INTO a VALUES ('Алма');\nSELECT * FROM a;|Алм|Алма|NULL|0|Үш таңба ғана сияды, қалғаны қиылды.

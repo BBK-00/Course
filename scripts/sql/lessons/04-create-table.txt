@@ -1,0 +1,247 @@
+title: База мен кесте құру
+short: CREATE DATABASE, USE, CREATE TABLE
+lead: XAMPP дайын болса, енді бос жерден өз базаңды және алғашқы кестеңді құрасың. Әр қадамды кодпен де, phpMyAdmin батырмаларымен де жасап көресің.
+db: kitap
+
+## baza | База құру
+Жаңа база `CREATE DATABASE` нұсқауымен құрылады. «Create» — «құр» деген сөз.
+
+```sql @bos
+CREATE DATABASE kitaphana;
+```
+
+База құрылды, бірақ оның іші бос. Енді барлық нұсқау осы базаға баруы үшін оны `USE` арқылы таңдаймыз:
+
+```sql @bos
+CREATE DATABASE kitaphana;
+USE kitaphana;
+```
+
+Қазақ әріптері дұрыс сақталуы үшін базаға `utf8mb4` кодтауын көрсеткен дұрыс. Ол барлық тілдің әрпін де, эмодзиді де сақтай алады:
+
+```sql @bos
+CREATE DATABASE kitaphana CHARACTER SET utf8mb4;
+```
+
+@pma База құру
+1. Жоғарыдағы «Базы данных» бөлімін бас.
+2. «Имя базы данных» өрісіне `kitaphana` деп жаз.
+3. Жанындағы тізімде `utf8mb4_general_ci` тұрсын.
+4. «Создать» батырмасын бас. База сол жақтағы тізімде пайда болады.
+
+@img pma-baza.webp | 1280 | 440 | База құрудың төрт қадамы.
+
+phpMyAdmin-де базаны сол жақтан тышқанмен таңдасаң, `USE` жазбаса да болады.
+
+## keste | Кесте құру
+Кесте құрғанда үш нәрсені айтасың: кестенің аты, бағандардың аты, әр бағанның типі. Тип — бағанда қандай дерек тұратыны: сан, мәтін немесе күн.
+
+```sql
+CREATE TABLE books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(100) NOT NULL,
+  author VARCHAR(100),
+  year INT,
+  price INT
+);
+```
+
+Әр сөздің мағынасы:
+
+| Жазу | Мағынасы |
+|---|
+| `CREATE TABLE books` | books деген кесте құр |
+| `INT` | Бүтін сан |
+| `VARCHAR(100)` | Ұзындығы 100 таңбаға дейінгі мәтін |
+| `AUTO_INCREMENT` | Нөмірді базаның өзі 1, 2, 3 деп қояды |
+| `PRIMARY KEY` | Бұл баған — бастапқы кілт |
+| `NOT NULL` | Бос қалдыруға болмайды |
+
+Жазудың ережелері:
+- бағандар дөңгелек жақшаның ішінде тұрады;
+- бағандар үтірмен бөлінеді, **соңғысынан кейін үтір қойылмайды**;
+- нұсқау нүктелі үтірмен аяқталады.
+
+Бағандарды өзің таңдап көр. Код пен кестенің құрылысы бірден өзгереді:
+
+@demo builder
+
+@pma Кесте құру
+1. Сол жақтан базаны таңда. «Имя таблицы» өрісіне `books` деп жазып, «Количество столбцов» өрісіне 5 санын қой да, «Создать» батырмасын бас.
+2. «Имя» өрістеріне баған аттарын жаз.
+3. «Тип» тізімінен `INT` немесе `VARCHAR` таңда. `VARCHAR` үшін «Длина/Значения» өрісіне 100 деп жаз.
+4. `id` жолында «A_I» белгісін қой. Сонда «Индекс» тізімінде `PRIMARY` өзі таңдалады, яғни `id` бастапқы кілт болады.
+5. Бос қалуы мүмкін бағандарға «Null» белгісін қой. Белгі қойылмаса, баған `NOT NULL` болады.
+6. Төмендегі «Сохранить» батырмасын бас.
+
+@img pma-keste.webp | 1600 | 690 | Кесте құру беті: сандар жоғарыдағы қадамдарды көрсетеді.
+
+! «Сохранить» жанындағы «Предпросмотр SQL» батырмасын басып көр. phpMyAdmin сол батырмалардан дәл өзің үйренген `CREATE TABLE` кодын жасап береді.
+
+## tekseru | Кестені тексеру
+Кесте шынымен құрылғанын екі нұсқаумен тексереміз. `SHOW TABLES` кестелер тізімін, `DESCRIBE` кестенің бағандарын көрсетеді.
+
+```sql
+CREATE TABLE books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(100) NOT NULL,
+  year INT
+);
+SHOW TABLES;
+DESCRIBE books;
+```
+
+`DESCRIBE` кестесін былай оқимыз:
+
+| Баған | Нені көрсетеді |
+|---|
+| Field | Бағанның аты |
+| Type | Типі. `INT` мұнда `int(11)` болып көрінеді, 11 санына мән берме |
+| Null | Бос қалдыруға бола ма: YES — болады, NO — болмайды |
+| Key | PRI — бастапқы кілт |
+| Default | Мән берілмесе, не жазылады |
+| Extra | Қосымша қасиеті, мысалы auto_increment |
+
+@pma Кестенің құрылысын көру
+1. Сол жақтан кестенің атын бас.
+2. «Структура» бөлімін аш. Бағандар, типтер және кілт белгісі шығады.
+
+@img pma-table.webp | 1280 | 720 | «Структура» беті: `id` жанындағы алтын кілт — бастапқы кілт.
+
+## eger | Кесте бұрыннан бар болса
+Кодты екінші рет орындасаң, база қарсы болады: мұндай кесте бар.
+
+```sql err
+CREATE TABLE books (id INT PRIMARY KEY);
+CREATE TABLE books (id INT PRIMARY KEY);
+```
+
+`IF NOT EXISTS` деген сөздер «егер жоқ болса ғана құр» дегенді білдіреді. Сонда қате шықпайды, тек ескерту болады:
+
+```sql
+CREATE TABLE books (id INT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS books (id INT PRIMARY KEY);
+```
+
+## oshiru | Кестені жою
+Кестені түгел жою үшін `DROP TABLE` жазылады. Оның ішіндегі деректер де бірге жойылады, кері қайтару жоқ.
+
+```sql
+CREATE TABLE test1 (id INT PRIMARY KEY);
+DROP TABLE test1;
+SHOW TABLES;
+```
+
+! `DROP DATABASE` базаны барлық кестесімен бірге жояды. Оны жазбас бұрын база атын екі рет оқып шық.
+
+## qate | Жиі кететін қателер
+
+@bug Соңғы бағаннан кейін үтір қалып қойған. База тағы бір баған күтіп тұр, ал жақша жабылып кетті.
+```sql
+CREATE TABLE a (
+  id INT PRIMARY KEY,
+  title VARCHAR(50),
+);
+```
+```sql
+CREATE TABLE a (
+  id INT PRIMARY KEY,
+  title VARCHAR(50)
+);
+```
+
+@bug VARCHAR типіне ұзындық міндетті түрде жазылады.
+```sql
+CREATE TABLE a (title VARCHAR);
+```
+```sql
+CREATE TABLE a (title VARCHAR(50));
+```
+
+@bug AUTO_INCREMENT бағаны кілт болуы керек.
+```sql
+CREATE TABLE a (id INT AUTO_INCREMENT);
+```
+```sql
+CREATE TABLE a (id INT AUTO_INCREMENT PRIMARY KEY);
+```
+
+@bug База таңдалмаған. Алдымен USE жаз немесе phpMyAdmin-де базаны бас.
+```sql @bos
+CREATE TABLE a (id INT PRIMARY KEY);
+```
+```sql @bos
+CREATE DATABASE d1;
+USE d1;
+CREATE TABLE a (id INT PRIMARY KEY);
+```
+
+## este | Қысқаша
+
+@sheet
+| Код | Не істейді |
+|---|
+| `CREATE DATABASE d;` | d базасын құрады |
+| `USE d;` | d базасын таңдайды |
+| `CREATE TABLE t (...);` | Кесте құрады |
+| `IF NOT EXISTS` | Жоқ болса ғана құрады |
+| `SHOW TABLES;` | Кестелер тізімі |
+| `DESCRIBE t;` | Кестенің бағандары |
+| `DROP TABLE t;` | Кестені жояды |
+
+@tip Баған сипаттамасының реті: аты, типі, ережесі. Соңғы бағаннан кейін үтір болмайды.
+
+%% setup kitap
+CREATE DATABASE kitaphana;
+USE kitaphana;
+
+%% tasks kitap
+A@bos|Бірінші базаң|`mektebim` деген база құр.|CREATE DATABASE сөздерінен кейін атын жаз.|CREATE DATABASE mektebim; >> SHOW DATABASES LIKE 'mek%';
+A@bos|Құр және таңда|`dostar` деген база құрып, оны таңда.|Екі нұсқау: CREATE DATABASE, USE.|CREATE DATABASE dostar;\nUSE dostar; >> SELECT DATABASE() AS baza;
+A|Авторлар кестесі|`authors` деген кесте құр: `id` — бүтін сан, бастапқы кілт; `name` — 100 таңбаға дейінгі мәтін.|id INT PRIMARY KEY, name VARCHAR(100)|CREATE TABLE authors (id INT PRIMARY KEY, name VARCHAR(100)); >> DESCRIBE authors;
+A|Өзі нөмірлейтін|`readers` кестесін құр: `id` — бүтін сан, нөмірді база өзі қойсын, бастапқы кілт; `name` — 80 таңбалық мәтін.|INT AUTO_INCREMENT PRIMARY KEY|CREATE TABLE readers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(80)); >> DESCRIBE readers;
+A|Бос болмасын|`genres` кестесін құр: `id` — бүтін сан, бастапқы кілт; `title` — 50 таңбалық мәтін, бос қалуға болмайды.|NOT NULL типтен кейін жазылады.|CREATE TABLE genres (id INT PRIMARY KEY, title VARCHAR(50) NOT NULL); >> DESCRIBE genres;
+A|Екі сан|`shelves` кестесін құр: `id` — бүтін сан, бастапқы кілт; `floor` және `places` — бүтін сандар.|Үш бағанның да типі INT.|CREATE TABLE shelves (id INT PRIMARY KEY, floor INT, places INT); >> DESCRIBE shelves;
+A@eski|Артық кесте|Базада `eski` деген керексіз кесте бар. Оны жой.|DROP TABLE|DROP TABLE eski; >> SHOW TABLES;
+A|Жоқ болса ғана|`tags` кестесі жоқ болса ғана құрылатын код жаз: `id` — бүтін сан, бастапқы кілт; `word` — 30 таңбалық мәтін.|CREATE TABLE IF NOT EXISTS|CREATE TABLE IF NOT EXISTS tags (id INT PRIMARY KEY, word VARCHAR(30)); >> DESCRIBE tags; !!IF\s+NOT\s+EXISTS
+A|Артық таңба|Мына кодта бір артық таңба бар: `CREATE TABLE a (id INT, name VARCHAR(20),);` Ол қандай таңба? Атын жаз.|Жабылатын жақшаның алдына қара.|=үтір;,
+A|Кодтау|Қазақ әріптерін де, эмодзиді де сақтай алатын кодтаудың аты қандай?|utf8 деп басталады.|=utf8mb4
+B|Кітаптар|`books` кестесін құр: `id` — база өзі нөмірлейтін бастапқы кілт; `title` — 150 таңба, міндетті; `author` — 100 таңба; `year` — бүтін сан.|Төрт баған, арасында үш үтір.|CREATE TABLE books (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(150) NOT NULL, author VARCHAR(100), year INT); >> DESCRIBE books;
+B|Екі кесте қатар|Екі кесте құр: `cities` (`id` — бастапқы кілт, `name` — 50 таңба) және `streets` (`id` — бастапқы кілт, `name` — 80 таңба).|Әр нұсқау нүктелі үтірмен аяқталады.|CREATE TABLE cities (id INT PRIMARY KEY, name VARCHAR(50));\nCREATE TABLE streets (id INT PRIMARY KEY, name VARCHAR(80)); >> SHOW TABLES;
+B|Қатені түзет|Код жұмыс істемей тұр: `CREATE TABLE films (id INT AUTO_INCREMENT, title VARCHAR);` Түзетіп жаз: `id` бастапқы кілт болсын, `title` 120 таңба болсын.|Екі қате бар: кілт жоқ, ұзындық жоқ.|CREATE TABLE films (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(120)); >> DESCRIBE films;
+B@bos|Басынан аяғына дейін|`oyin` базасын құр, таңда және ішінде `players` кестесін жаса: `id` — база өзі нөмірлейтін бастапқы кілт, `nick` — 40 таңба, міндетті, `level` — бүтін сан.|Үш нұсқау керек.|CREATE DATABASE oyin;\nUSE oyin;\nCREATE TABLE players (id INT AUTO_INCREMENT PRIMARY KEY, nick VARCHAR(40) NOT NULL, level INT); >> DESCRIBE players;
+B@eski|Қайта құр|`eski` кестесін жойып, сол атпен жаңасын құр: `id` — бастапқы кілт, `title` — 60 таңбалық мәтін.|Алдымен DROP TABLE, сосын CREATE TABLE.|DROP TABLE eski;\nCREATE TABLE eski (id INT PRIMARY KEY, title VARCHAR(60)); >> DESCRIBE eski;
+C|Шарт бойынша құр|Мектеп асханасының мәзіріне кесте керек. Аты `dishes`. Онда нөмір (өзі өседі), тағам аты (`name`, 100 таңба, міндетті), бағасы (`price`, бүтін сан, міндетті) және калориясы (`calories`, бүтін сан, белгісіз болуы мүмкін) сақталады.|Міндетті бағандарға NOT NULL қойылады.|CREATE TABLE dishes (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, price INT NOT NULL, calories INT); >> DESCRIBE dishes;
+C|Берілген кітаптар|Кітап кімге берілгенін сақтайтын `loans` кестесін құр: нөмір (өзі өседі), кітаптың нөмірі `book_id`, оқырманның нөмірі `reader_id` — екеуі де міндетті бүтін сан, берілген күні `taken` — `DATE` типі, міндетті, қайтарылған күні `returned` — `DATE`, бос болуы мүмкін.|DATE — күн сақтайтын тип.|CREATE TABLE loans (id INT AUTO_INCREMENT PRIMARY KEY, book_id INT NOT NULL, reader_id INT NOT NULL, taken DATE NOT NULL, returned DATE); >> DESCRIBE loans;
+C|Екі бағанды кілт|`likes` кестесін құр: `user_id` және `post_id` — бүтін сандар. Бір адам бір жазбаға бір-ақ рет «ұнады» баса алсын: екі баған бірге бастапқы кілт болсын.|Бағандардан кейін бөлек жолда PRIMARY KEY (user_id, post_id) деп жазылады.|CREATE TABLE likes (user_id INT, post_id INT, PRIMARY KEY (user_id, post_id)); >> DESCRIBE likes;
+C|phpMyAdmin арқылы|Өз компьютеріңде `kitaphana` базасын құрып, `books` кестесін код жазбай, phpMyAdmin батырмаларымен жаса. Сақтамас бұрын «Предпросмотр SQL» арқылы кодын қара.|Сабақтағы «Кесте құру» қадамдарын қайтала.|~phpMyAdmin көрсеткен код сен үйренген CREATE TABLE нұсқауына ұқсауы керек. Кесте сол жақтағы тізімде тұруы керек.
+C|Өз жобаң|Өзіңе керек бір тізімді таңда: ойындар, фильмдер, киімдер немесе жаттығулар. Оған база мен бір кесте құр, кемінде бес баған болсын.|Алдымен қағазға бағандарды жазып ал, сосын әрқайсысына тип таңда.|~DESCRIBE орында. Бастапқы кілт бар ма, міндетті бағандарға NOT NULL қойылған ба, атаулар латын әрпімен жазылған ба — соны тексер.
+
+%% setup eski
+@kitap
+CREATE TABLE books (id INT PRIMARY KEY);
+CREATE TABLE eski (id INT PRIMARY KEY, a INT, b INT);
+
+%% test 10
+t|Жаңа база құратын нұсқау қайсысы?||CREATE DATABASE|NEW DATABASE|MAKE BASE|USE DATABASE|CREATE — «құр», DATABASE — «деректер базасы».
+t|USE kitaphana; нұсқауы не істейді?||kitaphana базасын таңдайды|kitaphana базасын құрады|Базаны жояды|Кестені ашады|USE-тен кейінгі барлық нұсқау сол базада орындалады.
+t|Кесте құратын нұсқау қайсысы?||CREATE TABLE|INSERT TABLE|ADD TABLE|NEW TABLE|Кесте CREATE TABLE арқылы құрылады.
+t|AUTO_INCREMENT не үшін керек?||Нөмірді базаның өзі өсіріп отыруы үшін|Кестені үлкейту үшін|Бағаны қосып есептеу үшін|Мәтінді сақтау үшін|Жаңа жолға келесі нөмір өзінен-өзі беріледі.
+t|NOT NULL ережесі нені білдіреді?||Бағанды бос қалдыруға болмайды|Баған нөлге тең болмайды|Баған құпия болады|Баған өзгермейді|NOT NULL — мән міндетті деген сөз. Нөл — мән, оны жазуға болады.
+t|VARCHAR(50) нені білдіреді?||50 таңбаға дейінгі мәтін|50-ге дейінгі сан|50 жол|50 баған|Жақшадағы сан — ең көп таңба саны.
+t|Бүтін сан сақтайтын тип қайсысы?||INT|VARCHAR|DATE|TEXT|INT — integer, бүтін сан.
+e|Осы кодтың қатесі неде?|CREATE TABLE a (\n  id INT PRIMARY KEY,\n  title VARCHAR(50),\n);|Соңғы бағаннан кейін артық үтір бар|INT қате жазылған|Кесте аты қысқа|Нүктелі үтір артық|Жабылатын жақшаның алдында үтір тұрмауы керек.
+e|Осы кодтың қатесі неде?|CREATE TABLE a (title VARCHAR);|Мәтіннің ұзындығы жазылмаған|title деген ат болмайды|Кестеде бір баған бар|CREATE сөзі артық|VARCHAR типіне жақша ішінде ұзындық керек.
+e|Осы кодтың қатесі неде?|CREATE TABLE a (id INT AUTO_INCREMENT);|id бағаны кілт болып белгіленбеген|INT орнына TEXT керек|Кесте аты бас әріппен жазылуы керек|AUTO_INCREMENT алдында үтір керек|AUTO_INCREMENT бағаны кілт болуы шарт.
+c|Екінші нұсқау қандай жауап береді?|CREATE TABLE a (id INT);\nCREATE TABLE a (id INT);|Қате #1050|0|1|Бос нәтиже|1050 — мұндай кесте бұрыннан бар деген қате.
+t|Кестенің құрылысын көрсететін нұсқау қайсысы?||DESCRIBE|DROP|CREATE|USE|DESCRIBE бағандар мен типтерді шығарады.
+t|DROP TABLE books; орындалса, не болады?||Кесте ішіндегі дерекпен бірге жойылады|Кестенің көшірмесі жасалады|Кестедегі бір жол өшеді|Кесте аты өзгереді|DROP кестенің өзін де, деректерін де жояды.
+t|IF NOT EXISTS не үшін жазылады?||Кесте бұрыннан бар болса, қате шықпауы үшін|Кесте бос болуы үшін|Кесте тез ашылуы үшін|Кестені жою үшін|«Жоқ болса ғана құр» деген мағына береді.
+t|CREATE TABLE ішінде бағандар бір-бірінен немен бөлінеді?||Үтірмен|Нүктемен|Қос нүктемен|Сызықшамен|Әр баған сипаттамасының арасына үтір қойылады.
+t|Баған сипаттамасының дұрыс реті қандай?||Аты, типі, ережесі|Типі, аты, ережесі|Ережесі, аты, типі|Типі, ережесі, аты|Мысалы: title VARCHAR(50) NOT NULL.
+e|Қай жол дұрыс жазылған?||title VARCHAR(80) NOT NULL|VARCHAR(80) title NOT NULL|title NOT NULL VARCHAR|title: VARCHAR 80|Алдымен аты, сосын типі, соңында ережесі.
+t|Қазақ әріптері мен эмодзиді толық сақтайтын кодтау қайсысы?||utf8mb4|ascii|latin1|cp1251|utf8mb4 барлық тілдің таңбаларын сақтайды.
+t|USE жазылмай, база таңдалмай CREATE TABLE орындалса, не болады?||Базаның таңдалмағаны туралы қате шығады|Кесте бәрібір құрылады|Кесте жұмыс үстеліне түседі|Компьютер өшеді|MySQL кестені қай базаға құру керегін білмейді.
+t|SQL нұсқауы қандай таңбамен аяқталады?||Нүктелі үтірмен|Нүктемен|Леп белгісімен|Екі нүктемен|Нүктелі үтір бір нұсқауды келесісінен бөледі.
+t|CREATE DATABASE құрған базаның ішінде бастапқыда не болады?||Ештеңе жоқ, ол бос|Бір дайын кесте|Барлық ескі кестелер|Үлгі деректер|Кестелерді өзің құрасың.
+t|Базаны барлық кестесімен бірге жоятын нұсқау қайсысы?||DROP DATABASE|DELETE BASE|CLOSE DATABASE|END DATABASE|DROP DATABASE — кері қайтпайтын нұсқау.

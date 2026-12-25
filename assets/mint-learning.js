@@ -1,7 +1,7 @@
 (function () {
   const header = document.querySelector('[data-mint-header]');
   if (!header) return;
-  const lesson = document.body.classList.contains('mint-lesson') || /^\/(python|scratch|sandyq-adister|akt)\//.test(location.pathname);
+  const lesson = document.body.classList.contains('mint-lesson') || /^\/(python|sql|scratch|sandyq-adister|akt)\//.test(location.pathname);
   header.innerHTML = '<div class="mint-header-inner"><a class="mint-brand" href="/"><img src="/assets/learning-art/logo.webp" alt="">Оқу кеңістігі</a><nav aria-label="Негізгі мәзір"><a href="/" '+(!lesson?'aria-current="page"':'')+'>Басты бет</a><a href="/#subjects" '+(lesson?'aria-current="page"':'')+'>Курстар</a><a href="/#services">Сервистер</a></nav><button type="button" class="mint-button" id="mint-join"><span aria-hidden="true">🔑</span> Кодпен кіру</button></div>';
   const button = document.getElementById('mint-join');
   const paint = () => {

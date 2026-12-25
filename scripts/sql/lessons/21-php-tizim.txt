@@ -1,0 +1,308 @@
+title: PHP арқылы базаға қосылу
+short: PDO, тізім шығару, қауіпсіз іздеу
+lead: Осы уақытқа дейін сұранысты phpMyAdmin-ге өзіміз жаздық. Енді базаға сайттың өзі сұрақ қоятын болады. Сатып алушы SQL-ді көрмейді, ол тек әдемі бет көреді.
+db: dukan
+
+## qalai | Бет қалай дайындалады?
+Базаға браузер тікелей қосыла алмайды. Арада PHP тұрады: ол сұраныс жіберіп, жауаптан HTML бет жасайды.
+
+@demo route {"nodes":[["Браузер","dukan/ бетін сұрайды"],["Apache + PHP","index.php файлын орындайды"],["MySQL","SELECT сұранысына жауап береді"]],"steps":[[0,"Браузер мекенжайды ашты: http://localhost/dukan/"],[1,"Apache index.php файлын тауып, PHP-ге орындатты."],[2,"PHP базаға SELECT жіберді, база жолдарды қайтарды."],[1,"PHP әр жолды HTML кестеге айналдырды."],[0,"Браузерге дайын бет келді. Ішінде PHP де, SQL де жоқ."]]}
+
+PHP тілін бұрын көрмесең де, қорықпа. Бұл сабаққа керек нәрсенің бәрі осында түсіндіріледі.
+
+## alghash | Бірінші PHP бет
+XAMPP сайт файлдарын `C:\xampp\htdocs` бумасынан іздейді.
+1. XAMPP терезесінде Apache пен MySQL-ді қос.
+2. `C:\xampp\htdocs` ішінен `dukan` деген бума аш.
+3. Сол бумаға `salem.php` файлын сақта. Кез келген код редакторы жарайды, мысалы VS Code.
+
+```php salem.php
+<?php
+$aty = 'Айгерім';
+$zhyl = 2026;
+
+echo 'Сәлем, ' . $aty . '!';
+echo '<br>';
+echo $zhyl + 1;
+```
+
+Браузерден `http://localhost/dukan/salem.php` мекенжайын аш:
+
+```out
+Сәлем, Айгерім!
+2027
+```
+
+| Жазу | Мағынасы |
+|---|
+| `<?php` | Осыдан бастап PHP коды |
+| `$aty` | Айнымалы, аты `$` белгісінен басталады |
+| `echo` | Бетке шығару |
+| `.` | Екі мәтінді жалғау |
+
+! Файлды бумадан екі рет басып ашсаң, PHP орындалмайды. Әрқашан `http://localhost/...` арқылы аш.
+
+## qosylu | Базаға қосылу
+Базаға қосылу үшін PHP-дің **PDO** құралын қолданамыз. Қосылу коды әр бетке керек, сондықтан оны бөлек файлға жазамыз:
+
+```php db.php
+<?php
+$db = new PDO(
+    'mysql:host=localhost;dbname=dukan;charset=utf8mb4',
+    'root',
+    ''
+);
+$db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+```
+
+| Бөлік | Мағынасы |
+|---|
+| `host=localhost` | База осы компьютерде |
+| `dbname=dukan` | Қай базаға қосыламыз |
+| `charset=utf8mb4` | Қазақ әріптері дұрыс шығуы үшін |
+| `'root', ''` | Аты мен құпиясөзі, XAMPP-та құпиясөз бос |
+| `FETCH_ASSOC` | Жолды `$t['name']` түрінде оқимыз |
+
+Базада `dukan` болуы керек. Әлі импорттамасаң, 7-сабаққа қара.
+
+## tekseru | Бірінші сұраныс
+Тексеріп көрейік. Базада неше тауар бар?
+
+```php sany.php
+<?php
+require 'db.php';
+
+$sany = $db->query('SELECT COUNT(*) FROM products')->fetchColumn();
+
+echo 'Базада ' . $sany . ' тауар бар.';
+```
+
+`http://localhost/dukan/sany.php` беті:
+
+```out
+Базада 10 тауар бар.
+```
+
+`require` басқа файлдағы кодты осы жерге қосады. `query` сұранысты жібереді, `fetchColumn` бір ғана мәнді алады.
+
+## tizim | Тауарлар тізімі
+Енді барлық тауарды кесте етіп шығарамыз. `fetchAll` барлық жолды бірден алады, `foreach` оларды кезекпен қарап шығады:
+
+```php index.php
+<?php
+require 'db.php';
+
+$tauarlar = $db->query('SELECT * FROM products ORDER BY name')->fetchAll();
+?>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <title>Дүкен</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Тауарлар</h1>
+  <table>
+    <tr><th>Аты</th><th>Санаты</th><th>Бағасы</th><th>Саны</th></tr>
+    <?php foreach ($tauarlar as $t): ?>
+      <tr>
+        <td><?= htmlspecialchars($t['name']) ?></td>
+        <td><?= htmlspecialchars($t['category'] ?? '') ?></td>
+        <td><?= $t['price'] ?> ₸</td>
+        <td><?= $t['stock'] ?></td>
+      </tr>
+    <?php endforeach; ?>
+  </table>
+</body>
+</html>
+```
+
+| Жазу | Мағынасы |
+|---|
+| `foreach ($tauarlar as $t)` | Әр тауарға бір рет қайтала, оны `$t` деп ата |
+| `$t['name']` | Сол тауардың `name` бағаны |
+| `<?= ... ?>` | `echo` сөзінің қысқа түрі |
+| `htmlspecialchars` | Мәтіндегі `<` сияқты белгілерді қауіпсіз етеді |
+| `?? ''` | Мәні `NULL` болса, бос мәтін қой |
+
+Бет әдемі көрінуі үшін сол бумаға мына файлды да сақта:
+
+```txt style.css
+body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; color: #17324d; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #dbe5ee; text-align: left; }
+th { background: #eef6f5; }
+input, select { padding: 9px 12px; border: 1px solid #b9c8d6; border-radius: 8px; font: inherit; }
+button, .batyrma { padding: 9px 16px; border: 0; border-radius: 8px; background: #008578; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+label { display: block; margin: 12px 0; }
+.qate { padding: 10px 14px; border-radius: 8px; background: #fdecea; color: #a12622; }
+```
+
+@img php-tizim.webp | 900 | 620 | http://localhost/dukan/ беті: базадағы он тауар кесте болып шықты.
+
+phpMyAdmin-де бір тауардың бағасын өзгертіп, бетті жаңарт. Баға бетте де өзгереді, өйткені ол базадан оқылады.
+
+## izdeu | Іздеу өрісі
+Пайдаланушы сөз жазады, сайт сол сөзі бар тауарларды шығарады. Форма жіберген сөз `$_GET` ішіне түседі: `http://localhost/dukan/?q=ша`.
+
+```php index.php
+<?php
+require 'db.php';
+
+$q = trim($_GET['q'] ?? '');
+
+$suranys = $db->prepare('SELECT * FROM products WHERE name LIKE ? ORDER BY name');
+$suranys->execute(['%' . $q . '%']);
+$tauarlar = $suranys->fetchAll();
+?>
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <title>Дүкен</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Тауарлар</h1>
+  <form>
+    <input name="q" value="<?= htmlspecialchars($q) ?>" placeholder="Тауар аты">
+    <button>Іздеу</button>
+  </form>
+  <?php if (!$tauarlar): ?>
+    <p>Мұндай тауар табылмады.</p>
+  <?php else: ?>
+    <table>
+      <tr><th>Аты</th><th>Санаты</th><th>Бағасы</th><th>Саны</th></tr>
+      <?php foreach ($tauarlar as $t): ?>
+        <tr>
+          <td><?= htmlspecialchars($t['name']) ?></td>
+          <td><?= htmlspecialchars($t['category'] ?? '') ?></td>
+          <td><?= $t['price'] ?> ₸</td>
+          <td><?= $t['stock'] ?></td>
+        </tr>
+      <?php endforeach; ?>
+    </table>
+  <?php endif; ?>
+</body>
+</html>
+```
+
+@img php-izdeu.webp | 900 | 330 | «ша» деп іздегенде тізімде тек Шай қалды.
+
+Іздеу екі қадамнан тұрады:
+1. `prepare` сұранысты дайындайды, мәннің орнына `?` қояды.
+2. `execute` сол орынға мәнді жібереді.
+
+База мұндай кезде мына сұранысты орындайды:
+
+```sql
+SELECT *
+FROM products
+WHERE name LIKE '%ша%'
+ORDER BY name;
+```
+
+## injection | Неге сөзді тікелей қоспаймыз?
+Мынадай қысқа код та жұмыс істейтін сияқты көрінеді, бірақ ол өте қауіпті:
+
+```php qauipti.php
+<?php
+require 'db.php';
+
+$aty = $_GET['aty'] ?? '';
+$sql = "SELECT name, phone FROM customers WHERE name = '$aty'";
+
+foreach ($db->query($sql) as $k) {
+    echo htmlspecialchars($k['name'] . ' ' . $k['phone']) . '<br>';
+}
+```
+
+Адал адам атын жазады, сұраныс дұрыс шығады. Ал біреу атының орнына `x' OR '1'='1` деп жазсын. База мынаны алады:
+
+```sql
+SELECT name, phone
+FROM customers
+WHERE name = 'x' OR '1'='1';
+```
+
+`'1'='1'` әрқашан рас, сондықтан барлық адамның телефоны ашылып қалды. Бұл шабуыл **SQL injection** деп аталады. `prepare` мен `?` қолдансаң, жазылған сөз ешқашан кодқа айналмайды, тек мән болып қалады:
+
+```sql
+SELECT name, phone
+FROM customers
+WHERE name = 'x'' OR ''1''=''1';
+```
+
+! Ереже қарапайым: пайдаланушыдан келген мән сұранысқа тек `?` арқылы барады.
+
+## qateler | Қате шықса
+
+| Хабардың басы | Себебі | Не істеу керек |
+|---|---|---|
+| `SQLSTATE[HY000] [2002]` | MySQL қосылмаған | XAMPP терезесінен MySQL-ді қос |
+| `[1049] Unknown database` | Ондай база жоқ | База атын тексер, `dukan.sql` импортта |
+| `[1045] Access denied` | Аты немесе құпиясөзі қате | `db.php` ішін тексер |
+| `[1146] Table ... doesn't exist` | Кесте аты қате | phpMyAdmin-ден кесте атын қара |
+| `Undefined variable $db` | Қосылу файлы ұмытылған | `require 'db.php';` қос |
+
+## este | Қысқаша
+
+@sheet
+| Не керек | Код |
+|---|
+| Қосылу | `$db = new PDO('mysql:host=...;dbname=...', 'root', '');` |
+| Мәнсіз сұраныс | `$db->query('SELECT ...')->fetchAll();` |
+| Мәні бар сұраныс | `$s = $db->prepare('... WHERE id = ?'); $s->execute([$id]);` |
+| Барлық жол | `$s->fetchAll()` |
+| Бір жол | `$s->fetch()` |
+| Бір мән | `$s->fetchColumn()` |
+| Бетке шығару | `<?= htmlspecialchars($t['name']) ?>` |
+
+@tip Базаға мән тек ? арқылы барады, бетке мәтін тек htmlspecialchars арқылы шығады.
+
+%% tasks dukan
+A|Сайт бумасы|XAMPP сайт файлдарын қай бумадан іздейді? Атын ғана жаз.|C:\xampp ішінде.|=htdocs;C:\xampp\htdocs
+A|Мекенжай|Файл `C:\xampp\htdocs\dukan\test.php`. Оны браузерден ашатын мекенжайды жаз.|http:// деп басталады.|=http://localhost/dukan/test.php;localhost/dukan/test.php
+A|Файл қосу|Басқа PHP файлындағы кодты осы бетке қосатын сөзді жаз.|db.php қалай қосылды?|=require;require_once;include
+A|Орын белгісі|`prepare` ішінде мәннің орнына қандай белгі қойылады?|Бір таңба.|=?
+A|Барлық жол|Сұраныс жауабының барлық жолын бірден алатын әдісті жаз.|fetch-тен басталады.|=fetchAll;fetchAll()
+A|Бетке керек сұраныс|Қоймада бар тауарларды аты бойынша шығаратын сұраныс жаз: `name`, `price`.|WHERE stock > 0|SELECT name, price FROM products WHERE stock > 0 ORDER BY name;
+A|Іздеу сұранысы|Пайдаланушы `ал` деп жазды. Базаға баратын дайын сұранысты жаз, барлық баған, аты бойынша.|LIKE '%ал%'|SELECT * FROM products WHERE name LIKE '%ал%' ORDER BY name;
+A|Бір тауар|`tauar.php?id=7` бетіне керек сұранысты жаз: 7-нөмірлі тауардың барлық бағаны.|WHERE id = 7|SELECT * FROM products WHERE id = 7;
+A|Санаттар тізімі|Бетте санат таңдайтын тізім керек. Қайталанбайтын, белгісіз емес санаттарды аты бойынша шығар.|DISTINCT, IS NOT NULL|SELECT DISTINCT category FROM products WHERE category IS NOT NULL ORDER BY category;
+A|Салем беті|Өз компьютеріңде `salem.php` файлын жасап, оған өз атыңды шығар.|echo|~http://localhost/dukan/salem.php мекенжайында атың көрінуі керек. Код мәтіні сол күйі шықса, файлды localhost арқылы ашпағансың.
+B|Тапсырыстар беті|`orders.php` бетіне керек сұраныс: тапсырыс нөмірі, адамның аты, күні, күйі. Жаңасы жоғарыда (`id` кему ретімен).|orders JOIN customers|SELECT o.id, c.name, o.order_date, o.status FROM orders o JOIN customers c ON o.customer_id = c.id ORDER BY o.id DESC;
+B|Сатып алушылар беті|`customers.php` файлын өзің жаз: барлық сатып алушының аты, қаласы, телефоны кестеде тұрсын. Телефоны жоқ болса, `—` шықсын.|index.php көшірмесінен баста. NULL үшін ?? операторы.|~Бес жол шығуы керек. Дана мен Сәуленің телефон ұяшығында сызықша тұрады: <?= htmlspecialchars($k['phone'] ?? '—') ?>
+B|Санат сүзгісі|Іздеу бетіне санат таңдайтын тізім қос: `?category=Кеңсе` болса, тек кеңсе тауарлары шықсын.|WHERE category = ? және execute([$category])|~?category=Кеңсе мекенжайы үш тауар шығаруы керек: Дәптер, Калькулятор, Қалам. Мән тек ? арқылы берілгенін тексер.
+B|Қорытынды жол|Кестенің астына керек сұраныс: тауар түрлерінің саны (`tur`) және қойманың жалпы құны (`qun`).|COUNT(*), SUM(price * stock)|SELECT COUNT(*) AS tur, SUM(price * stock) AS qun FROM products;
+B|Қауіпті код|Қандай шабуыл пайдаланушының сөзін SQL кодқа айналдырады? Екі ағылшын сөзімен жаз.|Бірінші сөзі SQL.|=SQL injection;SQL-injection;инъекция;SQL инъекция
+C|Бір тауардың беті|`tauar.php?id=3` файлын жаз: тауардың аты, бағасы, саны және оны сатып алғандардың аты шықсын. Ондай тауар болмаса, «Тауар табылмады» деген жазу шықсын.|fetch() тауар болмаса false қайтарады.|~id=3 болса: Шай, 1200 ₸ және Айгерім Серікова шығады. id=99 болса, «Тауар табылмады» шығады. Екі сұраныс та prepare арқылы жазылуы керек.
+C|Беттеп шығару|Әр бетте 4 тауар тұрсын. Үшінші бетке (`?page=3`) керек сұранысты жаз: барлық баған, нөмірі бойынша.|OFFSET = (page - 1) * 4|SELECT * FROM products ORDER BY id LIMIT 4 OFFSET 8;
+C|Ең көп сатылғандар блогы|Басты бетке керек сұраныс: ең көп сатылған үш тауардың аты мен саны (`dana`). Саны тең болса, аты бойынша.|JOIN, SUM, ORDER BY, LIMIT 3|SELECT p.name, SUM(i.qty) AS dana FROM order_items i JOIN products p ON i.product_id = p.id GROUP BY p.id, p.name ORDER BY dana DESC, p.name LIMIT 3;
+C|Реттеу батырмасы|Кесте тақырыбындағы «Бағасы» сөзін басқанда тізім баға бойынша реттелсін: `?sort=price`. Баған атын `?` арқылы беруге болмайды, сондықтан рұқсат етілген атаулар тізімін жаса.|$ruqsat = ['name', 'price', 'stock']; in_array|~Дұрыс шешімде $sort мәні тек рұқсат етілген тізімде болса ғана сұранысқа қосылады, әйтпесе 'name' алынады. ?sort=xyz деп көр: бет қатесіз, аты бойынша шығуы керек.
+C|Өз базаңды шығар|Осы курста өзің құрған базаңды (кітапхана, мектеп немесе басқа) PHP бетке шығар: тізім және іздеу болсын.|db.php ішінде dbname мәнін ауыстыр.|~Екі файл жеткілікті: db.php және index.php. Іздеу prepare арқылы, мәтін htmlspecialchars арқылы шыққанын тексер.
+
+%% test 10
+t|Браузер базаға тікелей сұраныс жібере ме?||Жоқ, оны PHP жібереді|Иә, әрқашан|Иә, тек Chrome|Тек phpMyAdmin жабық болса|Браузерге дайын HTML ғана келеді.
+t|Сайт файлдары XAMPP-тың қай бумасында тұрады?||htdocs|mysql|apache|phpMyAdmin|Толық жолы: C:\xampp\htdocs.
+t|PHP файлды қалай дұрыс ашамыз?||http://localhost/... мекенжайы арқылы|Файлды екі рет басу арқылы|Word арқылы|phpMyAdmin арқылы|Тек сонда Apache кодты PHP-ге орындатады.
+t|new PDO(...) не істейді?||Базаға қосылады|Кесте құрады|Бетті жабады|Файлды өшіреді|Қосылу нәтижесі $db айнымалысында сақталады.
+t|charset=utf8mb4 не үшін керек?||Қазақ әріптері дұрыс шығуы үшін|Жылдамдық үшін|Құпиясөз үшін|Кестені реттеу үшін|Әйтпесе Ә, Қ, Ң орнына белгісіз таңбалар шығуы мүмкін.
+t|XAMPP-та root пайдаланушысының бастапқы құпиясөзі қандай?||Бос|root|1234|admin|Сондықтан new PDO ішінде '' тұр. Нақты сайтта міндетті түрде құпиясөз қойылады.
+t|fetchAll() не қайтарады?||Барлық жолды|Бірінші жолды|Жол санын|Кесте атын|Бір жол үшін fetch(), бір мән үшін fetchColumn() қолданылады.
+t|foreach не істейді?||Тізімнің әр элементі үшін кодты қайталайды|Базаға қосылады|Тек бірінші жолды алады|Қатені жасырады|Он тауар болса, код он рет орындалады.
+t|htmlspecialchars не үшін керек?||Мәтіндегі HTML белгілерін қауіпсіз ету үшін|Мәтінді бас әріпке айналдыру үшін|Базаға қосылу үшін|Бос орынды өшіру үшін|Біреу атының орнына код жазса, ол орындалмай, мәтін болып шығады.
+t|prepare мен execute не үшін қолданылады?||Пайдаланушы мәнін сұранысқа қауіпсіз беру үшін|Бетті әдемілеу үшін|Базаны көшіру үшін|Кестені өшіру үшін|Мән кодтан бөлек барады.
+t|SQL injection деген не?||Пайдаланушы жазған мәтіннің SQL кодқа айналып кетуі|Базаның баяулауы|Индекс түрі|Кесте қосу тәсілі|Одан prepare мен ? қорғайды.
+t|?q=ша мекенжайындағы мән PHP-де қайда тұрады?||$_GET['q']|$_POST['q']|$db['q']|$q['GET']|Мекенжайдағы мәндер $_GET ішіне түседі.
+t|$t['category'] ?? '' деген жазу не істейді?||Мәні NULL болса, бос мәтін береді|Екі мәнді салыстырады|Екі рет шығарады|Қате шығарады|?? — «жоқ болса, мынаны ал».
+t|<?= $t['name'] ?> жазуы ненің қысқа түрі?||echo|require|foreach|SELECT|<?= мәнді бірден бетке шығарады.
+t|«Unknown database» қатесі нені білдіреді?||Мұндай база жоқ|Құпиясөз қате|MySQL өшіп тұр|Кесте бос|dbname мәнін тексеріп, базаны импортта.
+t|«Access denied» қатесі шықса, нені тексереміз?||db.php ішіндегі аты мен құпиясөзді|Кесте бағандарын|style.css файлын|Интернетті|База бұл аты мен құпиясөзді қабылдамады.
+t|SQLSTATE[HY000] [2002] қатесінің ең жиі себебі қандай?||MySQL қосылмаған|Кесте аты қате|HTML қате жазылған|Тауар жоқ|XAMPP терезесінен MySQL тұсындағы Start батырмасын бас.
+e|Іздеуге арналған қауіпсіз кодты таңда.||$s = $db->prepare('SELECT * FROM t WHERE name = ?');\n$s->execute([$q]);|$db->query("SELECT * FROM t WHERE name = '$q'");|$db->query('SELECT * FROM t WHERE name = ' . $q);|$db->prepare("SELECT * FROM t WHERE name = '$q'");|Мән ? арқылы бөлек берілген.
+e|Тауар атын бетке қауіпсіз шығаратын кодты таңда.||<?= htmlspecialchars($t['name']) ?>|<?= $t['name'] ?>|<?php $t['name'] ?>|SELECT $t['name']|Мәтіндегі < белгісі код болып кетпейді.
+e|LIKE арқылы іздеуде мәнді дұрыс беретін кодты таңда.||$s->execute(['%' . $q . '%']);|$s->execute('%q%');|$s->execute([?]);|$s->execute(%$q%);|Пайыз белгілері мәннің өзіне қосылады.
+t|db.php файлын бөлек жасаудың пайдасы қандай?||Қосылу коды бір жерде тұрады, өзгерту оңай|Бет әдемі болады|База үлкейеді|PHP керек болмай қалады|Құпиясөз өзгерсе, бір ғана файлды түзетесің.
+t|Базадағы баға өзгерсе, сайттағы баға қалай өзгереді?||Бет жаңарғанда өзі өзгереді|HTML файлды қолмен түзету керек|XAMPP-ты қайта орнату керек|Ешқашан өзгермейді|Бет әр ашылғанда базадан жаңа мәнді оқиды.

@@ -5,6 +5,7 @@
 .mint-course-head[data-course="scratch"]{background:#fdf0dc}
 .mint-course-head[data-course="sandyq-adister"]{background:#efe6fc}
 .mint-course-head[data-course="akt"]{background:#dff4fd}
+.mint-course-head[data-course="sql"]{background:#e3effe}
 .mint-course-head h1{font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-1px;margin:0 0 8px}
 .mint-course-head p{margin:0 0 16px;color:var(--mint-muted);font-size:17px;max-width:62ch}
 .mint-course-head img{width:150px;height:130px;object-fit:contain;mix-blend-mode:multiply;flex:none}
