@@ -1,6 +1,6 @@
 # SQL курсы: қалай құрылады
 
-`node scripts/build-sql.mjs` мәтіндерден (`scripts/sql/lessons/*.txt`) `sql/*.html` беттерін және `assets/sql/test/NN.json` тест қорын құрады.
+`node scripts/build-sql.mjs` мәтіндерден (`scripts/sql/lessons/*.txt`) `sql/*.html` беттерін және `assets/sql-test/NN.json` тест қорын құрады.
 Беттерді қолмен түзетпе: мәтінді өзгертіп, қайта құр. Тексеру: `node test/sql-course.test.mjs` (`LIST=1` барлық мәселені шығарады).
 
 ## Бөліктері

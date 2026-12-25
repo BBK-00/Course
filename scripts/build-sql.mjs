@@ -1,4 +1,4 @@
-/* «Деректер базасы және SQL» курсын құрады: scripts/sql/lessons/NN-аты.txt → sql/NN-аты.html, sql/index.html, assets/sql/test/NN.json.
+/* «Деректер базасы және SQL» курсын құрады: scripts/sql/lessons/NN-аты.txt → sql/NN-аты.html, sql/index.html, assets/sql-test/NN.json.
    Мәтіннің пішімі: scripts/sql/README.md.
    node scripts/build-sql.mjs         сақталған нәтижелермен құру (outputs.json)
    node scripts/build-sql.mjs --real  барлық SQL-ді нақты MariaDB-де қайта орындап, outputs.json жаңарту */
@@ -250,7 +250,7 @@ ${L.sections.map(s => `  <section class="st-sec" id="${s.id}">
   </section>`).join('\n')}
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
-  <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="${L.n}" data-bank="/assets/sql/test/" data-course="SQL"><div class="t6-card">Тест жүктелуде…</div></div></section>
+  <section class="v6-pane" id="test" role="tabpanel" hidden><div data-py-test="${L.n}" data-bank="/assets/sql-test/" data-course="SQL"><div class="t6-card">Тест жүктелуде…</div></div></section>
   <section class="v6-pane" id="task" role="tabpanel" hidden>${taskSheet(L)}</section>
   <section class="v6-pane" id="summary" role="tabpanel" hidden></section>
   <nav class="pt-neighbors" aria-label="Басқа сабақтар">
@@ -321,7 +321,7 @@ export function build() {
   jobs.clear(); missing = 0;
   const all = readdirSync(here('./sql/lessons/')).filter(f => /^\d\d-.*\.txt$/.test(f)).sort().map(parse);
   const files = new Map([['sql/index.html', catalog(all)]]);
-  for (const L of all) { files.set('sql/' + L.slug + '.html', page(all, L)); files.set('assets/sql/test/' + pad(L.n) + '.json', bank(L)); }
+  for (const L of all) { files.set('sql/' + L.slug + '.html', page(all, L)); files.set('assets/sql-test/' + pad(L.n) + '.json', bank(L)); }
   return { all, files, jobs: new Map(jobs), missing, cache };
 }
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -336,7 +336,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log('MariaDB: ' + todo.length + ' код орындалды, ' + Math.round((Date.now() - t) / 1000) + ' с');
     r = build();
   }
-  mkdirSync(here('../sql/'), { recursive: true }); mkdirSync(here('../assets/sql/test/'), { recursive: true });
+  mkdirSync(here('../sql/'), { recursive: true }); mkdirSync(here('../assets/sql-test/'), { recursive: true });
   for (const [path, text] of r.files) { const u = here('../' + path); if (!existsSync(u) || readFileSync(u, 'utf8') !== text) writeFileSync(u, text); }
   console.log('SQL: ' + r.all.length + ' сабақ, ' + r.all.reduce((n, L) => n + L.tasks.length, 0) + ' есеп, ' + r.all.reduce((n, L) => n + L.questions.length, 0) + ' сұрақ.');
 }
