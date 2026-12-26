@@ -139,7 +139,7 @@ function render(lesson) {
 ${tasksStyle}
 <link rel="stylesheet" href="../assets/v6.css?v=${version}">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 ${lessonStyles}
 </head>
@@ -179,7 +179,7 @@ ${strings ? '' : '<script src="/assets/python-lessons.js?v=2"></script>\n'}<scri
 <script src="../assets/v6-lesson.js?v=20261224"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
-<script src="/assets/python-course-shell.js?v=8"></script>
+<script src="/assets/python-course-shell.js?v=8"></script><script src="/assets/rail-toggle.js?v=1"></script>
 </body>
 </html>
 `;

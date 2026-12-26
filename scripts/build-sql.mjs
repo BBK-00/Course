@@ -199,7 +199,7 @@ function rail(all, L) {
   const groups = [...PARTS].reverse().map(([, title]) => [title, all.filter(x => partOf(x.n) === title)]);
   return `<aside class="mint-rail" id="mint-topics" aria-label="Курс тақырыптары"><a class="mint-back" href="/#subjects">← Барлық курстар</a><div class="mint-python-brand"><img src="/assets/learning-art/sql.webp" alt=""><div><strong>SQL</strong><small>${all.length} сабақ</small></div></div>
 ${groups.map(([title, list]) => `<details${list.includes(L) ? ' open' : ''}><summary>${title}<span>⌄</span></summary>${list.map(x => `<a href="${x.slug}.html"${x === L ? ' aria-current="page"' : ''}><span>${pad(x.n)}</span>${esc(x.title)}</a>`).join('')}</details>`).join('\n')}
-</aside>`;
+</aside><script src="/assets/rail-toggle.js?v=1"></script>`;
 }
 function page(all, L) {
   const near = (n, label, cls) => { const t = all.find(x => x.n === n); return t ? `<a class="btn ${cls}" href="${t.slug}.html">${label}</a>` : '<span></span>'; };
@@ -218,7 +218,7 @@ function page(all, L) {
 <link rel="stylesheet" href="/assets/python-tasks.css?v=3">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=8">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
 <link rel="stylesheet" href="/assets/python-strings.css?v=3">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=2">
