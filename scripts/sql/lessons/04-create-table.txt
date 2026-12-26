@@ -78,7 +78,7 @@ CREATE TABLE books (
 
 ! «Сохранить» жанындағы «Предпросмотр SQL» батырмасын басып көр. phpMyAdmin сол батырмалардан дәл өзің үйренген `CREATE TABLE` кодын жасап береді.
 
-## tekseru | Кестені тексеру
+## tekseru | Кестенің құрылысын тексеру
 Кесте шынымен құрылғанын екі нұсқаумен тексереміз. `SHOW TABLES` кестелер тізімін, `DESCRIBE` кестенің бағандарын көрсетеді.
 
 ```sql
@@ -108,7 +108,7 @@ DESCRIBE books;
 
 @img pma-table.webp | 1280 | 720 | «Структура» беті: `id` жанындағы алтын кілт — бастапқы кілт.
 
-## eger | Кесте бұрыннан бар болса
+## eger | IF NOT EXISTS шарты
 Кодты екінші рет орындасаң, база қарсы болады: мұндай кесте бар.
 
 ```sql err
@@ -134,7 +134,23 @@ SHOW TABLES;
 
 ! `DROP DATABASE` базаны барлық кестесімен бірге жояды. Оны жазбас бұрын база атын екі рет оқып шық.
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+
+@guess Екінші нұсқау орындалмады: мұндай кесте бар болғандықтан, база тек ескерту берді. Кестеде бірінші нұсқау құрған екі баған қалды.
+```sql
+CREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(50));
+CREATE TABLE IF NOT EXISTS books (id INT PRIMARY KEY);
+DESCRIBE books;
+```
+@guess Екі кесте құрылды, біреуі жойылды.
+```sql
+CREATE TABLE cities (id INT PRIMARY KEY);
+CREATE TABLE streets (id INT PRIMARY KEY);
+DROP TABLE cities;
+SHOW TABLES;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug Соңғы бағаннан кейін үтір қалып қойған. База тағы бір баған күтіп тұр, ал жақша жабылып кетті.
 ```sql
@@ -176,7 +192,7 @@ USE d1;
 CREATE TABLE a (id INT PRIMARY KEY);
 ```
 
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Код | Не істейді |
@@ -196,26 +212,29 @@ CREATE DATABASE kitaphana;
 USE kitaphana;
 
 %% tasks kitap
-A@bos|Бірінші базаң|`mektebim` деген база құр.|CREATE DATABASE сөздерінен кейін атын жаз.|CREATE DATABASE mektebim; >> SHOW DATABASES LIKE 'mek%';
-A@bos|Құр және таңда|`dostar` деген база құрып, оны таңда.|Екі нұсқау: CREATE DATABASE, USE.|CREATE DATABASE dostar;\nUSE dostar; >> SELECT DATABASE() AS baza;
-A|Авторлар кестесі|`authors` деген кесте құр: `id` — бүтін сан, бастапқы кілт; `name` — 100 таңбаға дейінгі мәтін.|id INT PRIMARY KEY, name VARCHAR(100)|CREATE TABLE authors (id INT PRIMARY KEY, name VARCHAR(100)); >> DESCRIBE authors;
-A|Өзі нөмірлейтін|`readers` кестесін құр: `id` — бүтін сан, нөмірді база өзі қойсын, бастапқы кілт; `name` — 80 таңбалық мәтін.|INT AUTO_INCREMENT PRIMARY KEY|CREATE TABLE readers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(80)); >> DESCRIBE readers;
-A|Бос болмасын|`genres` кестесін құр: `id` — бүтін сан, бастапқы кілт; `title` — 50 таңбалық мәтін, бос қалуға болмайды.|NOT NULL типтен кейін жазылады.|CREATE TABLE genres (id INT PRIMARY KEY, title VARCHAR(50) NOT NULL); >> DESCRIBE genres;
-A|Екі сан|`shelves` кестесін құр: `id` — бүтін сан, бастапқы кілт; `floor` және `places` — бүтін сандар.|Үш бағанның да типі INT.|CREATE TABLE shelves (id INT PRIMARY KEY, floor INT, places INT); >> DESCRIBE shelves;
-A@eski|Артық кесте|Базада `eski` деген керексіз кесте бар. Оны жой.|DROP TABLE|DROP TABLE eski; >> SHOW TABLES;
-A|Жоқ болса ғана|`tags` кестесі жоқ болса ғана құрылатын код жаз: `id` — бүтін сан, бастапқы кілт; `word` — 30 таңбалық мәтін.|CREATE TABLE IF NOT EXISTS|CREATE TABLE IF NOT EXISTS tags (id INT PRIMARY KEY, word VARCHAR(30)); >> DESCRIBE tags; !!IF\s+NOT\s+EXISTS
-A|Артық таңба|Мына кодта бір артық таңба бар: `CREATE TABLE a (id INT, name VARCHAR(20),);` Ол қандай таңба? Атын жаз.|Жабылатын жақшаның алдына қара.|=үтір;,
-A|Кодтау|Қазақ әріптерін де, эмодзиді де сақтай алатын кодтаудың аты қандай?|utf8 деп басталады.|=utf8mb4
-B|Кітаптар|`books` кестесін құр: `id` — база өзі нөмірлейтін бастапқы кілт; `title` — 150 таңба, міндетті; `author` — 100 таңба; `year` — бүтін сан.|Төрт баған, арасында үш үтір.|CREATE TABLE books (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(150) NOT NULL, author VARCHAR(100), year INT); >> DESCRIBE books;
-B|Екі кесте қатар|Екі кесте құр: `cities` (`id` — бастапқы кілт, `name` — 50 таңба) және `streets` (`id` — бастапқы кілт, `name` — 80 таңба).|Әр нұсқау нүктелі үтірмен аяқталады.|CREATE TABLE cities (id INT PRIMARY KEY, name VARCHAR(50));\nCREATE TABLE streets (id INT PRIMARY KEY, name VARCHAR(80)); >> SHOW TABLES;
-B|Қатені түзет|Код жұмыс істемей тұр: `CREATE TABLE films (id INT AUTO_INCREMENT, title VARCHAR);` Түзетіп жаз: `id` бастапқы кілт болсын, `title` 120 таңба болсын.|Екі қате бар: кілт жоқ, ұзындық жоқ.|CREATE TABLE films (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(120)); >> DESCRIBE films;
-B@bos|Басынан аяғына дейін|`oyin` базасын құр, таңда және ішінде `players` кестесін жаса: `id` — база өзі нөмірлейтін бастапқы кілт, `nick` — 40 таңба, міндетті, `level` — бүтін сан.|Үш нұсқау керек.|CREATE DATABASE oyin;\nUSE oyin;\nCREATE TABLE players (id INT AUTO_INCREMENT PRIMARY KEY, nick VARCHAR(40) NOT NULL, level INT); >> DESCRIBE players;
-B@eski|Қайта құр|`eski` кестесін жойып, сол атпен жаңасын құр: `id` — бастапқы кілт, `title` — 60 таңбалық мәтін.|Алдымен DROP TABLE, сосын CREATE TABLE.|DROP TABLE eski;\nCREATE TABLE eski (id INT PRIMARY KEY, title VARCHAR(60)); >> DESCRIBE eski;
-C|Шарт бойынша құр|Мектеп асханасының мәзіріне кесте керек. Аты `dishes`. Онда нөмір (өзі өседі), тағам аты (`name`, 100 таңба, міндетті), бағасы (`price`, бүтін сан, міндетті) және калориясы (`calories`, бүтін сан, белгісіз болуы мүмкін) сақталады.|Міндетті бағандарға NOT NULL қойылады.|CREATE TABLE dishes (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, price INT NOT NULL, calories INT); >> DESCRIBE dishes;
-C|Берілген кітаптар|Кітап кімге берілгенін сақтайтын `loans` кестесін құр: нөмір (өзі өседі), кітаптың нөмірі `book_id`, оқырманның нөмірі `reader_id` — екеуі де міндетті бүтін сан, берілген күні `taken` — `DATE` типі, міндетті, қайтарылған күні `returned` — `DATE`, бос болуы мүмкін.|DATE — күн сақтайтын тип.|CREATE TABLE loans (id INT AUTO_INCREMENT PRIMARY KEY, book_id INT NOT NULL, reader_id INT NOT NULL, taken DATE NOT NULL, returned DATE); >> DESCRIBE loans;
-C|Екі бағанды кілт|`likes` кестесін құр: `user_id` және `post_id` — бүтін сандар. Бір адам бір жазбаға бір-ақ рет «ұнады» баса алсын: екі баған бірге бастапқы кілт болсын.|Бағандардан кейін бөлек жолда PRIMARY KEY (user_id, post_id) деп жазылады.|CREATE TABLE likes (user_id INT, post_id INT, PRIMARY KEY (user_id, post_id)); >> DESCRIBE likes;
-C|phpMyAdmin арқылы|Өз компьютеріңде `kitaphana` базасын құрып, `books` кестесін код жазбай, phpMyAdmin батырмаларымен жаса. Сақтамас бұрын «Предпросмотр SQL» арқылы кодын қара.|Сабақтағы «Кесте құру» қадамдарын қайтала.|~phpMyAdmin көрсеткен код сен үйренген CREATE TABLE нұсқауына ұқсауы керек. Кесте сол жақтағы тізімде тұруы керек.
-C|Өз жобаң|Өзіңе керек бір тізімді таңда: ойындар, фильмдер, киімдер немесе жаттығулар. Оған база мен бір кесте құр, кемінде бес баған болсын.|Алдымен қағазға бағандарды жазып ал, сосын әрқайсысына тип таңда.|~DESCRIBE орында. Бастапқы кілт бар ма, міндетті бағандарға NOT NULL қойылған ба, атаулар латын әрпімен жазылған ба — соны тексер.
+A@bos|Бірінші базаң|`mektebim` деген база құр.|CREATE DATABASE mektebim; >> SHOW DATABASES LIKE 'mek%';
++ База құратын нұсқау — `CREATE DATABASE`.
++ Одан кейін базаның аты жазылады: `mektebim`.
++ Нұсқауды нүктелі үтірмен аяқта.
+A@bos|Құр және таңда|`dostar` деген база құр да, оны таңда.|CREATE DATABASE dostar;\nUSE dostar; >> SELECT DATABASE() AS baza;
+A|Авторлар кестесі|`authors` деген кесте құр: `id` — бүтін сан, бастапқы кілт; `name` — 100 таңбалық мәтін.|CREATE TABLE authors (id INT PRIMARY KEY, name VARCHAR(100)); >> DESCRIBE authors;
+A|Өзі нөмірлейтін|`readers` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `name` — 80 таңбалық мәтін.|CREATE TABLE readers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(80)); >> DESCRIBE readers;
+A|Бос болмасын|`genres` кестесін құр: `id` — бүтін сан, бастапқы кілт; `title` — 50 таңбалық мәтін, бос қалуға болмайды.|CREATE TABLE genres (id INT PRIMARY KEY, title VARCHAR(50) NOT NULL); >> DESCRIBE genres;
+A|Екі сан|`shelves` кестесін құр: `id` — бүтін сан, бастапқы кілт; `floor` және `places` — бүтін сандар.|CREATE TABLE shelves (id INT PRIMARY KEY, floor INT, places INT); >> DESCRIBE shelves;
+A@eski|Артық кесте|Базада `eski` деген керексіз кесте бар. Оны жой.|DROP TABLE eski; >> SHOW TABLES;
+A|Жоқ болса ғана|`tags` кестесін жоқ болса ғана құратын код жаз: `id` — бүтін сан, бастапқы кілт; `word` — 30 таңбалық мәтін.|CREATE TABLE IF NOT EXISTS tags (id INT PRIMARY KEY, word VARCHAR(30)); >> DESCRIBE tags; !!IF\s+NOT\s+EXISTS
+A|Артық таңба|Мына кодта бір артық таңба бар: `CREATE TABLE a (id INT, name VARCHAR(20),);` Сол таңбаның атын жаз.|=үтір;,
+A|Кодтау|Қазақ әріптерін де, эмодзиді де сақтай алатын кодтаудың атын жаз.|=utf8mb4
+B|Кітаптар|`books` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `title` — 150 таңбалық мәтін, міндетті; `author` — 100 таңбалық мәтін; `year` — бүтін сан.|CREATE TABLE books (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(150) NOT NULL, author VARCHAR(100), year INT); >> DESCRIBE books;
+B|Екі кесте қатар|Екі кесте құр. Біріншісі `cities`: `id` — бүтін сан, бастапқы кілт; `name` — 50 таңбалық мәтін. Екіншісі `streets`: `id` — бүтін сан, бастапқы кілт; `name` — 80 таңбалық мәтін.|CREATE TABLE cities (id INT PRIMARY KEY, name VARCHAR(50));\nCREATE TABLE streets (id INT PRIMARY KEY, name VARCHAR(80)); >> SHOW TABLES;
+B|Жұмыс істемейтін код|Код қате береді: `CREATE TABLE films (id INT AUTO_INCREMENT, title VARCHAR);` Дұрыс нұсқасын жаз: `id` бастапқы кілт болсын, `title` 120 таңба болсын.|CREATE TABLE films (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(120)); >> DESCRIBE films;
+B@bos|Басынан аяғына дейін|`oyin` базасын құр, оны таңда және ішінде `players` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `nick` — 40 таңбалық мәтін, міндетті; `level` — бүтін сан.|CREATE DATABASE oyin;\nUSE oyin;\nCREATE TABLE players (id INT AUTO_INCREMENT PRIMARY KEY, nick VARCHAR(40) NOT NULL, level INT); >> DESCRIBE players;
+B@eski|Қайта құр|`eski` кестесін жой да, сол атпен жаңасын құр: `id` — бүтін сан, бастапқы кілт; `title` — 60 таңбалық мәтін.|DROP TABLE eski;\nCREATE TABLE eski (id INT PRIMARY KEY, title VARCHAR(60)); >> DESCRIBE eski;
+C|Шарт бойынша құр|Мектеп асханасының мәзіріне `dishes` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `name` — тағам аты, 100 таңба, міндетті; `price` — бағасы, бүтін сан, міндетті; `calories` — калориясы, бүтін сан, белгісіз болуы мүмкін.|CREATE TABLE dishes (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, price INT NOT NULL, calories INT); >> DESCRIBE dishes;
+C|Берілген кітаптар|Кітап кімге берілгенін сақтайтын `loans` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `book_id` мен `reader_id` — бүтін сандар, міндетті; `taken` — берілген күні, `DATE` типі, міндетті; `returned` — қайтарылған күні, `DATE` типі, бос болуы мүмкін.|CREATE TABLE loans (id INT AUTO_INCREMENT PRIMARY KEY, book_id INT NOT NULL, reader_id INT NOT NULL, taken DATE NOT NULL, returned DATE); >> DESCRIBE loans;
+C|Екі бағанды кілт|Екі баған бірге кілт болса, ол бағандардан кейін бөлек жазылады: `PRIMARY KEY (a, b)`. Осылай `likes` кестесін құр: `user_id` және `post_id` — бүтін сандар, екеуі бірге бастапқы кілт.|CREATE TABLE likes (user_id INT, post_id INT, PRIMARY KEY (user_id, post_id)); >> DESCRIBE likes;
+C|phpMyAdmin арқылы|Өз компьютеріңде `kitaphana` базасын құрып, `books` кестесін код жазбай, phpMyAdmin батырмаларымен жаса. Сақтамас бұрын «Предпросмотр SQL» арқылы кодын қара.|~phpMyAdmin көрсеткен код сен үйренген CREATE TABLE нұсқауына ұқсауы керек. Кесте сол жақтағы тізімде тұруы керек.
+C|Өз жобаң|Өзіңе керек бір тізімді таңда: ойындар, фильмдер, киімдер немесе жаттығулар. Оған база мен бір кесте құр, кемінде бес баған болсын.|~DESCRIBE орында. Бастапқы кілт бар ма, міндетті бағандарға NOT NULL қойылған ба, атаулар латын әрпімен жазылған ба — соны тексер.
 
 %% setup eski
 @kitap

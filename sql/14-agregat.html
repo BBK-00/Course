@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,9 +45,9 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bes">Бес функция</a><a href="#where">Шартпен есептеу</a><a href="#count">COUNT-тың үш түрі</a><a href="#null">NULL есепке кірмейді</a><a href="#kun-matin">Күн мен мәтінге де болады</a><a href="#shartty-sanau">Бір сұраныста екі санақ</a><a href="#qate">Жиі кететін қателер</a><a href="#boljam">Алдын ала болжа</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bes">Агрегат функциялар</a><a href="#where">Шартпен есептеу</a><a href="#count">COUNT функциясының үш түрі</a><a href="#null">Агрегат функциялар және NULL</a><a href="#kun-matin">Күн мен мәтінге қолдану</a><a href="#shartty-sanau">Шартты санау</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="bes">
-    <h2>Бес функция</h2>
+    <h2>Агрегат функциялар</h2>
     <p>Өткен функциялар әр жолға бөлек жұмыс істейтін. Бұл бесеуі <b>көп жолды бір санға</b> айналдырады. Оларды <b>агрегат функциялар</b> деп атайды.</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Функция</th><th>Не табады</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>Жолдар саны</td></tr><tr><td><code>SUM(a)</code></td><td>Қосынды</td></tr><tr><td><code>AVG(a)</code></td><td>Орташа мән</td></tr><tr><td><code>MIN(a)</code></td><td>Ең кіші мән</td></tr><tr><td><code>MAX(a)</code></td><td>Ең үлкен мән</td></tr></tbody></table></div>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">AS</span> sany,
@@ -72,7 +72,7 @@
 <span class="st-k">FROM</span> products;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">ortasha</th></tr></thead><tbody><tr><td class="num">2064</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></div>
   </section>
   <section class="st-sec" id="count">
-    <h2>COUNT-тың үш түрі</h2>
+    <h2>COUNT функциясының үш түрі</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Жазу</th><th>Нені санайды</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>Барлық жолды</td></tr><tr><td><code>COUNT(phone)</code></td><td>phone мәні бар жолдарды, <code>NULL</code> саналмайды</td></tr><tr><td><code>COUNT(DISTINCT city)</code></td><td>Әртүрлі қалалар санын</td></tr></tbody></table></div>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">AS</span> adam,
        <span class="st-f">COUNT</span>(phone) <span class="st-k">AS</span> telefony_bar,
@@ -81,7 +81,7 @@
     <p>Бес адам, оның үшеуінің телефоны бар, қаласы төрт түрлі.</p>
   </section>
   <section class="st-sec" id="null">
-    <h2>NULL есепке кірмейді</h2>
+    <h2>Агрегат функциялар және NULL</h2>
     <p><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> функциялары <code>NULL</code> мәнді аттап өтеді. Орташа балл тек балы барлар бойынша шығады. Мына кестеде үш адам бар, біреуінің балы белгісіз:</p>
     <div class="sq-ex" data-db="bal"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;
 <span class="st-k">SELECT</span> <span class="st-f">AVG</span>(ball) <span class="st-k">AS</span> ortasha, <span class="st-f">SUM</span>(ball) <span class="st-k">AS</span> qosyndy, <span class="st-f">COUNT</span>(*) <span class="st-k">AS</span> adam
@@ -91,29 +91,29 @@
     <p class="st-note">Сай жол мүлде болмаса, <code>COUNT</code> 0 береді, ал <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> — <code>NULL</code>.</p>
   </section>
   <section class="st-sec" id="kun-matin">
-    <h2>Күн мен мәтінге де болады</h2>
+    <h2>Күн мен мәтінге қолдану</h2>
     <p><code>MIN</code> мен <code>MAX</code> күнге де, мәтінге де жұмыс істейді. Алғашқы және соңғы тапсырыс күні:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">MIN</span>(order_date) <span class="st-k">AS</span> algashqy,
        <span class="st-f">MAX</span>(order_date) <span class="st-k">AS</span> songy
 <span class="st-k">FROM</span> orders;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>algashqy</th><th>songy</th></tr></thead><tbody><tr><td>2026-11-02</td><td>2026-12-10</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></div>
   </section>
   <section class="st-sec" id="shartty-sanau">
-    <h2>Бір сұраныста екі санақ</h2>
+    <h2>Шартты санау</h2>
     <p>Шарттың мәні 1 немесе 0 болатыны есіңде ме? Сол бірлерді қоссақ, шартқа сай жолдар саны шығады:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">SUM</span>(stock &gt; <span class="st-n">0</span>) <span class="st-k">AS</span> bar,
        <span class="st-f">SUM</span>(stock = <span class="st-n">0</span>) <span class="st-k">AS</span> tausylgan
 <span class="st-k">FROM</span> products;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">bar</th><th class="num">tausylgan</th></tr></thead><tbody><tr><td class="num">9</td><td class="num">1</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></div>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> price = <span class="st-f">MAX</span>(price);</code><span>қате #1111</span></summary><div><div class="sq-msg bad"><code>#1111 - Invalid use of group function</code><p>COUNT, SUM сияқты функциялар WHERE ішінде жұмыс істемейді. Топқа қойылатын шарт HAVING ішіне жазылады.</p></div><p>Агрегат функцияны WHERE ішінде қолдануға болмайды: ол кезде жолдар әлі саналмаған. Ең қымбат тауарды реттеп табамыз.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, price <span class="st-k">FROM</span> products <span class="st-k">ORDER</span> <span class="st-k">BY</span> price <span class="st-k">DESC</span> <span class="st-k">LIMIT</span> <span class="st-n">1</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th></tr></thead><tbody><tr><td>Рюкзак</td><td class="num">12500</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><code><span class="st-k">SELECT</span> name, <span class="st-f">MAX</span>(price) <span class="st-k">FROM</span> products;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">MAX(price)</th></tr></thead><tbody><tr><td>Нан</td><td class="num">12500</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>name бағаны мен MAX(price) бір-біріне қатысты емес. База 12500 теңгенің жанына кездейсоқ бір атты қойды: Нан мұндай бағаға сатылмайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, price <span class="st-k">FROM</span> products <span class="st-k">ORDER</span> <span class="st-k">BY</span> price <span class="st-k">DESC</span> <span class="st-k">LIMIT</span> <span class="st-n">1</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th></tr></thead><tbody><tr><td>Рюкзак</td><td class="num">12500</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><code><span class="st-k">SELECT</span> COUNT (*) <span class="st-k">FROM</span> products;</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;*) FROM products&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>COUNT пен жақшаның арасында бос орын болмауы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">FROM</span> products;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">10</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details></div>
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*), <span class="st-f">SUM</span>(price) <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> category = <span class="st-s">&#39;Ойыншық&#39;</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th><th>SUM(price)</th></tr></thead><tbody><tr><td class="num">0</td><td class="null">NULL</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Мұндай санат жоқ. Санау нөл береді, ал жоқ нәрсенің қосындысы — белгісіз.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(city), <span class="st-f">COUNT</span>(<span class="st-k">DISTINCT</span> city) <span class="st-k">FROM</span> customers;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(city)</th><th class="num">COUNT(DISTINCT city)</th></tr></thead><tbody><tr><td class="num">5</td><td class="num">4</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Алматы екі рет кездеседі, бірақ әртүрлі қала ретінде бір рет саналады.</p></div></details></div>
   </section>
-  <section class="st-sec" id="boljam">
-    <h2>Алдын ала болжа</h2>
-    <div class="st-predict sq-predict"><details><summary><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*), <span class="st-f">SUM</span>(price) <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> category = <span class="st-s">&#39;Ойыншық&#39;</span>;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th><th>SUM(price)</th></tr></thead><tbody><tr><td class="num">0</td><td class="null">NULL</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Мұндай санат жоқ. Санау нөл береді, ал жоқ нәрсенің қосындысы — белгісіз.</p></div></details><details><summary><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(city), <span class="st-f">COUNT</span>(<span class="st-k">DISTINCT</span> city) <span class="st-k">FROM</span> customers;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(city)</th><th class="num">COUNT(DISTINCT city)</th></tr></thead><tbody><tr><td class="num">5</td><td class="num">4</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Алматы екі рет кездеседі, бірақ әртүрлі қала ретінде бір рет саналады.</p></div></details></div>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате #1111</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> price = <span class="st-f">MAX</span>(price);</code></summary><div><div class="sq-msg bad"><code>#1111 - Invalid use of group function</code><p>COUNT, SUM сияқты функциялар WHERE ішінде жұмыс істемейді. Топқа қойылатын шарт HAVING ішіне жазылады.</p></div><p>Агрегат функцияны WHERE ішінде қолдануға болмайды: ол кезде жолдар әлі саналмаған. Ең қымбат тауарды реттеп табамыз.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, price <span class="st-k">FROM</span> products <span class="st-k">ORDER</span> <span class="st-k">BY</span> price <span class="st-k">DESC</span> <span class="st-k">LIMIT</span> <span class="st-n">1</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th></tr></thead><tbody><tr><td>Рюкзак</td><td class="num">12500</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name, <span class="st-f">MAX</span>(price) <span class="st-k">FROM</span> products;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">MAX(price)</th></tr></thead><tbody><tr><td>Нан</td><td class="num">12500</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>name бағаны мен MAX(price) бір-біріне қатысты емес. База 12500 теңгенің жанына кездейсоқ бір атты қойды: Нан мұндай бағаға сатылмайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, price <span class="st-k">FROM</span> products <span class="st-k">ORDER</span> <span class="st-k">BY</span> price <span class="st-k">DESC</span> <span class="st-k">LIMIT</span> <span class="st-n">1</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th></tr></thead><tbody><tr><td>Рюкзак</td><td class="num">12500</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> COUNT (*) <span class="st-k">FROM</span> products;</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;*) FROM products&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>COUNT пен жақшаның арасында бос орын болмауы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">FROM</span> products;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">10</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Жол саны</td><td><code>COUNT(*)</code></td></tr><tr><td>Мәні барлардың саны</td><td><code>COUNT(a)</code></td></tr><tr><td>Әртүрлі мәндер саны</td><td><code>COUNT(DISTINCT a)</code></td></tr><tr><td>Қосынды, орташа</td><td><code>SUM(a)</code>, <code>AVG(a)</code></td></tr><tr><td>Ең кіші, ең үлкен</td><td><code>MIN(a)</code>, <code>MAX(a)</code></td></tr><tr><td>Шартқа сайлар саны</td><td><code>SUM(a &gt; 10)</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Агрегат функция көп жолдан бір сан жасайды және NULL-ды есепке алмайды. Оның жанына жай баған жазба.</p></aside>
   </section>
@@ -128,73 +128,68 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Неше оқушы?</h4>
-        <p>Мектептегі оқушылар санын тап.</p>
+        <p><b class="pk-ask">Мектептегі барлық оқушының санын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">12</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Әр оқушы — <code>students</code> кестесінің бір жолы. Демек жолдарды санау керек.</li><li>Барлық жолды <code>COUNT(*)</code> санайды.</li><li>Топ та, шарт та жоқ, сондықтан нәтижеде бір ғана сан шығады.</li></ol>
+          <pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">FROM</span> students;</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;12&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>COUNT(*)</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Орташа балл</h4>
-        <p>Оқушылардың орташа балын тап.</p>
+        <p><b class="pk-ask">Оқушылардың орташа балын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">AVG(score)</th></tr></thead><tbody><tr><td class="num">76.1818</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;76.1818&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>AVG(score)</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Ең жоғары балл</h4>
-        <p>Ең жоғары балл қанша? Тек санды шығар.</p>
+        <p><b class="pk-ask">Оқушылардың ең жоғары балын шығар.</b> Тек сан керек.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">MAX(score)</th></tr></thead><tbody><tr><td class="num">96</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;96&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>MAX(score)</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Төмені мен жоғарысы</h4>
-        <p>Бір сұраныспен ең төменгі балды <code>eng_az</code>, ең жоғарысын <code>eng_kop</code> деп шығар.</p>
+        <p><b class="pk-ask">Бір сұраныспен ең төмен балды (<code>eng_az</code>) және ең жоғары балды (<code>eng_kop</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">eng_az</th><th class="num">eng_kop</th></tr></thead><tbody><tr><td class="num">45</td><td class="num">96</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;45&quot;,&quot;96&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>MIN, MAX</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Алматылықтар саны</h4>
-        <p>Алматыдан неше оқушы бар?</p>
+        <p><b class="pk-ask">Алматыдан келген оқушылардың санын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">5</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;5&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE city = &#39;Алматы&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Телефоны барлар</h4>
-        <p>Неше оқушының телефоны бар? WHERE қолданба.</p>
+        <p><b class="pk-ask">Телефоны бар оқушылардың санын <code>WHERE</code> қолданбай шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(phone)</th></tr></thead><tbody><tr><td class="num">8</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;8&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>COUNT(phone)</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Бағалар қосындысы</h4>
-        <p>1-нөмірлі оқушының барлық бағасының қосындысын тап.</p>
+        <p><b class="pk-ask">1-нөмірлі оқушының барлық бағасының қосындысын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">SUM(mark)</th></tr></thead><tbody><tr><td class="num">26</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;26&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>SUM(mark), WHERE student_id = 1</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Неше қала?</h4>
-        <p>Оқушылар неше әртүрлі қаладан келген?</p>
+        <p><b class="pk-ask">Оқушылар келген әртүрлі қалалардың санын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(DISTINCT city)</th></tr></thead><tbody><tr><td class="num">5</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;DISTINCT&quot;,&quot;rows&quot;:[[&quot;5&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>COUNT(DISTINCT city)</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Соңғы баға күні</h4>
-        <p>Ең соңғы баға қай күні қойылған?</p>
+        <p><b class="pk-ask"><code>marks</code> кестесіндегі ең соңғы баға қойылған күнді шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>MAX(day)</th></tr></thead><tbody><tr><td>2026-11-20</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;2026-11-20&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>MAX(day)</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Дөңгелек орташа</h4>
-        <p>Барлық бағаның орташасын бір таңбаға дейін дөңгелектеп шығар.</p>
+        <p><b class="pk-ask">Барлық бағаның орташасын үтірден кейін бір цифрға дейін дөңгелектеп шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">ROUND(AVG(mark), 1)</th></tr></thead><tbody><tr><td class="num">7.8</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;7.8&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ROUND(AVG(mark), 1)</p></details>
       </li>
       </ol>
     </section>
@@ -203,38 +198,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Математика есебі</h4>
-        <p>Математикадан неше баға қойылған (<code>sany</code>) және орташасы қанша (<code>orta</code>, екі таңбаға дейін)?</p>
+        <p><b class="pk-ask">Математикадан қойылған бағалардың санын (<code>sany</code>) және орташасын (<code>orta</code>, үтірден кейін екі цифр) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">sany</th><th class="num">orta</th></tr></thead><tbody><tr><td class="num">6</td><td class="num">8.17</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;6&quot;,&quot;8.17&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE subject = &#39;Математика&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Неше адам баға алды?</h4>
-        <p><code>marks</code> кестесінде неше әртүрлі оқушының бағасы бар?</p>
+        <p><b class="pk-ask"><code>marks</code> кестесінде бағасы бар әртүрлі оқушылардың санын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(DISTINCT student_id)</th></tr></thead><tbody><tr><td class="num">8</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;8&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>COUNT(DISTINCT student_id)</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Балл айырмасы</h4>
-        <p>Ең жоғары балл мен ең төменгі балдың айырмасын <code>aiyrma</code> деген атпен шығар.</p>
+        <p><b class="pk-ask">Ең жоғары балл мен ең төменгі балдың айырмасын <code>aiyrma</code> деген атпен шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">aiyrma</th></tr></thead><tbody><tr><td class="num">51</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;51&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>MAX(score) - MIN(score)</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Телефоны жоқтар</h4>
-        <p>Телефоны жоқ оқушылар санын WHERE қолданбай тап, бағаны <code>zhoq</code>.</p>
+        <p><b class="pk-ask">Телефоны жоқ оқушылардың санын <code>WHERE</code> қолданбай шығар.</b> Бағанды <code>zhoq</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">zhoq</th></tr></thead><tbody><tr><td class="num">4</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;4&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>COUNT(*) - COUNT(phone)</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Үздіктер мен қалғандары</h4>
-        <p>Бір сұраныспен балы 80-нен төмен еместер санын (<code>zhogary</code>) және 80-нен төмендер санын (<code>tomen</code>) шығар.</p>
+        <p><b class="pk-ask">Бір сұраныспен екі сан шығар: балы 80 және одан жоғары оқушылар саны (<code>zhogary</code>), балы 80-нен төмен оқушылар саны (<code>tomen</code>).</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">zhogary</th><th class="num">tomen</th></tr></thead><tbody><tr><td class="num">5</td><td class="num">6</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;5&quot;,&quot;6&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>SUM(score &gt;= 80), SUM(score &lt; 80)</p></details>
       </li>
       </ol>
     </section>
@@ -243,38 +233,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Белгісізді нөл деп сана</h4>
-        <p>Балы жоқ оқушыны 0 балл деп есептеп, мектептің орташа балын екі таңбаға дейін шығар.</p>
+        <p><b class="pk-ask">Балы белгісіз оқушыны 0 балл деп есептеп, барлық оқушының орташа балын үтірден кейін екі цифрға дейін дөңгелектеп шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">ROUND(AVG(IFNULL(score, 0)), 2)</th></tr></thead><tbody><tr><td class="num">69.83</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;69.83&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>AVG(IFNULL(score, 0))</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
-        <h4><span class="pk-num" aria-hidden="true">17.</span> Пайызы</h4>
-        <p>Барлық бағаның неше пайызы 9 және 10? Бір таңбаға дейін дөңгелекте, бағаны <code>paiyz</code>.</p>
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Үздік бағалардың үлесі</h4>
+        <p><b class="pk-ask">Барлық бағаның неше пайызы 9 және одан жоғары екенін шығар.</b> Үтірден кейін бір цифрға дейін дөңгелекте, бағанды <code>paiyz</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">paiyz</th></tr></thead><tbody><tr><td class="num">50.0</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;50.0&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>SUM(mark &gt;= 9) / COUNT(*) * 100</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Орташаны қолмен</h4>
-        <p>AVG қолданбай, 6-нөмірлі оқушының орташа бағасын тап.</p>
+        <p><b class="pk-ask">6-нөмірлі оқушының орташа бағасын <code>AVG</code> қолданбай, қосындысын санына бөліп шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">SUM(mark) / COUNT(*)</th></tr></thead><tbody><tr><td class="num">9.6667</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;SUM&quot;,&quot;rows&quot;:[[&quot;9.6667&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Қосындыны санға бөл.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Қойма есебі</h4>
-        <p>«Дүкен» базасынан қоймада бар тауарлар бойынша бір жол шығар: тауар түрлерінің саны (<code>tur</code>), жалпы дана (<code>dana</code>), жалпы құны (<code>qun</code>).</p>
+        <p><b class="pk-ask">«Дүкен» базасындағы қоймада бар тауарлар бойынша үш сан шығар: тауар түрлерінің саны (<code>tur</code>), жалпы данасы (<code>dana</code>), жалпы құны (<code>qun</code>).</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">tur</th><th class="num">dana</th><th class="num">qun</th></tr></thead><tbody><tr><td class="num">9</td><td class="num">800</td><td class="num">269050</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;9&quot;,&quot;800&quot;,&quot;269050&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE stock &gt; 0</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Жас айырмасы</h4>
-        <p>Ең үлкен оқушы мен ең кіші оқушының туған күндерінің арасы неше күн?</p>
+        <p><b class="pk-ask">Ең ерте туған және ең кеш туған оқушының туған күндерінің арасында неше күн барын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">DATEDIFF(MAX(birth), MIN(birth))</th></tr></thead><tbody><tr><td class="num">916</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;916&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DATEDIFF(MAX(birth), MIN(birth))</p></details>
       </li>
       </ol>
     </section>
@@ -289,11 +274,12 @@
 <script type="application/json" id="sql-setups">{"bal":"CREATE DATABASE d14;\nUSE d14;\nCREATE TABLE t (aty VARCHAR(20), ball INT);\nINSERT INTO t VALUES ('Аян', 90), ('Бота', 60), ('Санжар', NULL);"}</script>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

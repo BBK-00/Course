@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,9 +45,9 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#indeks">Индекс деген не?</a><a href="#olsheu">Айырмасын өлшейік</a><a href="#qashan">Қай бағанға қою керек?</a><a href="#tranz">Транзакция: не бәрі, не ештеңе</a><a href="#koshirme">Сақтық көшірме</a><a href="#qauip">Пайдаланушы және құқық</a><a href="#qate">Жиі кететін қателер</a><a href="#boljam">Алдын ала болжа</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#indeks">Индекс ұғымы</a><a href="#olsheu">Индекстің әсерін өлшеу</a><a href="#qashan">Индекс қойылатын бағандар</a><a href="#tranz">Транзакция</a><a href="#koshirme">Сақтық көшірме</a><a href="#qauip">Пайдаланушы және құқық</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="indeks">
-    <h2>Индекс деген не?</h2>
+    <h2>Индекс ұғымы</h2>
     <p>Қалың кітаптан бір сөзді іздегенде екі жол бар: бәрін басынан ақтару немесе соңындағы әліпбилік көрсеткішке қарау. Базадағы <b>индекс</b> — дәл сондай көрсеткіш.</p>
     <p>Индекс реттелген, сондықтан база әр қадамда іздеу аймағын екіге бөледі. Қадамдап көр:</p>
     <div class="st-demo" data-sq="index"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
@@ -57,7 +57,7 @@
     <p><code>Key</code> бағанында <code>MUL</code> пайда болды: бұл бағанда индекс бар, мәні қайталана алады. Іздеу сұранысы өзгермейді, индексті база өзі қолданады.</p>
   </section>
   <section class="st-sec" id="olsheu">
-    <h2>Айырмасын өлшейік</h2>
+    <h2>Индекстің әсерін өлшеу</h2>
     <p>200 000 клиенті бар кестеден телефон бойынша бір адамды іздедік. Нақты өлшеудің нәтижесі:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th></th><th>Қаралған жол</th><th>Уақыты</th></tr></thead><tbody><tr><td>Индекссіз</td><td>200 000</td><td>0,086 секунд</td></tr><tr><td>Индекспен</td><td>1</td><td>0,0004 секунд</td></tr></tbody></table></div>
     <p>Базаның қалай іздейтінін <code>EXPLAIN</code> көрсетеді. Оны сұраныстың алдына жаз да, phpMyAdmin-де орында:</p>
@@ -66,7 +66,7 @@
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Баған</th><th>Индекссіз</th><th>Индекспен</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>NULL</code></td><td><code>idx_phone</code></td></tr><tr><td><code>rows</code></td><td><code>200000</code></td><td><code>1</code></td></tr></tbody></table></div>
   </section>
   <section class="st-sec" id="qashan">
-    <h2>Қай бағанға қою керек?</h2>
+    <h2>Индекс қойылатын бағандар</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Керек</th><th>Керек емес</th></tr></thead><tbody><tr><td>Жиі ізделетін баған: телефон, пошта</td><td>Ешқашан ізделмейтін баған</td></tr><tr><td><code>ORDER BY</code> ішінде жиі тұратын баған</td><td>Екі-үш қана мәні бар баған</td></tr><tr><td>Кестелерді қосатын баған</td><td>Бірнеше жүз жолы бар кесте</td></tr></tbody></table></div>
     <p>Бастапқы кілтке, <code>UNIQUE</code> бағанға және сыртқы кілтке индекс өзі қойылады.</p>
     <p class="st-note">Индекс тегін емес. Жол қосылған сайын база көрсеткішті де жаңартады, сондықтан әр бағанға индекс қойма. <code>LIKE &#39;%сөз&#39;</code> үлгісіне индекс көмектеспейді: сөздің басы белгісіз.</p>
@@ -76,7 +76,7 @@
 <span class="st-k">DESCRIBE</span> products;</code></pre></div><div class="sq-out"><div class="sq-msg ok">Индекс құрылды.</div><div class="sq-msg ok">Орындалды.</div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th class="num">Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(100)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>category</td><td>varchar(50)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>price</td><td>int(11)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>stock</td><td>int(11)</td><td>NO</td><td></td><td class="num">0</td><td></td></tr><tr><td>added</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></div>
   </section>
   <section class="st-sec" id="tranz">
-    <h2>Транзакция: не бәрі, не ештеңе</h2>
+    <h2>Транзакция</h2>
     <p>Айда Бекке 3000 теңге аударады. Бұл — екі нұсқау: бірінен азайту, екіншісіне қосу. Екеуінің арасында жарық өшсе, ақша жоғалады. <b>Транзакция</b> екеуін бөлінбейтін бір жұмысқа айналдырады.</p>
     <div class="st-demo" data-sq="transfer"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Нұсқау</th><th>Мағынасы</th></tr></thead><tbody><tr><td><code>START TRANSACTION;</code></td><td>Осыдан бастап өзгерістер уақытша</td></tr><tr><td><code>COMMIT;</code></td><td>Бәрі дұрыс, біржола сақта</td></tr><tr><td><code>ROLLBACK;</code></td><td>Бәрін бұрынғы қалпына қайтар</td></tr></tbody></table></div>
@@ -116,26 +116,26 @@
 <span class="st-k">GRANT</span> <span class="st-k">SELECT</span>, <span class="st-k">INSERT</span>, <span class="st-k">UPDATE</span>, <span class="st-k">DELETE</span> <span class="st-k">ON</span> dukan.* <span class="st-k">TO</span> <span class="st-s">&#39;dukan_sait&#39;</span>@<span class="st-s">&#39;localhost&#39;</span>;</code></pre></div>
     <p>Бұл пайдаланушы деректі оқып, өзгерте алады, бірақ кестені жоя алмайды. Мұны phpMyAdmin-де орында.</p>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">INDEX</span> idx_city (city);</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;(city)&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>Индекстің қай кестеде екені жазылмаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">INDEX</span> idx_city <span class="st-k">ON</span> customers (city);</code></pre></div><div class="sq-msg ok">Индекс құрылды.</div></div></details><details><summary><code><span class="st-k">START</span> <span class="st-k">TRANSACTION</span>;
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">START</span> <span class="st-k">TRANSACTION</span>;
+<span class="st-k">DELETE</span> <span class="st-k">FROM</span> accounts;
+<span class="st-k">ROLLBACK</span>;
+<span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">FROM</span> accounts;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">3</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>ROLLBACK өшірілген жолдарды қайтарды.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">DESCRIBE</span> orders;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>customer_id</td><td>int(11)</td><td>NO</td><td>MUL</td><td class="null">NULL</td><td></td></tr><tr><td>order_date</td><td>date</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>status</td><td>varchar(20)</td><td>NO</td><td></td><td>жаңа</td><td></td></tr></tbody></table></div><p class="sq-count">4 жол</p><p>Сыртқы кілті бар customer_id бағанына индекс өзі қойылған, сондықтан Key ішінде MUL тұр.</p></div></details></div>
+  </section>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">INDEX</span> idx_city (city);</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;(city)&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>Индекстің қай кестеде екені жазылмаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">INDEX</span> idx_city <span class="st-k">ON</span> customers (city);</code></pre></div><div class="sq-msg ok">Индекс құрылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">START</span> <span class="st-k">TRANSACTION</span>;
 <span class="st-k">UPDATE</span> accounts <span class="st-k">SET</span> balance = <span class="st-n">0</span>;
 <span class="st-k">COMMIT</span>;
 <span class="st-k">ROLLBACK</span>;
-<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> accounts;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td class="num">1</td><td>Айда</td><td class="num">0</td></tr><tr><td class="num">2</td><td>Бек</td><td class="num">0</td></tr><tr><td class="num">3</td><td>Сая</td><td class="num">0</td></tr></tbody></table></div><p class="sq-count">3 жол</p><p>COMMIT жасалғаннан кейін ROLLBACK ештеңені қайтармайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">START</span> <span class="st-k">TRANSACTION</span>;
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> accounts;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td class="num">1</td><td>Айда</td><td class="num">0</td></tr><tr><td class="num">2</td><td>Бек</td><td class="num">0</td></tr><tr><td class="num">3</td><td>Сая</td><td class="num">0</td></tr></tbody></table></div><p class="sq-count">3 жол</p><p>COMMIT жасалғаннан кейін ROLLBACK ештеңені қайтармайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">START</span> <span class="st-k">TRANSACTION</span>;
 <span class="st-k">UPDATE</span> accounts <span class="st-k">SET</span> balance = <span class="st-n">0</span>;
 <span class="st-k">ROLLBACK</span>;
-<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> accounts;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td class="num">1</td><td>Айда</td><td class="num">10000</td></tr><tr><td class="num">2</td><td>Бек</td><td class="num">2000</td></tr><tr><td class="num">3</td><td>Сая</td><td class="num">7000</td></tr></tbody></table></div><p class="sq-count">3 жол</p></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">UNIQUE</span> <span class="st-k">INDEX</span> idx_city <span class="st-k">ON</span> customers (city);</code><span>қате #1062</span></summary><div><div class="sq-msg bad"><code>#1062 - Duplicate entry &#39;Алматы&#39; for key &#39;idx_city&#39;</code><p>Бұл мән кестеде бар, ал баған қайталанбауы керек (PRIMARY KEY немесе UNIQUE).</p></div><p>Қайталанған мәні бар бағанға UNIQUE индекс қойылмайды: Алматы екі рет кездеседі.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">INDEX</span> idx_city <span class="st-k">ON</span> customers (city);</code></pre></div><div class="sq-msg ok">Индекс құрылды.</div></div></details></div>
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> accounts;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td class="num">1</td><td>Айда</td><td class="num">10000</td></tr><tr><td class="num">2</td><td>Бек</td><td class="num">2000</td></tr><tr><td class="num">3</td><td>Сая</td><td class="num">7000</td></tr></tbody></table></div><p class="sq-count">3 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате #1062</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">UNIQUE</span> <span class="st-k">INDEX</span> idx_city <span class="st-k">ON</span> customers (city);</code></summary><div><div class="sq-msg bad"><code>#1062 - Duplicate entry &#39;Алматы&#39; for key &#39;idx_city&#39;</code><p>Бұл мән кестеде бар, ал баған қайталанбауы керек (PRIMARY KEY немесе UNIQUE).</p></div><p>Қайталанған мәні бар бағанға UNIQUE индекс қойылмайды: Алматы екі рет кездеседі.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">INDEX</span> idx_city <span class="st-k">ON</span> customers (city);</code></pre></div><div class="sq-msg ok">Индекс құрылды.</div></div></details></div>
   </section>
-  <section class="st-sec" id="boljam">
-    <h2>Алдын ала болжа</h2>
-    <div class="st-predict sq-predict"><details><summary><code><span class="st-k">START</span> <span class="st-k">TRANSACTION</span>;
-<span class="st-k">DELETE</span> <span class="st-k">FROM</span> accounts;
-<span class="st-k">ROLLBACK</span>;
-<span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">FROM</span> accounts;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">3</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>ROLLBACK өшірілген жолдарды қайтарды.</p></div></details><details><summary><code><span class="st-k">DESCRIBE</span> orders;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>customer_id</td><td>int(11)</td><td>NO</td><td>MUL</td><td class="null">NULL</td><td></td></tr><tr><td>order_date</td><td>date</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>status</td><td>varchar(20)</td><td>NO</td><td></td><td>жаңа</td><td></td></tr></tbody></table></div><p class="sq-count">4 жол</p><p>Сыртқы кілті бар customer_id бағанына индекс өзі қойылған, сондықтан Key ішінде MUL тұр.</p></div></details></div>
-  </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Индекс қосу</td><td><code>CREATE INDEX idx_a ON t (a);</code></td></tr><tr><td>Индексті алу</td><td><code>DROP INDEX idx_a ON t;</code></td></tr><tr><td>Іздеу жолын көру</td><td><code>EXPLAIN SELECT ...</code></td></tr><tr><td>Транзакция</td><td><code>START TRANSACTION; ... COMMIT;</code></td></tr><tr><td>Бәрін қайтару</td><td><code>ROLLBACK;</code></td></tr><tr><td>Көшірме</td><td><code>mysqldump -u root база &gt; файл.sql</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Индекс іздеуді жылдамдатады, транзакция жартылай өзгерістен қорғайды, көшірме бәрінен қорғайды.</p></aside>
   </section>
@@ -150,68 +150,63 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Телефон индексі</h4>
-        <p><code>students</code> кестесінің <code>phone</code> бағанына <code>idx_phone</code> индексін қой.</p>
+        <p><b class="pk-ask"><code>students</code> кестесінің <code>phone</code> бағанына <code>idx_phone</code> деген индекс қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(100)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>class</td><td>varchar(5)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>city</td><td>varchar(50)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>birth</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>score</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>phone</td><td>varchar(20)</td><td>YES</td><td>MUL</td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Индекс <code>CREATE INDEX</code> нұсқауымен қосылады, одан кейін оның аты тұрады: <code>idx_phone</code>.</li><li><code>ON</code> сөзінен кейін кестенің атын, жақшада бағанның атын жаз: <code>ON students (phone)</code>.</li><li><code>DESCRIBE students</code> нәтижесінде <code>phone</code> жолының Key бағанында <code>MUL</code> белгісі шығады.</li></ol>
+          <pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">INDEX</span> idx_phone <span class="st-k">ON</span> students (phone);</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;DESCRIBE students;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;name&quot;,&quot;varchar(100)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;class&quot;,&quot;varchar(5)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;city&quot;,&quot;varchar(50)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;birth&quot;,&quot;date&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;score&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;phone&quot;,&quot;varchar(20)&quot;,&quot;YES&quot;,&quot;MUL&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CREATE INDEX ... ON ...</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Қала индексі</h4>
-        <p><code>students</code> кестесінің <code>city</code> бағанына <code>idx_city</code> индексін қой.</p>
+        <p><b class="pk-ask"><code>students</code> кестесінің <code>city</code> бағанына <code>idx_city</code> деген индекс қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(100)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>class</td><td>varchar(5)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>city</td><td>varchar(50)</td><td>YES</td><td>MUL</td><td class="null">NULL</td><td></td></tr><tr><td>birth</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>score</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>phone</td><td>varchar(20)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;DESCRIBE students;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;name&quot;,&quot;varchar(100)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;class&quot;,&quot;varchar(5)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;city&quot;,&quot;varchar(50)&quot;,&quot;YES&quot;,&quot;MUL&quot;,null,&quot;&quot;],[&quot;birth&quot;,&quot;date&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;score&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;phone&quot;,&quot;varchar(20)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ON students (city)</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Қайталанбас индекс</h4>
-        <p>Үйірме атауы қайталанбауы керек. <code>clubs</code> кестесінің <code>title</code> бағанына <code>idx_title</code> деген UNIQUE индекс қой.</p>
-        <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>title</td><td>varchar(50)</td><td>NO</td><td>UNI</td><td class="null">NULL</td><td></td></tr><tr><td>teacher</td><td>varchar(100)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>room</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
-        <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;DESCRIBE clubs;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;title&quot;,&quot;varchar(50)&quot;,&quot;NO&quot;,&quot;UNI&quot;,null,&quot;&quot;],[&quot;teacher&quot;,&quot;varchar(100)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;room&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CREATE UNIQUE INDEX</p></details>
+        <p>Шот иесінің аты қайталанбауы керек. <b class="pk-ask"><code>accounts</code> кестесінің <code>name</code> бағанына <code>idx_owner</code> деген <code>UNIQUE</code> индекс қос.</b></p>
+        <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(50)</td><td>NO</td><td>UNI</td><td class="null">NULL</td><td></td></tr><tr><td>balance</td><td>int(11)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
+        <div class="sq-task" data-task='{&quot;db&quot;:&quot;bank&quot;,&quot;probe&quot;:&quot;DESCRIBE accounts;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;name&quot;,&quot;varchar(50)&quot;,&quot;NO&quot;,&quot;UNI&quot;,null,&quot;&quot;],[&quot;balance&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Бірінші аударым</h4>
-        <p>Саядан Бекке 1000 теңгені транзакциямен аудар.</p>
+        <p><b class="pk-ask"><code>accounts</code> кестесінде Саядан Бекке 1000 теңгені бір транзакциямен аудар.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td>Айда</td><td class="num">10000</td></tr><tr><td>Бек</td><td class="num">3000</td></tr><tr><td>Сая</td><td class="num">6000</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bank&quot;,&quot;probe&quot;:&quot;SELECT name, balance FROM accounts;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;COMMIT&quot;,&quot;rows&quot;:[[&quot;Айда&quot;,&quot;10000&quot;],[&quot;Бек&quot;,&quot;3000&quot;],[&quot;Сая&quot;,&quot;6000&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>START TRANSACTION, екі UPDATE, COMMIT</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Қайтарып ал</h4>
-        <p>Транзакция баста, барлық шотты өшір, сосын бәрін қайтар. Соңында шоттарды шығар.</p>
+        <p><b class="pk-ask">Транзакция баста, <code>accounts</code> кестесіндегі барлық жолды өшір, сосын бәрін қайтар.</b> <b class="pk-ask">Соңында кестенің барлық жолын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td class="num">1</td><td>Айда</td><td class="num">10000</td></tr><tr><td class="num">2</td><td>Бек</td><td class="num">2000</td></tr><tr><td class="num">3</td><td>Сая</td><td class="num">7000</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bank&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;ROLLBACK&quot;,&quot;rows&quot;:[[&quot;1&quot;,&quot;Айда&quot;,&quot;10000&quot;],[&quot;2&quot;,&quot;Бек&quot;,&quot;2000&quot;],[&quot;3&quot;,&quot;Сая&quot;,&quot;7000&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ROLLBACK</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Сақтау нұсқауы</h4>
-        <p>Транзакцияны біржола сақтайтын бір сөзді жаз.</p>
+        <p><b class="pk-ask">Транзакцияны біржола сақтайтын бір сөзді жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;COMMIT&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>C әрпінен басталады.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Іздеу жолы</h4>
-        <p>Базаның сұранысты қалай орындайтынын көрсететін сөз қайсы?</p>
+        <p><b class="pk-ask">Базаның сұранысты қалай орындайтынын көрсететін, <code>SELECT</code> алдына қойылатын сөзді жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;EXPLAIN&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>SELECT алдына жазылады.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Қайсысында бар?</h4>
-        <p>Кестенің қай бағанына индекс әрқашан өзі қойылады: <code>id</code> (бастапқы кілт) ме, әлде <code>name</code> ме?</p>
+        <p><b class="pk-ask"><code>id</code> (бастапқы кілт) пен <code>name</code> бағандарының қайсысына индексті база өзі қояды?</b> <b class="pk-ask">Атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;id&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бастапқы кілт.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Көшірме бөлімі</h4>
-        <p>phpMyAdmin-де базаның көшірмесін қай бөлім жасайды?</p>
+        <p><b class="pk-ask">phpMyAdmin-де базаның көшірмесін файлға сақтайтын бөлімнің атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;Экспорт&quot;,&quot;Export&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>«Импорт» емес.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Неше қадам?</h4>
-        <p>1000 реттелген мәннің ішінен екіге бөліп іздесек, ең көп дегенде неше қадам керек?</p>
+        <p>Реттелген 1000 мәннің ішінен бір мәнді іздейміз. Әр қадамда тізім екіге бөлініп, жартысы алынып тасталады. <b class="pk-ask">Ең көп дегенде неше қадам керек?</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;10&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>2 × 2 × 2 ... қанша рет көбейтсе, 1000-нан асады?</p></details>
       </li>
       </ol>
     </section>
@@ -220,37 +215,32 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Екі бағанға бір индекс</h4>
-        <p>Пән мен күн бойынша бірге жиі іздейміз. <code>marks</code> кестесіне <code>idx_subject_day</code> индексін екі бағанға (<code>subject</code>, <code>day</code>) қой.</p>
+        <p>Бағалар пәні мен күні бойынша жиі ізделеді. <b class="pk-ask"><code>marks</code> кестесінің <code>subject</code>, <code>day</code> бағандарына ортақ бір индекс қос, оны <code>idx_subject_day</code> деп ата.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>student_id</td><td>int(11)</td><td>NO</td><td>MUL</td><td class="null">NULL</td><td></td></tr><tr><td>subject</td><td>varchar(50)</td><td>NO</td><td>MUL</td><td class="null">NULL</td><td></td></tr><tr><td>mark</td><td>int(11)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>day</td><td>date</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;DESCRIBE marks;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;student_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;MUL&quot;,null,&quot;&quot;],[&quot;subject&quot;,&quot;varchar(50)&quot;,&quot;NO&quot;,&quot;MUL&quot;,null,&quot;&quot;],[&quot;mark&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;day&quot;,&quot;date&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ON marks (subject, day)</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Индексті ауыстыр</h4>
-        <p><code>students</code> кестесінің <code>name</code> бағанына <code>idx_a</code> индексін қой, сосын оны алып таста да, орнына <code>class</code> бағанына <code>idx_class</code> қой.</p>
+        <p><b class="pk-ask"><code>students</code> кестесінің <code>name</code> бағанына <code>idx_a</code> индексін қос.</b> <b class="pk-ask">Сосын оны жойып, <code>class</code> бағанына <code>idx_class</code> индексін қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(100)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>class</td><td>varchar(5)</td><td>NO</td><td>MUL</td><td class="null">NULL</td><td></td></tr><tr><td>city</td><td>varchar(50)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>birth</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>score</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>phone</td><td>varchar(20)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;DESCRIBE students;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;name&quot;,&quot;varchar(100)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;class&quot;,&quot;varchar(5)&quot;,&quot;NO&quot;,&quot;MUL&quot;,null,&quot;&quot;],[&quot;city&quot;,&quot;varchar(50)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;birth&quot;,&quot;date&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;score&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;phone&quot;,&quot;varchar(20)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CREATE, DROP, CREATE</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Комиссиямен</h4>
-        <p>Айда Бекке 5000 теңге аударады, банк Айдадан қосымша 100 теңге ұстайды. Үш шоттың қалдығын дұрыс өзгерт: Бекке тек 5000 түседі.</p>
+        <p>Айда Бекке 5000 теңге аударады, банк Айдадан қосымша 100 теңге ұстайды. <b class="pk-ask"><code>accounts</code> кестесіндегі екі шотты бір транзакциямен өзгерт.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td>Айда</td><td class="num">4900</td></tr><tr><td>Бек</td><td class="num">7000</td></tr><tr><td>Сая</td><td class="num">7000</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bank&quot;,&quot;probe&quot;:&quot;SELECT name, balance FROM accounts;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;START\\s+TRANSACTION&quot;,&quot;rows&quot;:[[&quot;Айда&quot;,&quot;4900&quot;],[&quot;Бек&quot;,&quot;7000&quot;],[&quot;Сая&quot;,&quot;7000&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Айдадан 5100 алынады.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Сату — бір транзакция</h4>
-        <p>3-нөмірлі адам (Дана) 2 Нан алды. Бір транзакцияда: <code>orders</code> ішіне тапсырыс қос (нөмірі 7, күні 2026-12-24), <code>order_items</code> ішіне (7, 1, 2) жаз, Нанның санын 2-ге азайт.</p>
+        <p>«Дүкен» базасында 3-нөмірлі адам 2 Нан (1-нөмірлі тауар) сатып алды. <b class="pk-ask">Бір транзакцияда үш жұмыс орында: <code>orders</code> кестесіне тапсырыс қос (нөмірі 7, күні 2026-12-24), <code>order_items</code> кестесіне (7, 1, 2) жолын қос, Нанның қоймадағы санын 2-ге азайт.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">customer_id</th><th>order_date</th><th class="num">product_id</th><th class="num">qty</th><th class="num">stock</th></tr></thead><tbody><tr><td class="num">3</td><td>2026-12-24</td><td class="num">1</td><td class="num">2</td><td class="num">38</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT o.customer_id, o.order_date, i.product_id, i.qty, p.stock FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.id = 7;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;COMMIT&quot;,&quot;rows&quot;:[[&quot;3&quot;,&quot;2026-12-24&quot;,&quot;1&quot;,&quot;2&quot;,&quot;38&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үш нұсқау және COMMIT</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Қай бағанға?</h4>
-        <p><code>orders</code> кестесінде миллион жол бар. Күнде «соңғы аптаның тапсырыстары» ізделеді. Қай бағанға индекс қояр едің: <code>id</code>, <code>status</code> әлде <code>order_date</code>?</p>
+        <p><code>orders</code> кестесінде миллион жол бар. Күн сайын соңғы аптаның тапсырыстары ізделеді. <b class="pk-ask"><code>id</code>, <code>status</code>, <code>order_date</code> бағандарының қайсысына индекс қосу керек?</b> <b class="pk-ask">Атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;order_date&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE ішінде қай баған тұрады?</p></details>
       </li>
       </ol>
     </section>
@@ -259,35 +249,30 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Ақша жетпесе</h4>
-        <p>Үш адам да 5000 теңгелік билет алмақ. Бір UPDATE жаз: ақшасы жететін шоттан 5000 алынсын, жетпейтін шотқа тиіспесін.</p>
+        <p>Үш адам да 5000 теңгелік билет алмақ. <b class="pk-ask">Ақшасы жететін шоттардан ғана 5000 теңге алатын бір <code>UPDATE</code> жаз.</b> Ақшасы жетпейтін шот өзгермесін.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td>Айда</td><td class="num">5000</td></tr><tr><td>Бек</td><td class="num">2000</td></tr><tr><td>Сая</td><td class="num">2000</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bank&quot;,&quot;probe&quot;:&quot;SELECT name, balance FROM accounts;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айда&quot;,&quot;5000&quot;],[&quot;Бек&quot;,&quot;2000&quot;],[&quot;Сая&quot;,&quot;2000&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE balance &gt;= 5000</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Жартысын қайтар</h4>
-        <p>Айдаға 500 теңге қосып, COMMIT жаса. Содан кейін жаңа транзакцияда барлығын нөлге теңестіріп, ROLLBACK жаса. Соңында Айдада 10500 болуы керек.</p>
+        <p><b class="pk-ask">Бірінші транзакцияда Айданың шотына 500 теңге қосып, сақта.</b> Екінші транзакцияда барлық шотты 0-ге теңестіріп, өзгерісті қайтар. Соңында Айдада 10500 теңге болуы керек.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">balance</th></tr></thead><tbody><tr><td>Айда</td><td class="num">10500</td></tr><tr><td>Бек</td><td class="num">2000</td></tr><tr><td>Сая</td><td class="num">7000</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bank&quot;,&quot;probe&quot;:&quot;SELECT name, balance FROM accounts;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;ROLLBACK&quot;,&quot;rows&quot;:[[&quot;Айда&quot;,&quot;10500&quot;],[&quot;Бек&quot;,&quot;2000&quot;],[&quot;Сая&quot;,&quot;7000&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі бөлек транзакция</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Өз компьютеріңде өлше</h4>
-        <p>phpMyAdmin-де 100 000 жолы бар кесте құрып, іздеуді индекспен және индекссіз салыстыр. Толтыру үшін: <code>INSERT INTO clients (phone) SELECT CONCAT(&#39;8701&#39;, LPAD(seq, 7, &#39;0&#39;)) FROM seq_1_to_100000;</code></p>
+        <p><b class="pk-ask">phpMyAdmin-де <code>clients (id, phone)</code> кестесін құр.</b> <b class="pk-ask">Оны 100 000 жолмен толтыр: <code>INSERT INTO clients (phone) SELECT CONCAT(&#39;8701&#39;, LPAD(seq, 7, &#39;0&#39;)) FROM seq_1_to_100000;</code> Бір телефонды іздейтін сұранысты индекссіз және индекспен <code>EXPLAIN</code> арқылы орындап, <code>rows</code> мәндерін салыстыр.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Индекссіз rows шамамен 100000, индекспен 1 болады. key бағанында индекстің аты шығуы керек.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>EXPLAIN арқылы rows бағанына қара.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Апаттан кейін</h4>
-        <p><code>mektep</code> базасын экспортта. Сосын жаңа <code>mektep2</code> базасын құрып, көшірмені соған импортта. Екі базадағы оқушы санын салыстыр.</p>
+        <p><b class="pk-ask"><code>mektep</code> базасын «Экспорт» арқылы сақта.</b> <b class="pk-ask">Жаңа <code>mektep2</code> базасын құрып таңда да, көшірмені соған «Импорт» арқылы жүкте.</b> <b class="pk-ask">Екі базадағы оқушы санын салыстыр.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> SELECT COUNT(*) FROM mektep2.students; жауабы 12 болуы керек. Көшірме файлының ішінде USE mektep; деген жол болса, оны алып таста.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Импорттан бұрын mektep2 базасын таңда.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Шектеулі пайдаланушы</h4>
-        <p>phpMyAdmin-де <code>oqyrman</code> деген пайдаланушы құр. Ол <code>mektep</code> базасын тек оқи алсын, ештеңе өзгерте алмасын.</p>
+        <p><b class="pk-ask">phpMyAdmin-де <code>oqyrman</code> деген пайдаланушы құр.</b> Оған <code>mektep</code> базасын оқуға ғана рұқсат бер, ештеңе өзгерте алмасын.</p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Нұсқаулар: CREATE USER &#39;oqyrman&#39;@&#39;localhost&#39; IDENTIFIED BY &#39;...&#39;; GRANT SELECT ON mektep.* TO &#39;oqyrman&#39;@&#39;localhost&#39;; Осы пайдаланушымен кірсең, SELECT жұмыс істеп, DELETE қате беруі керек.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>GRANT SELECT ON mektep.*</p></details>
       </li>
       </ol>
     </section>
@@ -302,11 +287,12 @@
 <script type="application/json" id="sql-setups">{"bank":"CREATE DATABASE d20;\nUSE d20;\nCREATE TABLE accounts (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT NULL, balance INT NOT NULL);\nINSERT INTO accounts (name, balance) VALUES ('Айда', 10000), ('Бек', 2000), ('Сая', 7000);"}</script>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,15 +45,15 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#eske">Байланыс неден тұрады?</a><a href="#quru">Сыртқы кілті бар кесте</a><a href="#qorgau">База нені қорғайды?</a><a href="#ondelete">Өшіргенде не болсын?</a><a href="#turler">Байланыстың үш түрі</a><a href="#kosu">Дайын кестеге қосу</a><a href="#ret">Рет маңызды</a><a href="#qate">Жиі кететін қателер</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#eske">Кестелер байланысы</a><a href="#quru">Сыртқы кілті бар кесте құру</a><a href="#qorgau">Деректің тұтастығын қорғау</a><a href="#ondelete">Өшіру тәртібі: ON DELETE</a><a href="#turler">Байланыс түрлері</a><a href="#kosu">Дайын кестеге сыртқы кілт қосу</a><a href="#ret">Жұмыс реті</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="eske">
-    <h2>Байланыс неден тұрады?</h2>
+    <h2>Кестелер байланысы</h2>
     <p>Екінші сабақта сатып алушы мен тапсырысты екі кестеге бөлген едік. Тапсырыста адамның аты емес, <b>нөмірі</b> тұрады:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Кесте</th><th>Баған</th><th>Рөлі</th></tr></thead><tbody><tr><td><code>customers</code></td><td><code>id</code></td><td>Бастапқы кілт: адамның нөмірі</td></tr><tr><td><code>orders</code></td><td><code>customer_id</code></td><td>Сыртқы кілт: осы тапсырыс кімдікі</td></tr></tbody></table></div>
     <p>Нөмірді қарапайым <code>INT</code> бағанында сақтай салса да болады. Бірақ база оның шын адамға тиесілі екенін тексермейді. Тексеруі үшін <code>FOREIGN KEY</code> ережесін қосу керек.</p>
   </section>
   <section class="st-sec" id="quru">
-    <h2>Сыртқы кілті бар кесте</h2>
+    <h2>Сыртқы кілті бар кесте құру</h2>
     <p>Алдымен негізгі кесте, сосын оған сілтейтін кесте құрылады:</p>
     <div class="sq-ex" data-db="b0"><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> customers (
   id <span class="st-t">INT</span> <span class="st-k">AUTO_INCREMENT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>,
@@ -70,7 +70,7 @@
     <p class="st-note">Екі бағанның типі бірдей болуы керек. <code>id</code> — <code>INT</code> болса, <code>customer_id</code> де <code>INT</code>.</p>
   </section>
   <section class="st-sec" id="qorgau">
-    <h2>База нені қорғайды?</h2>
+    <h2>Деректің тұтастығын қорғау</h2>
     <p>Кестелерді толтырып көрейік. Бар адамға тапсырыс қосылады:</p>
     <div class="sq-ex" data-db="b1"><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> orders (customer_id, order_date) <span class="st-k">VALUES</span> (<span class="st-n">1</span>, <span class="st-s">&#39;2026-12-20&#39;</span>);
 <span class="st-k">SELECT</span> * <span class="st-k">FROM</span> orders;</code></pre></div><div class="sq-out"><div class="sq-msg ok">1 жол қосылды.</div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">customer_id</th><th>order_date</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>2026-12-01</td></tr><tr><td class="num">2</td><td class="num">1</td><td>2026-12-20</td></tr></tbody></table></div><p class="sq-count">2 жол</p></div></div>
@@ -81,7 +81,7 @@
     <p>База <code>1451</code> қатесін берді: бұл адамға сілтейтін жолдар бар.</p>
   </section>
   <section class="st-sec" id="ondelete">
-    <h2>Өшіргенде не болсын?</h2>
+    <h2>Өшіру тәртібі: ON DELETE</h2>
     <p>Әдетте база өшіруге тыйым салады. Бірақ басқа тәртіп таңдауға болады. Ол кесте құрғанда <code>ON DELETE</code> сөзімен жазылады:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Жазу</th><th>Негізгі жол өшсе</th></tr></thead><tbody><tr><td><code>ON DELETE RESTRICT</code></td><td>Өшіруге тыйым салады (әдепкі тәртіп)</td></tr><tr><td><code>ON DELETE CASCADE</code></td><td>Байланысқан жолдар да бірге өшеді</td></tr><tr><td><code>ON DELETE SET NULL</code></td><td>Байланысқан жолда нөмір <code>NULL</code> болады</td></tr></tbody></table></div>
     <p>Жазба өшсе, оның пікірлері де керексіз. Мұнда <code>CASCADE</code> орынды:</p>
@@ -99,7 +99,7 @@
     <p class="st-note"><code>CASCADE</code> ыңғайлы, бірақ қауіпті: бір жолды өшірсең, жүздеген жол бірге кетуі мүмкін. Тапсырыс, төлем сияқты маңызды деректерге оны қойма.</p>
   </section>
   <section class="st-sec" id="turler">
-    <h2>Байланыстың үш түрі</h2>
+    <h2>Байланыс түрлері</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Түрі</th><th>Мысал</th><th>Қалай жасалады</th></tr></thead><tbody><tr><td>Бірге көп</td><td>Бір адам — көп тапсырыс</td><td>«Көп» жақтағы кестеге сыртқы кілт</td></tr><tr><td>Көпке көп</td><td>Бір тапсырыста көп тауар, бір тауар көп тапсырыста</td><td>Арадағы үшінші кесте</td></tr><tr><td>Бірге бір</td><td>Адам — оның паспорты</td><td>Сыртқы кілтке <code>UNIQUE</code> қосылады</td></tr></tbody></table></div>
     <h3 class="sq-h3">Көпке көп</h3>
     <p>Бір тапсырыста бірнеше тауар бар. Бір тауар бірнеше тапсырыста кездеседі. Екі кестенің ешқайсысына бір бағанмен сыймайды. Сондықтан арасына үшінші кесте қойылады. Оның әр жолы — «мына тапсырыста мына тауардан осынша бар» деген бір жазу:</p>
@@ -116,7 +116,7 @@
 <span class="st-k">SHOW</span> <span class="st-k">TABLES</span>;</code></pre></div><div class="sq-out"><div class="sq-msg ok">order_items кестесі құрылды.</div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Tables_in_d16</th></tr></thead><tbody><tr><td>customers</td></tr><tr><td>order_items</td></tr><tr><td>orders</td></tr><tr><td>products</td></tr></tbody></table></div><p class="sq-count">4 жол</p></div></div>
   </section>
   <section class="st-sec" id="kosu">
-    <h2>Дайын кестеге қосу</h2>
+    <h2>Дайын кестеге сыртқы кілт қосу</h2>
     <p>Кесте бұрыннан бар болса, сыртқы кілт <code>ALTER TABLE</code> арқылы қосылады. Оған ат берген дұрыс, сонда кейін алып тастау оңай:</p>
     <div class="sq-ex" data-db="b3"><div class="st-block"><pre class="st-src"><code><span class="st-k">ALTER</span> <span class="st-k">TABLE</span> orders
 <span class="st-k">ADD</span> <span class="st-k">CONSTRAINT</span> fk_orders_customer
@@ -127,19 +127,30 @@
     <figure class="sq-shot"><a href="/assets/sql/img/pma-designer.webp" target="_blank" title="Үлкейтіп ашу"><img src="/assets/sql/img/pma-designer.webp" width="1280" height="720" loading="lazy" alt="«Дизайнер» бөлімі: «Дүкен» базасының төрт кестесі және олардың байланысы."></a><figcaption>«Дизайнер» бөлімі: «Дүкен» базасының төрт кестесі және олардың байланысы.</figcaption></figure>
   </section>
   <section class="st-sec" id="ret">
-    <h2>Рет маңызды</h2>
+    <h2>Жұмыс реті</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Жұмыс</th><th>Реті</th></tr></thead><tbody><tr><td>Кесте құру</td><td>Алдымен негізгі (<code>customers</code>), сосын сілтейтін (<code>orders</code>)</td></tr><tr><td>Дерек қосу</td><td>Алдымен адам, сосын оның тапсырысы</td></tr><tr><td>Өшіру</td><td>Алдымен тапсырыстар, сосын адам</td></tr><tr><td>Кестені жою</td><td>Алдымен <code>orders</code>, сосын <code>customers</code></td></tr></tbody></table></div>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">INT</span>, <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code><span>қате #1005</span></summary><div><div class="sq-msg bad"><code>#1005 - Can&#39;t create table `d16`.`orders` (errno: 150 &quot;Foreign key constraint is incorrectly formed&quot;)</code><p>FOREIGN KEY қате құрылған. Сілтеме жасалатын баған PRIMARY KEY болуы және екі бағанның типі бірдей болуы керек.</p></div><p>Сілтейтін кесте бірінші құрылды, ал негізгісі әлі жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> customers (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
-<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">INT</span>, <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code></pre></div><div class="sq-msg ok">orders кестесі құрылды.</div></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> customers (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
-<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">VARCHAR</span>(<span class="st-n">10</span>), <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code><span>қате #1005</span></summary><div><div class="sq-msg bad"><code>#1005 - Can&#39;t create table `d16`.`orders` (errno: 150 &quot;Foreign key constraint is incorrectly formed&quot;)</code><p>FOREIGN KEY қате құрылған. Сілтеме жасалатын баған PRIMARY KEY болуы және екі бағанның типі бірдей болуы керек.</p></div><p>Типтері әртүрлі: бірі — сан, екіншісі — мәтін.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> customers (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
-<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">INT</span>, <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code></pre></div><div class="sq-msg ok">orders кестесі құрылды.</div></div></details><details><summary><code><span class="st-k">DROP</span> <span class="st-k">TABLE</span> customers;</code><span>қате #1451</span></summary><div><div class="sq-msg bad"><code>#1451 - Cannot delete or update a parent row: a foreign key constraint fails</code><p>Бұл жолға басқа кестедегі жолдар сілтеме жасап тұр. Алдымен соларды өшір.</p></div><p>Негізгі кестені бірінші жоюға болмайды, оған сілтейтін кесте бар.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">DROP</span> <span class="st-k">TABLE</span> orders;
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> customers (name) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Дана&#39;</span>);
+<span class="st-k">DELETE</span> <span class="st-k">FROM</span> customers <span class="st-k">WHERE</span> id = <span class="st-n">3</span>;
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> customers;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім</td></tr><tr><td class="num">2</td><td>Нұрлан</td></tr></tbody></table></div><p class="sq-count">2 жол</p><p>Дананың тапсырысы жоқ, оған ешбір жол сілтемейді. Сондықтан база оны еркін өшірді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> units (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
+<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> staff (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, unit_id <span class="st-t">INT</span>, <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (unit_id) <span class="st-k">REFERENCES</span> <span class="st-k">units</span>(id) <span class="st-k">ON</span> <span class="st-k">DELETE</span> <span class="st-k">SET</span> <span class="st-k">NULL</span>);
+<span class="st-k">INSERT</span> <span class="st-k">INTO</span> units <span class="st-k">VALUES</span> (<span class="st-n">1</span>), (<span class="st-n">2</span>);
+<span class="st-k">INSERT</span> <span class="st-k">INTO</span> staff <span class="st-k">VALUES</span> (<span class="st-n">10</span>, <span class="st-n">1</span>), (<span class="st-n">11</span>, <span class="st-n">2</span>);
+<span class="st-k">DELETE</span> <span class="st-k">FROM</span> units <span class="st-k">WHERE</span> id = <span class="st-n">1</span>;
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> staff;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">unit_id</th></tr></thead><tbody><tr><td class="num">10</td><td class="null">NULL</td></tr><tr><td class="num">11</td><td class="num">2</td></tr></tbody></table></div><p class="sq-count">2 жол</p><p>1-бөлім өшкенде, оған сілтейтін қызметкер қалды, тек бөлімінің орнында NULL тұр.</p></div></details></div>
+  </section>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате #1005</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">INT</span>, <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code></summary><div><div class="sq-msg bad"><code>#1005 - Can&#39;t create table `d16`.`orders` (errno: 150 &quot;Foreign key constraint is incorrectly formed&quot;)</code><p>FOREIGN KEY қате құрылған. Сілтеме жасалатын баған PRIMARY KEY болуы және екі бағанның типі бірдей болуы керек.</p></div><p>Сілтейтін кесте бірінші құрылды, ал негізгісі әлі жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> customers (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
+<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">INT</span>, <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code></pre></div><div class="sq-msg ok">orders кестесі құрылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате #1005</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> customers (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
+<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">VARCHAR</span>(<span class="st-n">10</span>), <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code></summary><div><div class="sq-msg bad"><code>#1005 - Can&#39;t create table `d16`.`orders` (errno: 150 &quot;Foreign key constraint is incorrectly formed&quot;)</code><p>FOREIGN KEY қате құрылған. Сілтеме жасалатын баған PRIMARY KEY болуы және екі бағанның типі бірдей болуы керек.</p></div><p>Типтері әртүрлі: бірі — сан, екіншісі — мәтін.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> customers (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
+<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> orders (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, customer_id <span class="st-t">INT</span>, <span class="st-k">FOREIGN</span> <span class="st-k">KEY</span> (customer_id) <span class="st-k">REFERENCES</span> <span class="st-k">customers</span>(id));</code></pre></div><div class="sq-msg ok">orders кестесі құрылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате #1451</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">DROP</span> <span class="st-k">TABLE</span> customers;</code></summary><div><div class="sq-msg bad"><code>#1451 - Cannot delete or update a parent row: a foreign key constraint fails</code><p>Бұл жолға басқа кестедегі жолдар сілтеме жасап тұр. Алдымен соларды өшір.</p></div><p>Негізгі кестені бірінші жоюға болмайды, оған сілтейтін кесте бар.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">DROP</span> <span class="st-k">TABLE</span> orders;
 <span class="st-k">DROP</span> <span class="st-k">TABLE</span> customers;</code></pre></div><div class="sq-msg ok">customers кестесі өшірілді.</div></div></details></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Сыртқы кілт</td><td><code>FOREIGN KEY (a_id) REFERENCES a(id)</code></td></tr><tr><td>Бірге өшсін</td><td><code>... ON DELETE CASCADE</code></td></tr><tr><td>NULL болсын</td><td><code>... ON DELETE SET NULL</code></td></tr><tr><td>Дайын кестеге қосу</td><td><code>ALTER TABLE t ADD CONSTRAINT ат FOREIGN KEY ...</code></td></tr><tr><td>Алып тастау</td><td><code>ALTER TABLE t DROP FOREIGN KEY ат;</code></td></tr><tr><td>Көпке көп</td><td>Екі сыртқы кілті бар аралық кесте</td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Сыртқы кілт «көп» жақтағы кестеде тұрады. Алдымен негізгі кесте, сосын сілтейтін кесте құрылады.</p></aside>
   </section>
@@ -154,68 +165,63 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Қай баған сілтейді?</h4>
-        <p><code>marks</code> кестесінде оқушыға сілтейтін баған қайсы?</p>
-        <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;student_id&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Аты кестенің атынан шыққан.</p></details>
+        <p><b class="pk-ask"><code>marks</code> кестесінде оқушыға сілтейтін бағанның атын жаз.</b></p>
+        
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li><code>marks</code> кестесінің бағандарын қара: <code>id</code>, <code>student_id</code>, <code>subject</code>, <code>mark</code>, <code>day</code>.</li><li><code>student_id</code> мәндері <code>students</code> кестесінің <code>id</code> бағанындағы нөмірлерге сәйкес келеді.</li><li>Демек оқушыға сілтейтін баған — <code>student_id</code>.</li></ol>
+          <p>Жауабы: <b>student_id</b></p>
+        </div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;student_id&quot;]}'></div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Байланыс түрі</h4>
-        <p>Бір оқушының көп бағасы болады, ал бір баға бір оқушыға ғана тиесілі. Бұл байланыстың түрін жаз: «бірге бір», «бірге көп» немесе «көпке көп».</p>
+        <p>Бір оқушының көп бағасы болады, ал бір баға бір оқушыға ғана тиесілі. <b class="pk-ask">Бұл байланыстың түрін жаз: «бірге бір», «бірге көп» немесе «көпке көп».</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;бірге көп&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бір жағында бір, екінші жағында көп.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Аралық кесте</h4>
-        <p>Оқушы мен үйірме «көпке көп» байланысқан. «Мектеп» базасында олардың арасындағы кесте қайсы?</p>
+        <p>Оқушы мен үйірме «көпке көп» байланысқан. <b class="pk-ask">«Мектеп» базасында осы екеуінің арасында тұрған кестенің атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;members&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Онда екі нөмір және қосылған күні бар.</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Кітап пен автор</h4>
-        <p>Базада <code>authors</code> кестесі бар. <code>books</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>title</code> — 100 таңба; <code>author_id</code> — бүтін сан, <code>authors</code> кестесіне сыртқы кілт.</p>
+        <p>Базада <code>authors</code> кестесі бар. <b class="pk-ask"><code>books</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>title</code> — 100 таңбалық мәтін; <code>author_id</code> — бүтін сан, <code>authors</code> кестесіне сілтейтін сыртқы кілт.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>title</td><td>varchar(100)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>author_id</td><td>int(11)</td><td>YES</td><td>MUL</td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;avtor&quot;,&quot;probe&quot;:&quot;DESCRIBE books;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;FOREIGN\\s+KEY&quot;,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;title&quot;,&quot;varchar(100)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;author_id&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;MUL&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>FOREIGN KEY (author_id) REFERENCES authors(id)</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Нұрланға тапсырыс</h4>
-        <p><code>orders</code> кестесіне Нұрланның (2-нөмір) 2026-12-24 күнгі тапсырысын қос.</p>
+        <p><b class="pk-ask"><code>orders</code> кестесіне 2-нөмірлі сатып алушының 2026-12-24 күнгі тапсырысын қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">customer_id</th><th>order_date</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>2026-12-01</td></tr><tr><td class="num">2</td><td class="num">2</td><td>2026-12-24</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b1&quot;,&quot;probe&quot;:&quot;SELECT * FROM orders;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;1&quot;,&quot;2026-12-01&quot;],[&quot;2&quot;,&quot;2&quot;,&quot;2026-12-24&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>customer_id = 2</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Жаңа адам, жаңа тапсырыс</h4>
-        <p><code>Дана</code> деген адамды қосып, оған 2026-12-25 күніне тапсырыс жаз. Дананың нөмірі 3 болады.</p>
+        <p><b class="pk-ask"><code>customers</code> кестесіне <code>Дана</code> деген адамды қос, оның нөмірі 3 болады.</b> <b class="pk-ask">Сосын <code>orders</code> кестесіне оның 2026-12-25 күнгі тапсырысын қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">customer_id</th><th>order_date</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>2026-12-01</td></tr><tr><td class="num">2</td><td class="num">3</td><td>2026-12-25</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b1&quot;,&quot;probe&quot;:&quot;SELECT * FROM orders;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;1&quot;,&quot;2026-12-01&quot;],[&quot;2&quot;,&quot;3&quot;,&quot;2026-12-25&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен customers, сосын orders</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Дұрыс ретпен өшір</h4>
-        <p>Айгерімді (1-нөмір) және оның тапсырыстарын өшір.</p>
+        <p><b class="pk-ask">Айгерімнің (1-нөмір) алдымен тапсырыстарын, сосын өзін базадан өшір.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">adam</th><th class="num">tapsyrys</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">0</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b1&quot;,&quot;probe&quot;:&quot;SELECT (SELECT COUNT(*) FROM customers) AS adam, (SELECT COUNT(*) FROM orders) AS tapsyrys;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;0&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен orders ішінен</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Қате нөмірі</h4>
-        <p>Тапсырысы бар адамды өшірмек болғанда қандай қате нөмірі шығады?</p>
+        <p><b class="pk-ask">Тапсырысы бар адамды <code>DELETE</code> арқылы өшірмек болғанда шығатын қатенің нөмірін жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;1451&quot;,&quot;#1451&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Сабақтағы «Екінші қорғаныс» бөлігін қара.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Бірге өшетін</h4>
-        <p>Негізгі жол өшкенде байланысқан жолдарды да өшіретін сөзді жаз. ON DELETE дегеннен кейін не тұрады?</p>
+        <p><b class="pk-ask">Негізгі жол өшкенде байланысқан жолдар да өшуі үшін <code>ON DELETE</code> сөздерінен кейін не жазылады?</b> <b class="pk-ask">Бір сөзбен жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;CASCADE&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>C әрпінен басталады.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Екі кестені жой</h4>
-        <p>Базада үш кесте бар. <code>customers</code> пен <code>orders</code> кестелерін қатесіз жой, <code>products</code> қалсын.</p>
+        <p>Базада <code>customers</code>, <code>orders</code>, <code>products</code> кестелері бар. <b class="pk-ask">Қате шықпайтын ретпен <code>orders</code> пен <code>customers</code> кестелерін жой, <code>products</code> қалсын.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Tables_in_d16</th></tr></thead><tbody><tr><td>products</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b2&quot;,&quot;probe&quot;:&quot;SHOW TABLES;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;products&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен сілтейтін кесте.</p></details>
       </li>
       </ol>
     </section>
@@ -224,37 +230,32 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Сынып пен оқушы</h4>
-        <p>Екі кесте құр: <code>classes</code> (<code>id</code> — бастапқы кілт, <code>title</code> — 5 таңба) және <code>pupils</code> (<code>id</code> — бастапқы кілт, <code>name</code> — 50 таңба, <code>class_id</code> — <code>classes</code> кестесіне сыртқы кілт).</p>
+        <p><b class="pk-ask">Екі кесте құр.</b> Біріншісі <code>classes</code>: <code>id</code> — бүтін сан, бастапқы кілт; <code>title</code> — 5 таңбалық мәтін. Екіншісі <code>pupils</code>: <code>id</code> — бүтін сан, бастапқы кілт; <code>name</code> — 50 таңбалық мәтін; <code>class_id</code> — бүтін сан, <code>classes</code> кестесіне сілтейтін сыртқы кілт.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>name</td><td>varchar(50)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>class_id</td><td>int(11)</td><td>YES</td><td>MUL</td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b0&quot;,&quot;probe&quot;:&quot;DESCRIBE pupils;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;FOREIGN\\s+KEY&quot;,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;name&quot;,&quot;varchar(50)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;class_id&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;MUL&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен classes.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Кейін қосылған ереже</h4>
-        <p><code>orders</code> кестесінде сыртқы кілт жоқ. <code>customer_id</code> бағанын <code>customers</code> кестесіне байланыстыр, ережені <code>fk_customer</code> деп ата.</p>
+        <p>Дайын <code>orders</code> кестесінде сыртқы кілт жоқ. <b class="pk-ask"><code>customer_id</code> бағанынан <code>customers</code> кестесіне сыртқы кілт қос, оны <code>fk_customer</code> деп ата.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>customer_id</td><td>int(11)</td><td>NO</td><td>MUL</td><td class="null">NULL</td><td></td></tr><tr><td>order_date</td><td>date</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b3&quot;,&quot;probe&quot;:&quot;DESCRIBE orders;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;customer_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;MUL&quot;,null,&quot;&quot;],[&quot;order_date&quot;,&quot;date&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ALTER TABLE orders ADD CONSTRAINT fk_customer FOREIGN KEY ...</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Автор өшсе де, кітап қалсын</h4>
-        <p><code>books</code> кестесін құр: <code>id</code> — бастапқы кілт, <code>title</code> — 100 таңба, <code>author_id</code>. Автор өшірілсе, кітап қалып, <code>author_id</code> мәні NULL болсын. Сосын (1, <code>Абай жолы</code>, 2) жолын қосып, 2-нөмірлі авторды өшір.</p>
+        <p><b class="pk-ask"><code>books</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>title</code> — 100 таңбалық мәтін; <code>author_id</code> — бүтін сан, <code>authors</code> кестесіне сыртқы кілт.</b> Автор өшсе, <code>author_id</code> мәні <code>NULL</code> болсын. <b class="pk-ask">Сосын (1, <code>Абай жолы</code>, 2) жолын қос та, 2-нөмірлі авторды өшір.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th><th>author_id</th></tr></thead><tbody><tr><td class="num">1</td><td>Абай жолы</td><td class="null">NULL</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;avtor&quot;,&quot;probe&quot;:&quot;SELECT * FROM books;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Абай жолы&quot;,null]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ON DELETE SET NULL</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Тапсырыс құрамы</h4>
-        <p><code>order_items</code> кестесін құр: <code>order_id</code> мен <code>product_id</code> — міндетті, бірге бастапқы кілт, екеуі де сыртқы кілт; <code>qty</code> — міндетті бүтін сан, әдепкі мәні 1.</p>
+        <p><b class="pk-ask"><code>order_items</code> кестесін құр: <code>order_id</code> мен <code>product_id</code> — бүтін сандар, міндетті, екеуі бірге бастапқы кілт, әрқайсысы <code>orders</code> және <code>products</code> кестелеріне сыртқы кілт; <code>qty</code> — бүтін сан, міндетті, әдепкі мәні 1.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th class="num">Default</th><th>Extra</th></tr></thead><tbody><tr><td>order_id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>product_id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>qty</td><td>int(11)</td><td>NO</td><td></td><td class="num">1</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b2&quot;,&quot;probe&quot;:&quot;DESCRIBE order_items;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;FOREIGN\\s+KEY&quot;,&quot;rows&quot;:[[&quot;order_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;product_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;qty&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;&quot;,&quot;1&quot;,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>PRIMARY KEY (order_id, product_id)</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Қай кестеде тұрады?</h4>
-        <p>Бір дәрігерге көп науқас жазылады, бір жазылу бір дәрігерге ғана. Кестелері: <code>doctors</code>, <code>visits</code>. Сыртқы кілт қай кестеде тұруы керек?</p>
+        <p>Бір дәрігерге көп науқас жазылады, ал бір жазылу бір дәрігерге ғана тиесілі. Кестелері: <code>doctors</code>, <code>visits</code>. <b class="pk-ask">Сыртқы кілт тұратын кестенің атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;visits&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>«Көп» жақта.</p></details>
       </li>
       </ol>
     </section>
@@ -263,36 +264,31 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Көпке көп құр</h4>
-        <p>Базада <code>films</code> пен <code>actors</code> бар. Оларды байланыстыратын <code>film_actors</code> кестесін құр (<code>film_id</code>, <code>actor_id</code> — міндетті, екеуі бірге бастапқы кілт, екеуі де сыртқы кілт). Сосын екі актерді де 1-нөмірлі фильмге жаз.</p>
+        <p>Базада <code>films</code> пен <code>actors</code> кестелері бар. <b class="pk-ask">Оларды байланыстыратын <code>film_actors</code> кестесін құр: <code>film_id</code> мен <code>actor_id</code> — бүтін сандар, міндетті, екеуі бірге бастапқы кілт, әрқайсысы сыртқы кілт.</b> <b class="pk-ask">Сосын 1-нөмірлі фильмге 1 және 2-нөмірлі актерлерді қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">film_id</th><th class="num">actor_id</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td></tr><tr><td class="num">1</td><td class="num">2</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;film&quot;,&quot;probe&quot;:&quot;SELECT * FROM film_actors ORDER BY actor_id;&quot;,&quot;ordered&quot;:true,&quot;rows&quot;:[[&quot;1&quot;,&quot;1&quot;],[&quot;1&quot;,&quot;2&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі сыртқы кілт, бір ортақ бастапқы кілт.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Бірге бір</h4>
-        <p>Адам және оның паспорты: <code>people</code> (<code>id</code> — бастапқы кілт, <code>name</code> — 50 таңба) және <code>passports</code> (<code>id</code> — бастапқы кілт, <code>number</code> — 10 таңба, <code>person_id</code> — сыртқы кілт). Бір адамға екі паспорт жазылмауы керек.</p>
+        <p><b class="pk-ask">Екі кесте құр.</b> Біріншісі <code>people</code>: <code>id</code> — бүтін сан, бастапқы кілт; <code>name</code> — 50 таңбалық мәтін. Екіншісі <code>passports</code>: <code>id</code> — бүтін сан, бастапқы кілт; <code>number</code> — 10 таңбалық мәтін; <code>person_id</code> — бүтін сан, <code>people</code> кестесіне сыртқы кілт. Бір адамға екі паспорт жазылмайтын болсын.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>number</td><td>varchar(10)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>person_id</td><td>int(11)</td><td>YES</td><td>UNI</td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b0&quot;,&quot;probe&quot;:&quot;DESCRIBE passports;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;FOREIGN\\s+KEY&quot;,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;number&quot;,&quot;varchar(10)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;person_id&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;UNI&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>person_id INT UNIQUE</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Тізбек болып өшсін</h4>
-        <p><code>topics</code> (<code>id</code> бастапқы кілт) және <code>messages</code> (<code>id</code> бастапқы кілт, <code>topic_id</code>) кестелерін құр. Тақырып өшсе, хабарлары да өшсін. topics ішіне 1 мен 2-ні, messages ішіне (1,1), (2,1), (3,2) жолдарын қосып, 1-тақырыпты өшір.</p>
+        <p><b class="pk-ask"><code>topics</code> (<code>id</code> — бүтін сан, бастапқы кілт) және <code>messages</code> (<code>id</code> — бүтін сан, бастапқы кілт, <code>topic_id</code> — сыртқы кілт) кестелерін құр.</b> Тақырып өшсе, хабарлары да өшсін. <b class="pk-ask"><code>topics</code> ішіне 1 мен 2-ні, <code>messages</code> ішіне (1, 1), (2, 1), (3, 2) жолдарын қос та, 1-тақырыпты өшір.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">topic_id</th></tr></thead><tbody><tr><td class="num">3</td><td class="num">2</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;b0&quot;,&quot;probe&quot;:&quot;SELECT * FROM messages;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;3&quot;,&quot;2&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ON DELETE CASCADE</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Кітапхана сызбасы</h4>
-        <p>Кітапхана базасының кестелерін ойлап тап: кітаптар, авторлар, оқырмандар, берілген кітаптар. Бір кітаптың бірнеше авторы болуы мүмкін. Барлық сыртқы кілтті көрсетіп, <code>CREATE TABLE</code> кодын жаз.</p>
+        <p><b class="pk-ask">Кітапхана базасын ойлап тап: кітаптар, авторлар, оқырмандар, берілген кітаптар.</b> Бір кітаптың бірнеше авторы болуы мүмкін. <b class="pk-ask">Барлық кестенің <code>CREATE TABLE</code> кодын сыртқы кілттерімен жаз.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Бес кесте болуы керек: books, authors, book_authors (book_id, author_id), readers, loans (book_id, reader_id, taken, returned). phpMyAdmin-нің «Дизайнер» бөлімінде байланыс сызықтары көрінсе, дұрыс құрдың.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Кітап пен автор — көпке көп, демек аралық кесте керек.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Дизайнерден оқы</h4>
-        <p>phpMyAdmin-де <code>dukan</code> базасының «Дизайнер» бөлімін аш. <code>order_items</code> кестесінен неше байланыс сызығы шығады?</p>
+        <p>phpMyAdmin-де <code>dukan</code> базасының «Дизайнер» бөлімін аш. <b class="pk-ask"><code>order_items</code> кестесінен шығатын байланыс сызықтарының санын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;2&quot;,&quot;екі&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр сыртқы кілт — бір сызық.</p></details>
       </li>
       </ol>
     </section>
@@ -307,11 +303,12 @@
 <script type="application/json" id="sql-setups">{"b0":"CREATE DATABASE d16;\nUSE d16;","b1":"CREATE DATABASE d16;\nUSE d16;\nCREATE TABLE customers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL);\nCREATE TABLE orders (id INT AUTO_INCREMENT PRIMARY KEY, customer_id INT NOT NULL, order_date DATE NOT NULL, FOREIGN KEY (customer_id) REFERENCES customers(id));\nINSERT INTO customers (name) VALUES ('Айгерім'), ('Нұрлан');\nINSERT INTO orders (customer_id, order_date) VALUES (1, '2026-12-01');","b2":"CREATE DATABASE d16;\nUSE d16;\nCREATE TABLE customers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL);\nCREATE TABLE orders (id INT AUTO_INCREMENT PRIMARY KEY, customer_id INT NOT NULL, order_date DATE NOT NULL, FOREIGN KEY (customer_id) REFERENCES customers(id));\nINSERT INTO customers (name) VALUES ('Айгерім'), ('Нұрлан');\nINSERT INTO orders (customer_id, order_date) VALUES (1, '2026-12-01');\nCREATE TABLE products (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL);","b3":"CREATE DATABASE d16;\nUSE d16;\nCREATE TABLE customers (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL);\nCREATE TABLE orders (id INT AUTO_INCREMENT PRIMARY KEY, customer_id INT NOT NULL, order_date DATE NOT NULL);\nINSERT INTO customers (name) VALUES ('Айгерім'), ('Нұрлан');\nINSERT INTO orders (customer_id, order_date) VALUES (1, '2026-12-01');","avtor":"CREATE DATABASE d16;\nUSE d16;\nCREATE TABLE authors (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL);\nINSERT INTO authors (name) VALUES ('Абай Құнанбайұлы'), ('Мұхтар Әуезов');","film":"CREATE DATABASE d16;\nUSE d16;\nCREATE TABLE films (id INT PRIMARY KEY, title VARCHAR(50));\nCREATE TABLE actors (id INT PRIMARY KEY, name VARCHAR(50));\nINSERT INTO films VALUES (1, 'Қыз Жібек'), (2, 'Тақиялы періште');\nINSERT INTO actors VALUES (1, 'Асанәлі Әшімов'), (2, 'Меруерт Өтекешова');"}</script>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

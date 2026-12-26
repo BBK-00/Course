@@ -3,7 +3,7 @@ short: Сыртқы кілт, байланыс түрлері, ON DELETE
 lead: Тапсырыстар кестесінде 99-нөмірлі сатып алушы тұр, ал ондай адам жоқ. Сыртқы кілт мұндай «иесіз» жолдың пайда болуына жол бермейді.
 db: b0
 
-## eske | Байланыс неден тұрады?
+## eske | Кестелер байланысы
 Екінші сабақта сатып алушы мен тапсырысты екі кестеге бөлген едік. Тапсырыста адамның аты емес, **нөмірі** тұрады:
 
 | Кесте | Баған | Рөлі |
@@ -13,7 +13,7 @@ db: b0
 
 Нөмірді қарапайым `INT` бағанында сақтай салса да болады. Бірақ база оның шын адамға тиесілі екенін тексермейді. Тексеруі үшін `FOREIGN KEY` ережесін қосу керек.
 
-## quru | Сыртқы кілті бар кесте
+## quru | Сыртқы кілті бар кесте құру
 Алдымен негізгі кесте, сосын оған сілтейтін кесте құрылады:
 
 ```sql
@@ -34,7 +34,7 @@ DESCRIBE orders;
 
 ! Екі бағанның типі бірдей болуы керек. `id` — `INT` болса, `customer_id` де `INT`.
 
-## qorgau | База нені қорғайды?
+## qorgau | Деректің тұтастығын қорғау
 Кестелерді толтырып көрейік. Бар адамға тапсырыс қосылады:
 
 ```sql @b1
@@ -56,7 +56,7 @@ DELETE FROM customers WHERE id = 1;
 
 База `1451` қатесін берді: бұл адамға сілтейтін жолдар бар.
 
-## ondelete | Өшіргенде не болсын?
+## ondelete | Өшіру тәртібі: ON DELETE
 Әдетте база өшіруге тыйым салады. Бірақ басқа тәртіп таңдауға болады. Ол кесте құрғанда `ON DELETE` сөзімен жазылады:
 
 | Жазу | Негізгі жол өшсе |
@@ -83,7 +83,7 @@ SELECT * FROM comments;
 
 ! `CASCADE` ыңғайлы, бірақ қауіпті: бір жолды өшірсең, жүздеген жол бірге кетуі мүмкін. Тапсырыс, төлем сияқты маңызды деректерге оны қойма.
 
-## turler | Байланыстың үш түрі
+## turler | Байланыс түрлері
 
 | Түрі | Мысал | Қалай жасалады |
 |---|
@@ -112,7 +112,7 @@ CREATE TABLE order_items (
 SHOW TABLES;
 ```
 
-## kosu | Дайын кестеге қосу
+## kosu | Дайын кестеге сыртқы кілт қосу
 Кесте бұрыннан бар болса, сыртқы кілт `ALTER TABLE` арқылы қосылады. Оған ат берген дұрыс, сонда кейін алып тастау оңай:
 
 ```sql @b3
@@ -133,7 +133,7 @@ FOREIGN KEY (customer_id) REFERENCES customers(id);
 
 @img pma-designer.webp | 1280 | 720 | «Дизайнер» бөлімі: «Дүкен» базасының төрт кестесі және олардың байланысы.
 
-## ret | Рет маңызды
+## ret | Жұмыс реті
 
 | Жұмыс | Реті |
 |---|
@@ -142,7 +142,25 @@ FOREIGN KEY (customer_id) REFERENCES customers(id);
 | Өшіру | Алдымен тапсырыстар, сосын адам |
 | Кестені жою | Алдымен `orders`, сосын `customers` |
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+
+@guess Дананың тапсырысы жоқ, оған ешбір жол сілтемейді. Сондықтан база оны еркін өшірді.
+```sql @b1
+INSERT INTO customers (name) VALUES ('Дана');
+DELETE FROM customers WHERE id = 3;
+SELECT * FROM customers;
+```
+@guess 1-бөлім өшкенде, оған сілтейтін қызметкер қалды, тек бөлімінің орнында NULL тұр.
+```sql
+CREATE TABLE units (id INT PRIMARY KEY);
+CREATE TABLE staff (id INT PRIMARY KEY, unit_id INT, FOREIGN KEY (unit_id) REFERENCES units(id) ON DELETE SET NULL);
+INSERT INTO units VALUES (1), (2);
+INSERT INTO staff VALUES (10, 1), (11, 2);
+DELETE FROM units WHERE id = 1;
+SELECT * FROM staff;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug Сілтейтін кесте бірінші құрылды, ал негізгісі әлі жоқ.
 ```sql
@@ -172,7 +190,7 @@ DROP TABLE orders;
 DROP TABLE customers;
 ```
 
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Не керек | Код |
@@ -221,26 +239,29 @@ INSERT INTO films VALUES (1, 'Қыз Жібек'), (2, 'Тақиялы пері�
 INSERT INTO actors VALUES (1, 'Асанәлі Әшімов'), (2, 'Меруерт Өтекешова');
 
 %% tasks mektep
-A|Қай баған сілтейді?|`marks` кестесінде оқушыға сілтейтін баған қайсы?|Аты кестенің атынан шыққан.|=student_id
-A|Байланыс түрі|Бір оқушының көп бағасы болады, ал бір баға бір оқушыға ғана тиесілі. Бұл байланыстың түрін жаз: «бірге бір», «бірге көп» немесе «көпке көп».|Бір жағында бір, екінші жағында көп.|=бірге көп
-A|Аралық кесте|Оқушы мен үйірме «көпке көп» байланысқан. «Мектеп» базасында олардың арасындағы кесте қайсы?|Онда екі нөмір және қосылған күні бар.|=members
-A@avtor|Кітап пен автор|Базада `authors` кестесі бар. `books` кестесін құр: `id` — бүтін сан, бастапқы кілт; `title` — 100 таңба; `author_id` — бүтін сан, `authors` кестесіне сыртқы кілт.|FOREIGN KEY (author_id) REFERENCES authors(id)|CREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(100), author_id INT, FOREIGN KEY (author_id) REFERENCES authors(id)); >> DESCRIBE books; !!FOREIGN\s+KEY
-A@b1|Нұрланға тапсырыс|`orders` кестесіне Нұрланның (2-нөмір) 2026-12-24 күнгі тапсырысын қос.|customer_id = 2|INSERT INTO orders (customer_id, order_date) VALUES (2, '2026-12-24'); >> SELECT * FROM orders;
-A@b1|Жаңа адам, жаңа тапсырыс|`Дана` деген адамды қосып, оған 2026-12-25 күніне тапсырыс жаз. Дананың нөмірі 3 болады.|Алдымен customers, сосын orders|INSERT INTO customers (name) VALUES ('Дана');\nINSERT INTO orders (customer_id, order_date) VALUES (3, '2026-12-25'); >> SELECT * FROM orders;
-A@b1|Дұрыс ретпен өшір|Айгерімді (1-нөмір) және оның тапсырыстарын өшір.|Алдымен orders ішінен|DELETE FROM orders WHERE customer_id = 1;\nDELETE FROM customers WHERE id = 1; >> SELECT (SELECT COUNT(*) FROM customers) AS adam, (SELECT COUNT(*) FROM orders) AS tapsyrys;
-A|Қате нөмірі|Тапсырысы бар адамды өшірмек болғанда қандай қате нөмірі шығады?|Сабақтағы «Екінші қорғаныс» бөлігін қара.|=1451;#1451
-A|Бірге өшетін|Негізгі жол өшкенде байланысқан жолдарды да өшіретін сөзді жаз. ON DELETE дегеннен кейін не тұрады?|C әрпінен басталады.|=CASCADE
-A@b2|Екі кестені жой|Базада үш кесте бар. `customers` пен `orders` кестелерін қатесіз жой, `products` қалсын.|Алдымен сілтейтін кесте.|DROP TABLE orders;\nDROP TABLE customers; >> SHOW TABLES;
-B@b0|Сынып пен оқушы|Екі кесте құр: `classes` (`id` — бастапқы кілт, `title` — 5 таңба) және `pupils` (`id` — бастапқы кілт, `name` — 50 таңба, `class_id` — `classes` кестесіне сыртқы кілт).|Алдымен classes.|CREATE TABLE classes (id INT PRIMARY KEY, title VARCHAR(5));\nCREATE TABLE pupils (id INT PRIMARY KEY, name VARCHAR(50), class_id INT, FOREIGN KEY (class_id) REFERENCES classes(id)); >> DESCRIBE pupils; !!FOREIGN\s+KEY
-B@b3|Кейін қосылған ереже|`orders` кестесінде сыртқы кілт жоқ. `customer_id` бағанын `customers` кестесіне байланыстыр, ережені `fk_customer` деп ата.|ALTER TABLE orders ADD CONSTRAINT fk_customer FOREIGN KEY ...|ALTER TABLE orders ADD CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(id); >> DESCRIBE orders;
-B@avtor|Автор өшсе де, кітап қалсын|`books` кестесін құр: `id` — бастапқы кілт, `title` — 100 таңба, `author_id`. Автор өшірілсе, кітап қалып, `author_id` мәні NULL болсын. Сосын (1, `Абай жолы`, 2) жолын қосып, 2-нөмірлі авторды өшір.|ON DELETE SET NULL|CREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(100), author_id INT, FOREIGN KEY (author_id) REFERENCES authors(id) ON DELETE SET NULL);\nINSERT INTO books VALUES (1, 'Абай жолы', 2);\nDELETE FROM authors WHERE id = 2; >> SELECT * FROM books;
-B@b2|Тапсырыс құрамы|`order_items` кестесін құр: `order_id` мен `product_id` — міндетті, бірге бастапқы кілт, екеуі де сыртқы кілт; `qty` — міндетті бүтін сан, әдепкі мәні 1.|PRIMARY KEY (order_id, product_id)|CREATE TABLE order_items (order_id INT NOT NULL, product_id INT NOT NULL, qty INT NOT NULL DEFAULT 1, PRIMARY KEY (order_id, product_id), FOREIGN KEY (order_id) REFERENCES orders(id), FOREIGN KEY (product_id) REFERENCES products(id)); >> DESCRIBE order_items; !!FOREIGN\s+KEY
-B|Қай кестеде тұрады?|Бір дәрігерге көп науқас жазылады, бір жазылу бір дәрігерге ғана. Кестелері: `doctors`, `visits`. Сыртқы кілт қай кестеде тұруы керек?|«Көп» жақта.|=visits
-C@film|Көпке көп құр|Базада `films` пен `actors` бар. Оларды байланыстыратын `film_actors` кестесін құр (`film_id`, `actor_id` — міндетті, екеуі бірге бастапқы кілт, екеуі де сыртқы кілт). Сосын екі актерді де 1-нөмірлі фильмге жаз.|Екі сыртқы кілт, бір ортақ бастапқы кілт.|CREATE TABLE film_actors (film_id INT NOT NULL, actor_id INT NOT NULL, PRIMARY KEY (film_id, actor_id), FOREIGN KEY (film_id) REFERENCES films(id), FOREIGN KEY (actor_id) REFERENCES actors(id));\nINSERT INTO film_actors VALUES (1, 1), (1, 2); >> SELECT * FROM film_actors ORDER BY actor_id;
-C@b0|Бірге бір|Адам және оның паспорты: `people` (`id` — бастапқы кілт, `name` — 50 таңба) және `passports` (`id` — бастапқы кілт, `number` — 10 таңба, `person_id` — сыртқы кілт). Бір адамға екі паспорт жазылмауы керек.|person_id INT UNIQUE|CREATE TABLE people (id INT PRIMARY KEY, name VARCHAR(50));\nCREATE TABLE passports (id INT PRIMARY KEY, number VARCHAR(10), person_id INT UNIQUE, FOREIGN KEY (person_id) REFERENCES people(id)); >> DESCRIBE passports; !!FOREIGN\s+KEY
-C@b0|Тізбек болып өшсін|`topics` (`id` бастапқы кілт) және `messages` (`id` бастапқы кілт, `topic_id`) кестелерін құр. Тақырып өшсе, хабарлары да өшсін. topics ішіне 1 мен 2-ні, messages ішіне (1,1), (2,1), (3,2) жолдарын қосып, 1-тақырыпты өшір.|ON DELETE CASCADE|CREATE TABLE topics (id INT PRIMARY KEY);\nCREATE TABLE messages (id INT PRIMARY KEY, topic_id INT, FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE);\nINSERT INTO topics VALUES (1), (2);\nINSERT INTO messages VALUES (1, 1), (2, 1), (3, 2);\nDELETE FROM topics WHERE id = 1; >> SELECT * FROM messages;
-C|Кітапхана сызбасы|Кітапхана базасының кестелерін ойлап тап: кітаптар, авторлар, оқырмандар, берілген кітаптар. Бір кітаптың бірнеше авторы болуы мүмкін. Барлық сыртқы кілтті көрсетіп, `CREATE TABLE` кодын жаз.|Кітап пен автор — көпке көп, демек аралық кесте керек.|~Бес кесте болуы керек: books, authors, book_authors (book_id, author_id), readers, loans (book_id, reader_id, taken, returned). phpMyAdmin-нің «Дизайнер» бөлімінде байланыс сызықтары көрінсе, дұрыс құрдың.
-C|Дизайнерден оқы|phpMyAdmin-де `dukan` базасының «Дизайнер» бөлімін аш. `order_items` кестесінен неше байланыс сызығы шығады?|Әр сыртқы кілт — бір сызық.|=2;екі
+A|Қай баған сілтейді?|`marks` кестесінде оқушыға сілтейтін бағанның атын жаз.|=student_id
++ `marks` кестесінің бағандарын қара: `id`, `student_id`, `subject`, `mark`, `day`.
++ `student_id` мәндері `students` кестесінің `id` бағанындағы нөмірлерге сәйкес келеді.
++ Демек оқушыға сілтейтін баған — `student_id`.
+A|Байланыс түрі|Бір оқушының көп бағасы болады, ал бір баға бір оқушыға ғана тиесілі. Бұл байланыстың түрін жаз: «бірге бір», «бірге көп» немесе «көпке көп».|=бірге көп
+A|Аралық кесте|Оқушы мен үйірме «көпке көп» байланысқан. «Мектеп» базасында осы екеуінің арасында тұрған кестенің атын жаз.|=members
+A@avtor|Кітап пен автор|Базада `authors` кестесі бар. `books` кестесін құр: `id` — бүтін сан, бастапқы кілт; `title` — 100 таңбалық мәтін; `author_id` — бүтін сан, `authors` кестесіне сілтейтін сыртқы кілт.|CREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(100), author_id INT, FOREIGN KEY (author_id) REFERENCES authors(id)); >> DESCRIBE books; !!FOREIGN\s+KEY
+A@b1|Нұрланға тапсырыс|`orders` кестесіне 2-нөмірлі сатып алушының 2026-12-24 күнгі тапсырысын қос.|INSERT INTO orders (customer_id, order_date) VALUES (2, '2026-12-24'); >> SELECT * FROM orders;
+A@b1|Жаңа адам, жаңа тапсырыс|`customers` кестесіне `Дана` деген адамды қос, оның нөмірі 3 болады. Сосын `orders` кестесіне оның 2026-12-25 күнгі тапсырысын қос.|INSERT INTO customers (name) VALUES ('Дана');\nINSERT INTO orders (customer_id, order_date) VALUES (3, '2026-12-25'); >> SELECT * FROM orders;
+A@b1|Дұрыс ретпен өшір|Айгерімнің (1-нөмір) алдымен тапсырыстарын, сосын өзін базадан өшір.|DELETE FROM orders WHERE customer_id = 1;\nDELETE FROM customers WHERE id = 1; >> SELECT (SELECT COUNT(*) FROM customers) AS adam, (SELECT COUNT(*) FROM orders) AS tapsyrys;
+A|Қате нөмірі|Тапсырысы бар адамды `DELETE` арқылы өшірмек болғанда шығатын қатенің нөмірін жаз.|=1451;#1451
+A|Бірге өшетін|Негізгі жол өшкенде байланысқан жолдар да өшуі үшін `ON DELETE` сөздерінен кейін не жазылады? Бір сөзбен жаз.|=CASCADE
+A@b2|Екі кестені жой|Базада `customers`, `orders`, `products` кестелері бар. Қате шықпайтын ретпен `orders` пен `customers` кестелерін жой, `products` қалсын.|DROP TABLE orders;\nDROP TABLE customers; >> SHOW TABLES;
+B@b0|Сынып пен оқушы|Екі кесте құр. Біріншісі `classes`: `id` — бүтін сан, бастапқы кілт; `title` — 5 таңбалық мәтін. Екіншісі `pupils`: `id` — бүтін сан, бастапқы кілт; `name` — 50 таңбалық мәтін; `class_id` — бүтін сан, `classes` кестесіне сілтейтін сыртқы кілт.|CREATE TABLE classes (id INT PRIMARY KEY, title VARCHAR(5));\nCREATE TABLE pupils (id INT PRIMARY KEY, name VARCHAR(50), class_id INT, FOREIGN KEY (class_id) REFERENCES classes(id)); >> DESCRIBE pupils; !!FOREIGN\s+KEY
+B@b3|Кейін қосылған ереже|Дайын `orders` кестесінде сыртқы кілт жоқ. `customer_id` бағанынан `customers` кестесіне сыртқы кілт қос, оны `fk_customer` деп ата.|ALTER TABLE orders ADD CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(id); >> DESCRIBE orders;
+B@avtor|Автор өшсе де, кітап қалсын|`books` кестесін құр: `id` — бүтін сан, бастапқы кілт; `title` — 100 таңбалық мәтін; `author_id` — бүтін сан, `authors` кестесіне сыртқы кілт. Автор өшсе, `author_id` мәні `NULL` болсын. Сосын (1, `Абай жолы`, 2) жолын қос та, 2-нөмірлі авторды өшір.|CREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(100), author_id INT, FOREIGN KEY (author_id) REFERENCES authors(id) ON DELETE SET NULL);\nINSERT INTO books VALUES (1, 'Абай жолы', 2);\nDELETE FROM authors WHERE id = 2; >> SELECT * FROM books;
+B@b2|Тапсырыс құрамы|`order_items` кестесін құр: `order_id` мен `product_id` — бүтін сандар, міндетті, екеуі бірге бастапқы кілт, әрқайсысы `orders` және `products` кестелеріне сыртқы кілт; `qty` — бүтін сан, міндетті, әдепкі мәні 1.|CREATE TABLE order_items (order_id INT NOT NULL, product_id INT NOT NULL, qty INT NOT NULL DEFAULT 1, PRIMARY KEY (order_id, product_id), FOREIGN KEY (order_id) REFERENCES orders(id), FOREIGN KEY (product_id) REFERENCES products(id)); >> DESCRIBE order_items; !!FOREIGN\s+KEY
+B|Қай кестеде тұрады?|Бір дәрігерге көп науқас жазылады, ал бір жазылу бір дәрігерге ғана тиесілі. Кестелері: `doctors`, `visits`. Сыртқы кілт тұратын кестенің атын жаз.|=visits
+C@film|Көпке көп құр|Базада `films` пен `actors` кестелері бар. Оларды байланыстыратын `film_actors` кестесін құр: `film_id` мен `actor_id` — бүтін сандар, міндетті, екеуі бірге бастапқы кілт, әрқайсысы сыртқы кілт. Сосын 1-нөмірлі фильмге 1 және 2-нөмірлі актерлерді қос.|CREATE TABLE film_actors (film_id INT NOT NULL, actor_id INT NOT NULL, PRIMARY KEY (film_id, actor_id), FOREIGN KEY (film_id) REFERENCES films(id), FOREIGN KEY (actor_id) REFERENCES actors(id));\nINSERT INTO film_actors VALUES (1, 1), (1, 2); >> SELECT * FROM film_actors ORDER BY actor_id;
+C@b0|Бірге бір|Екі кесте құр. Біріншісі `people`: `id` — бүтін сан, бастапқы кілт; `name` — 50 таңбалық мәтін. Екіншісі `passports`: `id` — бүтін сан, бастапқы кілт; `number` — 10 таңбалық мәтін; `person_id` — бүтін сан, `people` кестесіне сыртқы кілт. Бір адамға екі паспорт жазылмайтын болсын.|CREATE TABLE people (id INT PRIMARY KEY, name VARCHAR(50));\nCREATE TABLE passports (id INT PRIMARY KEY, number VARCHAR(10), person_id INT UNIQUE, FOREIGN KEY (person_id) REFERENCES people(id)); >> DESCRIBE passports; !!FOREIGN\s+KEY
+C@b0|Тізбек болып өшсін|`topics` (`id` — бүтін сан, бастапқы кілт) және `messages` (`id` — бүтін сан, бастапқы кілт, `topic_id` — сыртқы кілт) кестелерін құр. Тақырып өшсе, хабарлары да өшсін. `topics` ішіне 1 мен 2-ні, `messages` ішіне (1, 1), (2, 1), (3, 2) жолдарын қос та, 1-тақырыпты өшір.|CREATE TABLE topics (id INT PRIMARY KEY);\nCREATE TABLE messages (id INT PRIMARY KEY, topic_id INT, FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE);\nINSERT INTO topics VALUES (1), (2);\nINSERT INTO messages VALUES (1, 1), (2, 1), (3, 2);\nDELETE FROM topics WHERE id = 1; >> SELECT * FROM messages;
+C|Кітапхана сызбасы|Кітапхана базасын ойлап тап: кітаптар, авторлар, оқырмандар, берілген кітаптар. Бір кітаптың бірнеше авторы болуы мүмкін. Барлық кестенің `CREATE TABLE` кодын сыртқы кілттерімен жаз.|~Бес кесте болуы керек: books, authors, book_authors (book_id, author_id), readers, loans (book_id, reader_id, taken, returned). phpMyAdmin-нің «Дизайнер» бөлімінде байланыс сызықтары көрінсе, дұрыс құрдың.
+C|Дизайнерден оқы|phpMyAdmin-де `dukan` базасының «Дизайнер» бөлімін аш. `order_items` кестесінен шығатын байланыс сызықтарының санын жаз.|=2;екі
 
 %% test 10
 t|Сыртқы кілт не үшін керек?||Басқа кестедегі бар жолға ғана сілтету үшін|Кестені құпиялау үшін|Жолдарды реттеу үшін|Бағаны есептеу үшін|База сілтеме шынымен бар екенін тексереді.

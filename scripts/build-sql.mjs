@@ -12,7 +12,7 @@ const { esc, highlight, results, table: grid } = globalThis.SqlView;
 const here = p => new URL(p, import.meta.url);
 const outputsFile = here('./sql/outputs.json');
 export const PARTS = [[20, 'База және сайт'], [16, 'Байланысқан кестелер'], [14, 'Есептеу және топтау'], [12, 'Деректерді өзгерту'], [7, 'Деректерді оқу'], [3, 'Кесте құру'], [1, 'Алғашқы ұғымдар']];
-const VERSION = '20261226';
+const VERSION = '20261227';
 
 /* Тест сұрақтарындағы шағын кестелер: код алдына [атауы] деп жазылады */
 export const QUIZ = {
@@ -36,6 +36,11 @@ function real(setup, sql, where) {
 
 /* ---------- мәтінді оқу ---------- */
 const md = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, a, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}${/\.sql$/.test(u) ? ' download' : ''}>${a}</a>`);
+/* Есеп шартында не істеу керегін айтатын сөйлем қою жазылады */
+const ASK = /\?$|(^|[\s«(])(шығар|тап|жаз|құр|қос|өшір|өзгерт|жой|аудар|орында|жаса|есепте|сана|жүкте|сақта|салыстыр|ауыстыр|сал)(?=[\s.,:!]|$)/i;
+const ask = text => text.split(/(?<=[.?!»])\s+(?=[А-ЯӘІҢҒҮҰҚӨҺ«`(])/).reduce((a, s) => { if (a.length && a.at(-1).split('`').length % 2 === 0) a[a.length - 1] += ' ' + s; else a.push(s); return a; }, []).map(s => ASK.test(s.replace(/`[^`]*`/g, '')) ? `<b class="pk-ask">${md(s)}</b>` : md(s)).join(' ');
+/* «Нәтижені болжау» мен «Типтік қателерді талдау» карточкаларының басы */
+const cardHead = (i, badge, open, code) => `<summary><span class="st-bar"><b class="st-no">${i}</b>${badge}<span class="st-open"><i>${open}</i><i>Жасыру</i></span></span><code>${highlight(code)}</code></summary>`;
 const PHP = /(<\?(?:php|=)|\?>|\/\/[^\n]*|&lt;!--[\s\S]*?--&gt;|'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|\$[A-Za-z_]\w*|\b(?:require|require_once|foreach|as|if|else|elseif|while|echo|new|exit|function|return|true|false|null|fn)\b|\b\d+\b)/g;
 const php = code => code.split(PHP).map((w, i) => !(i % 2) ? esc(w) : `<span class="st-${/^\/\//.test(w) ? 'c' : /^['"]/.test(w) ? 's' : w[0] === '$' ? 'f' : /^\d/.test(w) ? 'n' : 'k'}">${esc(w)}</span>`).join('');
 const cells = line => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
@@ -59,7 +64,8 @@ export function parse(name) {
     const nl = sec.indexOf('\n'), [id, title] = sec.slice(0, nl).split(' | ');
     return { id, title, html: body(L, sec.slice(nl + 1), base, fail) };
   });
-  L.tasks = (L.taskLines || []).map((line, i) => task(L, line, i, base, fail));
+  const taskRows = []; for (const l of L.taskLines || []) if (l.startsWith('+ ')) taskRows.at(-1).solve.push(l.slice(2)); else taskRows.push({ line: l, solve: [] });
+  L.tasks = taskRows.map(({ line, solve }, i) => ({ ...task(L, line, i, base, fail), solve }));
   L.questions = (L.testLines || []).map(line => question(L, line, fail));
   return L;
 }
@@ -107,11 +113,11 @@ function body(L, text, base, fail) {
       if (name === 'flow') { const f = nextFence(); const db = (f.info.find(x => x[0] === '@') || '@' + L.db).slice(1); used(L).add(db); real(base(db), f.code, L.file); (L.examples ??= []).push({ setup: base(db), code: f.code, flow: true }); (flow ??= []).push({ name: arg, db, sql: f.code }); } else if (name === 'bug') {
         const a = nextFence(), b = nextFence(), one = f => { const db = (f.info.find(x => x[0] === '@') || '@' + L.db).slice(1); const r = real(base(db), f.code, L.file); (L.examples ??= []).push({ setup: base(db), code: f.code, out: r }); return r; };
         const x = one(a), y = one(b), err = x.find(r => r.type === 'error');
-        (bug ??= []).push(`<details><summary><code>${highlight(a.code)}</code><span>${err ? 'қате #' + err.code : 'қате шықпайды, бірақ нәтиже бұрыс'}</span></summary><div>${results(x.slice(-1))}<p>${md(arg)}</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>${highlight(b.code)}</code></pre></div>${results(y.slice(-1))}</div></details>`);
+        (bug ??= []).push(`<details>${cardHead((bug?.length || 0) + 1, err ? `<span class="st-badge">Қате #${err.code}</span>` : '<span class="st-badge quiet">Нәтижесі бұрыс</span>', 'Қатесін көру', a.code)}<div>${results(x.slice(-1))}<p>${md(arg)}</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>${highlight(b.code)}</code></pre></div>${results(y.slice(-1))}</div></details>`);
         L.bugs = (L.bugs || []).concat({ bad: a.code, err: err?.code, fix: b.code, fixErr: y.find(r => r.type === 'error') });
       } else if (name === 'guess') {
         const f = nextFence(), db = (f.info.find(x => x[0] === '@') || '@' + L.db).slice(1), r = real(base(db), f.code, L.file); (L.examples ??= []).push({ setup: base(db), code: f.code, out: r });
-        (guess ??= []).push(`<details><summary><code>${highlight(f.code)}</code><span>Жауабын көру</span></summary><div>${results(r.slice(-1))}<p>${md(arg)}</p></div></details>`);
+        (guess ??= []).push(`<details>${cardHead((guess?.length || 0) + 1, '<span class="st-badge ask">Не шығады?</span>', 'Жауабын көру', f.code)}<div>${results(r.slice(-1))}<p>${md(arg)}</p></div></details>`);
       } else if (name === 'demo') { const [n, ...j] = arg.split(' '); const data = j.join(' '); if (data) JSON.parse(data); if (/^(like|builder)$/.test(n)) used(L).add(L.db); out.push(`<div class="st-demo" data-sq="${n}">${data ? `<script type="application/json">${json(JSON.parse(data))}</script>` : ''}<noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>`); } else if (name === 'pma') { const items = []; while (lines[i] === '') i++; while (/^\d+\. /.test(lines[i] || '')) items.push(lines[i++].replace(/^\d+\. /, '')); if (!items.length) fail('@pma қадамдары жоқ'); out.push(`<div class="sq-pma"><p><b>phpMyAdmin</b> ${md(arg)}</p><ol>${items.map(x => `<li>${md(x).replace(/«([^»]+)»/g, '<kbd>$1</kbd>')}</li>`).join('')}</ol></div>`); } else if (name === 'img') { const [src, w, h, alt] = arg.split(' | '); if (!existsSync(here('../assets/sql/img/' + src))) console.warn(L.file + ': сурет жоқ ' + src); out.push(`<figure class="sq-shot"><a href="/assets/sql/img/${src}" target="_blank" title="Үлкейтіп ашу"><img src="/assets/sql/img/${src}" width="${w}" height="${h}" loading="lazy" alt="${esc(alt)}"></a><figcaption>${md(alt)}</figcaption></figure>`); } else if (name === 'sheet') { while (lines[i] === '') i++; const t = []; while (/^\|/.test(lines[i] || '')) t.push(lines[i++]); out.push(`<div class="pt-ideas st-sheet">${tableHtml(t)}</div>`); } else if (name === 'tip') out.push(`<aside class="pt-tip"><b>Есте сақта</b><p>${md(arg)}</p></aside>`);
       else fail('белгісіз @' + name);
     } else if (/^\|/.test(l)) { const t = []; while (/^\|/.test(lines[i] || '')) t.push(lines[i++]); out.push(tableHtml(t)); } else if (/^(\d+\.|-) /.test(l)) {
@@ -125,15 +131,16 @@ function body(L, text, base, fail) {
 const json = v => JSON.stringify(v).replace(/</g, '\\u003c');
 const lines = s => s.replaceAll('\\n', '\n');
 
-/* A|Атауы|Шарты|Кеңес|SELECT ...            нәтиже кестесі салыстырылады
+/* A|Атауы|Шарты|SELECT ...                  нәтиже кестесі салыстырылады
    A|...|UPDATE ... >> SELECT ...             өзгерістен кейін SELECT нәтижесі салыстырылады
    A|...|=4;төрт                              қысқа жауап
-   A|...|~Қалай тексеру керегі                компьютерде орындалатын жұмыс. Соңына !!СӨЗ — сол сөз міндетті */
+   A|...|~Қалай тексеру керегі                компьютерде орындалатын жұмыс. Соңына !!СӨЗ — сол сөз міндетті
+   + Қадам                                    алдыңғы есептің шығару жолы, тек 1-есепте жазылады */
 function task(L, line, i, base, fail) {
-  const p = line.split('|'); if (p.length !== 5) fail('есеп жолы (' + p.length + '): ' + line);
-  const [lv, title, prompt, hint] = p; let ref = lines(p[4]);
+  const p = line.split('|'); if (p.length !== 4) fail('есеп жолы (' + p.length + '): ' + line);
+  const [lv, title, prompt] = p; let ref = lines(p[3]);
   const [level, db = L.tdb] = lv.split('@'); if (!'ABC'.includes(level)) fail('деңгей: ' + lv);
-  const shown = /\{\{(.+?)\}\}/.exec(prompt), t = { n: i + 1, level, title, prompt: prompt.replace(/\s*\{\{.+?\}\}/, ''), hint, db };
+  const shown = /\{\{(.+?)\}\}/.exec(prompt), t = { n: i + 1, level, title, prompt: prompt.replace(/\s*\{\{.+?\}\}/, ''), db };
   if (shown) t.look = real(base(db), lines(shown[1]), L.file)[0];
   if (ref[0] === '~') return { ...t, see: ref.slice(1) };
   if (ref[0] === '=') return { ...t, answers: ref.slice(1).split(';') };
@@ -172,6 +179,13 @@ export function bank(L) {
 
 /* ---------- бет ---------- */
 const levelNote = { A: 'негізгі есептер', B: 'орташа есептер', C: 'күрделі есептер' };
+const solution = t => !t.solve.length ? '' : `
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol>${t.solve.map(s => `<li>${md(s)}</li>`).join('')}</ol>${t.ref ? `
+          <pre class="st-src"><code>${highlight(t.ref)}</code></pre>` : t.answers ? `
+          <p>Жауабы: <b>${esc(t.answers[0])}</b></p>` : ''}
+        </div>`;
 function taskSheet(L) {
   const live = L.tasks.some(t => t.ref);
   const dbs = [...new Set(L.tasks.filter(t => t.ref).map(t => t.db))];
@@ -184,10 +198,9 @@ ${Object.keys(levelNote).map(level => `    <section class="pk-level">
       <ol class="pk-list">
 ${L.tasks.filter(t => t.level === level).map(t => `      <li class="pk-task" id="esep-${t.n}" value="${t.n}">
         <h4><span class="pk-num" aria-hidden="true">${t.n}.</span> ${md(t.title)}</h4>
-        <p>${md(t.prompt)}</p>
-        ${t.look?.cols ? `<div class="sq-want">${grid(t.look.cols, t.look.rows)}</div>` : ''}${t.ref ? `<div class="sq-want"><b>${t.probe ? 'Соңында кестеде осылай көрінуі керек' : 'Шығуы керек'}</b>${grid(t.expected.cols, t.expected.rows)}</div>
-        <div class="sq-task" data-task='${esc(json({ db: t.db, probe: t.probe, ordered: t.ordered, must: t.must, rows: t.expected.rows }))}'></div>` : t.answers ? `<div class="sq-task" data-task='${esc(json({ answers: t.answers }))}'></div>` : `<p class="sq-see"><b>Қалай тексеремін?</b> ${md(t.see)}</p>`}
-        <details class="pk-hint"><summary>Кеңес</summary><p>${md(t.hint)}</p></details>
+        <p>${ask(t.prompt)}</p>
+        ${t.look?.cols ? `<div class="sq-want">${grid(t.look.cols, t.look.rows)}</div>` : ''}${t.ref ? `<div class="sq-want"><b>${t.probe ? 'Соңында кестеде осылай көрінуі керек' : 'Шығуы керек'}</b>${grid(t.expected.cols, t.expected.rows)}</div>${solution(t)}
+        <div class="sq-task" data-task='${esc(json({ db: t.db, probe: t.probe, ordered: t.ordered, must: t.must, rows: t.expected.rows }))}'></div>` : t.answers ? `${solution(t)}<div class="sq-task" data-task='${esc(json({ answers: t.answers }))}'></div>` : `<p class="sq-see"><b>Қалай тексеремін?</b> ${md(t.see)}</p>${solution(t)}`}
       </li>`).join('\n')}
       </ol>
     </section>`).join('\n')}
@@ -215,13 +228,13 @@ function page(all, L) {
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 <link rel="stylesheet" href="/assets/sql-course.css?v=${VERSION}">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
@@ -261,7 +274,8 @@ ${L.sections.map(s => `  <section class="st-sec" id="${s.id}">
 </div>
 ${own.length ? `<script type="application/json" id="sql-setups">${json(Object.fromEntries(own.map(n => [n, L.base(n)])))}</script>\n` : ''}<script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
 <script src="/assets/sql-engine.js?v=${VERSION}"></script>

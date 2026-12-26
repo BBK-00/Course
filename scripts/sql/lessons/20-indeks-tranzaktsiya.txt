@@ -3,7 +3,7 @@ short: Жылдам іздеу, сенімді өзгеріс, экспорт п
 lead: База кішкентай кезде бәрі жылдам. Клиент саны жүз мыңға жеткенде үш нәрсе керек болады: жылдамдық, сенімділік және көшірме.
 db: dukan
 
-## indeks | Индекс деген не?
+## indeks | Индекс ұғымы
 Қалың кітаптан бір сөзді іздегенде екі жол бар: бәрін басынан ақтару немесе соңындағы әліпбилік көрсеткішке қарау. Базадағы **индекс** — дәл сондай көрсеткіш.
 
 Индекс реттелген, сондықтан база әр қадамда іздеу аймағын екіге бөледі. Қадамдап көр:
@@ -19,7 +19,7 @@ DESCRIBE products;
 
 `Key` бағанында `MUL` пайда болды: бұл бағанда индекс бар, мәні қайталана алады. Іздеу сұранысы өзгермейді, индексті база өзі қолданады.
 
-## olsheu | Айырмасын өлшейік
+## olsheu | Индекстің әсерін өлшеу
 200 000 клиенті бар кестеден телефон бойынша бір адамды іздедік. Нақты өлшеудің нәтижесі:
 
 | | Қаралған жол | Уақыты |
@@ -40,7 +40,7 @@ EXPLAIN SELECT name FROM clients WHERE phone = '87010150000';
 | `key` | `NULL` | `idx_phone` |
 | `rows` | `200000` | `1` |
 
-## qashan | Қай бағанға қою керек?
+## qashan | Индекс қойылатын бағандар
 
 | Керек | Керек емес |
 |---|
@@ -60,7 +60,7 @@ DROP INDEX idx_name ON products;
 DESCRIBE products;
 ```
 
-## tranz | Транзакция: не бәрі, не ештеңе
+## tranz | Транзакция
 Айда Бекке 3000 теңге аударады. Бұл — екі нұсқау: бірінен азайту, екіншісіне қосу. Екеуінің арасында жарық өшсе, ақша жоғалады. **Транзакция** екеуін бөлінбейтін бір жұмысқа айналдырады.
 
 @demo transfer
@@ -135,7 +135,21 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON dukan.* TO 'dukan_sait'@'localhost';
 
 Бұл пайдаланушы деректі оқып, өзгерте алады, бірақ кестені жоя алмайды. Мұны phpMyAdmin-де орында.
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+
+@guess ROLLBACK өшірілген жолдарды қайтарды.
+```sql @bank
+START TRANSACTION;
+DELETE FROM accounts;
+ROLLBACK;
+SELECT COUNT(*) FROM accounts;
+```
+@guess Сыртқы кілті бар customer_id бағанына индекс өзі қойылған, сондықтан Key ішінде MUL тұр.
+```sql
+DESCRIBE orders;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug Индекстің қай кестеде екені жазылмаған.
 ```sql
@@ -168,21 +182,7 @@ CREATE UNIQUE INDEX idx_city ON customers (city);
 CREATE INDEX idx_city ON customers (city);
 ```
 
-## boljam | Алдын ала болжа
-
-@guess ROLLBACK өшірілген жолдарды қайтарды.
-```sql @bank
-START TRANSACTION;
-DELETE FROM accounts;
-ROLLBACK;
-SELECT COUNT(*) FROM accounts;
-```
-@guess Сыртқы кілті бар customer_id бағанына индекс өзі қойылған, сондықтан Key ішінде MUL тұр.
-```sql
-DESCRIBE orders;
-```
-
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Не керек | Код |
@@ -203,26 +203,29 @@ CREATE TABLE accounts (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT N
 INSERT INTO accounts (name, balance) VALUES ('Айда', 10000), ('Бек', 2000), ('Сая', 7000);
 
 %% tasks mektep
-A|Телефон индексі|`students` кестесінің `phone` бағанына `idx_phone` индексін қой.|CREATE INDEX ... ON ...|CREATE INDEX idx_phone ON students (phone); >> DESCRIBE students;
-A|Қала индексі|`students` кестесінің `city` бағанына `idx_city` индексін қой.|ON students (city)|CREATE INDEX idx_city ON students (city); >> DESCRIBE students;
-A|Қайталанбас индекс|Үйірме атауы қайталанбауы керек. `clubs` кестесінің `title` бағанына `idx_title` деген UNIQUE индекс қой.|CREATE UNIQUE INDEX|CREATE UNIQUE INDEX idx_title ON clubs (title); >> DESCRIBE clubs;
-A@bank|Бірінші аударым|Саядан Бекке 1000 теңгені транзакциямен аудар.|START TRANSACTION, екі UPDATE, COMMIT|START TRANSACTION;\nUPDATE accounts SET balance = balance - 1000 WHERE name = 'Сая';\nUPDATE accounts SET balance = balance + 1000 WHERE name = 'Бек';\nCOMMIT; >> SELECT name, balance FROM accounts; !!COMMIT
-A@bank|Қайтарып ал|Транзакция баста, барлық шотты өшір, сосын бәрін қайтар. Соңында шоттарды шығар.|ROLLBACK|START TRANSACTION;\nDELETE FROM accounts;\nROLLBACK;\nSELECT * FROM accounts; !!ROLLBACK
-A|Сақтау нұсқауы|Транзакцияны біржола сақтайтын бір сөзді жаз.|C әрпінен басталады.|=COMMIT
-A|Іздеу жолы|Базаның сұранысты қалай орындайтынын көрсететін сөз қайсы?|SELECT алдына жазылады.|=EXPLAIN
-A|Қайсысында бар?|Кестенің қай бағанына индекс әрқашан өзі қойылады: `id` (бастапқы кілт) ме, әлде `name` ме?|Бастапқы кілт.|=id
-A|Көшірме бөлімі|phpMyAdmin-де базаның көшірмесін қай бөлім жасайды?|«Импорт» емес.|=Экспорт;Export
-A|Неше қадам?|1000 реттелген мәннің ішінен екіге бөліп іздесек, ең көп дегенде неше қадам керек?|2 × 2 × 2 ... қанша рет көбейтсе, 1000-нан асады?|=10
-B|Екі бағанға бір индекс|Пән мен күн бойынша бірге жиі іздейміз. `marks` кестесіне `idx_subject_day` индексін екі бағанға (`subject`, `day`) қой.|ON marks (subject, day)|CREATE INDEX idx_subject_day ON marks (subject, day); >> DESCRIBE marks;
-B|Индексті ауыстыр|`students` кестесінің `name` бағанына `idx_a` индексін қой, сосын оны алып таста да, орнына `class` бағанына `idx_class` қой.|CREATE, DROP, CREATE|CREATE INDEX idx_a ON students (name);\nDROP INDEX idx_a ON students;\nCREATE INDEX idx_class ON students (class); >> DESCRIBE students;
-B@bank|Комиссиямен|Айда Бекке 5000 теңге аударады, банк Айдадан қосымша 100 теңге ұстайды. Үш шоттың қалдығын дұрыс өзгерт: Бекке тек 5000 түседі.|Айдадан 5100 алынады.|START TRANSACTION;\nUPDATE accounts SET balance = balance - 5100 WHERE name = 'Айда';\nUPDATE accounts SET balance = balance + 5000 WHERE name = 'Бек';\nCOMMIT; >> SELECT name, balance FROM accounts; !!START\s+TRANSACTION
-B@dukan|Сату — бір транзакция|3-нөмірлі адам (Дана) 2 Нан алды. Бір транзакцияда: `orders` ішіне тапсырыс қос (нөмірі 7, күні 2026-12-24), `order_items` ішіне (7, 1, 2) жаз, Нанның санын 2-ге азайт.|Үш нұсқау және COMMIT|START TRANSACTION;\nINSERT INTO orders (id, customer_id, order_date) VALUES (7, 3, '2026-12-24');\nINSERT INTO order_items VALUES (7, 1, 2);\nUPDATE products SET stock = stock - 2 WHERE id = 1;\nCOMMIT; >> SELECT o.customer_id, o.order_date, i.product_id, i.qty, p.stock FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.id = 7; !!COMMIT
-B|Қай бағанға?|`orders` кестесінде миллион жол бар. Күнде «соңғы аптаның тапсырыстары» ізделеді. Қай бағанға индекс қояр едің: `id`, `status` әлде `order_date`?|WHERE ішінде қай баған тұрады?|=order_date
-C@bank|Ақша жетпесе|Үш адам да 5000 теңгелік билет алмақ. Бір UPDATE жаз: ақшасы жететін шоттан 5000 алынсын, жетпейтін шотқа тиіспесін.|WHERE balance >= 5000|UPDATE accounts SET balance = balance - 5000 WHERE balance >= 5000; >> SELECT name, balance FROM accounts;
-C@bank|Жартысын қайтар|Айдаға 500 теңге қосып, COMMIT жаса. Содан кейін жаңа транзакцияда барлығын нөлге теңестіріп, ROLLBACK жаса. Соңында Айдада 10500 болуы керек.|Екі бөлек транзакция|START TRANSACTION;\nUPDATE accounts SET balance = balance + 500 WHERE name = 'Айда';\nCOMMIT;\nSTART TRANSACTION;\nUPDATE accounts SET balance = 0;\nROLLBACK; >> SELECT name, balance FROM accounts; !!ROLLBACK
-C|Өз компьютеріңде өлше|phpMyAdmin-де 100 000 жолы бар кесте құрып, іздеуді индекспен және индекссіз салыстыр. Толтыру үшін: `INSERT INTO clients (phone) SELECT CONCAT('8701', LPAD(seq, 7, '0')) FROM seq_1_to_100000;`|EXPLAIN арқылы rows бағанына қара.|~Индекссіз rows шамамен 100000, индекспен 1 болады. key бағанында индекстің аты шығуы керек.
-C|Апаттан кейін|`mektep` базасын экспортта. Сосын жаңа `mektep2` базасын құрып, көшірмені соған импортта. Екі базадағы оқушы санын салыстыр.|Импорттан бұрын mektep2 базасын таңда.|~SELECT COUNT(*) FROM mektep2.students; жауабы 12 болуы керек. Көшірме файлының ішінде USE mektep; деген жол болса, оны алып таста.
-C|Шектеулі пайдаланушы|phpMyAdmin-де `oqyrman` деген пайдаланушы құр. Ол `mektep` базасын тек оқи алсын, ештеңе өзгерте алмасын.|GRANT SELECT ON mektep.*|~Нұсқаулар: CREATE USER 'oqyrman'@'localhost' IDENTIFIED BY '...'; GRANT SELECT ON mektep.* TO 'oqyrman'@'localhost'; Осы пайдаланушымен кірсең, SELECT жұмыс істеп, DELETE қате беруі керек.
+A|Телефон индексі|`students` кестесінің `phone` бағанына `idx_phone` деген индекс қос.|CREATE INDEX idx_phone ON students (phone); >> DESCRIBE students;
++ Индекс `CREATE INDEX` нұсқауымен қосылады, одан кейін оның аты тұрады: `idx_phone`.
++ `ON` сөзінен кейін кестенің атын, жақшада бағанның атын жаз: `ON students (phone)`.
++ `DESCRIBE students` нәтижесінде `phone` жолының Key бағанында `MUL` белгісі шығады.
+A|Қала индексі|`students` кестесінің `city` бағанына `idx_city` деген индекс қос.|CREATE INDEX idx_city ON students (city); >> DESCRIBE students;
+A@bank|Қайталанбас индекс|Шот иесінің аты қайталанбауы керек. `accounts` кестесінің `name` бағанына `idx_owner` деген `UNIQUE` индекс қос.|CREATE UNIQUE INDEX idx_owner ON accounts (name); >> DESCRIBE accounts;
+A@bank|Бірінші аударым|`accounts` кестесінде Саядан Бекке 1000 теңгені бір транзакциямен аудар.|START TRANSACTION;\nUPDATE accounts SET balance = balance - 1000 WHERE name = 'Сая';\nUPDATE accounts SET balance = balance + 1000 WHERE name = 'Бек';\nCOMMIT; >> SELECT name, balance FROM accounts; !!COMMIT
+A@bank|Қайтарып ал|Транзакция баста, `accounts` кестесіндегі барлық жолды өшір, сосын бәрін қайтар. Соңында кестенің барлық жолын шығар.|START TRANSACTION;\nDELETE FROM accounts;\nROLLBACK;\nSELECT * FROM accounts; !!ROLLBACK
+A|Сақтау нұсқауы|Транзакцияны біржола сақтайтын бір сөзді жаз.|=COMMIT
+A|Іздеу жолы|Базаның сұранысты қалай орындайтынын көрсететін, `SELECT` алдына қойылатын сөзді жаз.|=EXPLAIN
+A|Қайсысында бар?|`id` (бастапқы кілт) пен `name` бағандарының қайсысына индексті база өзі қояды? Атын жаз.|=id
+A|Көшірме бөлімі|phpMyAdmin-де базаның көшірмесін файлға сақтайтын бөлімнің атын жаз.|=Экспорт;Export
+A|Неше қадам?|Реттелген 1000 мәннің ішінен бір мәнді іздейміз. Әр қадамда тізім екіге бөлініп, жартысы алынып тасталады. Ең көп дегенде неше қадам керек?|=10
+B|Екі бағанға бір индекс|Бағалар пәні мен күні бойынша жиі ізделеді. `marks` кестесінің `subject`, `day` бағандарына ортақ бір индекс қос, оны `idx_subject_day` деп ата.|CREATE INDEX idx_subject_day ON marks (subject, day); >> DESCRIBE marks;
+B|Индексті ауыстыр|`students` кестесінің `name` бағанына `idx_a` индексін қос. Сосын оны жойып, `class` бағанына `idx_class` индексін қос.|CREATE INDEX idx_a ON students (name);\nDROP INDEX idx_a ON students;\nCREATE INDEX idx_class ON students (class); >> DESCRIBE students;
+B@bank|Комиссиямен|Айда Бекке 5000 теңге аударады, банк Айдадан қосымша 100 теңге ұстайды. `accounts` кестесіндегі екі шотты бір транзакциямен өзгерт.|START TRANSACTION;\nUPDATE accounts SET balance = balance - 5100 WHERE name = 'Айда';\nUPDATE accounts SET balance = balance + 5000 WHERE name = 'Бек';\nCOMMIT; >> SELECT name, balance FROM accounts; !!START\s+TRANSACTION
+B@dukan|Сату — бір транзакция|«Дүкен» базасында 3-нөмірлі адам 2 Нан (1-нөмірлі тауар) сатып алды. Бір транзакцияда үш жұмыс орында: `orders` кестесіне тапсырыс қос (нөмірі 7, күні 2026-12-24), `order_items` кестесіне (7, 1, 2) жолын қос, Нанның қоймадағы санын 2-ге азайт.|START TRANSACTION;\nINSERT INTO orders (id, customer_id, order_date) VALUES (7, 3, '2026-12-24');\nINSERT INTO order_items VALUES (7, 1, 2);\nUPDATE products SET stock = stock - 2 WHERE id = 1;\nCOMMIT; >> SELECT o.customer_id, o.order_date, i.product_id, i.qty, p.stock FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.id = 7; !!COMMIT
+B|Қай бағанға?|`orders` кестесінде миллион жол бар. Күн сайын соңғы аптаның тапсырыстары ізделеді. `id`, `status`, `order_date` бағандарының қайсысына индекс қосу керек? Атын жаз.|=order_date
+C@bank|Ақша жетпесе|Үш адам да 5000 теңгелік билет алмақ. Ақшасы жететін шоттардан ғана 5000 теңге алатын бір `UPDATE` жаз. Ақшасы жетпейтін шот өзгермесін.|UPDATE accounts SET balance = balance - 5000 WHERE balance >= 5000; >> SELECT name, balance FROM accounts;
+C@bank|Жартысын қайтар|Бірінші транзакцияда Айданың шотына 500 теңге қосып, сақта. Екінші транзакцияда барлық шотты 0-ге теңестіріп, өзгерісті қайтар. Соңында Айдада 10500 теңге болуы керек.|START TRANSACTION;\nUPDATE accounts SET balance = balance + 500 WHERE name = 'Айда';\nCOMMIT;\nSTART TRANSACTION;\nUPDATE accounts SET balance = 0;\nROLLBACK; >> SELECT name, balance FROM accounts; !!ROLLBACK
+C|Өз компьютеріңде өлше|phpMyAdmin-де `clients (id, phone)` кестесін құр. Оны 100 000 жолмен толтыр: `INSERT INTO clients (phone) SELECT CONCAT('8701', LPAD(seq, 7, '0')) FROM seq_1_to_100000;` Бір телефонды іздейтін сұранысты индекссіз және индекспен `EXPLAIN` арқылы орындап, `rows` мәндерін салыстыр.|~Индекссіз rows шамамен 100000, индекспен 1 болады. key бағанында индекстің аты шығуы керек.
+C|Апаттан кейін|`mektep` базасын «Экспорт» арқылы сақта. Жаңа `mektep2` базасын құрып таңда да, көшірмені соған «Импорт» арқылы жүкте. Екі базадағы оқушы санын салыстыр.|~SELECT COUNT(*) FROM mektep2.students; жауабы 12 болуы керек. Көшірме файлының ішінде USE mektep; деген жол болса, оны алып таста.
+C|Шектеулі пайдаланушы|phpMyAdmin-де `oqyrman` деген пайдаланушы құр. Оған `mektep` базасын оқуға ғана рұқсат бер, ештеңе өзгерте алмасын.|~Нұсқаулар: CREATE USER 'oqyrman'@'localhost' IDENTIFIED BY '...'; GRANT SELECT ON mektep.* TO 'oqyrman'@'localhost'; Осы пайдаланушымен кірсең, SELECT жұмыс істеп, DELETE қате беруі керек.
 
 %% test 10
 t|Индекс не үшін керек?||Іздеуді жылдамдату үшін|Деректі құпиялау үшін|Орын үнемдеу үшін|Кестені көшіру үшін|Индекс — кітап соңындағы көрсеткіш сияқты.

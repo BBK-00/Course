@@ -38,9 +38,10 @@
 .sql-course .sq-msg p{margin:5px 0 0;color:var(--st-ink);font-size:15px;max-width:68ch}
 .sq-out>*+.sq-scroll,.sq-out>*+.sq-msg{margin-top:8px}
 .st-bugs .sq-scroll,.st-predict .sq-scroll,.st-bugs .sq-msg{margin-top:8px}
-.sql-course .st-bugs .st-block{border:0;margin:6px 0;overflow:visible}
-.sql-course .sq-predict{columns:1;max-width:780px}
-.sq-predict summary code{white-space:pre-wrap}
+.sql-course .st-bugs .st-block{margin:6px 0;max-width:none}
+.python-strings.sql-course .st-bugs .st-copybox>.st-src,.python-strings.sql-course .pk-solve .st-copybox>.st-src{white-space:pre-wrap;overflow-wrap:anywhere}
+.sql-course .st-predict,.sql-course .st-bugs{max-width:1000px}
+.sql-course .st-predict summary>code,.sql-course .st-bugs summary>code{font-size:14.5px;white-space:pre-wrap}
 
 /* жазу өрісі */
 .sq-editor{position:relative;background:#fff;border-radius:10px;min-height:46px}
@@ -65,6 +66,9 @@
 .sq-want .sq-table{font-size:14px}.sq-want .sq-table td{padding:5px 12px}.sq-want .sq-table th{position:sticky;top:0}
 .sql-course .sq-see{background:#f4f7fa;border-radius:9px;padding:10px 14px;font-size:15.5px}
 .sql-course .pk-task code{font:.92em var(--st-mono);color:var(--st-deep);background:#e6f3f1;border-radius:5px;padding:1px 5px}
+.sql-course .pk-solve code{font:inherit;color:inherit;background:none;padding:0}
+.sql-course .pk-solve li code{font:.92em var(--st-mono);color:var(--st-deep);background:#fff;border-radius:5px;padding:1px 5px}
+.sql-course .pk-solve{max-width:780px;box-sizing:border-box;margin:0 0 14px}.sql-course .pk-solve p{margin:0}.sql-course .pk-solve .st-src{overflow-wrap:anywhere}
 .sql-course .sq-msg code{background:none;color:inherit;padding:0}
 .sq-verdict{padding:9px 13px;border-radius:9px;font-size:15px;line-height:1.5}
 .sq-verdict.yes{background:#d9f3e6;color:#0c5a3d}.sq-verdict.no{background:#fff3d1;color:#5f4200}
@@ -155,7 +159,7 @@
   .sql-course .sq-paint,.sql-course .sq-input{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.sq-out.flash{animation:none}.sq-ruler i,.sq-ruler b{transition:none}}
-@media(max-width:640px){.sql-course .st-table td code{white-space:pre-wrap;overflow-wrap:break-word}}
+@media(max-width:640px){.python-strings.sql-course .st-table td code{white-space:pre-wrap!important;overflow-wrap:anywhere}.python-strings.sql-course .st-table td:first-child:nth-last-child(-n+3){min-width:84px}}
 .sql-course .sq-screen{margin:12px 0 20px;border-radius:10px}
 .sql-course .sq-side b{height:42px;line-height:1.4;white-space:pre-line}
 /* phpMyAdmin-де қай жерді басу керегі */

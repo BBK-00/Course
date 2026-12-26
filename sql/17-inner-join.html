@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,16 +45,16 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#nege">Неге біріктіреміз?</a><a href="#alghash">Бірінші JOIN</a><a href="#alias">Қысқа ат</a><a href="#shart">Іріктеу, реттеу, топтау</a><a href="#ush">Үш кестені қосу</a><a href="#zhup">Жұбы жоқ жол шықпайды</a><a href="#qate">Жиі кететін қателер</a><a href="#boljam">Алдын ала болжа</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#nege">Кестелерді біріктіру</a><a href="#alghash">JOIN жазылуы</a><a href="#alias">Кестеге қысқа ат беру</a><a href="#shart">Іріктеу, реттеу, топтау</a><a href="#ush">Үш кестені біріктіру</a><a href="#zhup">Жұбы жоқ жолдар</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="nege">
-    <h2>Неге біріктіреміз?</h2>
+    <h2>Кестелерді біріктіру</h2>
     <p>Тапсырыстар кестесінде адамның аты жоқ, тек нөмірі тұр:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> id, customer_id, order_date <span class="st-k">FROM</span> orders;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">customer_id</th><th>order_date</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>2026-11-02</td></tr><tr><td class="num">2</td><td class="num">2</td><td>2026-11-05</td></tr><tr><td class="num">3</td><td class="num">1</td><td>2026-11-20</td></tr><tr><td class="num">4</td><td class="num">3</td><td>2026-12-01</td></tr><tr><td class="num">5</td><td class="num">4</td><td>2026-12-03</td></tr><tr><td class="num">6</td><td class="num">1</td><td>2026-12-10</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></div>
     <p>1 деген кім? Оны білу үшін <code>customers</code> кестесіне қарау керек. <code>JOIN</code> осы жұмысты бізге істеп береді: әр тапсырысты өз иесімен жұптап, бір жолға қояды.</p>
     <div class="st-demo" data-sq="join"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="alghash">
-    <h2>Бірінші JOIN</h2>
+    <h2>JOIN жазылуы</h2>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> customers.name, orders.order_date
 <span class="st-k">FROM</span> orders
 <span class="st-k">JOIN</span> customers <span class="st-k">ON</span> orders.customer_id = customers.id;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>order_date</th></tr></thead><tbody><tr><td>Айгерім Серікова</td><td>2026-11-02</td></tr><tr><td>Нұрлан Ахметов</td><td>2026-11-05</td></tr><tr><td>Айгерім Серікова</td><td>2026-11-20</td></tr><tr><td>Дана Омарова</td><td>2026-12-01</td></tr><tr><td>Ержан Қалиев</td><td>2026-12-03</td></tr><tr><td>Айгерім Серікова</td><td>2026-12-10</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></div>
@@ -64,7 +64,7 @@
     <div class="st-demo" data-sq="flow"><script type="application/json">[{"name":"Тапсырыс пен адам","db":"dukan","sql":"SELECT o.id, c.name, o.order_date\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE c.city = 'Алматы'"}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="alias">
-    <h2>Қысқа ат</h2>
+    <h2>Кестеге қысқа ат беру</h2>
     <p>Кестенің толық атын қайта-қайта жазбау үшін оған қысқа ат береміз. Әдетте бірінші әрпі алынады:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> c.name, o.order_date, o.status
 <span class="st-k">FROM</span> orders o
@@ -83,7 +83,7 @@
     <p><code>c.id</code> бойынша да топтадық, өйткені аты-жөні бірдей екі адам болуы мүмкін.</p>
   </section>
   <section class="st-sec" id="ush">
-    <h2>Үш кестені қосу</h2>
+    <h2>Үш кестені біріктіру</h2>
     <p>5-тапсырыста қандай тауарлар бар? Нөмірлер <code>order_items</code> кестесінде, атаулар <code>products</code> кестесінде:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> p.name, i.qty, p.price, i.qty * p.price <span class="st-k">AS</span> summa
 <span class="st-k">FROM</span> order_items i
@@ -108,23 +108,23 @@
     <p class="st-note">Ұзын сұранысты бірден жазба. Бір <code>JOIN</code> қос, орында, нәтижесін көр, сосын келесісін қос.</p>
   </section>
   <section class="st-sec" id="zhup">
-    <h2>Жұбы жоқ жол шықпайды</h2>
+    <h2>Жұбы жоқ жолдар</h2>
     <p><code>INNER JOIN</code> екі жақта да жұбы бар жолдарды ғана қалдырады. Базада бес адам бар, бірақ мына тізімде төртеу:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-k">DISTINCT</span> c.name
 <span class="st-k">FROM</span> customers c
 <span class="st-k">JOIN</span> orders o <span class="st-k">ON</span> o.customer_id = c.id;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Айгерім Серікова</td></tr><tr><td>Нұрлан Ахметов</td></tr><tr><td>Дана Омарова</td></tr><tr><td>Ержан Қалиев</td></tr></tbody></table></div><p class="sq-count">4 жол</p></div></div>
     <p>Сәуле Тілеуова ештеңе сатып алмаған, сондықтан ол жоқ. Оны да көрсетуді келесі сабақта үйренеміз.</p>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">1</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">1</td><td>Дана Омарова</td></tr><tr><td class="num">1</td><td>Ержан Қалиев</td></tr><tr><td class="num">1</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">3</td><td>Дана Омарова</td></tr><tr><td class="num">3</td><td>Ержан Қалиев</td></tr><tr><td class="num">3</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">6</td><td>Дана Омарова</td></tr><tr><td class="num">6</td><td>Ержан Қалиев</td></tr><tr><td class="num">6</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">2</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">2</td><td>Дана Омарова</td></tr><tr><td class="num">2</td><td>Ержан Қалиев</td></tr><tr><td class="num">2</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">4</td><td>Айгерім Серікова</td></tr><tr><td class="num">4</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">4</td><td>Ержан Қалиев</td></tr><tr><td class="num">4</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">5</td><td>Айгерім Серікова</td></tr><tr><td class="num">5</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">5</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr><tr><td class="num">5</td><td>Сәуле Тілеуова</td></tr></tbody></table></div><p class="sq-count">30 жол</p><p>ON ұмытылған. Әр тапсырыс әр адаммен жұпталып, 6 × 5 = 30 жол шықты.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></details><details><summary><code><span class="st-k">SELECT</span> id, name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code><span>қате #1052</span></summary><div><div class="sq-msg bad"><code>#1052 - Column &#39;id&#39; in field list is ambiguous</code><p>Бұл баған екі кестеде де бар. Алдына кесте атын жаз: orders.id</p></div><p>id екі кестеде де бар, база қайсысы керек екенін білмейді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></details><details><summary><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.id = c.id;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">3</td><td>Дана Омарова</td></tr><tr><td class="num">4</td><td>Ержан Қалиев</td></tr><tr><td class="num">5</td><td>Сәуле Тілеуова</td></tr></tbody></table></div><p class="sq-count">5 жол</p><p>Кілттер шатасқан: тапсырыс нөмірі адам нөмірімен теңестірілді. Қате шықпайды, бірақ жауап өтірік.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></details></div>
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">6</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Алты тапсырыс бар, әрқайсысының бір иесі бар. Сондықтан алты жұп шығады.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> c.name, o.id <span class="st-k">FROM</span> customers c <span class="st-k">JOIN</span> orders o <span class="st-k">ON</span> o.customer_id = c.id <span class="st-k">WHERE</span> c.id = <span class="st-n">5</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>id</th></tr></thead><tbody></tbody></table></div><p class="sq-count">Бос нәтиже: шартқа сай жол жоқ</p><p>Сәуленің тапсырысы жоқ, жұп табылмады. Нәтиже бос.</p></div></details></div>
   </section>
-  <section class="st-sec" id="boljam">
-    <h2>Алдын ала болжа</h2>
-    <div class="st-predict sq-predict"><details><summary><code><span class="st-k">SELECT</span> <span class="st-f">COUNT</span>(*) <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">COUNT(*)</th></tr></thead><tbody><tr><td class="num">6</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Алты тапсырыс бар, әрқайсысының бір иесі бар. Сондықтан алты жұп шығады.</p></div></details><details><summary><code><span class="st-k">SELECT</span> c.name, o.id <span class="st-k">FROM</span> customers c <span class="st-k">JOIN</span> orders o <span class="st-k">ON</span> o.customer_id = c.id <span class="st-k">WHERE</span> c.id = <span class="st-n">5</span>;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>id</th></tr></thead><tbody></tbody></table></div><p class="sq-count">Бос нәтиже: шартқа сай жол жоқ</p><p>Сәуленің тапсырысы жоқ, жұп табылмады. Нәтиже бос.</p></div></details></div>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">1</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">1</td><td>Дана Омарова</td></tr><tr><td class="num">1</td><td>Ержан Қалиев</td></tr><tr><td class="num">1</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">3</td><td>Дана Омарова</td></tr><tr><td class="num">3</td><td>Ержан Қалиев</td></tr><tr><td class="num">3</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">6</td><td>Дана Омарова</td></tr><tr><td class="num">6</td><td>Ержан Қалиев</td></tr><tr><td class="num">6</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">2</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">2</td><td>Дана Омарова</td></tr><tr><td class="num">2</td><td>Ержан Қалиев</td></tr><tr><td class="num">2</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">4</td><td>Айгерім Серікова</td></tr><tr><td class="num">4</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">4</td><td>Ержан Қалиев</td></tr><tr><td class="num">4</td><td>Сәуле Тілеуова</td></tr><tr><td class="num">5</td><td>Айгерім Серікова</td></tr><tr><td class="num">5</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">5</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr><tr><td class="num">5</td><td>Сәуле Тілеуова</td></tr></tbody></table></div><p class="sq-count">30 жол</p><p>ON ұмытылған. Әр тапсырыс әр адаммен жұпталып, 6 × 5 = 30 жол шықты.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате #1052</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> id, name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></summary><div><div class="sq-msg bad"><code>#1052 - Column &#39;id&#39; in field list is ambiguous</code><p>Бұл баған екі кестеде де бар. Алдына кесте атын жаз: orders.id</p></div><p>id екі кестеде де бар, база қайсысы керек екенін білмейді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.id = c.id;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">3</td><td>Дана Омарова</td></tr><tr><td class="num">4</td><td>Ержан Қалиев</td></tr><tr><td class="num">5</td><td>Сәуле Тілеуова</td></tr></tbody></table></div><p class="sq-count">5 жол</p><p>Кілттер шатасқан: тапсырыс нөмірі адам нөмірімен теңестірілді. Қате шықпайды, бірақ жауап өтірік.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> o.id, c.name <span class="st-k">FROM</span> orders o <span class="st-k">JOIN</span> customers c <span class="st-k">ON</span> o.customer_id = c.id;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айгерім Серікова</td></tr><tr><td class="num">3</td><td>Айгерім Серікова</td></tr><tr><td class="num">6</td><td>Айгерім Серікова</td></tr><tr><td class="num">2</td><td>Нұрлан Ахметов</td></tr><tr><td class="num">4</td><td>Дана Омарова</td></tr><tr><td class="num">5</td><td>Ержан Қалиев</td></tr></tbody></table></div><p class="sq-count">6 жол</p></div></details></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Екі кестені қосу</td><td><code>FROM a JOIN b ON a.b_id = b.id</code></td></tr><tr><td>Қысқа ат</td><td><code>FROM orders o</code></td></tr><tr><td>Кестесін көрсету</td><td><code>o.id</code>, <code>c.name</code></td></tr><tr><td>Үш кесте</td><td><code>... JOIN c ON b.c_id = c.id</code></td></tr><tr><td>Әр адамға санау</td><td><code>GROUP BY c.id, c.name</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>JOIN әр жолды өз жұбымен бір қатарға қояды. ON ішінде сыртқы кілт пен негізгі кілтті теңестір.</p></aside>
   </section>
@@ -139,71 +139,66 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Кімнің бағасы?</h4>
-        <p>Әр бағаның жанына оқушының атын қой. Бағандары: <code>name</code>, <code>subject</code>, <code>mark</code>.</p>
+        <p><b class="pk-ask">Әр бағаны оқушының атымен бірге шығар: <code>name</code>, <code>subject</code>, <code>mark</code>.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>subject</th><th class="num">mark</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>Математика</td><td class="num">9</td></tr><tr><td>Айдар Сейітов</td><td>Физика</td><td class="num">7</td></tr><tr><td>Айдар Сейітов</td><td>Математика</td><td class="num">10</td></tr><tr><td>Дана Ермекова</td><td>Математика</td><td class="num">10</td></tr><tr><td>Дана Ермекова</td><td>Информатика</td><td class="num">9</td></tr><tr><td>Ерлан Жүнісов</td><td>Физика</td><td class="num">5</td></tr><tr><td>Ерлан Жүнісов</td><td>Информатика</td><td class="num">6</td></tr><tr><td>Жанна Оспанова</td><td>Математика</td><td class="num">7</td></tr><tr><td>Лаура Мұратова</td><td>Информатика</td><td class="num">10</td></tr><tr><td>Лаура Мұратова</td><td>Физика</td><td class="num">10</td></tr><tr><td>Лаура Мұратова</td><td>Математика</td><td class="num">9</td></tr><tr><td>Мадина Сағынтай</td><td>Информатика</td><td class="num">8</td></tr><tr><td>Нұржан Төлеген</td><td>Физика</td><td class="num">3</td></tr><tr><td>Нұржан Төлеген</td><td>Математика</td><td class="num">4</td></tr><tr><td>Райхан Әбдірова</td><td>Информатика</td><td class="num">9</td></tr><tr><td>Райхан Әбдірова</td><td>Физика</td><td class="num">8</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Баға <code>marks</code> кестесінде, оқушының аты <code>students</code> кестесінде тұр. Екеуін қосамыз.</li><li>Байланыс: <code>marks</code> кестесіндегі <code>student_id</code> — <code>students</code> кестесіндегі <code>id</code>. Осы шартты <code>ON</code> ішіне жаз.</li><li>Кестелерге <code>m</code> және <code>s</code> деген қысқа ат беріп, керек үш бағанды <code>SELECT</code> ішінде ата.</li></ol>
+          <pre class="st-src"><code><span class="st-k">SELECT</span> s.name, m.subject, m.mark <span class="st-k">FROM</span> marks m <span class="st-k">JOIN</span> students s <span class="st-k">ON</span> m.student_id = s.id;</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;Математика&quot;,&quot;9&quot;],[&quot;Айдар Сейітов&quot;,&quot;Физика&quot;,&quot;7&quot;],[&quot;Айдар Сейітов&quot;,&quot;Математика&quot;,&quot;10&quot;],[&quot;Дана Ермекова&quot;,&quot;Математика&quot;,&quot;10&quot;],[&quot;Дана Ермекова&quot;,&quot;Информатика&quot;,&quot;9&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;Физика&quot;,&quot;5&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;Информатика&quot;,&quot;6&quot;],[&quot;Жанна Оспанова&quot;,&quot;Математика&quot;,&quot;7&quot;],[&quot;Лаура Мұратова&quot;,&quot;Информатика&quot;,&quot;10&quot;],[&quot;Лаура Мұратова&quot;,&quot;Физика&quot;,&quot;10&quot;],[&quot;Лаура Мұратова&quot;,&quot;Математика&quot;,&quot;9&quot;],[&quot;Мадина Сағынтай&quot;,&quot;Информатика&quot;,&quot;8&quot;],[&quot;Нұржан Төлеген&quot;,&quot;Физика&quot;,&quot;3&quot;],[&quot;Нұржан Төлеген&quot;,&quot;Математика&quot;,&quot;4&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Информатика&quot;,&quot;9&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Физика&quot;,&quot;8&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>JOIN students s ON m.student_id = s.id</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Математика бағалары</h4>
-        <p>Математикадан баға алған оқушылардың аты мен бағасын шығар.</p>
+        <p><b class="pk-ask">Математикадан қойылған бағаларды шығар: оқушының аты (<code>name</code>) және бағасы (<code>mark</code>).</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">mark</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">9</td></tr><tr><td>Айдар Сейітов</td><td class="num">10</td></tr><tr><td>Дана Ермекова</td><td class="num">10</td></tr><tr><td>Жанна Оспанова</td><td class="num">7</td></tr><tr><td>Лаура Мұратова</td><td class="num">9</td></tr><tr><td>Нұржан Төлеген</td><td class="num">4</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;9&quot;],[&quot;Айдар Сейітов&quot;,&quot;10&quot;],[&quot;Дана Ермекова&quot;,&quot;10&quot;],[&quot;Жанна Оспанова&quot;,&quot;7&quot;],[&quot;Лаура Мұратова&quot;,&quot;9&quot;],[&quot;Нұржан Төлеген&quot;,&quot;4&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE m.subject = &#39;Математика&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Үйірмеге жазылғандар</h4>
-        <p><code>members</code> пен <code>clubs</code> кестелерін қосып, оқушы нөмірі (<code>student_id</code>) мен үйірме атын (<code>title</code>) шығар.</p>
+        <p><b class="pk-ask">Кімнің қай үйірмеге жазылғанын шығар: оқушының нөмірі (<code>student_id</code>) және үйірменің аты (<code>title</code>).</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">student_id</th><th>title</th></tr></thead><tbody><tr><td class="num">1</td><td>Робототехника</td></tr><tr><td class="num">3</td><td>Робототехника</td></tr><tr><td class="num">6</td><td>Робототехника</td></tr><tr><td class="num">10</td><td>Робототехника</td></tr><tr><td class="num">1</td><td>Шахмат</td></tr><tr><td class="num">2</td><td>Шахмат</td></tr><tr><td class="num">9</td><td>Шахмат</td></tr><tr><td class="num">10</td><td>Шахмат</td></tr><tr><td class="num">6</td><td>Домбыра</td></tr><tr><td class="num">7</td><td>Домбыра</td></tr><tr><td class="num">10</td><td>Домбыра</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Робототехника&quot;],[&quot;3&quot;,&quot;Робототехника&quot;],[&quot;6&quot;,&quot;Робототехника&quot;],[&quot;10&quot;,&quot;Робототехника&quot;],[&quot;1&quot;,&quot;Шахмат&quot;],[&quot;2&quot;,&quot;Шахмат&quot;],[&quot;9&quot;,&quot;Шахмат&quot;],[&quot;10&quot;,&quot;Шахмат&quot;],[&quot;6&quot;,&quot;Домбыра&quot;],[&quot;7&quot;,&quot;Домбыра&quot;],[&quot;10&quot;,&quot;Домбыра&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ON m.club_id = c.id</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Айдардың бағалары</h4>
-        <p><code>Айдар Сейітов</code> алған пәндер мен бағаларды шығар: <code>subject</code>, <code>mark</code>.</p>
+        <p><b class="pk-ask"><code>Айдар Сейітов</code> алған бағаларды шығар: <code>subject</code>, <code>mark</code>.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>subject</th><th class="num">mark</th></tr></thead><tbody><tr><td>Математика</td><td class="num">9</td></tr><tr><td>Физика</td><td class="num">7</td></tr><tr><td>Математика</td><td class="num">10</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Математика&quot;,&quot;9&quot;],[&quot;Физика&quot;,&quot;7&quot;],[&quot;Математика&quot;,&quot;10&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE s.name = ...</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> 10А бағалары</h4>
-        <p>10А сыныбы оқушыларының аты, пәні және бағасы керек.</p>
+        <p><b class="pk-ask">10А сыныбы оқушыларының бағаларын шығар: <code>name</code>, <code>subject</code>, <code>mark</code>.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>subject</th><th class="num">mark</th></tr></thead><tbody><tr><td>Лаура Мұратова</td><td>Информатика</td><td class="num">10</td></tr><tr><td>Лаура Мұратова</td><td>Физика</td><td class="num">10</td></tr><tr><td>Лаура Мұратова</td><td>Математика</td><td class="num">9</td></tr><tr><td>Мадина Сағынтай</td><td>Информатика</td><td class="num">8</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Лаура Мұратова&quot;,&quot;Информатика&quot;,&quot;10&quot;],[&quot;Лаура Мұратова&quot;,&quot;Физика&quot;,&quot;10&quot;],[&quot;Лаура Мұратова&quot;,&quot;Математика&quot;,&quot;9&quot;],[&quot;Мадина Сағынтай&quot;,&quot;Информатика&quot;,&quot;8&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE s.class = &#39;10А&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Үздік бағалар</h4>
-        <p>10 деген баға алған оқушының аты мен пәнін аты бойынша әліпби ретімен шығар.</p>
+        <p><b class="pk-ask">10 деген бағаларды шығар: оқушының аты (<code>name</code>) және пәні (<code>subject</code>).</b> Аты бойынша, аты бірдей болса, пәні бойынша әліпби ретімен тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>subject</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>Математика</td></tr><tr><td>Дана Ермекова</td><td>Математика</td></tr><tr><td>Лаура Мұратова</td><td>Информатика</td></tr><tr><td>Лаура Мұратова</td><td>Физика</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:true,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;Математика&quot;],[&quot;Дана Ермекова&quot;,&quot;Математика&quot;],[&quot;Лаура Мұратова&quot;,&quot;Информатика&quot;],[&quot;Лаура Мұратова&quot;,&quot;Физика&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE m.mark = 10 ORDER BY s.name, m.subject</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Қашан қосылды?</h4>
-        <p>Оқушының аты мен үйірмеге қосылған күнін шығар: <code>name</code>, <code>joined</code>.</p>
+        <p><b class="pk-ask">Оқушының атын және үйірмеге жазылған күнін шығар: <code>name</code>, <code>joined</code>.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>joined</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>2026-09-10</td></tr><tr><td>Айдар Сейітов</td><td>2026-09-12</td></tr><tr><td>Дана Ермекова</td><td>2026-09-11</td></tr><tr><td>Ерлан Жүнісов</td><td>2026-09-10</td></tr><tr><td>Лаура Мұратова</td><td>2026-09-15</td></tr><tr><td>Лаура Мұратова</td><td>2026-09-20</td></tr><tr><td>Мадина Сағынтай</td><td>2026-09-21</td></tr><tr><td>Олжас Кәрімов</td><td>2026-10-01</td></tr><tr><td>Райхан Әбдірова</td><td>2026-10-02</td></tr><tr><td>Райхан Әбдірова</td><td>2026-10-02</td></tr><tr><td>Райхан Әбдірова</td><td>2026-10-05</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;2026-09-10&quot;],[&quot;Айдар Сейітов&quot;,&quot;2026-09-12&quot;],[&quot;Дана Ермекова&quot;,&quot;2026-09-11&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;2026-09-10&quot;],[&quot;Лаура Мұратова&quot;,&quot;2026-09-15&quot;],[&quot;Лаура Мұратова&quot;,&quot;2026-09-20&quot;],[&quot;Мадина Сағынтай&quot;,&quot;2026-09-21&quot;],[&quot;Олжас Кәрімов&quot;,&quot;2026-10-01&quot;],[&quot;Райхан Әбдірова&quot;,&quot;2026-10-02&quot;],[&quot;Райхан Әбдірова&quot;,&quot;2026-10-02&quot;],[&quot;Райхан Әбдірова&quot;,&quot;2026-10-05&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>members пен students</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Тауар атаулары</h4>
-        <p>«Дүкен» базасындағы 2-тапсырыстың тауарлары мен санын шығар: <code>name</code>, <code>qty</code>.</p>
+        <p><b class="pk-ask">«Дүкен» базасындағы 2-тапсырыстың тауарларын шығар: тауардың аты (<code>name</code>) және саны (<code>qty</code>).</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">qty</th></tr></thead><tbody><tr><td>Дәптер</td><td class="num">10</td></tr><tr><td>Қалам</td><td class="num">5</td></tr><tr><td>Калькулятор</td><td class="num">1</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Дәптер&quot;,&quot;10&quot;],[&quot;Қалам&quot;,&quot;5&quot;],[&quot;Калькулятор&quot;,&quot;1&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>order_items пен products</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Шарт сөзі</h4>
-        <p>Екі кестенің қай бағандары тең болу керегі қай сөзден кейін жазылады?</p>
+        <p><b class="pk-ask"><code>JOIN</code> ішінде жұптасу шарты қай сөзден кейін жазылады?</b> <b class="pk-ask">Сол сөзді жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;ON&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі әріп.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
-        <h4><span class="pk-num" aria-hidden="true">10.</span> Неше жол?</h4>
-        <p>3 жолы бар кесте мен 4 жолы бар кестені ON шартынсыз қоссақ, неше жол шығады?</p>
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Шартсыз қосу</h4>
+        <p>3 жолы бар кесте мен 4 жолы бар кесте <code>ON</code> шартынсыз қосылды. <b class="pk-ask">Нәтижеде неше жол болады?</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;12&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әрқайсысы әрқайсысымен жұпталады.</p></details>
       </li>
       </ol>
     </section>
@@ -212,38 +207,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Үш кесте</h4>
-        <p>Кім қай үйірмеге барады? Оқушының аты (<code>name</code>) мен үйірме атын (<code>title</code>) шығар.</p>
+        <p><b class="pk-ask">Кімнің қай үйірмеге баратынын шығар: оқушының аты (<code>name</code>) және үйірменің аты (<code>title</code>).</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>title</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>Робототехника</td></tr><tr><td>Ерлан Жүнісов</td><td>Робототехника</td></tr><tr><td>Лаура Мұратова</td><td>Робототехника</td></tr><tr><td>Райхан Әбдірова</td><td>Робототехника</td></tr><tr><td>Айдар Сейітов</td><td>Шахмат</td></tr><tr><td>Дана Ермекова</td><td>Шахмат</td></tr><tr><td>Олжас Кәрімов</td><td>Шахмат</td></tr><tr><td>Райхан Әбдірова</td><td>Шахмат</td></tr><tr><td>Лаура Мұратова</td><td>Домбыра</td></tr><tr><td>Мадина Сағынтай</td><td>Домбыра</td></tr><tr><td>Райхан Әбдірова</td><td>Домбыра</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;Робототехника&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;Робототехника&quot;],[&quot;Лаура Мұратова&quot;,&quot;Робототехника&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Робототехника&quot;],[&quot;Айдар Сейітов&quot;,&quot;Шахмат&quot;],[&quot;Дана Ермекова&quot;,&quot;Шахмат&quot;],[&quot;Олжас Кәрімов&quot;,&quot;Шахмат&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Шахмат&quot;],[&quot;Лаура Мұратова&quot;,&quot;Домбыра&quot;],[&quot;Мадина Сағынтай&quot;,&quot;Домбыра&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Домбыра&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>members → students, members → clubs</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
-        <h4><span class="pk-num" aria-hidden="true">12.</span> Оқушының орташасы</h4>
-        <p>Бағасы бар әр оқушының аты мен орташа бағасын (<code>orta</code>) шығар.</p>
-        <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">orta</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">8.6667</td></tr><tr><td>Дана Ермекова</td><td class="num">9.5000</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">5.5000</td></tr><tr><td>Жанна Оспанова</td><td class="num">7.0000</td></tr><tr><td>Лаура Мұратова</td><td class="num">9.6667</td></tr><tr><td>Мадина Сағынтай</td><td class="num">8.0000</td></tr><tr><td>Нұржан Төлеген</td><td class="num">3.5000</td></tr><tr><td>Райхан Әбдірова</td><td class="num">8.5000</td></tr></tbody></table></div></div>
-        <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;8.6667&quot;],[&quot;Дана Ермекова&quot;,&quot;9.5000&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;5.5000&quot;],[&quot;Жанна Оспанова&quot;,&quot;7.0000&quot;],[&quot;Лаура Мұратова&quot;,&quot;9.6667&quot;],[&quot;Мадина Сағынтай&quot;,&quot;8.0000&quot;],[&quot;Нұржан Төлеген&quot;,&quot;3.5000&quot;],[&quot;Райхан Әбдірова&quot;,&quot;8.5000&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>GROUP BY s.id, s.name</p></details>
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Оқушының ең жоғары бағасы</h4>
+        <p><b class="pk-ask">Бағасы бар әр оқушының атын (<code>name</code>) және ең жоғары бағасын (<code>eng</code>) шығар.</b></p>
+        <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">eng</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">10</td></tr><tr><td>Дана Ермекова</td><td class="num">10</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">6</td></tr><tr><td>Жанна Оспанова</td><td class="num">7</td></tr><tr><td>Лаура Мұратова</td><td class="num">10</td></tr><tr><td>Мадина Сағынтай</td><td class="num">8</td></tr><tr><td>Нұржан Төлеген</td><td class="num">4</td></tr><tr><td>Райхан Әбдірова</td><td class="num">9</td></tr></tbody></table></div></div>
+        <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;10&quot;],[&quot;Дана Ермекова&quot;,&quot;10&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;6&quot;],[&quot;Жанна Оспанова&quot;,&quot;7&quot;],[&quot;Лаура Мұратова&quot;,&quot;10&quot;],[&quot;Мадина Сағынтай&quot;,&quot;8&quot;],[&quot;Нұржан Төлеген&quot;,&quot;4&quot;],[&quot;Райхан Әбдірова&quot;,&quot;9&quot;]]}'></div>
       </li>
       <li class="pk-task" id="esep-13" value="13">
-        <h4><span class="pk-num" aria-hidden="true">13.</span> Үйірме мүшелерінің саны</h4>
-        <p>Мүшесі бар әр үйірменің аты мен мүше санын (<code>sany</code>) көбінен азына қарай шығар. Саны тең болса, аты бойынша тұрсын.</p>
-        <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>title</th><th class="num">sany</th></tr></thead><tbody><tr><td>Робототехника</td><td class="num">4</td></tr><tr><td>Шахмат</td><td class="num">4</td></tr><tr><td>Домбыра</td><td class="num">3</td></tr></tbody></table></div></div>
-        <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:true,&quot;rows&quot;:[[&quot;Робототехника&quot;,&quot;4&quot;],[&quot;Шахмат&quot;,&quot;4&quot;],[&quot;Домбыра&quot;,&quot;3&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>GROUP BY c.id, c.title ORDER BY sany DESC, c.title</p></details>
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Қала бойынша тапсырыс</h4>
+        <p><b class="pk-ask">«Дүкен» базасынан әр қаланың сатып алушылары берген тапсырыс санын шығар: <code>city</code>, <code>sany</code>.</b> Көбінен азына қарай, саны тең болса, қала аты бойынша тұрсын.</p>
+        <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>city</th><th class="num">sany</th></tr></thead><tbody><tr><td>Алматы</td><td class="num">4</td></tr><tr><td>Астана</td><td class="num">1</td></tr><tr><td>Шымкент</td><td class="num">1</td></tr></tbody></table></div></div>
+        <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:true,&quot;rows&quot;:[[&quot;Алматы&quot;,&quot;4&quot;],[&quot;Астана&quot;,&quot;1&quot;],[&quot;Шымкент&quot;,&quot;1&quot;]]}'></div>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Сынып пен пән</h4>
-        <p>Әр сыныптың математикадан орташа бағасын шығар: <code>class</code>, <code>orta</code>.</p>
+        <p><b class="pk-ask">Әр сыныптың математикадан алған орташа бағасын шығар: <code>class</code>, <code>orta</code>.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>class</th><th class="num">orta</th></tr></thead><tbody><tr><td>10А</td><td class="num">9.0000</td></tr><tr><td>10Ә</td><td class="num">4.0000</td></tr><tr><td>9А</td><td class="num">9.6667</td></tr><tr><td>9Ә</td><td class="num">7.0000</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;10А&quot;,&quot;9.0000&quot;],[&quot;10Ә&quot;,&quot;4.0000&quot;],[&quot;9А&quot;,&quot;9.6667&quot;],[&quot;9Ә&quot;,&quot;7.0000&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE, сосын GROUP BY s.class</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Кім не алды?</h4>
-        <p>Айгерім Серікова сатып алған тауарлардың атауын қайталамай шығар.</p>
+        <p><b class="pk-ask">«Дүкен» базасынан <code>Айгерім Серікова</code> сатып алған тауарлардың атын қайталамай шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Нан</td></tr><tr><td>Сүт</td></tr><tr><td>Шоколад</td></tr><tr><td>Шай</td></tr><tr><td>Су</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Нан&quot;],[&quot;Сүт&quot;],[&quot;Шоколад&quot;],[&quot;Шай&quot;],[&quot;Су&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Төрт кесте және DISTINCT</p></details>
       </li>
       </ol>
     </section>
@@ -252,38 +242,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Адамның шығыны</h4>
-        <p>Әр сатып алушы барлығы қанша теңгеге тауар алды? <code>name</code>, <code>barlygy</code>, көбінен азына қарай.</p>
+        <p><b class="pk-ask">«Дүкен» базасынан әр сатып алушы барлығы қанша теңгеге тауар алғанын шығар: <code>name</code>, <code>barlygy</code>.</b> Көбінен азына қарай тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">barlygy</th></tr></thead><tbody><tr><td>Дана Омарова</td><td class="num">12500</td></tr><tr><td>Айгерім Серікова</td><td class="num">8710</td></tr><tr><td>Нұрлан Ахметов</td><td class="num">6150</td></tr><tr><td>Ержан Қалиев</td><td class="num">1740</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:true,&quot;rows&quot;:[[&quot;Дана Омарова&quot;,&quot;12500&quot;],[&quot;Айгерім Серікова&quot;,&quot;8710&quot;],[&quot;Нұрлан Ахметов&quot;,&quot;6150&quot;],[&quot;Ержан Қалиев&quot;,&quot;1740&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>SUM(i.qty * p.price)</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
-        <h4><span class="pk-num" aria-hidden="true">17.</span> Белсенді оқушылар</h4>
-        <p>Екі немесе одан көп үйірмеге баратын оқушылардың аты мен үйірме санын (<code>sany</code>) шығар.</p>
-        <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">sany</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">2</td></tr><tr><td>Лаура Мұратова</td><td class="num">2</td></tr><tr><td>Райхан Әбдірова</td><td class="num">3</td></tr></tbody></table></div></div>
-        <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;2&quot;],[&quot;Лаура Мұратова&quot;,&quot;2&quot;],[&quot;Райхан Әбдірова&quot;,&quot;3&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>HAVING COUNT(*) &gt;= 2</p></details>
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Екі пәннен де бағасы бар</h4>
+        <p><b class="pk-ask">Физикадан да, математикадан да бағасы бар оқушылардың атын қайталамай шығар.</b> Ол үшін <code>marks</code> кестесін екі рет қосуға болады: бірі физикаға, екіншісі математикаға.</p>
+        <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Айдар Сейітов</td></tr><tr><td>Лаура Мұратова</td></tr><tr><td>Нұржан Төлеген</td></tr></tbody></table></div></div>
+        <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;],[&quot;Лаура Мұратова&quot;],[&quot;Нұржан Төлеген&quot;]]}'></div>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Сыныптастар</h4>
-        <p>Кестені өзімен-өзі қос: бір сыныпта оқитын оқушылардың жұптарын шығар (<code>a_name</code>, <code>b_name</code>). Әр жұп бір рет қана кездессін.</p>
+        <p><b class="pk-ask">Кестені өзімен-өзі қосып, бір сыныпта оқитын оқушылардың жұптарын шығар: <code>a_name</code>, <code>b_name</code>.</b> Әр жұп бір рет қана шықсын, нөмірі кіші оқушы бірінші бағанда тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>a_name</th><th>b_name</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>Дана Ермекова</td></tr><tr><td>Ерлан Жүнісов</td><td>Жанна Оспанова</td></tr><tr><td>Қанат Бекенов</td><td>Лаура Мұратова</td></tr><tr><td>Қанат Бекенов</td><td>Мадина Сағынтай</td></tr><tr><td>Лаура Мұратова</td><td>Мадина Сағынтай</td></tr><tr><td>Нұржан Төлеген</td><td>Олжас Кәрімов</td></tr><tr><td>Райхан Әбдірова</td><td>Самат Ибраев</td></tr><tr><td>Райхан Әбдірова</td><td>Томирис Асқар</td></tr><tr><td>Самат Ибраев</td><td>Томирис Асқар</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;Дана Ермекова&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;Жанна Оспанова&quot;],[&quot;Қанат Бекенов&quot;,&quot;Лаура Мұратова&quot;],[&quot;Қанат Бекенов&quot;,&quot;Мадина Сағынтай&quot;],[&quot;Лаура Мұратова&quot;,&quot;Мадина Сағынтай&quot;],[&quot;Нұржан Төлеген&quot;,&quot;Олжас Кәрімов&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Самат Ибраев&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Томирис Асқар&quot;],[&quot;Самат Ибраев&quot;,&quot;Томирис Асқар&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>students a JOIN students b ON a.class = b.class AND a.id &lt; b.id</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Робототехника үздіктері</h4>
-        <p>Робототехникаға баратын және информатикадан бағасы бар оқушылардың аты мен сол бағасын шығар.</p>
+        <p><b class="pk-ask"><code>Робототехника</code> үйірмесіне баратын және информатикадан бағасы бар оқушылардың атын (<code>name</code>) және сол бағасын (<code>mark</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">mark</th></tr></thead><tbody><tr><td>Ерлан Жүнісов</td><td class="num">6</td></tr><tr><td>Лаура Мұратова</td><td class="num">10</td></tr><tr><td>Райхан Әбдірова</td><td class="num">9</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Ерлан Жүнісов&quot;,&quot;6&quot;],[&quot;Лаура Мұратова&quot;,&quot;10&quot;],[&quot;Райхан Әбдірова&quot;,&quot;9&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Төрт кесте: members, clubs, students, marks</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Санат табысы</h4>
-        <p>Әр санаттың сатылымнан түскен ақшасын есепте: <code>category</code>, <code>tabys</code>. Санаты белгісіз тауарлар кірмесін, көбінен азына қарай.</p>
+        <p><b class="pk-ask">«Дүкен» базасынан әр санаттың сатылымнан түскен ақшасын шығар: <code>category</code>, <code>tabys</code>.</b> Санаты белгісіз тауар кірмесін, көбінен азына қарай тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>category</th><th class="num">tabys</th></tr></thead><tbody><tr><td>Кеңсе</td><td class="num">6150</td></tr><tr><td>Сусын</td><td class="num">5600</td></tr><tr><td>Тағам</td><td class="num">4850</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:true,&quot;rows&quot;:[[&quot;Кеңсе&quot;,&quot;6150&quot;],[&quot;Сусын&quot;,&quot;5600&quot;],[&quot;Тағам&quot;,&quot;4850&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>order_items JOIN products, WHERE category IS NOT NULL</p></details>
       </li>
       </ol>
     </section>
@@ -297,11 +282,12 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

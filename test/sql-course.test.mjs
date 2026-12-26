@@ -34,6 +34,7 @@ for (const L of all) {
   if (count('A') !== 10 || count('B') !== 5 || count('C') !== 5) bad(L.file, 'есеп саны A' + count('A'), 'B' + count('B'), 'C' + count('C'));
   if (new Set(L.tasks.map(t => t.title)).size !== L.tasks.length) bad(L.file, 'есеп атауы қайталанған');
   for (const t of L.tasks) {
+    if ((t.n === 1) !== t.solve.length > 0) bad(L.file, t.n + '-есеп: шығару жолы тек 1-есепте болады');
     if (t.problem) bad(L.file, t.n + '-есеп:', t.problem, t.ref);
     if (t.must && !new RegExp(t.must, 'i').test(t.ref.replace(/'[^']*'/g, ''))) bad(L.file, t.n + '-есептің өз шешімі !! шартына сай емес');
   }
@@ -58,11 +59,19 @@ for (const [name, sql] of Object.entries(QUIZ)) if (new Database().run(sql).some
 const FROM = [[/CREATE DATABASE|CREATE TABLE|SHOW TABLES|DESCRIBE|DROP TABLE/, 4], [/INSERT INTO/, 6], [/SELECT\s/, 7], [/WHERE|\bAND\b|\bOR\b/, 8], [/\bIN ?\(|\bLIKE\b|BETWEEN|IS (NOT )?NULL|IFNULL/, 9], [/ORDER BY|LIMIT \d/, 10], [/ROUND\(|CONCAT\(|YEAR\(|DATEDIFF\(|\bIF\(/, 11], [/UPDATE \w+ SET|DELETE FROM/, 12], [/ALTER TABLE|TRUNCATE/, 13], [/COUNT\(|SUM\(|AVG\(|MIN\(|MAX\(/, 14], [/GROUP BY|HAVING/, 15], [/FOREIGN KEY \(/, 16], [/\bJOIN\b/, 17], [/LEFT JOIN/, 18], [/\(SELECT|UNION|CREATE VIEW/, 19], [/START TRANSACTION|CREATE INDEX/, 20]];
 for (const L of all) {
   const taught = sql => L.n === 6 ? sql.replace(/SELECT \* FROM \w+;?/g, '') : sql;
-  const codes = [...(L.examples || []).map(x => ['мысал', x.code]), ...(L.bugs || []).flatMap(b => [['қате', b.bad], ['қате', b.fix]]), ...L.tasks.flatMap(t => [[t.n + '-есеп', t.ref || ''], [t.n + '-есеп шарты', (t.prompt + ' ' + t.hint)]]), ...L.questions.map(q => ['тест', [q.prompt, q.code, ...q.options].join(' ')])];
+  const codes = [...(L.examples || []).map(x => ['мысал', x.code]), ...(L.bugs || []).flatMap(b => [['қате', b.bad], ['қате', b.fix]]), ...L.tasks.flatMap(t => [[t.n + '-есеп', t.ref || ''], [t.n + '-есеп шарты', [t.prompt, ...t.solve].join(' ')]]), ...L.questions.map(q => ['тест', [q.prompt, q.code, ...q.options].join(' ')])];
   for (const [where, code] of codes) for (const [re, n] of FROM) if (n > L.n && !(L.n === 1 && n < 13) && re.test(taught(String(code)))) bad(L.file, where + ': ' + n + '-сабақтың нұсқауы ерте қолданылған:', String(code).slice(0, 120));
 }
 
-/* 6. Дайын беттер мәтіндермен сәйкес */
+/* 6. Сабақтар арасында есеп, есеп атауы, тест сұрағы қайталанбайды; әр сабақ «Ықшам нұсқаулықпен» аяқталады */
+const once = new Map(), uniq = (what, key, where) => { if (once.has(what + key)) bad(where, what + ' қайталанған (' + once.get(what + key) + '):', key); once.set(what + key, where); };
+for (const L of all) {
+  if (L.sections.at(-1).id !== 'nusqaulyq') bad(L.file, 'соңғы бөлім «Ықшам нұсқаулық» емес');
+  for (const t of L.tasks) { uniq('есеп атауы', t.title, L.file); uniq('есеп шарты', t.prompt, L.file); if (t.ref) uniq('есеп шешімі', t.db + t.ref, L.file); }
+  for (const q of L.questions) uniq('тест сұрағы', q.prompt + q.code, L.file);
+}
+
+/* 7. Дайын беттер мәтіндермен сәйкес */
 for (const [path, text] of files) { let now = ''; try { now = readFileSync(new URL('../' + path, import.meta.url), 'utf8').replace(/\r\n/g, '\n'); } catch { /* жоқ */ } if (now !== text) bad('бет ескірген, қайта құр:', path); }
 if (process.env.LIST) console.log(problems.join('\n')); 
 if (problems.length) { if (!process.env.LIST) console.error(problems.slice(0, 40).join('\n')); throw Error(problems.length + ' мәселе'); }

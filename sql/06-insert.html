@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,7 +45,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bir-zhol">Бір жол қосу</a><a href="#kop-zhol">Бірнеше жолды бірден қосу</a><a href="#bagan-ataulary">Бағандардың реті</a><a href="#bos">Берілмеген мәндер</a><a href="#arnaiy">Тырнақша және бүгінгі күн</a><a href="#kuzet">База қатені қалай тоқтатады?</a><a href="#qate">Жиі кететін қателер</a><a href="#boljam">Алдын ала болжа</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bir-zhol">Бір жол қосу</a><a href="#kop-zhol">Бірнеше жол қосу</a><a href="#bagan-ataulary">Бағандардың реті</a><a href="#bos">Берілмеген мәндер</a><a href="#arnaiy">Тырнақша және бүгінгі күн</a><a href="#kuzet">Шектеулердің жұмысы</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="bir-zhol">
     <h2>Бір жол қосу</h2>
     <p>Жаңа жол <code>INSERT INTO</code> нұсқауымен қосылады. Алдымен баған аттарын, сосын <code>VALUES</code> сөзінен кейін мәндерді жазасың.</p>
@@ -65,7 +65,7 @@
     <figure class="sq-shot"><a href="/assets/sql/img/pma-insert.webp" target="_blank" title="Үлкейтіп ашу"><img src="/assets/sql/img/pma-insert.webp" width="1280" height="560" loading="lazy" alt="«Вставить» беті: әр баған үшін бір өріс."></a><figcaption>«Вставить» беті: әр баған үшін бір өріс.</figcaption></figure>
   </section>
   <section class="st-sec" id="kop-zhol">
-    <h2>Бірнеше жолды бірден қосу</h2>
+    <h2>Бірнеше жол қосу</h2>
     <p>Әр жолға бөлек INSERT жазудың қажеті жоқ. Жақшаларды үтірмен бөліп тізе бересің:</p>
     <div class="sq-ex" data-db="dukon"><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price, stock) <span class="st-k">VALUES</span>
 (<span class="st-s">&#39;Сүт&#39;</span>, <span class="st-n">450</span>, <span class="st-n">25</span>),
@@ -107,7 +107,7 @@
 <span class="st-k">SELECT</span> * <span class="st-k">FROM</span> products;</code></pre></div><div class="sq-out"><div class="sq-msg ok">1 жол қосылды.</div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">price</th><th class="num">stock</th><th>added</th></tr></thead><tbody><tr><td class="num">1</td><td>Кофе &#39;Арабика&#39;</td><td class="num">3900</td><td class="num">0</td><td>2026-12-24</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></div>
   </section>
   <section class="st-sec" id="kuzet">
-    <h2>База қатені қалай тоқтатады?</h2>
+    <h2>Шектеулердің жұмысы</h2>
     <p>Өткен сабақта бағандарға ереже қойып үйрендік. Енді олардың жұмысын көрейік. <code>users</code> кестесінде <code>email</code> қайталанбайды, ал <code>age</code> 7-ден кем болмайды. Ішінде <code>aida@mail.kz</code> поштасы бар адам тұр.</p>
     <p>Сол поштамен екінші адамды қосамыз:</p>
     <div class="sq-ex" data-db="users"><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> users (email, age) <span class="st-k">VALUES</span> (<span class="st-s">&#39;aida@mail.kz&#39;</span>, <span class="st-n">20</span>);</code></pre></div><div class="sq-out"><div class="sq-msg bad"><code>#1062 - Duplicate entry &#39;aida@mail.kz&#39; for key &#39;email&#39;</code><p>Бұл мән кестеде бар, ал баған қайталанбауы керек (PRIMARY KEY немесе UNIQUE).</p></div></div></div>
@@ -121,34 +121,33 @@
 <span class="st-k">SELECT</span> * <span class="st-k">FROM</span> baga;</code></pre></div><div class="sq-out"><div class="sq-msg ok">baga кестесі құрылды.</div><div class="sq-msg ok">1 жол қосылды.</div><div class="sq-msg warn">Ескерту: price бағанына сан емес «арзан» жазылмақ болды, орнына 0 түсті.</div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">price</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></div>
     <p>Сондықтан дерек қосқан соң ескерту шықты ма, соны қарап, кестені тексеріп отыр.</p>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price)
-<span class="st-k">VALUES</span> (<span class="st-s">&#39;Шоколад&#39;</span>, <span class="st-n">650</span>, <span class="st-n">60</span>);</code><span>қате #1136</span></summary><div><div class="sq-msg bad"><code>#1136 - Column count doesn&#39;t match value count at row 1</code><p>Бағандар саны мен мәндер саны тең емес. Екеуін сана.</p></div><p>Екі баған аталған, бірақ үш мән берілген. Саны бірдей болуы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price, stock)
-<span class="st-k">VALUES</span> (<span class="st-s">&#39;Шоколад&#39;</span>, <span class="st-n">650</span>, <span class="st-n">60</span>);</code></pre></div><div class="sq-msg ok">1 жол қосылды.</div></div></details><details><summary><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price)
-<span class="st-k">VALUES</span> (Шоколад, <span class="st-n">650</span>);</code><span>қате #1054</span></summary><div><div class="sq-msg bad"><code>#1054 - Unknown column &#39;Шоколад&#39; in &#39;field list&#39;</code><p>Мұндай баған жоқ. Баған атын тексер. Мәтін болса, тырнақшаға ал.</p></div><p>Мәтін тырнақшасыз жазылған, сондықтан база оны баған аты деп ойлады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price)
-<span class="st-k">VALUES</span> (<span class="st-s">&#39;Шоколад&#39;</span>, <span class="st-n">650</span>);</code></pre></div><div class="sq-msg ok">1 жол қосылды.</div></div></details><details><summary><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (id, name, price) <span class="st-k">VALUES</span> (<span class="st-n">1</span>, <span class="st-s">&#39;Нан&#39;</span>, <span class="st-n">180</span>);
-<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (id, name, price) <span class="st-k">VALUES</span> (<span class="st-n">1</span>, <span class="st-s">&#39;Сүт&#39;</span>, <span class="st-n">450</span>);</code><span>қате #1062</span></summary><div><div class="sq-msg bad"><code>#1062 - Duplicate entry &#39;1&#39; for key &#39;PRIMARY&#39;</code><p>Бұл мән кестеде бар, ал баған қайталанбауы керек (PRIMARY KEY немесе UNIQUE).</p></div><p>id мәні 1 болатын жол бар. Бастапқы кілт қайталанбайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Нан&#39;</span>, <span class="st-n">180</span>);
-<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Сүт&#39;</span>, <span class="st-n">450</span>);</code></pre></div><div class="sq-msg ok">1 жол қосылды.</div></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (kun <span class="st-t">DATE</span>);
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Нан&#39;</span>, <span class="st-n">180</span>), (<span class="st-s">&#39;Сүт&#39;</span>, <span class="st-n">450</span>);
+<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (id, name, price) <span class="st-k">VALUES</span> (<span class="st-n">10</span>, <span class="st-s">&#39;Шай&#39;</span>, <span class="st-n">1200</span>);
+<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Су&#39;</span>, <span class="st-n">200</span>);
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> products;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">price</th><th class="num">stock</th><th>added</th></tr></thead><tbody><tr><td class="num">1</td><td>Нан</td><td class="num">180</td><td class="num">0</td><td class="null">NULL</td></tr><tr><td class="num">2</td><td>Сүт</td><td class="num">450</td><td class="num">0</td><td class="null">NULL</td></tr><tr><td class="num">10</td><td>Шай</td><td class="num">1200</td><td class="num">0</td><td class="null">NULL</td></tr><tr><td class="num">11</td><td>Су</td><td class="num">200</td><td class="num">0</td><td class="null">NULL</td></tr></tbody></table></div><p class="sq-count">4 жол</p><p>Бірінші екі жолға 1 мен 2 берілді, үшіншісіне өзің 10 бердің. Келесісіне база ең үлкен нөмірден кейінгісін қояды.</p></div></details></div>
+  </section>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате #1136</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price)
+<span class="st-k">VALUES</span> (<span class="st-s">&#39;Шоколад&#39;</span>, <span class="st-n">650</span>, <span class="st-n">60</span>);</code></summary><div><div class="sq-msg bad"><code>#1136 - Column count doesn&#39;t match value count at row 1</code><p>Бағандар саны мен мәндер саны тең емес. Екеуін сана.</p></div><p>Екі баған аталған, бірақ үш мән берілген. Саны бірдей болуы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price, stock)
+<span class="st-k">VALUES</span> (<span class="st-s">&#39;Шоколад&#39;</span>, <span class="st-n">650</span>, <span class="st-n">60</span>);</code></pre></div><div class="sq-msg ok">1 жол қосылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате #1054</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price)
+<span class="st-k">VALUES</span> (Шоколад, <span class="st-n">650</span>);</code></summary><div><div class="sq-msg bad"><code>#1054 - Unknown column &#39;Шоколад&#39; in &#39;field list&#39;</code><p>Мұндай баған жоқ. Баған атын тексер. Мәтін болса, тырнақшаға ал.</p></div><p>Мәтін тырнақшасыз жазылған, сондықтан база оны баған аты деп ойлады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price)
+<span class="st-k">VALUES</span> (<span class="st-s">&#39;Шоколад&#39;</span>, <span class="st-n">650</span>);</code></pre></div><div class="sq-msg ok">1 жол қосылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате #1062</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (id, name, price) <span class="st-k">VALUES</span> (<span class="st-n">1</span>, <span class="st-s">&#39;Нан&#39;</span>, <span class="st-n">180</span>);
+<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (id, name, price) <span class="st-k">VALUES</span> (<span class="st-n">1</span>, <span class="st-s">&#39;Сүт&#39;</span>, <span class="st-n">450</span>);</code></summary><div><div class="sq-msg bad"><code>#1062 - Duplicate entry &#39;1&#39; for key &#39;PRIMARY&#39;</code><p>Бұл мән кестеде бар, ал баған қайталанбауы керек (PRIMARY KEY немесе UNIQUE).</p></div><p>id мәні 1 болатын жол бар. Бастапқы кілт қайталанбайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Нан&#39;</span>, <span class="st-n">180</span>);
+<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Сүт&#39;</span>, <span class="st-n">450</span>);</code></pre></div><div class="sq-msg ok">1 жол қосылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (kun <span class="st-t">DATE</span>);
 <span class="st-k">INSERT</span> <span class="st-k">INTO</span> t <span class="st-k">VALUES</span> (<span class="st-s">&#39;24.12.2026&#39;</span>);
-<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>kun</th></tr></thead><tbody><tr><td>0000-00-00</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Күн кері ретпен жазылған. База оны түсінбей, 0000-00-00 деп сақтады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (kun <span class="st-t">DATE</span>);
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>kun</th></tr></thead><tbody><tr><td>0000-00-00</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Күн кері ретпен жазылған. База оны түсінбей, 0000-00-00 деп сақтады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (kun <span class="st-t">DATE</span>);
 <span class="st-k">INSERT</span> <span class="st-k">INTO</span> t <span class="st-k">VALUES</span> (<span class="st-s">&#39;2026-12-24&#39;</span>);
-<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>kun</th></tr></thead><tbody><tr><td>2026-12-24</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (qala <span class="st-t">VARCHAR</span>(<span class="st-n">5</span>));
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>kun</th></tr></thead><tbody><tr><td>2026-12-24</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">5</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (qala <span class="st-t">VARCHAR</span>(<span class="st-n">5</span>));
 <span class="st-k">INSERT</span> <span class="st-k">INTO</span> t <span class="st-k">VALUES</span> (<span class="st-s">&#39;Қарағанды&#39;</span>);
-<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>qala</th></tr></thead><tbody><tr><td>Қарағ</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Мәтін ұзындыққа сыймай, соңы қиылып қалды. VARCHAR ұзындығын қормен ал.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (qala <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>));
+<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>qala</th></tr></thead><tbody><tr><td>Қарағ</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Мәтін ұзындыққа сыймай, соңы қиылып қалды. VARCHAR ұзындығын қормен ал.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (qala <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>));
 <span class="st-k">INSERT</span> <span class="st-k">INTO</span> t <span class="st-k">VALUES</span> (<span class="st-s">&#39;Қарағанды&#39;</span>);
 <span class="st-k">SELECT</span> * <span class="st-k">FROM</span> t;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>qala</th></tr></thead><tbody><tr><td>Қарағанды</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details></div>
   </section>
-  <section class="st-sec" id="boljam">
-    <h2>Алдын ала болжа</h2>
-    <p>Кодты оқып, нәтижесін ойла да, жауабын аш.</p>
-    <div class="st-predict sq-predict"><details><summary><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Нан&#39;</span>, <span class="st-n">180</span>), (<span class="st-s">&#39;Сүт&#39;</span>, <span class="st-n">450</span>);
-<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (id, name, price) <span class="st-k">VALUES</span> (<span class="st-n">10</span>, <span class="st-s">&#39;Шай&#39;</span>, <span class="st-n">1200</span>);
-<span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Су&#39;</span>, <span class="st-n">200</span>);
-<span class="st-k">SELECT</span> * <span class="st-k">FROM</span> products;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">price</th><th class="num">stock</th><th>added</th></tr></thead><tbody><tr><td class="num">1</td><td>Нан</td><td class="num">180</td><td class="num">0</td><td class="null">NULL</td></tr><tr><td class="num">2</td><td>Сүт</td><td class="num">450</td><td class="num">0</td><td class="null">NULL</td></tr><tr><td class="num">10</td><td>Шай</td><td class="num">1200</td><td class="num">0</td><td class="null">NULL</td></tr><tr><td class="num">11</td><td>Су</td><td class="num">200</td><td class="num">0</td><td class="null">NULL</td></tr></tbody></table></div><p class="sq-count">4 жол</p><p>Бірінші екі жолға 1 мен 2 берілді, үшіншісіне өзің 10 бердің. Келесісіне база ең үлкен нөмірден кейінгісін қояды.</p></div></details></div>
-  </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Бір жол</td><td><code>INSERT INTO t (a, b) VALUES (1, &#39;x&#39;);</code></td></tr><tr><td>Бірнеше жол</td><td><code>... VALUES (1, &#39;x&#39;), (2, &#39;y&#39;);</code></td></tr><tr><td>Кестені көру</td><td><code>SELECT * FROM t;</code></td></tr><tr><td>Белгісіз мән</td><td><code>NULL</code></td></tr><tr><td>Бүгінгі күн</td><td><code>CURDATE()</code></td></tr><tr><td>Мәтін ішіндегі тырнақша</td><td><code>&#39;Кофе &#39;&#39;Арабика&#39;&#39;&#39;</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Мәтін мен күн — тырнақшада, сан — тырнақшасыз. Баған аттарын әрқашан жаз.</p></aside>
   </section>
@@ -163,70 +162,66 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Жаңа үйірме</h4>
-        <p><code>clubs</code> кестесіне үйірме қос: аты <code>Сурет</code>, мұғалімі <code>Әсем Нұрланқызы</code>, бөлмесі 210.</p>
+        <p><b class="pk-ask"><code>clubs</code> кестесіне үйірме қос: аты <code>Сурет</code>, мұғалімі <code>Әсем Нұрланқызы</code>, бөлмесі 210.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th><th>teacher</th><th class="num">room</th></tr></thead><tbody><tr><td class="num">1</td><td>Робототехника</td><td>Асқар Маратұлы</td><td class="num">301</td></tr><tr><td class="num">2</td><td>Шахмат</td><td>Гүлнар Әлиқызы</td><td class="num">205</td></tr><tr><td class="num">3</td><td>Домбыра</td><td>Бауыржан Сейітұлы</td><td class="num">112</td></tr><tr><td class="num">4</td><td>Волейбол</td><td class="null">NULL</td><td class="null">NULL</td></tr><tr><td class="num">5</td><td>Сурет</td><td>Әсем Нұрланқызы</td><td class="num">210</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li><code>id</code> бағанын атамаймыз, оның нөмірін база өзі қояды.</li><li>Қалған үш бағанды жақшаға жаз: <code>title, teacher, room</code>.</li><li><code>VALUES</code> сөзінен кейін мәндерді дәл сол ретпен бер. Мәтін тырнақшада, сан тырнақшасыз жазылады.</li></ol>
+          <pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> clubs (title, teacher, room) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Сурет&#39;</span>, <span class="st-s">&#39;Әсем Нұрланқызы&#39;</span>, <span class="st-n">210</span>);</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT * FROM clubs;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Робототехника&quot;,&quot;Асқар Маратұлы&quot;,&quot;301&quot;],[&quot;2&quot;,&quot;Шахмат&quot;,&quot;Гүлнар Әлиқызы&quot;,&quot;205&quot;],[&quot;3&quot;,&quot;Домбыра&quot;,&quot;Бауыржан Сейітұлы&quot;,&quot;112&quot;],[&quot;4&quot;,&quot;Волейбол&quot;,null,null],[&quot;5&quot;,&quot;Сурет&quot;,&quot;Әсем Нұрланқызы&quot;,&quot;210&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бағандары: title, teacher, room. id-ді база өзі қояды.</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Мұғалімі белгісіз</h4>
-        <p><code>clubs</code> кестесіне тек аты белгілі <code>Театр</code> үйірмесін қос.</p>
+        <p><b class="pk-ask"><code>clubs</code> кестесіне тек аты белгілі <code>Театр</code> үйірмесін қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th><th>teacher</th><th class="num">room</th></tr></thead><tbody><tr><td class="num">1</td><td>Робототехника</td><td>Асқар Маратұлы</td><td class="num">301</td></tr><tr><td class="num">2</td><td>Шахмат</td><td>Гүлнар Әлиқызы</td><td class="num">205</td></tr><tr><td class="num">3</td><td>Домбыра</td><td>Бауыржан Сейітұлы</td><td class="num">112</td></tr><tr><td class="num">4</td><td>Волейбол</td><td class="null">NULL</td><td class="null">NULL</td></tr><tr><td class="num">5</td><td>Театр</td><td class="null">NULL</td><td class="null">NULL</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT * FROM clubs;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Робототехника&quot;,&quot;Асқар Маратұлы&quot;,&quot;301&quot;],[&quot;2&quot;,&quot;Шахмат&quot;,&quot;Гүлнар Әлиқызы&quot;,&quot;205&quot;],[&quot;3&quot;,&quot;Домбыра&quot;,&quot;Бауыржан Сейітұлы&quot;,&quot;112&quot;],[&quot;4&quot;,&quot;Волейбол&quot;,null,null],[&quot;5&quot;,&quot;Театр&quot;,null,null]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бір ғана баған аталады.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Жаңа оқушы</h4>
-        <p><code>students</code> кестесіне оқушы қос: <code>Арман Тұрсын</code>, сыныбы <code>9А</code>, қаласы <code>Алматы</code>.</p>
+        <p><b class="pk-ask"><code>students</code> кестесіне оқушы қос: аты <code>Арман Тұрсын</code>, сыныбы <code>9А</code>, қаласы <code>Алматы</code>.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>class</th><th>city</th></tr></thead><tbody><tr><td class="num">13</td><td>Арман Тұрсын</td><td>9А</td><td>Алматы</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT id, name, class, city FROM students WHERE id &gt; 12;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;13&quot;,&quot;Арман Тұрсын&quot;,&quot;9А&quot;,&quot;Алматы&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>name, class, city</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Туған күнімен</h4>
-        <p><code>students</code> кестесіне қос: <code>Бота Қайрат</code>, сыныбы <code>9Ә</code>, туған күні 2011 жылдың 4 сәуірі.</p>
+        <p><b class="pk-ask"><code>students</code> кестесіне оқушы қос: аты <code>Бота Қайрат</code>, сыныбы <code>9Ә</code>, туған күні 2011 жылдың 4 сәуірі.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>class</th><th>birth</th></tr></thead><tbody><tr><td>Бота Қайрат</td><td>9Ә</td><td>2011-04-04</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT name, class, birth FROM students WHERE id &gt; 12;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Бота Қайрат&quot;,&quot;9Ә&quot;,&quot;2011-04-04&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Күн &#39;2011-04-04&#39; түрінде жазылады.</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Екі үйірме бірден</h4>
-        <p>Бір INSERT арқылы <code>clubs</code> кестесіне <code>Футбол</code> (бөлмесі 10) және <code>Ән</code> (бөлмесі 115) үйірмелерін қос.</p>
+        <p><b class="pk-ask">Бір INSERT арқылы <code>clubs</code> кестесіне <code>Футбол</code> (бөлмесі 10) және <code>Ән</code> (бөлмесі 115) үйірмелерін қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>title</th><th class="num">room</th></tr></thead><tbody><tr><td>Робототехника</td><td class="num">301</td></tr><tr><td>Шахмат</td><td class="num">205</td></tr><tr><td>Домбыра</td><td class="num">112</td></tr><tr><td>Волейбол</td><td class="null">NULL</td></tr><tr><td>Футбол</td><td class="num">10</td></tr><tr><td>Ән</td><td class="num">115</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT title, room FROM clubs;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Робототехника&quot;,&quot;301&quot;],[&quot;Шахмат&quot;,&quot;205&quot;],[&quot;Домбыра&quot;,&quot;112&quot;],[&quot;Волейбол&quot;,null],[&quot;Футбол&quot;,&quot;10&quot;],[&quot;Ән&quot;,&quot;115&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі жақша, арасында үтір.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Баға қою</h4>
-        <p>3-нөмірлі оқушыға <code>Математика</code> пәнінен 8 деген бағаны 2026 жылдың 1 желтоқсанымен қос.</p>
+        <p><b class="pk-ask"><code>marks</code> кестесіне баға қос: 3-нөмірлі оқушы 2026 жылдың 1 желтоқсанында <code>Математика</code> пәнінен 8 алды.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">student_id</th><th>subject</th><th class="num">mark</th><th>day</th></tr></thead><tbody><tr><td class="num">3</td><td>Физика</td><td class="num">5</td><td>2026-11-04</td></tr><tr><td class="num">3</td><td>Информатика</td><td class="num">6</td><td>2026-11-05</td></tr><tr><td class="num">3</td><td>Математика</td><td class="num">8</td><td>2026-12-01</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT student_id, subject, mark, day FROM marks WHERE student_id = 3;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;3&quot;,&quot;Физика&quot;,&quot;5&quot;,&quot;2026-11-04&quot;],[&quot;3&quot;,&quot;Информатика&quot;,&quot;6&quot;,&quot;2026-11-05&quot;],[&quot;3&quot;,&quot;Математика&quot;,&quot;8&quot;,&quot;2026-12-01&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>marks: student_id, subject, mark, day</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Үйірмеге жазылу</h4>
-        <p>5-нөмірлі оқушыны 2-нөмірлі үйірмеге 2026 жылдың 15 қарашасында жазып қой.</p>
+        <p><b class="pk-ask"><code>members</code> кестесіне жол қос: 5-нөмірлі оқушы 2-нөмірлі үйірмеге 2026 жылдың 15 қарашасында (<code>joined</code>) жазылды.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">student_id</th><th class="num">club_id</th><th>joined</th></tr></thead><tbody><tr><td class="num">5</td><td class="num">2</td><td>2026-11-15</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT * FROM members WHERE student_id = 5;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;5&quot;,&quot;2&quot;,&quot;2026-11-15&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>members: student_id, club_id, joined</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
-        <h4><span class="pk-num" aria-hidden="true">8.</span> Сұрақ</h4>
-        <p>Мәндер тізімі қай сөзден кейін жазылады?</p>
-        <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;VALUES&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>INSERT INTO ... ( ... ) ... ( ... )</p></details>
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Барлық баған</h4>
+        <p><b class="pk-ask">Баған аттарын жазбай, <code>clubs</code> кестесіне жол қос.</b> Мәндері кестедегі ретпен: нөмірі 5, аты <code>Шаңғы</code>, мұғалімі <code>Данияр Омаров</code>, бөлмесі 3.</p>
+        <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th><th>teacher</th><th class="num">room</th></tr></thead><tbody><tr><td class="num">1</td><td>Робототехника</td><td>Асқар Маратұлы</td><td class="num">301</td></tr><tr><td class="num">2</td><td>Шахмат</td><td>Гүлнар Әлиқызы</td><td class="num">205</td></tr><tr><td class="num">3</td><td>Домбыра</td><td>Бауыржан Сейітұлы</td><td class="num">112</td></tr><tr><td class="num">4</td><td>Волейбол</td><td class="null">NULL</td><td class="null">NULL</td></tr><tr><td class="num">5</td><td>Шаңғы</td><td>Данияр Омаров</td><td class="num">3</td></tr></tbody></table></div></div>
+        <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT * FROM clubs;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Робототехника&quot;,&quot;Асқар Маратұлы&quot;,&quot;301&quot;],[&quot;2&quot;,&quot;Шахмат&quot;,&quot;Гүлнар Әлиқызы&quot;,&quot;205&quot;],[&quot;3&quot;,&quot;Домбыра&quot;,&quot;Бауыржан Сейітұлы&quot;,&quot;112&quot;],[&quot;4&quot;,&quot;Волейбол&quot;,null,null],[&quot;5&quot;,&quot;Шаңғы&quot;,&quot;Данияр Омаров&quot;,&quot;3&quot;]]}'></div>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Нөмірі қандай?</h4>
-        <p><code>clubs</code> кестесінде 4 үйірме бар, id өзі өседі. Жаңа үйірме қосылса, оның id мәні қандай болады?</p>
+        <p><code>clubs</code> кестесінде 4 үйірме бар, id өзі өседі. <b class="pk-ask">Жаңа үйірме қосылса, оның id мәні қандай болады?</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;5&quot;,&quot;бес&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Ең үлкен нөмірден кейінгісі.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Саны бірдей</h4>
-        <p><code>INSERT INTO clubs (title, room) VALUES (...)</code>. Жақша ішінде неше мән болуы керек?</p>
+        <p><code>INSERT INTO clubs (title, room) VALUES (...)</code>. <b class="pk-ask">Екінші жақшаның ішінде неше мән болуы керек?</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;2&quot;,&quot;екі&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Баған санымен тең.</p></details>
       </li>
       </ol>
     </section>
@@ -235,38 +230,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Үш оқушы</h4>
-        <p>Бір нұсқаумен 11А сыныбына үш оқушы қос: <code>Дәурен Сапар</code> — 77 балл, <code>Еркежан Болат</code> — 91, <code>Зере Әмір</code> — балы белгісіз.</p>
+        <p><b class="pk-ask">Бір нұсқаумен <code>students</code> кестесіне 11А сыныбының үш оқушысын қос: <code>Дәурен Сапар</code> — 77 балл, <code>Еркежан Болат</code> — 91 балл, <code>Зере Әмір</code> — балы белгісіз.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>class</th><th class="num">score</th></tr></thead><tbody><tr><td>Дәурен Сапар</td><td>11А</td><td class="num">77</td></tr><tr><td>Еркежан Болат</td><td>11А</td><td class="num">91</td></tr><tr><td>Зере Әмір</td><td>11А</td><td class="null">NULL</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT name, class, score FROM students WHERE id &gt; 12;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Дәурен Сапар&quot;,&quot;11А&quot;,&quot;77&quot;],[&quot;Еркежан Болат&quot;,&quot;11А&quot;,&quot;91&quot;],[&quot;Зере Әмір&quot;,&quot;11А&quot;,null]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Белгісіз мән — NULL, тырнақшасыз.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Тырнақшалы ат</h4>
-        <p><code>clubs</code> кестесіне аты <code>Клуб &#39;Дебат&#39;</code> болатын үйірме қос. Тырнақшалары сақталуы керек.</p>
+        <p><b class="pk-ask"><code>clubs</code> кестесіне аты <code>Клуб &#39;Дебат&#39;</code> болатын үйірме қос.</b> Атының ішіндегі тырнақшалар да сақталсын.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>title</th></tr></thead><tbody><tr><td>Клуб &#39;Дебат&#39;</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT title FROM clubs WHERE id &gt; 4;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Клуб &#39;Дебат&#39;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Ішкі тырнақша екі рет жазылады.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Қатені түзет</h4>
-        <p>Код қате береді: <code>INSERT INTO clubs (title, room) VALUES (&#39;Би&#39;, 120, &#39;Салтанат&#39;);</code> Салтанат — мұғалімнің аты. Дұрыс жаз.</p>
+        <p>Код қате береді: <code>INSERT INTO clubs (title, room) VALUES (&#39;Би&#39;, 120, &#39;Салтанат&#39;);</code> Салтанат — мұғалімнің аты. <b class="pk-ask">Дұрыс кодын жаз.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>title</th><th>teacher</th><th class="num">room</th></tr></thead><tbody><tr><td>Би</td><td>Салтанат</td><td class="num">120</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT title, teacher, room FROM clubs WHERE id &gt; 4;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Би&quot;,&quot;Салтанат&quot;,&quot;120&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Баған тізіміне teacher қосылуы керек, реті мәндермен бірдей болсын.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Бүгінгі баға</h4>
-        <p>10-нөмірлі оқушыға <code>Математика</code> пәнінен 10 деген бағаны бүгінгі күнмен қос. Күнді қолмен жазба.</p>
+        <p><b class="pk-ask"><code>marks</code> кестесіне баға қос: 10-нөмірлі оқушы <code>Математика</code> пәнінен 10 алды.</b> Күні ретінде бүгінгі күнді функция арқылы бер.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">student_id</th><th>subject</th><th class="num">mark</th><th class="num">bugin</th></tr></thead><tbody><tr><td class="num">10</td><td>Информатика</td><td class="num">9</td><td class="num">0</td></tr><tr><td class="num">10</td><td>Физика</td><td class="num">8</td><td class="num">0</td></tr><tr><td class="num">10</td><td>Математика</td><td class="num">10</td><td class="num">1</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT student_id, subject, mark, day = CURDATE() AS bugin FROM marks WHERE student_id = 10;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;10&quot;,&quot;Информатика&quot;,&quot;9&quot;,&quot;0&quot;],[&quot;10&quot;,&quot;Физика&quot;,&quot;8&quot;,&quot;0&quot;],[&quot;10&quot;,&quot;Математика&quot;,&quot;10&quot;,&quot;1&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CURDATE()</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Екі кестеге</h4>
-        <p><code>Сурет</code> үйірмесін (бөлмесі 210) қос та, оған 2-нөмірлі оқушыны 2026-12-05 күнімен жаз. Үйірменің нөмірі 5 болады.</p>
+        <p><b class="pk-ask"><code>clubs</code> кестесіне <code>Сурет</code> үйірмесін (бөлмесі 210) қос, оның нөмірі 5 болады.</b> <b class="pk-ask">Сосын <code>members</code> кестесіне қос: 2-нөмірлі оқушы осы үйірмеге 2026-12-05 күні жазылды.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">student_id</th><th class="num">club_id</th><th>joined</th></tr></thead><tbody><tr><td class="num">2</td><td class="num">2</td><td>2026-09-11</td></tr><tr><td class="num">2</td><td class="num">5</td><td>2026-12-05</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT student_id, club_id, joined FROM members WHERE student_id = 2;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;2&quot;,&quot;2&quot;,&quot;2026-09-11&quot;],[&quot;2&quot;,&quot;5&quot;,&quot;2026-12-05&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен clubs, сосын members.</p></details>
       </li>
       </ol>
     </section>
@@ -275,36 +265,31 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Өз нөмірін бер</h4>
-        <p><code>clubs</code> кестесіне нөмірі 20 болатын <code>Гитара</code> үйірмесін қос. Сосын нөмірін айтпай <code>Дзюдо</code> үйірмесін қос.</p>
+        <p><b class="pk-ask"><code>clubs</code> кестесіне нөмірі 20 болатын <code>Гитара</code> үйірмесін қос.</b> <b class="pk-ask">Сосын нөмірін айтпай <code>Дзюдо</code> үйірмесін қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th></tr></thead><tbody><tr><td class="num">20</td><td>Гитара</td></tr><tr><td class="num">21</td><td>Дзюдо</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT id, title FROM clubs WHERE id &gt; 4;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;20&quot;,&quot;Гитара&quot;],[&quot;21&quot;,&quot;Дзюдо&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екіншісіне база 21 береді.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
-        <h4><span class="pk-num" aria-hidden="true">17.</span> Қате нөмірі</h4>
-        <p><code>clubs</code> кестесінде нөмірі 1 болатын үйірме бар. Мына код қандай қате нөмірін береді: <code>INSERT INTO clubs (id, title) VALUES (1, &#39;Театр&#39;);</code>? Тек санын жаз.</p>
+        <h4><span class="pk-num" aria-hidden="true">17.</span> Қайталанған нөмір</h4>
+        <p><code>clubs</code> кестесінде нөмірі 1 болатын үйірме бар. <b class="pk-ask">Мына код беретін қатенің нөмірін жаз: <code>INSERT INTO clubs (id, title) VALUES (1, &#39;Театр&#39;);</code></b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;1062&quot;,&quot;#1062&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Сабақтағы «Жиі кететін қателер» бөлімінде дәл осындай жағдай бар.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Дәптерден базаға</h4>
-        <p>Дәптердегі жазу: «Тимур Асан мен Ұлжан Рысбек 10Ә сыныбына келді. Тимурдың қаласы Тараз, телефоны 87051230000. Ұлжан туралы басқа дерек жоқ». Екеуін бір нұсқаумен қос.</p>
+        <p>Дәптерде былай жазылған: «Тимур Асан мен Ұлжан Рысбек 10Ә сыныбына келді. Тимурдың қаласы Тараз, телефоны 87051230000. Ұлжан туралы басқа дерек жоқ». <b class="pk-ask">Екеуін бір нұсқаумен <code>students</code> кестесіне қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>class</th><th>city</th><th>phone</th></tr></thead><tbody><tr><td>Тимур Асан</td><td>10Ә</td><td>Тараз</td><td>87051230000</td></tr><tr><td>Ұлжан Рысбек</td><td>10Ә</td><td class="null">NULL</td><td class="null">NULL</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT name, class, city, phone FROM students WHERE id &gt; 12;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Тимур Асан&quot;,&quot;10Ә&quot;,&quot;Тараз&quot;,&quot;87051230000&quot;],[&quot;Ұлжан Рысбек&quot;,&quot;10Ә&quot;,null,null]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бағандар: name, class, city, phone. Жоқ деректің орнына NULL.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Екі қатені түзет</h4>
-        <p>Код дұрыс жұмыс істемейді: <code>INSERT INTO marks (student_id, subject, mark, day) VALUES (2, Физика, 9, &#39;05.12.2026&#39;);</code> Күні — 2026 жылдың 5 желтоқсаны. Түзетіп орында.</p>
+        <p>Код дұрыс жұмыс істемейді: <code>INSERT INTO marks (student_id, subject, mark, day) VALUES (2, Физика, 9, &#39;05.12.2026&#39;);</code> Күні — 2026 жылдың 5 желтоқсаны. <b class="pk-ask">Екі қатесін түзетіп, кодты жаз.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">student_id</th><th>subject</th><th class="num">mark</th><th>day</th></tr></thead><tbody><tr><td class="num">2</td><td>Математика</td><td class="num">10</td><td>2026-11-03</td></tr><tr><td class="num">2</td><td>Информатика</td><td class="num">9</td><td>2026-11-05</td></tr><tr><td class="num">2</td><td>Физика</td><td class="num">9</td><td>2026-12-05</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;probe&quot;:&quot;SELECT student_id, subject, mark, day FROM marks WHERE student_id = 2;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;2&quot;,&quot;Математика&quot;,&quot;10&quot;,&quot;2026-11-03&quot;],[&quot;2&quot;,&quot;Информатика&quot;,&quot;9&quot;,&quot;2026-11-05&quot;],[&quot;2&quot;,&quot;Физика&quot;,&quot;9&quot;,&quot;2026-12-05&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтін қалай жазылады? Күннің реті қандай?</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Өз базаңды толтыр</h4>
-        <p>4-сабақта өзің құрған кестеге кемінде 10 жол қос. Арасында бірнеше NULL болсын, бір жолда тырнақша кездессін.</p>
+        <p><b class="pk-ask">4-сабақта өзің құрған кестеге кемінде 10 жол қос.</b> Арасында бірнеше NULL болсын, бір жолда тырнақша кездессін.</p>
         <p class="sq-see"><b>Қалай тексеремін?</b> SELECT * FROM кесте_аты деп орындағанда 10 жол көрінуі керек. Нөмірлері қайталанбасын, күндері 0000-00-00 болып қалмасын.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бір INSERT ішінде бірнеше жақша қолдан.</p></details>
       </li>
       </ol>
     </section>
@@ -319,11 +304,12 @@
 <script type="application/json" id="sql-setups">{"dukon":"CREATE DATABASE dukon;\nUSE dukon;\nCREATE TABLE products (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, price INT NOT NULL, stock INT NOT NULL DEFAULT 0, added DATE);","users":"CREATE DATABASE dukon;\nUSE dukon;\nCREATE TABLE products (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, price INT NOT NULL, stock INT NOT NULL DEFAULT 0, added DATE);\nCREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(100) NOT NULL UNIQUE, age INT CHECK (age >= 7), city VARCHAR(50) DEFAULT 'Алматы');\nINSERT INTO users (email, age) VALUES ('aida@mail.kz', 15);"}</script>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

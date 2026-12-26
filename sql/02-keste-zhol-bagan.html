@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,9 +45,9 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bolikter">Кестенің бөліктері</a><a href="#koru">Кестені оқу</a><a href="#kilt">Бастапқы кілт</a><a href="#ataular">Дұрыс аталған кесте</a><a href="#bir-taqyryp">Бір кесте — бір тақырып</a><a href="#dukan">«Дүкен» базасы</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#bolikter">Кестенің құрылымы</a><a href="#koru">Кестені оқу</a><a href="#kilt">Бастапқы кілт</a><a href="#ataular">Атау ережелері</a><a href="#bir-taqyryp">Деректі кестелерге бөлу</a><a href="#dukan">«Дүкен» базасының құрылымы</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="bolikter">
-    <h2>Кестенің бөліктері</h2>
+    <h2>Кестенің құрылымы</h2>
     <p>База — шкаф болса, кесте — оның бір тартпасы. Әр тартпада бір ғана түрдегі нәрсе жатады: бірінде тауарлар, бірінде сатып алушылар.</p>
     <p>Бөліктің атын басып, кестеден қай жері екенін қара.</p>
     <div class="st-demo" data-sq="anatomy"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
@@ -69,13 +69,13 @@
     <p class="st-note">Телефон нөмірі де қайталанбайды ғой деуің мүмкін. Бірақ ол ауысады, ал кейбір адамда мүлде болмайды. Сондықтан бөлек <code>id</code> бағаны сенімдірек.</p>
   </section>
   <section class="st-sec" id="ataular">
-    <h2>Дұрыс аталған кесте</h2>
+    <h2>Атау ережелері</h2>
     <p>Базадағы атаулар ағылшынша немесе латын әрпімен жазылады. Қазақша әріппен жазуға да болады, бірақ пернетақтаны ауыстыра берген ыңғайсыз, кейбір бағдарлама түсінбейді.</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Дұрыс</th><th>Неге</th></tr></thead><tbody><tr><td><code>products</code></td><td>Кесте аты көпше түрде: ішінде көп тауар бар</td></tr><tr><td><code>order_date</code></td><td>Екі сөз астыңғы сызықпен қосылған</td></tr><tr><td><code>price</code></td><td>Қысқа, бірақ мағынасы түсінікті</td></tr></tbody></table></div>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Қолайсыз</th><th>Неге</th></tr></thead><tbody><tr><td><code>order date</code></td><td>Бос орын болса, база оны екі бөлек сөз деп оқиды</td></tr><tr><td><code>x1</code></td><td>Ішінде не тұрғаны белгісіз</td></tr><tr><td><code>order</code></td><td>SQL-дің өз сөзі, шатастырады</td></tr></tbody></table></div>
   </section>
   <section class="st-sec" id="bir-taqyryp">
-    <h2>Бір кесте — бір тақырып</h2>
+    <h2>Деректі кестелерге бөлу</h2>
     <p>Барлығын бір кестеге жинай салған оңай көрінеді. Мына кестені қара:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Тапсырыс</th><th>Сатып алушы</th><th>Қаласы</th><th>Телефоны</th><th>Күні</th></tr></thead><tbody><tr><td>1</td><td>Айгерім Серікова</td><td>Алматы</td><td>87011112233</td><td>2026-11-02</td></tr><tr><td>3</td><td>Айгерім Серікова</td><td>Алматы</td><td>87011112233</td><td>2026-11-20</td></tr><tr><td>6</td><td>Айгерім Серікова</td><td>Алмата</td><td>87011112233</td><td>2026-12-10</td></tr></tbody></table></div>
     <p>Айгерімнің қаласы мен телефоны үш рет жазылған. Соңғы жолда қала аты қате кеткен. Телефоны ауысса, үш жерден түзету керек. Біреуі ұмытылса, база екі түрлі жауап береді.</p>
@@ -86,12 +86,12 @@
     <p><code>customer_id</code> бағаны <code>customers</code> кестесіндегі <code>id</code> мәнін сақтайды. Осындай баған <b>сыртқы кілт</b> деп аталады, ағылшынша FOREIGN KEY. Екі кестені байланыстыратын көпір — осы. Оны 16-сабақта өз қолыңмен жасайсың.</p>
   </section>
   <section class="st-sec" id="dukan">
-    <h2>«Дүкен» базасы</h2>
+    <h2>«Дүкен» базасының құрылымы</h2>
     <p>Кесте құрып, дерек қосып үйренген соң, 7-сабақтан бастап дайын «Дүкен» базасымен жұмыс істейміз. Онда төрт кесте бар:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Кесте</th><th>Ішінде не бар</th><th>Қайда сілтейді</th></tr></thead><tbody><tr><td><code>products</code></td><td>Тауарлар</td><td>—</td></tr><tr><td><code>customers</code></td><td>Сатып алушылар</td><td>—</td></tr><tr><td><code>orders</code></td><td>Тапсырыстар</td><td><code>customer_id</code> → customers</td></tr><tr><td><code>order_items</code></td><td>Тапсырыстағы тауарлар</td><td><code>order_id</code> → orders, <code>product_id</code> → products</td></tr></tbody></table></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Сөз</th><th>Мағынасы</th></tr></thead><tbody><tr><td>Кесте</td><td>Бір түрдегі нәрселер тізімі</td></tr><tr><td>Жол</td><td>Бір нәрсе туралы мәлімет</td></tr><tr><td>Баған</td><td>Барлық жолға ортақ қасиет</td></tr><tr><td><code>NULL</code></td><td>Мән жоқ</td></tr><tr><td>Бастапқы кілт, PRIMARY KEY</td><td>Әр жолдың қайталанбайтын нөмірі</td></tr><tr><td>Сыртқы кілт, FOREIGN KEY</td><td>Басқа кестенің кілтін сақтайтын баған</td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Әр кестеде бір ғана тақырып және бастапқы кілт болсын. Бір деректі екі жерге жазба.</p></aside>
   </section>
@@ -106,63 +106,58 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Мәнін тап</h4>
-        <p>Мына кестеде 4-нөмірлі жолдың <code>name</code> бағанында не тұр?</p>
-        <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>class</th></tr></thead><tbody><tr><td class="num">1</td><td>Айдар Сейітов</td><td>9А</td></tr><tr><td class="num">2</td><td>Дана Ермекова</td><td>9А</td></tr><tr><td class="num">3</td><td>Ерлан Жүнісов</td><td>9Ә</td></tr><tr><td class="num">4</td><td>Жанна Оспанова</td><td>9Ә</td></tr><tr><td class="num">5</td><td>Қанат Бекенов</td><td>10А</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;Жанна Оспанова&quot;,&quot;Жанна&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен id бағанынан 4-ті тап, сосын сол жолмен оңға жүр.</p></details>
+        <p><b class="pk-ask">Мына кестеде 4-нөмірлі жолдың <code>name</code> бағанында не тұр?</b></p>
+        <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>class</th></tr></thead><tbody><tr><td class="num">1</td><td>Айдар Сейітов</td><td>9А</td></tr><tr><td class="num">2</td><td>Дана Ермекова</td><td>9А</td></tr><tr><td class="num">3</td><td>Ерлан Жүнісов</td><td>9Ә</td></tr><tr><td class="num">4</td><td>Жанна Оспанова</td><td>9Ә</td></tr><tr><td class="num">5</td><td>Қанат Бекенов</td><td>10А</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Сол жақтағы <code>id</code> бағанынан 4 санын тап.</li><li>Сол жолмен оңға жүріп, <code>name</code> бағанына жет.</li><li>Қиылысындағы ұяшықты оқы: Жанна Оспанова.</li></ol>
+          <p>Жауабы: <b>Жанна Оспанова</b></p>
+        </div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;Жанна Оспанова&quot;,&quot;Жанна&quot;]}'></div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Кім үйретеді?</h4>
-        <p>Мына кестеде Шахмат үйірмесінің мұғалімі кім? Атын жаз.</p>
+        <p><b class="pk-ask">Мына кестеде Шахмат үйірмесін кім үйретеді?</b> <b class="pk-ask">Мұғалімнің атын жаз.</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th><th>teacher</th></tr></thead><tbody><tr><td class="num">1</td><td>Робототехника</td><td>Асқар Маратұлы</td></tr><tr><td class="num">2</td><td>Шахмат</td><td>Гүлнар Әлиқызы</td></tr><tr><td class="num">3</td><td>Домбыра</td><td>Бауыржан Сейітұлы</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;Гүлнар Әлиқызы&quot;,&quot;Гүлнар&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>title бағанынан Шахматты тап.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Тақырыбын тап</h4>
-        <p>Бағандары <code>id, name, class, city, birth</code> болатын кестенің бір жолы не туралы: оқушы ма, пән бе, бөлме ме?</p>
+        <p>Кестенің бағандары: <code>id, name, class, city, birth</code>. <b class="pk-ask">Бір жолы не туралы: оқушы ма, пән бе, бөлме ме?</b> <b class="pk-ask">Бір сөзбен жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;оқушы&quot;,&quot;оқушы туралы&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Кімнің сыныбы мен туған күні болады?</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Қай баған?</h4>
-        <p>Мына кестеде бөлме нөмірі қай бағанда тұр? Бағанның атын жаз.</p>
+        <p><b class="pk-ask">Мына кестеде бөлме нөмірі тұрған бағанның атын жаз.</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th><th>teacher</th><th class="num">room</th></tr></thead><tbody><tr><td class="num">1</td><td>Робототехника</td><td>Асқар Маратұлы</td><td class="num">301</td></tr><tr><td class="num">2</td><td>Шахмат</td><td>Гүлнар Әлиқызы</td><td class="num">205</td></tr><tr><td class="num">3</td><td>Домбыра</td><td>Бауыржан Сейітұлы</td><td class="num">112</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;room&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>301, 205, 112 сандары қай аттың астында?</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Нөмірімен тап</h4>
-        <p>Мына кестеде <code>id</code> мәні 6 болатын оқушы қай қаладан?</p>
+        <p><b class="pk-ask">Мына кестеде <code>id</code> мәні 6 болатын оқушы қай қаладан?</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>city</th></tr></thead><tbody><tr><td class="num">3</td><td>Ерлан Жүнісов</td><td>Алматы</td></tr><tr><td class="num">4</td><td>Жанна Оспанова</td><td>Шымкент</td></tr><tr><td class="num">5</td><td>Қанат Бекенов</td><td>Алматы</td></tr><tr><td class="num">6</td><td>Лаура Мұратова</td><td>Тараз</td></tr><tr><td class="num">7</td><td>Мадина Сағынтай</td><td>Астана</td></tr><tr><td class="num">8</td><td>Нұржан Төлеген</td><td>Алматы</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;Тараз&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен id бағанына қара.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Жолды сана</h4>
-        <p>Мына кестеде неше жол бар?</p>
+        <p><b class="pk-ask">Мына кестеде неше жол бар?</b> Баған аттары тұрған жол саналмайды.</p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>title</th><th>teacher</th><th class="num">room</th></tr></thead><tbody><tr><td class="num">1</td><td>Робототехника</td><td>Асқар Маратұлы</td><td class="num">301</td></tr><tr><td class="num">2</td><td>Шахмат</td><td>Гүлнар Әлиқызы</td><td class="num">205</td></tr><tr><td class="num">3</td><td>Домбыра</td><td>Бауыржан Сейітұлы</td><td class="num">112</td></tr><tr><td class="num">4</td><td>Волейбол</td><td class="null">NULL</td><td class="null">NULL</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;4&quot;,&quot;төрт&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Баған аттары тұрған жол саналмайды.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Бағанды сана</h4>
-        <p>Мына кестеде неше баған бар?</p>
+        <p><b class="pk-ask">Мына кестеде неше баған бар?</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>class</th><th>city</th><th>birth</th><th class="num">score</th><th>phone</th></tr></thead><tbody><tr><td class="num">1</td><td>Айдар Сейітов</td><td>9А</td><td>Алматы</td><td>2011-02-14</td><td class="num">85</td><td>87771110001</td></tr><tr><td class="num">2</td><td>Дана Ермекова</td><td>9А</td><td>Астана</td><td>2011-06-30</td><td class="num">92</td><td class="null">NULL</td></tr><tr><td class="num">3</td><td>Ерлан Жүнісов</td><td>9Ә</td><td>Алматы</td><td>2011-09-05</td><td class="num">67</td><td>87771110003</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;7&quot;,&quot;жеті&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>id бағанын да сана.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Бос мән</h4>
-        <p>Мәні жоқ ұяшықта қандай ағылшын сөзі тұрады?</p>
+        <p><b class="pk-ask">Мәні жоқ ұяшықта тұратын ағылшын сөзін жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;NULL&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Төрт әріп, бас әріппен жазылады.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Кілтті тап</h4>
-        <p>Мына кестенің бастапқы кілті қай баған?</p>
+        <p><b class="pk-ask">Мына кестенің бастапқы кілті болатын бағанның атын жаз.</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">student_id</th><th>subject</th><th class="num">mark</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>Математика</td><td class="num">9</td></tr><tr><td class="num">2</td><td class="num">1</td><td>Физика</td><td class="num">7</td></tr><tr><td class="num">3</td><td class="num">1</td><td>Математика</td><td class="num">10</td></tr><tr><td class="num">4</td><td class="num">2</td><td>Математика</td><td class="num">10</td></tr><tr><td class="num">5</td><td class="num">2</td><td>Информатика</td><td class="num">9</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;id&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолда әртүрлі мән тұратын, нөмірлейтін бағанды ізде.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Кілттің аты</h4>
-        <p>Бастапқы кілт ағылшынша қалай аталады? Екі сөзбен жаз.</p>
+        <p><b class="pk-ask">Бастапқы кілт ағылшынша қалай аталады?</b> <b class="pk-ask">Екі сөзбен жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;PRIMARY KEY&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші сөзі PRIMARY.</p></details>
       </li>
       </ol>
     </section>
@@ -171,33 +166,28 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Неше бос ұяшық?</h4>
-        <p>Мына кестеде неше ұяшықтың мәні жоқ?</p>
+        <p><b class="pk-ask">Мына кестеде неше ұяшықтың мәні жоқ?</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>city</th><th>phone</th></tr></thead><tbody><tr><td class="num">1</td><td>Айдар Сейітов</td><td>Алматы</td><td>87771110001</td></tr><tr><td class="num">2</td><td>Дана Ермекова</td><td>Астана</td><td class="null">NULL</td></tr><tr><td class="num">3</td><td>Ерлан Жүнісов</td><td>Алматы</td><td>87771110003</td></tr><tr><td class="num">4</td><td>Жанна Оспанова</td><td>Шымкент</td><td>87051110004</td></tr><tr><td class="num">5</td><td>Қанат Бекенов</td><td>Алматы</td><td class="null">NULL</td></tr><tr><td class="num">6</td><td>Лаура Мұратова</td><td>Тараз</td><td>87051110006</td></tr><tr><td class="num">7</td><td>Мадина Сағынтай</td><td>Астана</td><td>87771110007</td></tr><tr><td class="num">8</td><td>Нұржан Төлеген</td><td>Алматы</td><td class="null">NULL</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;3&quot;,&quot;үш&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>NULL сөздерін сана.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
-        <h4><span class="pk-num" aria-hidden="true">12.</span> Оқушының бағалары</h4>
-        <p>Мына кестеде 1-нөмірлі оқушының неше бағасы бар?</p>
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Бағаларын сана</h4>
+        <p><b class="pk-ask">Мына кестеде <code>student_id</code> — оқушының нөмірі. 1-нөмірлі оқушының неше бағасы бар?</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">student_id</th><th>subject</th><th class="num">mark</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>Математика</td><td class="num">9</td></tr><tr><td class="num">2</td><td class="num">1</td><td>Физика</td><td class="num">7</td></tr><tr><td class="num">3</td><td class="num">1</td><td>Математика</td><td class="num">10</td></tr><tr><td class="num">4</td><td class="num">2</td><td>Математика</td><td class="num">10</td></tr><tr><td class="num">5</td><td class="num">2</td><td>Информатика</td><td class="num">9</td></tr><tr><td class="num">6</td><td class="num">3</td><td>Физика</td><td class="num">5</td></tr><tr><td class="num">7</td><td class="num">3</td><td>Информатика</td><td class="num">6</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;3&quot;,&quot;үш&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>id бағанына емес, student_id бағанына қара.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Көпір баған</h4>
-        <p>Мына кестедегі қай баған оқушылар кестесіне сілтейді?</p>
+        <p><b class="pk-ask">Мына кестедегі қай баған оқушылар кестесіне сілтейді?</b> <b class="pk-ask">Атын жаз.</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">student_id</th><th>subject</th><th class="num">mark</th><th>day</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>Математика</td><td class="num">9</td><td>2026-11-03</td></tr><tr><td class="num">2</td><td class="num">1</td><td>Физика</td><td class="num">7</td><td>2026-11-04</td></tr><tr><td class="num">3</td><td class="num">1</td><td>Математика</td><td class="num">10</td><td>2026-11-17</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;student_id&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Атында басқа нәрсенің аты жасырынған.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
-        <h4><span class="pk-num" aria-hidden="true">14.</span> Неше рет жазылған?</h4>
-        <p>Мына кестеде бір үйірменің бөлмесі қанша рет артық жазылғанын сана: «Шахмат, 205, Айдар», «Шахмат, 205, Дана», «Шахмат, 205, Олжас». Бөлме бір рет қана сақталуы керек.</p>
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Артық жазулар</h4>
+        <p>Дәптерде үш жазу бар: «Шахмат, 205, Айдар», «Шахмат, 205, Дана», «Шахмат, 205, Олжас». <b class="pk-ask">Шахматтың бөлмесі бір рет қана сақталса жеткілікті. 205 саны неше рет артық жазылған?</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;2&quot;,&quot;екі&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үшеуінің біреуі керек.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Қате атауды түзет</h4>
-        <p>Біреу бағанды <code>birth day</code> деп атапты. Осы екі сөзді ережеге сай бір атауға айналдыр.</p>
+        <p>Біреу бағанды <code>birth day</code> деп атапты. <b class="pk-ask">Осы екі сөзді астыңғы сызықпен қосып, ережеге сай бір атау жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;birth_day&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бос орынның орнына астыңғы сызық.</p></details>
       </li>
       </ol>
     </section>
@@ -206,33 +196,28 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Аты кім екен?</h4>
-        <p>Бағалар кестесінің бір жолы: <code>student_id</code> — 4, <code>subject</code> — Математика, <code>mark</code> — 7. Бұл баға кімдікі? Оқушылар кестесінен тап.</p>
+        <p>Бағалар кестесінің бір жолы: <code>student_id</code> — 4, <code>subject</code> — Математика, <code>mark</code> — 7. <b class="pk-ask">Осы бағаны алған оқушының атын мына кестеден тауып жаз.</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>class</th></tr></thead><tbody><tr><td class="num">1</td><td>Айдар Сейітов</td><td>9А</td></tr><tr><td class="num">2</td><td>Дана Ермекова</td><td>9А</td></tr><tr><td class="num">3</td><td>Ерлан Жүнісов</td><td>9Ә</td></tr><tr><td class="num">4</td><td>Жанна Оспанова</td><td>9Ә</td></tr><tr><td class="num">5</td><td>Қанат Бекенов</td><td>10А</td></tr><tr><td class="num">6</td><td>Лаура Мұратова</td><td>10А</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;Жанна&quot;,&quot;Жанна Оспанова&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>student_id мәні оқушылар кестесіндегі id-ге сілтейді.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Кілт бола ала ма?</h4>
-        <p>Мына кестедегі <code>phone</code> бағаны бастапқы кілт бола ала ма? «иә» немесе «жоқ» деп жаз да, себебін ойлан.</p>
+        <p><b class="pk-ask">Мына кестедегі <code>phone</code> бағаны бастапқы кілт бола ала ма?</b> <b class="pk-ask">«иә» немесе «жоқ» деп жаз.</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th>phone</th></tr></thead><tbody><tr><td class="num">1</td><td>Айдар Сейітов</td><td>87771110001</td></tr><tr><td class="num">2</td><td>Дана Ермекова</td><td class="null">NULL</td></tr><tr><td class="num">3</td><td>Ерлан Жүнісов</td><td>87771110003</td></tr><tr><td class="num">4</td><td>Жанна Оспанова</td><td>87051110004</td></tr><tr><td class="num">5</td><td>Қанат Бекенов</td><td class="null">NULL</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;жоқ&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Кілттің мәні бос болмауы керек.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
-        <h4><span class="pk-num" aria-hidden="true">18.</span> Екі бағанды кілт</h4>
-        <p>Бұл кестеде кім қай үйірмеге баратыны жазылған. Бір оқушы бірнеше үйірмеге барады, бір үйірмеде бірнеше оқушы бар. Бір баған кілт бола алмайды, бірақ екеуі бірге қайталанбайды. Сол екі бағанды үтірмен жаз.</p>
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Жұбы қайталанбайтын бағандар</h4>
+        <p>Мына кестеде кім қай үйірмеге баратыны жазылған. Бір баған кілт бола алмайды, бірақ екі баған бірге қайталанбайды. <b class="pk-ask">Сол екі бағанның атын үтірмен жаз.</b></p>
         <div class="sq-want"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">student_id</th><th class="num">club_id</th><th>joined</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">1</td><td>2026-09-10</td></tr><tr><td class="num">1</td><td class="num">2</td><td>2026-09-12</td></tr><tr><td class="num">2</td><td class="num">2</td><td>2026-09-11</td></tr><tr><td class="num">3</td><td class="num">1</td><td>2026-09-10</td></tr><tr><td class="num">6</td><td class="num">1</td><td>2026-09-15</td></tr><tr><td class="num">6</td><td class="num">3</td><td>2026-09-20</td></tr></tbody></table></div></div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;student_id, club_id&quot;,&quot;student_id,club_id&quot;,&quot;club_id, student_id&quot;,&quot;club_id,student_id&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр бағанда қайталанған сандар бар. Ал жұбы қайталана ма?</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Кестені бөл</h4>
-        <p>Мынадай кесте бар: кітап аты, авторы, автордың туған жылы, автордың елі. Бір автордың он кітабы болса, оның туған жылы он рет жазылады. Осы деректі екі кестеге бөліп, бағандарын жаз.</p>
+        <p>Мынадай кесте бар: кітап аты, авторы, автордың туған жылы, автордың елі. Бір автордың он кітабы болса, оның туған жылы он рет жазылады. <b class="pk-ask">Осы деректі екі кестеге бөліп, бағандарын жаз.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Дұрыс нұсқасы: <code>authors</code> (id, name, birth_year, country) және <code>books</code> (id, title, author_id). Екі кестеде де id бар, ал author_id бірінші кестеге сілтейді.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Автор — бөлек тақырып. Кітап кестесіне автордың нөмірі ғана керек.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Емхана базасы</h4>
-        <p>Емханаға база ойлап тап. Кемінде үш кесте болсын. Әр кестенің бағандарын, бастапқы кілтін және қай баған қай кестеге сілтейтінін жаз.</p>
+        <p><b class="pk-ask">Емханаға база ойлап тап.</b> Кемінде үш кесте болсын. <b class="pk-ask">Әр кестенің бағандарын, бастапқы кілтін және қай баған қай кестеге сілтейтінін жаз.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Тексер: әр кестеде id бар ма, бір дерек екі жерде қайталанбай ма, қабылдау кестесінде дәрігер мен науқастың аты емес, нөмірлері (<code>doctor_id</code>, <code>patient_id</code>) тұр ма.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Дәрігер, науқас, қабылдау.</p></details>
       </li>
       </ol>
     </section>
@@ -246,11 +231,12 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,15 +45,15 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#tip">Тип деген не?</a><a href="#sandar">Сандар</a><a href="#matin">Мәтіндер</a><a href="#kun">Күн мен уақыт</a><a href="#shekteu">Шектеулер</a><a href="#qate">Жиі кететін қателер</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#tip">Дерек типі</a><a href="#sandar">Сан типтері</a><a href="#matin">Мәтін типтері</a><a href="#kun">Күн және уақыт типтері</a><a href="#shekteu">Шектеулер</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="tip">
-    <h2>Тип деген не?</h2>
+    <h2>Дерек типі</h2>
     <p><b>Тип</b> — бағанда қандай дерек тұратынын айтатын белгі. Бағаға сан, атқа мәтін, туған күнге күн керек. Типті бір рет таңдайсың, сосын база сол ережені өзі сақтайды.</p>
     <p>Типтердің негізгі үш тобы бар: сандар, мәтіндер, күн мен уақыт.</p>
     <div class="st-demo" data-sq="types"><script type="application/json">[["Тауардың саны","25","INT","Дана бүтін сан болады, оны қосып есептейміз."],["Салмағы, кг","1.75","DECIMAL","Бөлшек санды дәл сақтайтын тип керек."],["Адамның аты","Айгерім","VARCHAR","Қысқа мәтін, ұзындығының шегі белгілі."],["Мақаланың мәтіні","Он беттік әңгіме…","TEXT","Ұзындығы белгісіз үлкен мәтін."],["Туған күні","2008-05-14","DATE","Күнді DATE типінде сақтаса, реттеуге және жасты есептеуге болады."],["Телефон нөмірі","87011112233","VARCHAR","Телефонды қосып есептемейміз. Санға айналдырсақ, басындағы нөл мен плюс жоғалады."],["Төленген бе?","иә / жоқ","BOOLEAN","Екі мән ғана: 1 немесе 0."],["Банктегі ақша","15000.50","DECIMAL","Ақшада тиын жоғалмауы керек, сондықтан дәл бөлшек тип таңдаймыз."]]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="sandar">
-    <h2>Сандар</h2>
+    <h2>Сан типтері</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Тип</th><th>Не сақтайды</th><th>Мысал</th></tr></thead><tbody><tr><td><code>INT</code></td><td>Бүтін сан, шамамен ±2 миллиард</td><td>450</td></tr><tr><td><code>DECIMAL(10,2)</code></td><td>Дәл бөлшек: барлығы 10 цифр, оның 2-еуі үтірден кейін</td><td>1999.90</td></tr><tr><td><code>BOOLEAN</code></td><td>1 немесе 0: иә, жоқ</td><td>1</td></tr></tbody></table></div>
     <div class="sq-ex" data-db="d"><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> goods (
   id <span class="st-t">INT</span> <span class="st-k">AUTO_INCREMENT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>,
@@ -66,7 +66,7 @@
     <p class="st-note"><code>DOUBLE</code> деген бөлшек тип те бар, бірақ ол санды жуықтап сақтайды. Ақшаға әрқашан <code>DECIMAL</code> ал, сонда тиын жоғалмайды.</p>
   </section>
   <section class="st-sec" id="matin">
-    <h2>Мәтіндер</h2>
+    <h2>Мәтін типтері</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Тип</th><th>Қашан керек</th></tr></thead><tbody><tr><td><code>VARCHAR(100)</code></td><td>Ат, қала, атау, пошта: ұзындығы шектеулі қысқа мәтін</td></tr><tr><td><code>TEXT</code></td><td>Мақала, сипаттама, пікір: ұзын мәтін</td></tr><tr><td><code>ENUM(&#39;S&#39;,&#39;M&#39;,&#39;L&#39;)</code></td><td>Тізімдегі мәннің біреуі ғана</td></tr></tbody></table></div>
     <p>Телефон нөмірі цифрдан тұрса да, мәтін болып сақталады. Оны қосып есептемейміз, ал сан типі басындағы 0 мен плюсті жоғалтады.</p>
     <div class="sq-ex" data-db="d"><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> clients (
@@ -78,7 +78,7 @@
 <span class="st-k">DESCRIBE</span> clients;</code></pre></div><div class="sq-out"><div class="sq-msg ok">clients кестесі құрылды.</div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(100)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>phone</td><td>varchar(20)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>about</td><td>text</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div><p class="sq-count">4 жол</p></div></div>
   </section>
   <section class="st-sec" id="kun">
-    <h2>Күн мен уақыт</h2>
+    <h2>Күн және уақыт типтері</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Тип</th><th>Түрі</th><th>Мысал</th></tr></thead><tbody><tr><td><code>DATE</code></td><td>жыл-ай-күн</td><td>2026-12-24</td></tr><tr><td><code>TIME</code></td><td>сағат:минут:секунд</td><td>14:30:00</td></tr><tr><td><code>DATETIME</code></td><td>Күн мен уақыт бірге</td><td>2026-12-24 14:30:00</td></tr></tbody></table></div>
     <p>Күн әрқашан <b>жыл-ай-күн</b> ретімен жазылады. «24.12.2026» деген жазуды база дұрыс түсінбейді.</p>
   </section>
@@ -97,12 +97,24 @@
     <p>Нәтижеде <code>UNI</code> — қайталанбайтын баған, <code>Default</code> бағанындағы «Алматы» — әдепкі мән. <code>CHECK</code> ережесін <code>DESCRIBE</code> көрсетпейді, бірақ ол жұмыс істеп тұрады. Келесі сабақта дерек қосқанда осы ережелердің қатені қалай тоқтататынын көресің.</p>
     <div class="sq-pma"><p><b>phpMyAdmin</b> Тип пен шектеу қою</p><ol><li>Кесте құру бетінде <kbd>Тип</kbd> тізімінен типін таңда. <code>DECIMAL</code> үшін <kbd>Длина/Значения</kbd> өрісіне <code>10,2</code> деп жаз.</li><li>Әдепкі мән үшін <kbd>По умолчанию</kbd> тізімінен <kbd>Как определено:</kbd> таңдап, астындағы өріске мәнін жаз.</li><li>Қайталанбасын десең, <kbd>Индекс</kbd> тізімінен <code>UNIQUE</code> таңда.</li><li><code>CHECK</code> үшін бұл бетте батырма жоқ, оны SQL кодымен жазасың.</li></ol></div>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (age <span class="st-t">INT</span> <span class="st-k">CHECK</span> age &gt;= <span class="st-n">7</span>);</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;age &gt;= 7)&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>CHECK шарты дөңгелек жақшаның ішінде тұруы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (age <span class="st-t">INT</span> <span class="st-k">CHECK</span> (age &gt;= <span class="st-n">7</span>));</code></pre></div><div class="sq-msg ok">t кестесі құрылды.</div></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (city <span class="st-k">DEFAULT</span> <span class="st-s">&#39;Алматы&#39;</span> <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>));</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;DEFAULT &#39;Алматы&#39; VARCHAR(50))&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>Реті ауысып кеткен: алдымен баған аты, сосын типі, соңында ережесі.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (city <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>) <span class="st-k">DEFAULT</span> <span class="st-s">&#39;Алматы&#39;</span>);</code></pre></div><div class="sq-msg ok">t кестесі құрылды.</div></div></details></div>
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (
+  sale <span class="st-t">BOOLEAN</span> <span class="st-k">DEFAULT</span> <span class="st-n">0</span>,
+  city <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>) <span class="st-k">DEFAULT</span> <span class="st-s">&#39;Тараз&#39;</span>
+);
+<span class="st-k">DESCRIBE</span> t;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>sale</td><td>tinyint(1)</td><td>YES</td><td></td><td>0</td><td></td></tr><tr><td>city</td><td>varchar(50)</td><td>YES</td><td></td><td>Тараз</td><td></td></tr></tbody></table></div><p class="sq-count">2 жол</p><p>BOOLEAN типін база tinyint(1) деп көрсетеді. Қос бағанда да мән берілмесе, DEFAULT-тағы мән жазылады.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (
+  id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>,
+  weight <span class="st-t">DECIMAL</span>(<span class="st-n">5</span>,<span class="st-n">2</span>)
+);
+<span class="st-k">DESCRIBE</span> t;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>weight</td><td>decimal(5,2)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div><p class="sq-count">2 жол</p><p>Бастапқы кілт NOT NULL деп жазылмаса да, бос болмайды: Null бағанында NO тұр.</p></div></details></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (age <span class="st-t">INT</span> <span class="st-k">CHECK</span> age &gt;= <span class="st-n">7</span>);</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;age &gt;= 7)&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>CHECK шарты дөңгелек жақшаның ішінде тұруы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (age <span class="st-t">INT</span> <span class="st-k">CHECK</span> (age &gt;= <span class="st-n">7</span>));</code></pre></div><div class="sq-msg ok">t кестесі құрылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (city <span class="st-k">DEFAULT</span> <span class="st-s">&#39;Алматы&#39;</span> <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>));</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;DEFAULT &#39;Алматы&#39; VARCHAR(50))&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>Реті ауысып кеткен: алдымен баған аты, сосын типі, соңында ережесі.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> t (city <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>) <span class="st-k">DEFAULT</span> <span class="st-s">&#39;Алматы&#39;</span>);</code></pre></div><div class="sq-msg ok">t кестесі құрылды.</div></div></details></div>
+  </section>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Дерек</th><th>Лайық тип</th></tr></thead><tbody><tr><td>Дана, жас, балл</td><td><code>INT</code></td></tr><tr><td>Ақша, салмақ</td><td><code>DECIMAL(10,2)</code></td></tr><tr><td>Аты, қаласы, телефоны</td><td><code>VARCHAR(...)</code></td></tr><tr><td>Ұзын мәтін</td><td><code>TEXT</code></td></tr><tr><td>Күн, күн мен уақыт</td><td><code>DATE</code>, <code>DATETIME</code></td></tr><tr><td>Иә немесе жоқ</td><td><code>BOOLEAN</code></td></tr><tr><td>Міндетті, қайталанбас, шартты</td><td><code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Санды қосып есептейтін болсаң — сан типі, есептемейтін болсаң — мәтін. Күн әрқашан жыл-ай-күн ретімен жазылады.</p></aside>
   </section>
@@ -117,68 +129,63 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Саны</h4>
-        <p>Қоймадағы тауар данасын сақтайтын бағанға қай тип лайық?</p>
-        <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;INT&quot;,&quot;INTEGER&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бүтін сан.</p></details>
+        <p><b class="pk-ask">Қоймадағы тауар данасын сақтайтын бағанға лайық типтің атын жаз.</b></p>
+        
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Тауар данасы — 25, 40 сияқты бүтін сан. Бөлшегі болмайды.</li><li>Оны қосып, азайтып есептейміз, сондықтан мәтін типі жарамайды.</li><li>Бүтін санды <code>INT</code> сақтайды.</li></ol>
+          <p>Жауабы: <b>INT</b></p>
+        </div><div class="sq-task" data-task='{&quot;answers&quot;:[&quot;INT&quot;,&quot;INTEGER&quot;]}'></div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Ақша</h4>
-        <p>Тиынына дейін дәл сақталатын бағаға қай тип лайық? Тек типтің атын жаз.</p>
+        <p><b class="pk-ask">Тиынына дейін дәл сақталуы керек ақшаға лайық типтің атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;DECIMAL&quot;,&quot;DECIMAL(10,2)&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DOUBLE емес.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Күн</h4>
-        <p>Туған күнді сақтайтын типті жаз.</p>
+        <p><b class="pk-ask">Туған күнді сақтайтын типтің атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;DATE&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Уақыты керек емес.</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Кездесу</h4>
-        <p><code>meetings</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>day</code> — күн; <code>start</code> — уақыт.</p>
+        <p><b class="pk-ask"><code>meetings</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>day</code> — күн; <code>start</code> — уақыт.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>day</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>start</td><td>time</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE meetings;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;day&quot;,&quot;date&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;start&quot;,&quot;time&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DATE және TIME типтері.</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Бағасы дәл</h4>
-        <p><code>goods</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>price</code> — барлығы 8 цифр, үтірден кейін 2 цифр болатын дәл бөлшек.</p>
+        <p><b class="pk-ask"><code>goods</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>price</code> — барлығы 8 цифр, үтірден кейін 2 цифр болатын дәл бөлшек.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>price</td><td>decimal(8,2)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE goods;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;price&quot;,&quot;decimal(8,2)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DECIMAL(8,2)</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Қайталанбайтын пошта</h4>
-        <p><code>accounts</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>email</code> — 100 таңба, қайталанбайды.</p>
+        <p><b class="pk-ask"><code>accounts</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>email</code> — 100 таңбалық мәтін, қайталанбайды.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>email</td><td>varchar(100)</td><td>YES</td><td>UNI</td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE accounts;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;email&quot;,&quot;varchar(100)&quot;,&quot;YES&quot;,&quot;UNI&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>UNIQUE</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Әдепкі мән</h4>
-        <p><code>tasks</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>status</code> — 20 таңба, әдепкі мәні <code>жаңа</code>.</p>
+        <p><b class="pk-ask"><code>tasks</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>status</code> — 20 таңбалық мәтін, әдепкі мәні <code>жаңа</code>.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>status</td><td>varchar(20)</td><td>YES</td><td></td><td>жаңа</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE tasks;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;status&quot;,&quot;varchar(20)&quot;,&quot;YES&quot;,&quot;&quot;,&quot;жаңа&quot;,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DEFAULT &#39;жаңа&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Ұзын мәтін</h4>
-        <p><code>notes</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>body</code> — ұзындығы белгісіз үлкен мәтін.</p>
+        <p><b class="pk-ask"><code>notes</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>body</code> — ұзындығы белгісіз үлкен мәтін.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>body</td><td>text</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE notes;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;body&quot;,&quot;text&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>TEXT типіне ұзындық жазылмайды.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Телефонның типі</h4>
-        <p>Телефон нөміріне INT пен VARCHAR-дың қайсысы лайық?</p>
+        <p><b class="pk-ask">Телефон нөміріне <code>INT</code> пен <code>VARCHAR</code> типтерінің қайсысы лайық?</b> <b class="pk-ask">Атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;VARCHAR&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Телефондарды қосып есептейміз бе?</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Күнді дұрыс жаз</h4>
-        <p>2027 жылдың 5 қаңтарын SQL түсінетін түрде жаз.</p>
+        <p><b class="pk-ask">2027 жылдың 5 қаңтарын SQL түсінетін түрде жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;2027-01-05&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жыл-ай-күн, ай мен күн екі цифрдан.</p></details>
       </li>
       </ol>
     </section>
@@ -187,36 +194,31 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Оқиғалар</h4>
-        <p><code>events</code> кестесін құр: <code>id</code> — база өзі нөмірлейтін бастапқы кілт; <code>title</code> — 120 таңба, міндетті; <code>starts</code> — күн мен уақыт бірге, міндетті; <code>free</code> — иә немесе жоқ, әдепкі мәні 1.</p>
+        <p><b class="pk-ask"><code>events</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>title</code> — 120 таңбалық мәтін, міндетті; <code>starts</code> — күн мен уақыт бірге, міндетті; <code>free</code> — иә немесе жоқ, әдепкі мәні 1.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th class="num">Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>title</td><td>varchar(120)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>starts</td><td>datetime</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>free</td><td>tinyint(1)</td><td>YES</td><td></td><td class="num">1</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE events;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;title&quot;,&quot;varchar(120)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;starts&quot;,&quot;datetime&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;free&quot;,&quot;tinyint(1)&quot;,&quot;YES&quot;,&quot;&quot;,&quot;1&quot;,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DATETIME және BOOLEAN DEFAULT 1</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Теріс баға өтпесін</h4>
-        <p><code>prices</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>price</code> — бүтін сан, 0-ден үлкен болуы шарт.</p>
+        <p><b class="pk-ask"><code>prices</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>price</code> — бүтін сан, 0-ден үлкен болуын база тексеріп отырсын.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>price</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE prices;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;CHECK&quot;,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;price&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CHECK (price &gt; 0)</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Тізімнен таңдау</h4>
-        <p><code>shirts</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>size</code> — тек <code>S</code>, <code>M</code>, <code>L</code> мәндерінің бірі.</p>
+        <p><b class="pk-ask"><code>shirts</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>size</code> — тек <code>S</code>, <code>M</code>, <code>L</code> мәндерінің бірі.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>size</td><td>enum(&#39;S&#39;,&#39;M&#39;,&#39;L&#39;)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE shirts;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;size&quot;,&quot;enum(&#39;S&#39;,&#39;M&#39;,&#39;L&#39;)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ENUM(&#39;S&#39;,&#39;M&#39;,&#39;L&#39;)</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Сыя ма?</h4>
-        <p><code>DECIMAL(6,2)</code> бағанына 12345.50 саны сыя ма? «иә» немесе «жоқ» деп жаз.</p>
+        <p><b class="pk-ask"><code>DECIMAL(6,2)</code> бағанына 12345.50 саны сыя ма?</b> <b class="pk-ask">«иә» немесе «жоқ» деп жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;жоқ&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Барлығы алты цифр, оның екеуі үтірден кейін. Үтірге дейін нешеуі қалады?</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
-        <h4><span class="pk-num" aria-hidden="true">15.</span> Ұзындығын тап</h4>
-        <p>Бағанда тек мына үш қала тұрады: Тараз, Шымкент, Петропавл. <code>VARCHAR</code> жақшасына кемінде қандай сан жазу керек?</p>
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Кемінде неше таңба?</h4>
+        <p>Бағанда тек мына үш қала тұрады: Тараз, Шымкент, Петропавл. <b class="pk-ask">Үшеуі де сыятын ең қысқа ұзындықты жаз: <code>VARCHAR(?)</code>.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;9&quot;,&quot;тоғыз&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Ең ұзын атаудың әріптерін сана.</p></details>
       </li>
       </ol>
     </section>
@@ -225,36 +227,31 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Тіркелу кестесі</h4>
-        <p>Сайтқа тіркелуге <code>members</code> кестесін құр: нөмір (өзі өседі), <code>login</code> — 30 таңба, міндетті, қайталанбайды; <code>birth</code> — күн; <code>balance</code> — үтірден кейін 2, барлығы 10 цифрлы дәл бөлшек, міндетті, әдепкі мәні 0.</p>
+        <p><b class="pk-ask">Сайтқа тіркелуге <code>members</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>login</code> — 30 таңбалық мәтін, міндетті, қайталанбайды; <code>birth</code> — күн; <code>balance</code> — барлығы 10 цифр, 2-еуі үтірден кейін, міндетті, әдепкі мәні 0.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th class="num">Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>login</td><td>varchar(30)</td><td>NO</td><td>UNI</td><td class="null">NULL</td><td></td></tr><tr><td>birth</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>balance</td><td>decimal(10,2)</td><td>NO</td><td></td><td class="num">0.00</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE members;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;login&quot;,&quot;varchar(30)&quot;,&quot;NO&quot;,&quot;UNI&quot;,null,&quot;&quot;],[&quot;birth&quot;,&quot;date&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;balance&quot;,&quot;decimal(10,2)&quot;,&quot;NO&quot;,&quot;&quot;,&quot;0.00&quot;,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>NOT NULL UNIQUE қатар жазыла береді. DEFAULT 0 соңында.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Екі ереже</h4>
-        <p><code>people</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>height</code> — метрмен бойы, барлығы 3 цифр, 2-еуі үтірден кейін; <code>weight</code> — салмағы, барлығы 5 цифр, 2-еуі үтірден кейін. Екеуі де 0-ден үлкен болсын.</p>
+        <p><b class="pk-ask"><code>people</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>height</code> — метрмен бойы, барлығы 3 цифр, 2-еуі үтірден кейін; <code>weight</code> — салмағы, барлығы 5 цифр, 2-еуі үтірден кейін.</b> Екеуінің де 0-ден үлкен болуын база тексерсін.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>height</td><td>decimal(3,2)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>weight</td><td>decimal(5,2)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE people;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;CHECK.*CHECK&quot;,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;height&quot;,&quot;decimal(3,2)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;weight&quot;,&quot;decimal(5,2)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр бағанның өз CHECK ережесі болады.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Нашар кестені жөнде</h4>
-        <p>Біреу бәрін VARCHAR етіп қойған: <code>orders2 (id VARCHAR(50), total VARCHAR(50), day VARCHAR(50), paid VARCHAR(50))</code>. Дұрыс типтермен <code>orders2</code> кестесін құр: нөмірі өзі өсетін бастапқы кілт, <code>total</code> — 10 цифрлы, 2 бөлшегі бар ақша, <code>day</code> — күн, <code>paid</code> — иә немесе жоқ.</p>
+        <p>Біреу бәрін мәтін етіп қойған: <code>orders2 (id VARCHAR(50), total VARCHAR(50), day VARCHAR(50), paid VARCHAR(50))</code>. <b class="pk-ask">Дұрыс типтермен <code>orders2</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>total</code> — ақша, барлығы 10 цифр, 2-еуі үтірден кейін; <code>day</code> — күн; <code>paid</code> — иә немесе жоқ.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>total</td><td>decimal(10,2)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>day</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>paid</td><td>tinyint(1)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;d&quot;,&quot;probe&quot;:&quot;DESCRIBE orders2;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;total&quot;,&quot;decimal(10,2)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;day&quot;,&quot;date&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;paid&quot;,&quot;tinyint(1)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>INT, DECIMAL(10,2), DATE, BOOLEAN</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Батырмалармен құр</h4>
-        <p>phpMyAdmin-де <code>kitaphana</code> базасында код жазбай <code>readers</code> кестесін жаса: <code>id</code> — өзі өседі, <code>email</code> — 100 таңба, қайталанбайды, <code>city</code> — 50 таңба, әдепкі мәні <code>Алматы</code>.</p>
+        <p><b class="pk-ask">phpMyAdmin-де <code>kitaphana</code> базасында код жазбай <code>readers</code> кестесін құр: <code>id</code> — нөмірін база өзі қояды; <code>email</code> — 100 таңба, қайталанбайды; <code>city</code> — 50 таңба, әдепкі мәні <code>Алматы</code>.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> «Структура» бетінде <code>email</code> жанында кілт белгісі, <code>city</code> жолында «Алматы» тұруы керек. SQL бөлімінде <code>DESCRIBE readers;</code> орындап та тексер.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>«Индекс» тізімі және «По умолчанию» → «Как определено:».</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Паспорт кестесі</h4>
-        <p>Адамның толық деректеріне кесте ойлап тап: аты, туған күні, бойы (метрмен), салмағы, телефоны, некеде ме, өмірбаяны. Әр бағанға тип пен шектеу таңдап, себебін жаз.</p>
+        <p><b class="pk-ask">Адам туралы мына деректерге кесте құр: аты, туған күні, бойы (метрмен), салмағы, телефоны, некеде ме, өмірбаяны.</b> <b class="pk-ask">Әр бағанның типі мен шектеуін таңдап, себебін жаз.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Мысал жауап: name VARCHAR(100) NOT NULL, birth DATE, height DECIMAL(3,2), weight DECIMAL(5,2), phone VARCHAR(20), married BOOLEAN DEFAULT 0, bio TEXT.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бойы — бөлшек сан, телефоны — мәтін.</p></details>
       </li>
       </ol>
     </section>
@@ -269,11 +266,12 @@
 <script type="application/json" id="sql-setups">{"d":"CREATE DATABASE sabaq5;\nUSE sabaq5;"}</script>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

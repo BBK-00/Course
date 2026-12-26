@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,7 +45,7 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#baza">База құру</a><a href="#keste">Кесте құру</a><a href="#tekseru">Кестені тексеру</a><a href="#eger">Кесте бұрыннан бар болса</a><a href="#oshiru">Кестені жою</a><a href="#qate">Жиі кететін қателер</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#baza">База құру</a><a href="#keste">Кесте құру</a><a href="#tekseru">Кестенің құрылысын тексеру</a><a href="#eger">IF NOT EXISTS шарты</a><a href="#oshiru">Кестені жою</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="baza">
     <h2>База құру</h2>
     <p>Жаңа база <code>CREATE DATABASE</code> нұсқауымен құрылады. «Create» — «құр» деген сөз.</p>
@@ -80,7 +80,7 @@
     <p class="st-note">«Сохранить» жанындағы «Предпросмотр SQL» батырмасын басып көр. phpMyAdmin сол батырмалардан дәл өзің үйренген <code>CREATE TABLE</code> кодын жасап береді.</p>
   </section>
   <section class="st-sec" id="tekseru">
-    <h2>Кестені тексеру</h2>
+    <h2>Кестенің құрылысын тексеру</h2>
     <p>Кесте шынымен құрылғанын екі нұсқаумен тексереміз. <code>SHOW TABLES</code> кестелер тізімін, <code>DESCRIBE</code> кестенің бағандарын көрсетеді.</p>
     <div class="sq-ex" data-db="kitap"><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> books (
   id <span class="st-t">INT</span> <span class="st-k">AUTO_INCREMENT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>,
@@ -95,7 +95,7 @@
     <figure class="sq-shot"><a href="/assets/sql/img/pma-table.webp" target="_blank" title="Үлкейтіп ашу"><img src="/assets/sql/img/pma-table.webp" width="1280" height="720" loading="lazy" alt="«Структура» беті: `id` жанындағы алтын кілт — бастапқы кілт."></a><figcaption>«Структура» беті: <code>id</code> жанындағы алтын кілт — бастапқы кілт.</figcaption></figure>
   </section>
   <section class="st-sec" id="eger">
-    <h2>Кесте бұрыннан бар болса</h2>
+    <h2>IF NOT EXISTS шарты</h2>
     <p>Кодты екінші рет орындасаң, база қарсы болады: мұндай кесте бар.</p>
     <div class="sq-ex" data-db="kitap"><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> books (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
 <span class="st-k">CREATE</span> <span class="st-k">TABLE</span> books (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);</code></pre></div><div class="sq-out"><div class="sq-msg ok">books кестесі құрылды.</div><div class="sq-msg bad"><code>#1050 - Table &#39;books&#39; already exists</code><p>Мұндай кесте бар. Атын өзгерт немесе ескісін өшір.</p></div></div></div>
@@ -111,20 +111,29 @@
 <span class="st-k">SHOW</span> <span class="st-k">TABLES</span>;</code></pre></div><div class="sq-out"><div class="sq-msg ok">test1 кестесі құрылды.</div><div class="sq-msg ok">test1 кестесі өшірілді.</div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Tables_in_kitaphana</th></tr></thead><tbody></tbody></table></div><p class="sq-count">Бос нәтиже: шартқа сай жол жоқ</p></div></div>
     <p class="st-note"><code>DROP DATABASE</code> базаны барлық кестесімен бірге жояды. Оны жазбас бұрын база атын екі рет оқып шық.</p>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> books (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>, title <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>));
+<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> <span class="st-k">IF</span> <span class="st-k">NOT</span> <span class="st-k">EXISTS</span> books (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
+<span class="st-k">DESCRIBE</span> books;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>title</td><td>varchar(50)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div><p class="sq-count">2 жол</p><p>Екінші нұсқау орындалмады: мұндай кесте бар болғандықтан, база тек ескерту берді. Кестеде бірінші нұсқау құрған екі баған қалды.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> cities (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
+<span class="st-k">CREATE</span> <span class="st-k">TABLE</span> streets (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);
+<span class="st-k">DROP</span> <span class="st-k">TABLE</span> cities;
+<span class="st-k">SHOW</span> <span class="st-k">TABLES</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Tables_in_kitaphana</th></tr></thead><tbody><tr><td>streets</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Екі кесте құрылды, біреуі жойылды.</p></div></details></div>
+  </section>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (
   id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>,
   title <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>),
-);</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;)&#39; at line 4</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>Соңғы бағаннан кейін үтір қалып қойған. База тағы бір баған күтіп тұр, ал жақша жабылып кетті.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (
+);</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;)&#39; at line 4</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>Соңғы бағаннан кейін үтір қалып қойған. База тағы бір баған күтіп тұр, ал жақша жабылып кетті.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (
   id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>,
   title <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>)
-);</code></pre></div><div class="sq-msg ok">a кестесі құрылды.</div></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (title <span class="st-t">VARCHAR</span>);</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;)&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>VARCHAR типіне ұзындық міндетті түрде жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (title <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>));</code></pre></div><div class="sq-msg ok">a кестесі құрылды.</div></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (id <span class="st-t">INT</span> <span class="st-k">AUTO_INCREMENT</span>);</code><span>қате #1075</span></summary><div><div class="sq-msg bad"><code>#1075 - Incorrect table definition; there can be only one auto column and it must be defined as a key</code><p>AUTO_INCREMENT бағаны кілт болуы керек. PRIMARY KEY қос.</p></div><p>AUTO_INCREMENT бағаны кілт болуы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (id <span class="st-t">INT</span> <span class="st-k">AUTO_INCREMENT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);</code></pre></div><div class="sq-msg ok">a кестесі құрылды.</div></div></details><details><summary><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);</code><span>қате #1046</span></summary><div><div class="sq-msg bad"><code>#1046 - No database selected</code><p>База таңдалмаған. Алдымен USE база_аты; деп жаз немесе сол жақтан базаны бас.</p></div><p>База таңдалмаған. Алдымен USE жаз немесе phpMyAdmin-де базаны бас.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">DATABASE</span> d1;
+);</code></pre></div><div class="sq-msg ok">a кестесі құрылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (title <span class="st-t">VARCHAR</span>);</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;)&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>VARCHAR типіне ұзындық міндетті түрде жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (title <span class="st-t">VARCHAR</span>(<span class="st-n">50</span>));</code></pre></div><div class="sq-msg ok">a кестесі құрылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате #1075</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (id <span class="st-t">INT</span> <span class="st-k">AUTO_INCREMENT</span>);</code></summary><div><div class="sq-msg bad"><code>#1075 - Incorrect table definition; there can be only one auto column and it must be defined as a key</code><p>AUTO_INCREMENT бағаны кілт болуы керек. PRIMARY KEY қос.</p></div><p>AUTO_INCREMENT бағаны кілт болуы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (id <span class="st-t">INT</span> <span class="st-k">AUTO_INCREMENT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);</code></pre></div><div class="sq-msg ok">a кестесі құрылды.</div></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge">Қате #1046</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);</code></summary><div><div class="sq-msg bad"><code>#1046 - No database selected</code><p>База таңдалмаған. Алдымен USE база_аты; деп жаз немесе сол жақтан базаны бас.</p></div><p>База таңдалмаған. Алдымен USE жаз немесе phpMyAdmin-де базаны бас.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">DATABASE</span> d1;
 <span class="st-k">USE</span> d1;
 <span class="st-k">CREATE</span> <span class="st-k">TABLE</span> a (id <span class="st-t">INT</span> <span class="st-k">PRIMARY</span> <span class="st-k">KEY</span>);</code></pre></div><div class="sq-msg ok">a кестесі құрылды.</div></div></details></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>CREATE DATABASE d;</code></td><td>d базасын құрады</td></tr><tr><td><code>USE d;</code></td><td>d базасын таңдайды</td></tr><tr><td><code>CREATE TABLE t (...);</code></td><td>Кесте құрады</td></tr><tr><td><code>IF NOT EXISTS</code></td><td>Жоқ болса ғана құрады</td></tr><tr><td><code>SHOW TABLES;</code></td><td>Кестелер тізімі</td></tr><tr><td><code>DESCRIBE t;</code></td><td>Кестенің бағандары</td></tr><tr><td><code>DROP TABLE t;</code></td><td>Кестені жояды</td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Баған сипаттамасының реті: аты, типі, ережесі. Соңғы бағаннан кейін үтір болмайды.</p></aside>
   </section>
@@ -139,71 +148,66 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Бірінші базаң</h4>
-        <p><code>mektebim</code> деген база құр.</p>
+        <p><b class="pk-ask"><code>mektebim</code> деген база құр.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Database (mek%)</th></tr></thead><tbody><tr><td>mektebim</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>База құратын нұсқау — <code>CREATE DATABASE</code>.</li><li>Одан кейін базаның аты жазылады: <code>mektebim</code>.</li><li>Нұсқауды нүктелі үтірмен аяқта.</li></ol>
+          <pre class="st-src"><code><span class="st-k">CREATE</span> <span class="st-k">DATABASE</span> mektebim;</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bos&quot;,&quot;probe&quot;:&quot;SHOW DATABASES LIKE &#39;mek%&#39;;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;mektebim&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CREATE DATABASE сөздерінен кейін атын жаз.</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Құр және таңда</h4>
-        <p><code>dostar</code> деген база құрып, оны таңда.</p>
+        <p><b class="pk-ask"><code>dostar</code> деген база құр да, оны таңда.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>baza</th></tr></thead><tbody><tr><td>dostar</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bos&quot;,&quot;probe&quot;:&quot;SELECT DATABASE() AS baza;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;dostar&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі нұсқау: CREATE DATABASE, USE.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Авторлар кестесі</h4>
-        <p><code>authors</code> деген кесте құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>name</code> — 100 таңбаға дейінгі мәтін.</p>
+        <p><b class="pk-ask"><code>authors</code> деген кесте құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>name</code> — 100 таңбалық мәтін.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>name</td><td>varchar(100)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE authors;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;name&quot;,&quot;varchar(100)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>id INT PRIMARY KEY, name VARCHAR(100)</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Өзі нөмірлейтін</h4>
-        <p><code>readers</code> кестесін құр: <code>id</code> — бүтін сан, нөмірді база өзі қойсын, бастапқы кілт; <code>name</code> — 80 таңбалық мәтін.</p>
+        <p><b class="pk-ask"><code>readers</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>name</code> — 80 таңбалық мәтін.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(80)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE readers;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;name&quot;,&quot;varchar(80)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>INT AUTO_INCREMENT PRIMARY KEY</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Бос болмасын</h4>
-        <p><code>genres</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>title</code> — 50 таңбалық мәтін, бос қалуға болмайды.</p>
+        <p><b class="pk-ask"><code>genres</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>title</code> — 50 таңбалық мәтін, бос қалуға болмайды.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>title</td><td>varchar(50)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE genres;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;title&quot;,&quot;varchar(50)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>NOT NULL типтен кейін жазылады.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Екі сан</h4>
-        <p><code>shelves</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>floor</code> және <code>places</code> — бүтін сандар.</p>
+        <p><b class="pk-ask"><code>shelves</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>floor</code> және <code>places</code> — бүтін сандар.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>floor</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>places</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE shelves;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;floor&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;places&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үш бағанның да типі INT.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Артық кесте</h4>
-        <p>Базада <code>eski</code> деген керексіз кесте бар. Оны жой.</p>
+        <p>Базада <code>eski</code> деген керексіз кесте бар. <b class="pk-ask">Оны жой.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Tables_in_kitaphana</th></tr></thead><tbody><tr><td>books</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;eski&quot;,&quot;probe&quot;:&quot;SHOW TABLES;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;books&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DROP TABLE</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Жоқ болса ғана</h4>
-        <p><code>tags</code> кестесі жоқ болса ғана құрылатын код жаз: <code>id</code> — бүтін сан, бастапқы кілт; <code>word</code> — 30 таңбалық мәтін.</p>
+        <p><b class="pk-ask"><code>tags</code> кестесін жоқ болса ғана құратын код жаз: <code>id</code> — бүтін сан, бастапқы кілт; <code>word</code> — 30 таңбалық мәтін.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>word</td><td>varchar(30)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE tags;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;IF\\s+NOT\\s+EXISTS&quot;,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;word&quot;,&quot;varchar(30)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CREATE TABLE IF NOT EXISTS</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Артық таңба</h4>
-        <p>Мына кодта бір артық таңба бар: <code>CREATE TABLE a (id INT, name VARCHAR(20),);</code> Ол қандай таңба? Атын жаз.</p>
+        <p><b class="pk-ask">Мына кодта бір артық таңба бар: <code>CREATE TABLE a (id INT, name VARCHAR(20),);</code> Сол таңбаның атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;үтір&quot;,&quot;,&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жабылатын жақшаның алдына қара.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Кодтау</h4>
-        <p>Қазақ әріптерін де, эмодзиді де сақтай алатын кодтаудың аты қандай?</p>
+        <p><b class="pk-ask">Қазақ әріптерін де, эмодзиді де сақтай алатын кодтаудың атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;utf8mb4&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>utf8 деп басталады.</p></details>
       </li>
       </ol>
     </section>
@@ -212,38 +216,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Кітаптар</h4>
-        <p><code>books</code> кестесін құр: <code>id</code> — база өзі нөмірлейтін бастапқы кілт; <code>title</code> — 150 таңба, міндетті; <code>author</code> — 100 таңба; <code>year</code> — бүтін сан.</p>
+        <p><b class="pk-ask"><code>books</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>title</code> — 150 таңбалық мәтін, міндетті; <code>author</code> — 100 таңбалық мәтін; <code>year</code> — бүтін сан.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>title</td><td>varchar(150)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>author</td><td>varchar(100)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>year</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE books;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;title&quot;,&quot;varchar(150)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;author&quot;,&quot;varchar(100)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;year&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Төрт баған, арасында үш үтір.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Екі кесте қатар</h4>
-        <p>Екі кесте құр: <code>cities</code> (<code>id</code> — бастапқы кілт, <code>name</code> — 50 таңба) және <code>streets</code> (<code>id</code> — бастапқы кілт, <code>name</code> — 80 таңба).</p>
+        <p><b class="pk-ask">Екі кесте құр.</b> Біріншісі <code>cities</code>: <code>id</code> — бүтін сан, бастапқы кілт; <code>name</code> — 50 таңбалық мәтін. Екіншісі <code>streets</code>: <code>id</code> — бүтін сан, бастапқы кілт; <code>name</code> — 80 таңбалық мәтін.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Tables_in_kitaphana</th></tr></thead><tbody><tr><td>cities</td></tr><tr><td>streets</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;SHOW TABLES;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;cities&quot;],[&quot;streets&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр нұсқау нүктелі үтірмен аяқталады.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
-        <h4><span class="pk-num" aria-hidden="true">13.</span> Қатені түзет</h4>
-        <p>Код жұмыс істемей тұр: <code>CREATE TABLE films (id INT AUTO_INCREMENT, title VARCHAR);</code> Түзетіп жаз: <code>id</code> бастапқы кілт болсын, <code>title</code> 120 таңба болсын.</p>
+        <h4><span class="pk-num" aria-hidden="true">13.</span> Жұмыс істемейтін код</h4>
+        <p><b class="pk-ask">Код қате береді: <code>CREATE TABLE films (id INT AUTO_INCREMENT, title VARCHAR);</code> Дұрыс нұсқасын жаз: <code>id</code> бастапқы кілт болсын, <code>title</code> 120 таңба болсын.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>title</td><td>varchar(120)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE films;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;title&quot;,&quot;varchar(120)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі қате бар: кілт жоқ, ұзындық жоқ.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Басынан аяғына дейін</h4>
-        <p><code>oyin</code> базасын құр, таңда және ішінде <code>players</code> кестесін жаса: <code>id</code> — база өзі нөмірлейтін бастапқы кілт, <code>nick</code> — 40 таңба, міндетті, <code>level</code> — бүтін сан.</p>
+        <p><b class="pk-ask"><code>oyin</code> базасын құр, оны таңда және ішінде <code>players</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>nick</code> — 40 таңбалық мәтін, міндетті; <code>level</code> — бүтін сан.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>nick</td><td>varchar(40)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>level</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;bos&quot;,&quot;probe&quot;:&quot;DESCRIBE players;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;nick&quot;,&quot;varchar(40)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;level&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үш нұсқау керек.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Қайта құр</h4>
-        <p><code>eski</code> кестесін жойып, сол атпен жаңасын құр: <code>id</code> — бастапқы кілт, <code>title</code> — 60 таңбалық мәтін.</p>
+        <p><b class="pk-ask"><code>eski</code> кестесін жой да, сол атпен жаңасын құр: <code>id</code> — бүтін сан, бастапқы кілт; <code>title</code> — 60 таңбалық мәтін.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>title</td><td>varchar(60)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;eski&quot;,&quot;probe&quot;:&quot;DESCRIBE eski;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;title&quot;,&quot;varchar(60)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен DROP TABLE, сосын CREATE TABLE.</p></details>
       </li>
       </ol>
     </section>
@@ -252,36 +251,31 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Шарт бойынша құр</h4>
-        <p>Мектеп асханасының мәзіріне кесте керек. Аты <code>dishes</code>. Онда нөмір (өзі өседі), тағам аты (<code>name</code>, 100 таңба, міндетті), бағасы (<code>price</code>, бүтін сан, міндетті) және калориясы (<code>calories</code>, бүтін сан, белгісіз болуы мүмкін) сақталады.</p>
+        <p><b class="pk-ask">Мектеп асханасының мәзіріне <code>dishes</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>name</code> — тағам аты, 100 таңба, міндетті; <code>price</code> — бағасы, бүтін сан, міндетті; <code>calories</code> — калориясы, бүтін сан, белгісіз болуы мүмкін.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>name</td><td>varchar(100)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>price</td><td>int(11)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>calories</td><td>int(11)</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE dishes;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;name&quot;,&quot;varchar(100)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;price&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;calories&quot;,&quot;int(11)&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Міндетті бағандарға NOT NULL қойылады.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Берілген кітаптар</h4>
-        <p>Кітап кімге берілгенін сақтайтын <code>loans</code> кестесін құр: нөмір (өзі өседі), кітаптың нөмірі <code>book_id</code>, оқырманның нөмірі <code>reader_id</code> — екеуі де міндетті бүтін сан, берілген күні <code>taken</code> — <code>DATE</code> типі, міндетті, қайтарылған күні <code>returned</code> — <code>DATE</code>, бос болуы мүмкін.</p>
+        <p><b class="pk-ask">Кітап кімге берілгенін сақтайтын <code>loans</code> кестесін құр: <code>id</code> — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; <code>book_id</code> мен <code>reader_id</code> — бүтін сандар, міндетті; <code>taken</code> — берілген күні, <code>DATE</code> типі, міндетті; <code>returned</code> — қайтарылған күні, <code>DATE</code> типі, бос болуы мүмкін.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td>auto_increment</td></tr><tr><td>book_id</td><td>int(11)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>reader_id</td><td>int(11)</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>taken</td><td>date</td><td>NO</td><td></td><td class="null">NULL</td><td></td></tr><tr><td>returned</td><td>date</td><td>YES</td><td></td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE loans;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;auto_increment&quot;],[&quot;book_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;reader_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;taken&quot;,&quot;date&quot;,&quot;NO&quot;,&quot;&quot;,null,&quot;&quot;],[&quot;returned&quot;,&quot;date&quot;,&quot;YES&quot;,&quot;&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DATE — күн сақтайтын тип.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Екі бағанды кілт</h4>
-        <p><code>likes</code> кестесін құр: <code>user_id</code> және <code>post_id</code> — бүтін сандар. Бір адам бір жазбаға бір-ақ рет «ұнады» баса алсын: екі баған бірге бастапқы кілт болсын.</p>
+        <p>Екі баған бірге кілт болса, ол бағандардан кейін бөлек жазылады: <code>PRIMARY KEY (a, b)</code>. <b class="pk-ask">Осылай <code>likes</code> кестесін құр: <code>user_id</code> және <code>post_id</code> — бүтін сандар, екеуі бірге бастапқы кілт.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th><th>Extra</th></tr></thead><tbody><tr><td>user_id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr><tr><td>post_id</td><td>int(11)</td><td>NO</td><td>PRI</td><td class="null">NULL</td><td></td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;kitap&quot;,&quot;probe&quot;:&quot;DESCRIBE likes;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;user_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;],[&quot;post_id&quot;,&quot;int(11)&quot;,&quot;NO&quot;,&quot;PRI&quot;,null,&quot;&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бағандардан кейін бөлек жолда PRIMARY KEY (user_id, post_id) деп жазылады.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> phpMyAdmin арқылы</h4>
-        <p>Өз компьютеріңде <code>kitaphana</code> базасын құрып, <code>books</code> кестесін код жазбай, phpMyAdmin батырмаларымен жаса. Сақтамас бұрын «Предпросмотр SQL» арқылы кодын қара.</p>
+        <p><b class="pk-ask">Өз компьютеріңде <code>kitaphana</code> базасын құрып, <code>books</code> кестесін код жазбай, phpMyAdmin батырмаларымен жаса.</b> Сақтамас бұрын «Предпросмотр SQL» арқылы кодын қара.</p>
         <p class="sq-see"><b>Қалай тексеремін?</b> phpMyAdmin көрсеткен код сен үйренген CREATE TABLE нұсқауына ұқсауы керек. Кесте сол жақтағы тізімде тұруы керек.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Сабақтағы «Кесте құру» қадамдарын қайтала.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Өз жобаң</h4>
-        <p>Өзіңе керек бір тізімді таңда: ойындар, фильмдер, киімдер немесе жаттығулар. Оған база мен бір кесте құр, кемінде бес баған болсын.</p>
+        <p>Өзіңе керек бір тізімді таңда: ойындар, фильмдер, киімдер немесе жаттығулар. <b class="pk-ask">Оған база мен бір кесте құр, кемінде бес баған болсын.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> DESCRIBE орында. Бастапқы кілт бар ма, міндетті бағандарға NOT NULL қойылған ба, атаулар латын әрпімен жазылған ба — соны тексер.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен қағазға бағандарды жазып ал, сосын әрқайсысына тип таңда.</p></details>
       </li>
       </ol>
     </section>
@@ -296,11 +290,12 @@
 <script type="application/json" id="sql-setups">{"kitap":"CREATE DATABASE kitaphana;\nUSE kitaphana;","eski":"CREATE DATABASE kitaphana;\nUSE kitaphana;\nCREATE TABLE books (id INT PRIMARY KEY);\nCREATE TABLE eski (id INT PRIMARY KEY, a INT, b INT);"}</script>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

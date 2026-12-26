@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,9 +45,9 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ne">Функция деген не?</a><a href="#matin">Мәтін функциялары</a><a href="#san">Сан функциялары</a><a href="#kun">Күн функциялары</a><a href="#if">Шарт бойынша мән: IF, CASE</a><a href="#qayda">Функцияны қайда жазуға болады?</a><a href="#qate">Жиі кететін қателер</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ne">Функция ұғымы</a><a href="#matin">Мәтін функциялары</a><a href="#san">Сан функциялары</a><a href="#kun">Күн функциялары</a><a href="#if">Шартты өрнектер: IF, CASE</a><a href="#qayda">Функцияның қолданылу орны</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="ne">
-    <h2>Функция деген не?</h2>
+    <h2>Функция ұғымы</h2>
     <p><b>Функция</b> — мән алып, жаңа мән қайтаратын дайын құрал. Аты жазылады, жақшаның ішіне мән беріледі. Python-дағы <code>len()</code> сияқты.</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, <span class="st-f">UPPER</span>(name) <span class="st-k">AS</span> bas_arip, <span class="st-f">CHAR_LENGTH</span>(name) <span class="st-k">AS</span> uzyndyq
 <span class="st-k">FROM</span> products
@@ -91,7 +91,7 @@
     <p>Бүгінгі жасы керек болса, соңғы күннің орнына <code>CURDATE()</code> жаз.</p>
   </section>
   <section class="st-sec" id="if">
-    <h2>Шарт бойынша мән: IF, CASE</h2>
+    <h2>Шартты өрнектер: IF, CASE</h2>
     <p>Екі нұсқаның бірін таңдау үшін <code>IF(шарт, иә болса, жоқ болса)</code> жазылады:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, stock,
        <span class="st-f">IF</span>(stock &gt; <span class="st-n">0</span>, <span class="st-s">&#39;бар&#39;</span>, <span class="st-s">&#39;таусылды&#39;</span>) <span class="st-k">AS</span> kuyi
@@ -108,7 +108,7 @@
     <p><code>CASE</code> міндетті түрде <code>END</code> сөзімен жабылады.</p>
   </section>
   <section class="st-sec" id="qayda">
-    <h2>Функцияны қайда жазуға болады?</h2>
+    <h2>Функцияның қолданылу орны</h2>
     <p>Функция <code>SELECT</code> ішінде ғана емес, <code>WHERE</code> мен <code>ORDER BY</code> ішінде де жұмыс істейді. Атауы ең ұзын үш тауар:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, <span class="st-f">CHAR_LENGTH</span>(name) <span class="st-k">AS</span> uzyndyq
 <span class="st-k">FROM</span> products
@@ -119,12 +119,18 @@
 <span class="st-k">FROM</span> customers
 <span class="st-k">WHERE</span> <span class="st-f">MONTH</span>(birth) <span class="st-k">IN</span> (<span class="st-n">6</span>, <span class="st-n">7</span>, <span class="st-n">8</span>);</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>birth</th></tr></thead><tbody><tr><td>Дана Омарова</td><td>2006-07-21</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></div>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">SELECT</span> <span class="st-s">&#39;Нан&#39;</span> + <span class="st-s">&#39; жаңа&#39;</span>;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">&#39;Нан&#39; + &#39; жаңа&#39;</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>MySQL-де + белгісі мәтінді жалғамайды, оны санға айналдырмақ болады. Жалғау үшін CONCAT керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">CONCAT</span>(<span class="st-s">&#39;Нан&#39;</span>, <span class="st-s">&#39; жаңа&#39;</span>);</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>CONCAT(&#39;Нан&#39;, &#39; жаңа&#39;)</th></tr></thead><tbody><tr><td>Нан жаңа</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><code><span class="st-k">SELECT</span> name, <span class="st-k">CASE</span> <span class="st-k">WHEN</span> price &lt; <span class="st-n">200</span> <span class="st-k">THEN</span> <span class="st-s">&#39;арзан&#39;</span> <span class="st-k">ELSE</span> <span class="st-s">&#39;қымбат&#39;</span> <span class="st-k">AS</span> b <span class="st-k">FROM</span> products;</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;AS b FROM products&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>CASE соңында END жазылмаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, <span class="st-k">CASE</span> <span class="st-k">WHEN</span> price &lt; <span class="st-n">200</span> <span class="st-k">THEN</span> <span class="st-s">&#39;арзан&#39;</span> <span class="st-k">ELSE</span> <span class="st-s">&#39;қымбат&#39;</span> <span class="st-k">END</span> <span class="st-k">AS</span> b <span class="st-k">FROM</span> products <span class="st-k">LIMIT</span> <span class="st-n">2</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>b</th></tr></thead><tbody><tr><td>Нан</td><td>арзан</td></tr><tr><td>Сүт</td><td>қымбат</td></tr></tbody></table></div><p class="sq-count">2 жол</p></div></details></div>
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> <span class="st-f">ROUND</span>(<span class="st-n">2.4</span>), <span class="st-f">CEIL</span>(<span class="st-n">2.4</span>), <span class="st-f">FLOOR</span>(<span class="st-n">2.9</span>);</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">ROUND(2.4)</th><th class="num">CEIL(2.4)</th><th class="num">FLOOR(2.9)</th></tr></thead><tbody><tr><td class="num">2</td><td class="num">3</td><td class="num">2</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>ROUND жақын бүтінге, CEIL жоғары, FLOOR төмен қарай дөңгелектейді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name, <span class="st-f">IF</span>(price &lt; <span class="st-n">200</span>, <span class="st-s">&#39;арзан&#39;</span>, <span class="st-s">&#39;қымбат&#39;</span>) <span class="st-k">AS</span> b
+<span class="st-k">FROM</span> products
+<span class="st-k">WHERE</span> id &lt;= <span class="st-n">3</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>b</th></tr></thead><tbody><tr><td>Нан</td><td>арзан</td></tr><tr><td>Сүт</td><td>қымбат</td></tr><tr><td>Шай</td><td>қымбат</td></tr></tbody></table></div><p class="sq-count">3 жол</p><p>Бірінші шарт орындалмаған жолға ғана екінші шарт тексеріледі. Нан 200-ден арзан, қалған екеуі одан қымбат.</p></div></details></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> <span class="st-s">&#39;Нан&#39;</span> + <span class="st-s">&#39; жаңа&#39;</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">&#39;Нан&#39; + &#39; жаңа&#39;</th></tr></thead><tbody><tr><td class="num">0</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>MySQL-де + белгісі мәтінді жалғамайды, оны санға айналдырмақ болады. Жалғау үшін CONCAT керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">CONCAT</span>(<span class="st-s">&#39;Нан&#39;</span>, <span class="st-s">&#39; жаңа&#39;</span>);</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>CONCAT(&#39;Нан&#39;, &#39; жаңа&#39;)</th></tr></thead><tbody><tr><td>Нан жаңа</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name, <span class="st-k">CASE</span> <span class="st-k">WHEN</span> price &lt; <span class="st-n">200</span> <span class="st-k">THEN</span> <span class="st-s">&#39;арзан&#39;</span> <span class="st-k">ELSE</span> <span class="st-s">&#39;қымбат&#39;</span> <span class="st-k">AS</span> b <span class="st-k">FROM</span> products;</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;AS b FROM products&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>CASE соңында END жазылмаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, <span class="st-k">CASE</span> <span class="st-k">WHEN</span> price &lt; <span class="st-n">200</span> <span class="st-k">THEN</span> <span class="st-s">&#39;арзан&#39;</span> <span class="st-k">ELSE</span> <span class="st-s">&#39;қымбат&#39;</span> <span class="st-k">END</span> <span class="st-k">AS</span> b <span class="st-k">FROM</span> products <span class="st-k">LIMIT</span> <span class="st-n">2</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>b</th></tr></thead><tbody><tr><td>Нан</td><td>арзан</td></tr><tr><td>Сүт</td><td>қымбат</td></tr></tbody></table></div><p class="sq-count">2 жол</p></div></details></div>
+  </section>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Мәтін жалғау</td><td><code>CONCAT(a, &#39; &#39;, b)</code></td></tr><tr><td>Таңба саны</td><td><code>CHAR_LENGTH(a)</code></td></tr><tr><td>Дөңгелектеу</td><td><code>ROUND(a, 2)</code></td></tr><tr><td>Бүгін</td><td><code>CURDATE()</code></td></tr><tr><td>Арасы неше күн</td><td><code>DATEDIFF(кейінгі, бұрынғы)</code></td></tr><tr><td>Әдемі күн</td><td><code>DATE_FORMAT(d, &#39;%d.%m.%Y&#39;)</code></td></tr><tr><td>Екі нұсқа</td><td><code>IF(шарт, a, b)</code></td></tr><tr><td>Көп нұсқа</td><td><code>CASE WHEN ... THEN ... ELSE ... END</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Мәтін CONCAT арқылы жалғанады. Ішінде NULL болса, IFNULL қос.</p></aside>
   </section>
@@ -139,73 +145,68 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Бас әріппен</h4>
-        <p>Үйірмелердің атын бас әріппен шығар, бағанды <code>aty</code> деп ата.</p>
+        <p><b class="pk-ask">Үйірмелердің атын бас әріппен шығар.</b> Бағанды <code>aty</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>aty</th></tr></thead><tbody><tr><td>РОБОТОТЕХНИКА</td></tr><tr><td>ШАХМАТ</td></tr><tr><td>ДОМБЫРА</td></tr><tr><td>ВОЛЕЙБОЛ</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Үйірме аты <code>clubs</code> кестесінің <code>title</code> бағанында тұр.</li><li>Мәтінді бас әріпке айналдыратын функция — <code>UPPER</code>. Жақшасына бағанның атын жаз: <code>UPPER(title)</code>.</li><li>Нәтижедегі бағанға <code>AS</code> арқылы <code>aty</code> деген ат бер.</li></ol>
+          <pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-f">UPPER</span>(title) <span class="st-k">AS</span> aty <span class="st-k">FROM</span> clubs;</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;РОБОТОТЕХНИКА&quot;],[&quot;ШАХМАТ&quot;],[&quot;ДОМБЫРА&quot;],[&quot;ВОЛЕЙБОЛ&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>UPPER(title)</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Атының ұзындығы</h4>
-        <p>Оқушылардың аты-жөні мен оның таңба санын (<code>uzyndyq</code>) шығар.</p>
+        <p><b class="pk-ask">Оқушылардың аты-жөнін және ондағы таңба санын (<code>uzyndyq</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">uzyndyq</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">13</td></tr><tr><td>Дана Ермекова</td><td class="num">13</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">13</td></tr><tr><td>Жанна Оспанова</td><td class="num">14</td></tr><tr><td>Қанат Бекенов</td><td class="num">13</td></tr><tr><td>Лаура Мұратова</td><td class="num">14</td></tr><tr><td>Мадина Сағынтай</td><td class="num">15</td></tr><tr><td>Нұржан Төлеген</td><td class="num">14</td></tr><tr><td>Олжас Кәрімов</td><td class="num">13</td></tr><tr><td>Райхан Әбдірова</td><td class="num">15</td></tr><tr><td>Самат Ибраев</td><td class="num">12</td></tr><tr><td>Томирис Асқар</td><td class="num">13</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;13&quot;],[&quot;Дана Ермекова&quot;,&quot;13&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;13&quot;],[&quot;Жанна Оспанова&quot;,&quot;14&quot;],[&quot;Қанат Бекенов&quot;,&quot;13&quot;],[&quot;Лаура Мұратова&quot;,&quot;14&quot;],[&quot;Мадина Сағынтай&quot;,&quot;15&quot;],[&quot;Нұржан Төлеген&quot;,&quot;14&quot;],[&quot;Олжас Кәрімов&quot;,&quot;13&quot;],[&quot;Райхан Әбдірова&quot;,&quot;15&quot;],[&quot;Самат Ибраев&quot;,&quot;12&quot;],[&quot;Томирис Асқар&quot;,&quot;13&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CHAR_LENGTH(name)</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Аты және сыныбы бірге</h4>
-        <p>«Айдар Сейітов (9А)» түрінде шығар, бағанды <code>oqushy</code> деп ата.</p>
+        <p><b class="pk-ask">Оқушының аты мен сыныбын «Айдар Сейітов (9А)» түрінде бір бағанға біріктіріп шығар.</b> Бағанды <code>oqushy</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>oqushy</th></tr></thead><tbody><tr><td>Айдар Сейітов (9А)</td></tr><tr><td>Дана Ермекова (9А)</td></tr><tr><td>Ерлан Жүнісов (9Ә)</td></tr><tr><td>Жанна Оспанова (9Ә)</td></tr><tr><td>Қанат Бекенов (10А)</td></tr><tr><td>Лаура Мұратова (10А)</td></tr><tr><td>Мадина Сағынтай (10А)</td></tr><tr><td>Нұржан Төлеген (10Ә)</td></tr><tr><td>Олжас Кәрімов (10Ә)</td></tr><tr><td>Райхан Әбдірова (11А)</td></tr><tr><td>Самат Ибраев (11А)</td></tr><tr><td>Томирис Асқар (11А)</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов (9А)&quot;],[&quot;Дана Ермекова (9А)&quot;],[&quot;Ерлан Жүнісов (9Ә)&quot;],[&quot;Жанна Оспанова (9Ә)&quot;],[&quot;Қанат Бекенов (10А)&quot;],[&quot;Лаура Мұратова (10А)&quot;],[&quot;Мадина Сағынтай (10А)&quot;],[&quot;Нұржан Төлеген (10Ә)&quot;],[&quot;Олжас Кәрімов (10Ә)&quot;],[&quot;Райхан Әбдірова (11А)&quot;],[&quot;Самат Ибраев (11А)&quot;],[&quot;Томирис Асқар (11А)&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CONCAT(name, &#39; (&#39;, class, &#39;)&#39;)</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Дөңгелекте</h4>
-        <p>Оқушылардың аты мен 7-ге бөлінген балын бір таңбаға дейін дөңгелектеп шығар, аты <code>b</code>.</p>
+        <p><b class="pk-ask">Оқушының атын және 7-ге бөлінген балын шығар.</b> Екінші бағанды үтірден кейін бір цифрға дейін дөңгелектеп, <code>b</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">b</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">12.1</td></tr><tr><td>Дана Ермекова</td><td class="num">13.1</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">9.6</td></tr><tr><td>Жанна Оспанова</td><td class="num">10.6</td></tr><tr><td>Қанат Бекенов</td><td class="num">8.3</td></tr><tr><td>Лаура Мұратова</td><td class="num">13.7</td></tr><tr><td>Мадина Сағынтай</td><td class="num">11.6</td></tr><tr><td>Нұржан Төлеген</td><td class="num">6.4</td></tr><tr><td>Олжас Кәрімов</td><td class="num">10.4</td></tr><tr><td>Райхан Әбдірова</td><td class="num">12.6</td></tr><tr><td>Самат Ибраев</td><td class="null">NULL</td></tr><tr><td>Томирис Асқар</td><td class="num">11.3</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;12.1&quot;],[&quot;Дана Ермекова&quot;,&quot;13.1&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;9.6&quot;],[&quot;Жанна Оспанова&quot;,&quot;10.6&quot;],[&quot;Қанат Бекенов&quot;,&quot;8.3&quot;],[&quot;Лаура Мұратова&quot;,&quot;13.7&quot;],[&quot;Мадина Сағынтай&quot;,&quot;11.6&quot;],[&quot;Нұржан Төлеген&quot;,&quot;6.4&quot;],[&quot;Олжас Кәрімов&quot;,&quot;10.4&quot;],[&quot;Райхан Әбдірова&quot;,&quot;12.6&quot;],[&quot;Самат Ибраев&quot;,null],[&quot;Томирис Асқар&quot;,&quot;11.3&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ROUND(score / 7, 1)</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Туған жылы</h4>
-        <p>Оқушылардың аты мен туған жылын (<code>zhyly</code>) шығар.</p>
+        <p><b class="pk-ask">Оқушылардың аты мен туған жылын (<code>zhyly</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">zhyly</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">2011</td></tr><tr><td>Дана Ермекова</td><td class="num">2011</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">2011</td></tr><tr><td>Жанна Оспанова</td><td class="num">2010</td></tr><tr><td>Қанат Бекенов</td><td class="num">2010</td></tr><tr><td>Лаура Мұратова</td><td class="num">2010</td></tr><tr><td>Мадина Сағынтай</td><td class="num">2010</td></tr><tr><td>Нұржан Төлеген</td><td class="num">2010</td></tr><tr><td>Олжас Кәрімов</td><td class="num">2009</td></tr><tr><td>Райхан Әбдірова</td><td class="num">2009</td></tr><tr><td>Самат Ибраев</td><td class="num">2009</td></tr><tr><td>Томирис Асқар</td><td class="num">2009</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;2011&quot;],[&quot;Дана Ермекова&quot;,&quot;2011&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;2011&quot;],[&quot;Жанна Оспанова&quot;,&quot;2010&quot;],[&quot;Қанат Бекенов&quot;,&quot;2010&quot;],[&quot;Лаура Мұратова&quot;,&quot;2010&quot;],[&quot;Мадина Сағынтай&quot;,&quot;2010&quot;],[&quot;Нұржан Төлеген&quot;,&quot;2010&quot;],[&quot;Олжас Кәрімов&quot;,&quot;2009&quot;],[&quot;Райхан Әбдірова&quot;,&quot;2009&quot;],[&quot;Самат Ибраев&quot;,&quot;2009&quot;],[&quot;Томирис Асқар&quot;,&quot;2009&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>YEAR(birth)</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Әдемі күн</h4>
-        <p>Бағалардың пәнін және күнін <code>03.11.2026</code> түрінде (<code>kuni</code>) шығар.</p>
+        <p><b class="pk-ask">Бағалардың пәнін және күнін шығар.</b> Күні <code>03.11.2026</code> түрінде жазылсын, бағанды <code>kuni</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>subject</th><th>kuni</th></tr></thead><tbody><tr><td>Математика</td><td>03.11.2026</td></tr><tr><td>Физика</td><td>04.11.2026</td></tr><tr><td>Математика</td><td>17.11.2026</td></tr><tr><td>Математика</td><td>03.11.2026</td></tr><tr><td>Информатика</td><td>05.11.2026</td></tr><tr><td>Физика</td><td>04.11.2026</td></tr><tr><td>Информатика</td><td>05.11.2026</td></tr><tr><td>Математика</td><td>03.11.2026</td></tr><tr><td>Информатика</td><td>06.11.2026</td></tr><tr><td>Физика</td><td>11.11.2026</td></tr><tr><td>Математика</td><td>12.11.2026</td></tr><tr><td>Информатика</td><td>06.11.2026</td></tr><tr><td>Физика</td><td>11.11.2026</td></tr><tr><td>Математика</td><td>12.11.2026</td></tr><tr><td>Информатика</td><td>19.11.2026</td></tr><tr><td>Физика</td><td>20.11.2026</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Математика&quot;,&quot;03.11.2026&quot;],[&quot;Физика&quot;,&quot;04.11.2026&quot;],[&quot;Математика&quot;,&quot;17.11.2026&quot;],[&quot;Математика&quot;,&quot;03.11.2026&quot;],[&quot;Информатика&quot;,&quot;05.11.2026&quot;],[&quot;Физика&quot;,&quot;04.11.2026&quot;],[&quot;Информатика&quot;,&quot;05.11.2026&quot;],[&quot;Математика&quot;,&quot;03.11.2026&quot;],[&quot;Информатика&quot;,&quot;06.11.2026&quot;],[&quot;Физика&quot;,&quot;11.11.2026&quot;],[&quot;Математика&quot;,&quot;12.11.2026&quot;],[&quot;Информатика&quot;,&quot;06.11.2026&quot;],[&quot;Физика&quot;,&quot;11.11.2026&quot;],[&quot;Математика&quot;,&quot;12.11.2026&quot;],[&quot;Информатика&quot;,&quot;19.11.2026&quot;],[&quot;Физика&quot;,&quot;20.11.2026&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DATE_FORMAT(day, &#39;%d.%m.%Y&#39;)</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Алғашқы әріп</h4>
-        <p>Оқушы атының бірінші әрпін <code>arip</code> деген атпен шығар. Жанында толық аты тұрсын.</p>
+        <p><b class="pk-ask">Оқушы атының бірінші әрпін (<code>arip</code>), сосын толық аты-жөнін шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>arip</th><th>name</th></tr></thead><tbody><tr><td>А</td><td>Айдар Сейітов</td></tr><tr><td>Д</td><td>Дана Ермекова</td></tr><tr><td>Е</td><td>Ерлан Жүнісов</td></tr><tr><td>Ж</td><td>Жанна Оспанова</td></tr><tr><td>Қ</td><td>Қанат Бекенов</td></tr><tr><td>Л</td><td>Лаура Мұратова</td></tr><tr><td>М</td><td>Мадина Сағынтай</td></tr><tr><td>Н</td><td>Нұржан Төлеген</td></tr><tr><td>О</td><td>Олжас Кәрімов</td></tr><tr><td>Р</td><td>Райхан Әбдірова</td></tr><tr><td>С</td><td>Самат Ибраев</td></tr><tr><td>Т</td><td>Томирис Асқар</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;А&quot;,&quot;Айдар Сейітов&quot;],[&quot;Д&quot;,&quot;Дана Ермекова&quot;],[&quot;Е&quot;,&quot;Ерлан Жүнісов&quot;],[&quot;Ж&quot;,&quot;Жанна Оспанова&quot;],[&quot;Қ&quot;,&quot;Қанат Бекенов&quot;],[&quot;Л&quot;,&quot;Лаура Мұратова&quot;],[&quot;М&quot;,&quot;Мадина Сағынтай&quot;],[&quot;Н&quot;,&quot;Нұржан Төлеген&quot;],[&quot;О&quot;,&quot;Олжас Кәрімов&quot;],[&quot;Р&quot;,&quot;Райхан Әбдірова&quot;],[&quot;С&quot;,&quot;Самат Ибраев&quot;],[&quot;Т&quot;,&quot;Томирис Асқар&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>LEFT(name, 1)</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Өтті ме?</h4>
-        <p>Оқушының аты, балы және <code>natije</code> бағанын шығар: балы 50-ден төмен емес болса <code>өтті</code>, әйтпесе <code>өтпеді</code>.</p>
+        <p><b class="pk-ask">Оқушының атын, балын және <code>natije</code> бағанын шығар.</b> Балы 50 және одан жоғары болса — <code>өтті</code>, әйтпесе <code>өтпеді</code> деп тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">score</th><th>natije</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">85</td><td>өтті</td></tr><tr><td>Дана Ермекова</td><td class="num">92</td><td>өтті</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">67</td><td>өтті</td></tr><tr><td>Жанна Оспанова</td><td class="num">74</td><td>өтті</td></tr><tr><td>Қанат Бекенов</td><td class="num">58</td><td>өтті</td></tr><tr><td>Лаура Мұратова</td><td class="num">96</td><td>өтті</td></tr><tr><td>Мадина Сағынтай</td><td class="num">81</td><td>өтті</td></tr><tr><td>Нұржан Төлеген</td><td class="num">45</td><td>өтпеді</td></tr><tr><td>Олжас Кәрімов</td><td class="num">73</td><td>өтті</td></tr><tr><td>Райхан Әбдірова</td><td class="num">88</td><td>өтті</td></tr><tr><td>Самат Ибраев</td><td class="null">NULL</td><td>өтпеді</td></tr><tr><td>Томирис Асқар</td><td class="num">79</td><td>өтті</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;85&quot;,&quot;өтті&quot;],[&quot;Дана Ермекова&quot;,&quot;92&quot;,&quot;өтті&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;67&quot;,&quot;өтті&quot;],[&quot;Жанна Оспанова&quot;,&quot;74&quot;,&quot;өтті&quot;],[&quot;Қанат Бекенов&quot;,&quot;58&quot;,&quot;өтті&quot;],[&quot;Лаура Мұратова&quot;,&quot;96&quot;,&quot;өтті&quot;],[&quot;Мадина Сағынтай&quot;,&quot;81&quot;,&quot;өтті&quot;],[&quot;Нұржан Төлеген&quot;,&quot;45&quot;,&quot;өтпеді&quot;],[&quot;Олжас Кәрімов&quot;,&quot;73&quot;,&quot;өтті&quot;],[&quot;Райхан Әбдірова&quot;,&quot;88&quot;,&quot;өтті&quot;],[&quot;Самат Ибраев&quot;,null,&quot;өтпеді&quot;],[&quot;Томирис Асқар&quot;,&quot;79&quot;,&quot;өтті&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>IF(score &gt;= 50, &#39;өтті&#39;, &#39;өтпеді&#39;)</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Қыста туғандар</h4>
-        <p>Желтоқсан, қаңтар, ақпан айларында туған оқушылардың аты мен туған күнін шығар.</p>
+        <p><b class="pk-ask">Желтоқсан, қаңтар, ақпан айларында туған оқушылардың аты мен туған күнін шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>birth</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>2011-02-14</td></tr><tr><td>Жанна Оспанова</td><td>2010-12-19</td></tr><tr><td>Мадина Сағынтай</td><td>2010-01-17</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;2011-02-14&quot;],[&quot;Жанна Оспанова&quot;,&quot;2010-12-19&quot;],[&quot;Мадина Сағынтай&quot;,&quot;2010-01-17&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>MONTH(birth) IN (12, 1, 2)</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Арасы неше күн?</h4>
-        <p>2026 жылдың 1 қыркүйегі мен 25 желтоқсанының арасында неше күн барын базаға есептет.</p>
+        <p><b class="pk-ask">2026 жылдың 1 қыркүйегі мен 25 желтоқсанының арасында неше күн барын базаға есептетіп шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">DATEDIFF(&#39;2026-12-25&#39;, &#39;2026-09-01&#39;)</th></tr></thead><tbody><tr><td class="num">115</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;115&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DATEDIFF, кейінгі күн бірінші.</p></details>
       </li>
       </ol>
     </section>
@@ -214,38 +215,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Деңгейі</h4>
-        <p>Оқушының аты, балы және <code>dengey</code>: 90 және одан жоғары — <code>үздік</code>, 70 және одан жоғары — <code>жақсы</code>, қалғаны — <code>орташа</code>. Балы жоқ оқушы шықпасын.</p>
+        <p><b class="pk-ask">Оқушының атын, балын және <code>dengey</code> бағанын шығар: 90 және одан жоғары — <code>үздік</code>, 70 және одан жоғары — <code>жақсы</code>, қалғаны — <code>орташа</code>.</b> Балы белгісіз оқушы шықпасын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">score</th><th>dengey</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">85</td><td>жақсы</td></tr><tr><td>Дана Ермекова</td><td class="num">92</td><td>үздік</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">67</td><td>орташа</td></tr><tr><td>Жанна Оспанова</td><td class="num">74</td><td>жақсы</td></tr><tr><td>Қанат Бекенов</td><td class="num">58</td><td>орташа</td></tr><tr><td>Лаура Мұратова</td><td class="num">96</td><td>үздік</td></tr><tr><td>Мадина Сағынтай</td><td class="num">81</td><td>жақсы</td></tr><tr><td>Нұржан Төлеген</td><td class="num">45</td><td>орташа</td></tr><tr><td>Олжас Кәрімов</td><td class="num">73</td><td>жақсы</td></tr><tr><td>Райхан Әбдірова</td><td class="num">88</td><td>жақсы</td></tr><tr><td>Томирис Асқар</td><td class="num">79</td><td>жақсы</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;85&quot;,&quot;жақсы&quot;],[&quot;Дана Ермекова&quot;,&quot;92&quot;,&quot;үздік&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;67&quot;,&quot;орташа&quot;],[&quot;Жанна Оспанова&quot;,&quot;74&quot;,&quot;жақсы&quot;],[&quot;Қанат Бекенов&quot;,&quot;58&quot;,&quot;орташа&quot;],[&quot;Лаура Мұратова&quot;,&quot;96&quot;,&quot;үздік&quot;],[&quot;Мадина Сағынтай&quot;,&quot;81&quot;,&quot;жақсы&quot;],[&quot;Нұржан Төлеген&quot;,&quot;45&quot;,&quot;орташа&quot;],[&quot;Олжас Кәрімов&quot;,&quot;73&quot;,&quot;жақсы&quot;],[&quot;Райхан Әбдірова&quot;,&quot;88&quot;,&quot;жақсы&quot;],[&quot;Томирис Асқар&quot;,&quot;79&quot;,&quot;жақсы&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CASE WHEN ... END, WHERE score IS NOT NULL</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Телефонды жасыру</h4>
-        <p>Телефоны бар оқушының аты мен телефонының соңғы төрт цифрын <code>***0001</code> түрінде шығар, бағаны <code>tel</code>.</p>
+        <p><b class="pk-ask">Телефоны бар оқушының атын және телефонының соңғы төрт цифрын <code>***0001</code> түрінде шығар.</b> Екінші бағанды <code>tel</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>tel</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>***0001</td></tr><tr><td>Ерлан Жүнісов</td><td>***0003</td></tr><tr><td>Жанна Оспанова</td><td>***0004</td></tr><tr><td>Лаура Мұратова</td><td>***0006</td></tr><tr><td>Мадина Сағынтай</td><td>***0007</td></tr><tr><td>Олжас Кәрімов</td><td>***0009</td></tr><tr><td>Райхан Әбдірова</td><td>***0010</td></tr><tr><td>Самат Ибраев</td><td>***0011</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;***0001&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;***0003&quot;],[&quot;Жанна Оспанова&quot;,&quot;***0004&quot;],[&quot;Лаура Мұратова&quot;,&quot;***0006&quot;],[&quot;Мадина Сағынтай&quot;,&quot;***0007&quot;],[&quot;Олжас Кәрімов&quot;,&quot;***0009&quot;],[&quot;Райхан Әбдірова&quot;,&quot;***0010&quot;],[&quot;Самат Ибраев&quot;,&quot;***0011&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CONCAT(&#39;***&#39;, RIGHT(phone, 4))</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Неше жаста?</h4>
-        <p>2026 жылдың 1 қыркүйегінде әр оқушы неше жаста болғанын тап: аты мен <code>zhasy</code>.</p>
+        <p><b class="pk-ask">Әр оқушының атын және 2026 жылдың 1 қыркүйегінде неше жаста болғанын (<code>zhasy</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">zhasy</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">15</td></tr><tr><td>Дана Ермекова</td><td class="num">15</td></tr><tr><td>Ерлан Жүнісов</td><td class="num">14</td></tr><tr><td>Жанна Оспанова</td><td class="num">15</td></tr><tr><td>Қанат Бекенов</td><td class="num">16</td></tr><tr><td>Лаура Мұратова</td><td class="num">16</td></tr><tr><td>Мадина Сағынтай</td><td class="num">16</td></tr><tr><td>Нұржан Төлеген</td><td class="num">15</td></tr><tr><td>Олжас Кәрімов</td><td class="num">16</td></tr><tr><td>Райхан Әбдірова</td><td class="num">17</td></tr><tr><td>Самат Ибраев</td><td class="num">17</td></tr><tr><td>Томирис Асқар</td><td class="num">17</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;15&quot;],[&quot;Дана Ермекова&quot;,&quot;15&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;14&quot;],[&quot;Жанна Оспанова&quot;,&quot;15&quot;],[&quot;Қанат Бекенов&quot;,&quot;16&quot;],[&quot;Лаура Мұратова&quot;,&quot;16&quot;],[&quot;Мадина Сағынтай&quot;,&quot;16&quot;],[&quot;Нұржан Төлеген&quot;,&quot;15&quot;],[&quot;Олжас Кәрімов&quot;,&quot;16&quot;],[&quot;Райхан Әбдірова&quot;,&quot;17&quot;],[&quot;Самат Ибраев&quot;,&quot;17&quot;],[&quot;Томирис Асқар&quot;,&quot;17&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>TIMESTAMPDIFF(YEAR, birth, &#39;2026-09-01&#39;)</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Мұғалім жайлы сөйлем</h4>
-        <p>Әр үйірмеге сөйлем құра: «Шахмат: Гүлнар Әлиқызы». Мұғалімі жоқ болса, «Волейбол: тағайындалмаған» болсын. Бағанды <code>malimet</code> деп ата.</p>
+        <p><b class="pk-ask">Әр үйірме туралы сөйлем шығар: «Шахмат: Гүлнар Әлиқызы».</b> Мұғалімі белгісіз болса, «Волейбол: тағайындалмаған» деп жазылсын. Бағанды <code>malimet</code> деп ата.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>malimet</th></tr></thead><tbody><tr><td>Робототехника: Асқар Маратұлы</td></tr><tr><td>Шахмат: Гүлнар Әлиқызы</td></tr><tr><td>Домбыра: Бауыржан Сейітұлы</td></tr><tr><td>Волейбол: тағайындалмаған</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Робототехника: Асқар Маратұлы&quot;],[&quot;Шахмат: Гүлнар Әлиқызы&quot;],[&quot;Домбыра: Бауыржан Сейітұлы&quot;],[&quot;Волейбол: тағайындалмаған&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>IFNULL мұғалімге қойылады.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Қайта тапсыру күні</h4>
-        <p>5 және одан төмен бағалардың пәнін, күнін және сол күннен 14 күн кейінгі қайта тапсыру күнін (<code>qaita</code>) шығар.</p>
+        <p><b class="pk-ask">5 және одан төмен бағалардың пәнін, күнін және сол күннен 14 күн кейінгі қайта тапсыру күнін (<code>qaita</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>subject</th><th>day</th><th>qaita</th></tr></thead><tbody><tr><td>Физика</td><td>2026-11-04</td><td>2026-11-18</td></tr><tr><td>Физика</td><td>2026-11-11</td><td>2026-11-25</td></tr><tr><td>Математика</td><td>2026-11-12</td><td>2026-11-26</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Физика&quot;,&quot;2026-11-04&quot;,&quot;2026-11-18&quot;],[&quot;Физика&quot;,&quot;2026-11-11&quot;,&quot;2026-11-25&quot;],[&quot;Математика&quot;,&quot;2026-11-12&quot;,&quot;2026-11-26&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DATE_ADD(day, INTERVAL 14 DAY)</p></details>
       </li>
       </ol>
     </section>
@@ -254,38 +250,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Тек тегі</h4>
-        <p>Аты-жөн «Айдар Сейітов» түрінде сақталған. Тек тегін <code>tegi</code> деген атпен шығар, жанында толық аты тұрсын.</p>
+        <p><code>SUBSTRING_INDEX(мәтін, &#39; &#39;, -1)</code> мәтіннің соңғы сөзін береді. <b class="pk-ask">Осы функциямен оқушының толық аты-жөнін және жеке тегін (<code>tegi</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>tegi</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>Сейітов</td></tr><tr><td>Дана Ермекова</td><td>Ермекова</td></tr><tr><td>Ерлан Жүнісов</td><td>Жүнісов</td></tr><tr><td>Жанна Оспанова</td><td>Оспанова</td></tr><tr><td>Қанат Бекенов</td><td>Бекенов</td></tr><tr><td>Лаура Мұратова</td><td>Мұратова</td></tr><tr><td>Мадина Сағынтай</td><td>Сағынтай</td></tr><tr><td>Нұржан Төлеген</td><td>Төлеген</td></tr><tr><td>Олжас Кәрімов</td><td>Кәрімов</td></tr><tr><td>Райхан Әбдірова</td><td>Әбдірова</td></tr><tr><td>Самат Ибраев</td><td>Ибраев</td></tr><tr><td>Томирис Асқар</td><td>Асқар</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;Сейітов&quot;],[&quot;Дана Ермекова&quot;,&quot;Ермекова&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;Жүнісов&quot;],[&quot;Жанна Оспанова&quot;,&quot;Оспанова&quot;],[&quot;Қанат Бекенов&quot;,&quot;Бекенов&quot;],[&quot;Лаура Мұратова&quot;,&quot;Мұратова&quot;],[&quot;Мадина Сағынтай&quot;,&quot;Сағынтай&quot;],[&quot;Нұржан Төлеген&quot;,&quot;Төлеген&quot;],[&quot;Олжас Кәрімов&quot;,&quot;Кәрімов&quot;],[&quot;Райхан Әбдірова&quot;,&quot;Әбдірова&quot;],[&quot;Самат Ибраев&quot;,&quot;Ибраев&quot;],[&quot;Томирис Асқар&quot;,&quot;Асқар&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>SUBSTRING_INDEX(name, &#39; &#39;, -1) соңғы бос орыннан кейінгі бөлікті береді.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Логин жаса</h4>
-        <p>Әр оқушыға логин жаса: сыныбының кіші әріппен жазылуы, астыңғы сызық, үш таңбалы нөмірі. Мысалы: <code>9а_001</code>. Нөмірдің алдын нөлмен толтыру үшін <code>LPAD(id, 3, &#39;0&#39;)</code> қолдан. Аты мен <code>login</code> шықсын.</p>
+        <p><b class="pk-ask">Әр оқушының атын және логинін (<code>login</code>) шығар.</b> Логин <code>9а_001</code> түрінде жазылады: кіші әріппен сыныбы, астыңғы сызық, үш таңбалы нөмірі. Нөмірдің алдын нөлмен <code>LPAD(id, 3, &#39;0&#39;)</code> толтырады.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>login</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>9а_001</td></tr><tr><td>Дана Ермекова</td><td>9а_002</td></tr><tr><td>Ерлан Жүнісов</td><td>9ә_003</td></tr><tr><td>Жанна Оспанова</td><td>9ә_004</td></tr><tr><td>Қанат Бекенов</td><td>10а_005</td></tr><tr><td>Лаура Мұратова</td><td>10а_006</td></tr><tr><td>Мадина Сағынтай</td><td>10а_007</td></tr><tr><td>Нұржан Төлеген</td><td>10ә_008</td></tr><tr><td>Олжас Кәрімов</td><td>10ә_009</td></tr><tr><td>Райхан Әбдірова</td><td>11а_010</td></tr><tr><td>Самат Ибраев</td><td>11а_011</td></tr><tr><td>Томирис Асқар</td><td>11а_012</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;9а_001&quot;],[&quot;Дана Ермекова&quot;,&quot;9а_002&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;9ә_003&quot;],[&quot;Жанна Оспанова&quot;,&quot;9ә_004&quot;],[&quot;Қанат Бекенов&quot;,&quot;10а_005&quot;],[&quot;Лаура Мұратова&quot;,&quot;10а_006&quot;],[&quot;Мадина Сағынтай&quot;,&quot;10а_007&quot;],[&quot;Нұржан Төлеген&quot;,&quot;10ә_008&quot;],[&quot;Олжас Кәрімов&quot;,&quot;10ә_009&quot;],[&quot;Райхан Әбдірова&quot;,&quot;11а_010&quot;],[&quot;Самат Ибраев&quot;,&quot;11а_011&quot;],[&quot;Томирис Асқар&quot;,&quot;11а_012&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CONCAT(LOWER(class), &#39;_&#39;, LPAD(id, 3, &#39;0&#39;))</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Аты ең ұзын оқушылар</h4>
-        <p>Аты-жөні ең ұзын үш оқушыны шығар: аты мен <code>uzyndyq</code>. Ұзындығы бірдей болса, нөмірі кішісі бірінші тұрсын.</p>
+        <p><b class="pk-ask">Аты-жөні ең ұзын үш оқушының атын және таңба санын (<code>uzyndyq</code>) шығар.</b> Ұзындығы бірдей болса, нөмірі кішісі бірінші тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">uzyndyq</th></tr></thead><tbody><tr><td>Мадина Сағынтай</td><td class="num">15</td></tr><tr><td>Райхан Әбдірова</td><td class="num">15</td></tr><tr><td>Жанна Оспанова</td><td class="num">14</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Мадина Сағынтай&quot;,&quot;15&quot;],[&quot;Райхан Әбдірова&quot;,&quot;15&quot;],[&quot;Жанна Оспанова&quot;,&quot;14&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ORDER BY CHAR_LENGTH(name) DESC, id</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Жеткізу жағдайы</h4>
-        <p>«Дүкен» базасынан тапсырыстың нөмірін, <code>03.12.2026</code> түріндегі күнін (<code>kuni</code>) және <code>habar</code> бағанын шығар: күйі <code>жеткізілді</code> болса — <code>Рақмет!</code>, <code>жолда</code> болса — <code>Күте тұрыңыз</code>, қалғанында — <code>Дайындалып жатыр</code>.</p>
+        <p><b class="pk-ask">«Дүкен» базасынан тапсырыстың нөмірін, <code>03.12.2026</code> түріндегі күнін (<code>kuni</code>) және <code>habar</code> бағанын шығар.</b> Күйі <code>жеткізілді</code> болса — <code>Рақмет!</code>, <code>жолда</code> болса — <code>Күте тұрыңыз</code>, қалғанында <code>Дайындалып жатыр</code> деп тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>kuni</th><th>habar</th></tr></thead><tbody><tr><td class="num">1</td><td>02.11.2026</td><td>Рақмет!</td></tr><tr><td class="num">2</td><td>05.11.2026</td><td>Рақмет!</td></tr><tr><td class="num">3</td><td>20.11.2026</td><td>Рақмет!</td></tr><tr><td class="num">4</td><td>01.12.2026</td><td>Күте тұрыңыз</td></tr><tr><td class="num">5</td><td>03.12.2026</td><td>Дайындалып жатыр</td></tr><tr><td class="num">6</td><td>10.12.2026</td><td>Дайындалып жатыр</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;02.11.2026&quot;,&quot;Рақмет!&quot;],[&quot;2&quot;,&quot;05.11.2026&quot;,&quot;Рақмет!&quot;],[&quot;3&quot;,&quot;20.11.2026&quot;,&quot;Рақмет!&quot;],[&quot;4&quot;,&quot;01.12.2026&quot;,&quot;Күте тұрыңыз&quot;],[&quot;5&quot;,&quot;03.12.2026&quot;,&quot;Дайындалып жатыр&quot;],[&quot;6&quot;,&quot;10.12.2026&quot;,&quot;Дайындалып жатыр&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CASE status WHEN &#39;жеткізілді&#39; THEN ...</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Бағасы тоғызбен бітсін</h4>
-        <p>«Дүкен» базасынан бағасы 500 теңгеден қымбат тауарларға жаңа баға (<code>zhana</code>) ұсын: бағаға 10 пайыз қосып, жүздікке дейін жоғары дөңгелектеп, 10 теңгені азайт. Мысалы, 1200 → 1320 → 1400 → 1390. Аты, ескі бағасы, жаңасы шықсын.</p>
+        <p><b class="pk-ask">«Дүкен» базасындағы бағасы 500 теңгеден жоғары тауарларға жаңа баға есепте: 10 пайыз қос, жүздікке дейін жоғары дөңгелекте, 10 теңгені азайт.</b> Мысалы: 1200 → 1320 → 1400 → 1390. <b class="pk-ask">Тауардың атын, ескі бағасын және жаңасын (<code>zhana</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th><th class="num">zhana</th></tr></thead><tbody><tr><td>Шай</td><td class="num">1200</td><td class="num">1390</td></tr><tr><td>Алма шырыны</td><td class="num">750</td><td class="num">890</td></tr><tr><td>Калькулятор</td><td class="num">4500</td><td class="num">4990</td></tr><tr><td>Шоколад</td><td class="num">650</td><td class="num">790</td></tr><tr><td>Рюкзак</td><td class="num">12500</td><td class="num">13790</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Шай&quot;,&quot;1200&quot;,&quot;1390&quot;],[&quot;Алма шырыны&quot;,&quot;750&quot;,&quot;890&quot;],[&quot;Калькулятор&quot;,&quot;4500&quot;,&quot;4990&quot;],[&quot;Шоколад&quot;,&quot;650&quot;,&quot;790&quot;],[&quot;Рюкзак&quot;,&quot;12500&quot;,&quot;13790&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>CEIL(price * 1.1 / 100) * 100 - 10</p></details>
       </li>
       </ol>
     </section>
@@ -299,11 +290,12 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

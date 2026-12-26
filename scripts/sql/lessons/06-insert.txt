@@ -41,7 +41,7 @@ SELECT * FROM products;
 
 @img pma-insert.webp | 1280 | 560 | «Вставить» беті: әр баған үшін бір өріс.
 
-## kop-zhol | Бірнеше жолды бірден қосу
+## kop-zhol | Бірнеше жол қосу
 Әр жолға бөлек INSERT жазудың қажеті жоқ. Жақшаларды үтірмен бөліп тізе бересің:
 
 ```sql
@@ -107,7 +107,7 @@ VALUES ('Кофе ''Арабика''', 3900, CURDATE());
 SELECT * FROM products;
 ```
 
-## kuzet | База қатені қалай тоқтатады?
+## kuzet | Шектеулердің жұмысы
 Өткен сабақта бағандарға ереже қойып үйрендік. Енді олардың жұмысын көрейік. `users` кестесінде `email` қайталанбайды, ал `age` 7-ден кем болмайды. Ішінде `aida@mail.kz` поштасы бар адам тұр.
 
 Сол поштамен екінші адамды қосамыз:
@@ -135,7 +135,16 @@ SELECT * FROM baga;
 
 Сондықтан дерек қосқан соң ескерту шықты ма, соны қарап, кестені тексеріп отыр.
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+@guess Бірінші екі жолға 1 мен 2 берілді, үшіншісіне өзің 10 бердің. Келесісіне база ең үлкен нөмірден кейінгісін қояды.
+```sql
+INSERT INTO products (name, price) VALUES ('Нан', 180), ('Сүт', 450);
+INSERT INTO products (id, name, price) VALUES (10, 'Шай', 1200);
+INSERT INTO products (name, price) VALUES ('Су', 200);
+SELECT * FROM products;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug Екі баған аталған, бірақ үш мән берілген. Саны бірдей болуы керек.
 ```sql
@@ -191,18 +200,7 @@ INSERT INTO t VALUES ('Қарағанды');
 SELECT * FROM t;
 ```
 
-## boljam | Алдын ала болжа
-Кодты оқып, нәтижесін ойла да, жауабын аш.
-
-@guess Бірінші екі жолға 1 мен 2 берілді, үшіншісіне өзің 10 бердің. Келесісіне база ең үлкен нөмірден кейінгісін қояды.
-```sql
-INSERT INTO products (name, price) VALUES ('Нан', 180), ('Сүт', 450);
-INSERT INTO products (id, name, price) VALUES (10, 'Шай', 1200);
-INSERT INTO products (name, price) VALUES ('Су', 200);
-SELECT * FROM products;
-```
-
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Не керек | Код |
@@ -227,29 +225,32 @@ CREATE TABLE users (id INT AUTO_INCREMENT PRIMARY KEY, email VARCHAR(100) NOT NU
 INSERT INTO users (email, age) VALUES ('aida@mail.kz', 15);
 
 %% tasks mektep
-A|Жаңа үйірме|`clubs` кестесіне үйірме қос: аты `Сурет`, мұғалімі `Әсем Нұрланқызы`, бөлмесі 210.|Бағандары: title, teacher, room. id-ді база өзі қояды.|INSERT INTO clubs (title, teacher, room) VALUES ('Сурет', 'Әсем Нұрланқызы', 210); >> SELECT * FROM clubs;
-A|Мұғалімі белгісіз|`clubs` кестесіне тек аты белгілі `Театр` үйірмесін қос.|Бір ғана баған аталады.|INSERT INTO clubs (title) VALUES ('Театр'); >> SELECT * FROM clubs;
-A|Жаңа оқушы|`students` кестесіне оқушы қос: `Арман Тұрсын`, сыныбы `9А`, қаласы `Алматы`.|name, class, city|INSERT INTO students (name, class, city) VALUES ('Арман Тұрсын', '9А', 'Алматы'); >> SELECT id, name, class, city FROM students WHERE id > 12;
-A|Туған күнімен|`students` кестесіне қос: `Бота Қайрат`, сыныбы `9Ә`, туған күні 2011 жылдың 4 сәуірі.|Күн '2011-04-04' түрінде жазылады.|INSERT INTO students (name, class, birth) VALUES ('Бота Қайрат', '9Ә', '2011-04-04'); >> SELECT name, class, birth FROM students WHERE id > 12;
-A|Екі үйірме бірден|Бір INSERT арқылы `clubs` кестесіне `Футбол` (бөлмесі 10) және `Ән` (бөлмесі 115) үйірмелерін қос.|Екі жақша, арасында үтір.|INSERT INTO clubs (title, room) VALUES ('Футбол', 10), ('Ән', 115); >> SELECT title, room FROM clubs;
-A|Баға қою|3-нөмірлі оқушыға `Математика` пәнінен 8 деген бағаны 2026 жылдың 1 желтоқсанымен қос.|marks: student_id, subject, mark, day|INSERT INTO marks (student_id, subject, mark, day) VALUES (3, 'Математика', 8, '2026-12-01'); >> SELECT student_id, subject, mark, day FROM marks WHERE student_id = 3;
-A|Үйірмеге жазылу|5-нөмірлі оқушыны 2-нөмірлі үйірмеге 2026 жылдың 15 қарашасында жазып қой.|members: student_id, club_id, joined|INSERT INTO members (student_id, club_id, joined) VALUES (5, 2, '2026-11-15'); >> SELECT * FROM members WHERE student_id = 5;
-A|Сұрақ|Мәндер тізімі қай сөзден кейін жазылады?|INSERT INTO ... ( ... ) ... ( ... )|=VALUES
-A|Нөмірі қандай?|`clubs` кестесінде 4 үйірме бар, id өзі өседі. Жаңа үйірме қосылса, оның id мәні қандай болады?|Ең үлкен нөмірден кейінгісі.|=5;бес
-A|Саны бірдей|`INSERT INTO clubs (title, room) VALUES (...)`. Жақша ішінде неше мән болуы керек?|Баған санымен тең.|=2;екі
-B|Үш оқушы|Бір нұсқаумен 11А сыныбына үш оқушы қос: `Дәурен Сапар` — 77 балл, `Еркежан Болат` — 91, `Зере Әмір` — балы белгісіз.|Белгісіз мән — NULL, тырнақшасыз.|INSERT INTO students (name, class, score) VALUES ('Дәурен Сапар', '11А', 77), ('Еркежан Болат', '11А', 91), ('Зере Әмір', '11А', NULL); >> SELECT name, class, score FROM students WHERE id > 12;
-B|Тырнақшалы ат|`clubs` кестесіне аты `Клуб 'Дебат'` болатын үйірме қос. Тырнақшалары сақталуы керек.|Ішкі тырнақша екі рет жазылады.|INSERT INTO clubs (title) VALUES ('Клуб ''Дебат'''); >> SELECT title FROM clubs WHERE id > 4;
-B|Қатені түзет|Код қате береді: `INSERT INTO clubs (title, room) VALUES ('Би', 120, 'Салтанат');` Салтанат — мұғалімнің аты. Дұрыс жаз.|Баған тізіміне teacher қосылуы керек, реті мәндермен бірдей болсын.|INSERT INTO clubs (title, room, teacher) VALUES ('Би', 120, 'Салтанат'); >> SELECT title, teacher, room FROM clubs WHERE id > 4;
-B|Бүгінгі баға|10-нөмірлі оқушыға `Математика` пәнінен 10 деген бағаны бүгінгі күнмен қос. Күнді қолмен жазба.|CURDATE()|INSERT INTO marks (student_id, subject, mark, day) VALUES (10, 'Математика', 10, CURDATE()); >> SELECT student_id, subject, mark, day = CURDATE() AS bugin FROM marks WHERE student_id = 10;
-B|Екі кестеге|`Сурет` үйірмесін (бөлмесі 210) қос та, оған 2-нөмірлі оқушыны 2026-12-05 күнімен жаз. Үйірменің нөмірі 5 болады.|Алдымен clubs, сосын members.|INSERT INTO clubs (title, room) VALUES ('Сурет', 210);\nINSERT INTO members (student_id, club_id, joined) VALUES (2, 5, '2026-12-05'); >> SELECT student_id, club_id, joined FROM members WHERE student_id = 2;
-C|Өз нөмірін бер|`clubs` кестесіне нөмірі 20 болатын `Гитара` үйірмесін қос. Сосын нөмірін айтпай `Дзюдо` үйірмесін қос.|Екіншісіне база 21 береді.|INSERT INTO clubs (id, title) VALUES (20, 'Гитара');\nINSERT INTO clubs (title) VALUES ('Дзюдо'); >> SELECT id, title FROM clubs WHERE id > 4;
-C|Қате нөмірі|`clubs` кестесінде нөмірі 1 болатын үйірме бар. Мына код қандай қате нөмірін береді: `INSERT INTO clubs (id, title) VALUES (1, 'Театр');`? Тек санын жаз.|Сабақтағы «Жиі кететін қателер» бөлімінде дәл осындай жағдай бар.|=1062;#1062
-C|Дәптерден базаға|Дәптердегі жазу: «Тимур Асан мен Ұлжан Рысбек 10Ә сыныбына келді. Тимурдың қаласы Тараз, телефоны 87051230000. Ұлжан туралы басқа дерек жоқ». Екеуін бір нұсқаумен қос.|Бағандар: name, class, city, phone. Жоқ деректің орнына NULL.|INSERT INTO students (name, class, city, phone) VALUES ('Тимур Асан', '10Ә', 'Тараз', '87051230000'), ('Ұлжан Рысбек', '10Ә', NULL, NULL); >> SELECT name, class, city, phone FROM students WHERE id > 12;
-C|Екі қатені түзет|Код дұрыс жұмыс істемейді: `INSERT INTO marks (student_id, subject, mark, day) VALUES (2, Физика, 9, '05.12.2026');` Күні — 2026 жылдың 5 желтоқсаны. Түзетіп орында.|Мәтін қалай жазылады? Күннің реті қандай?|INSERT INTO marks (student_id, subject, mark, day) VALUES (2, 'Физика', 9, '2026-12-05'); >> SELECT student_id, subject, mark, day FROM marks WHERE student_id = 2;
-C|Өз базаңды толтыр|4-сабақта өзің құрған кестеге кемінде 10 жол қос. Арасында бірнеше NULL болсын, бір жолда тырнақша кездессін.|Бір INSERT ішінде бірнеше жақша қолдан.|~SELECT * FROM кесте_аты деп орындағанда 10 жол көрінуі керек. Нөмірлері қайталанбасын, күндері 0000-00-00 болып қалмасын.
+A|Жаңа үйірме|`clubs` кестесіне үйірме қос: аты `Сурет`, мұғалімі `Әсем Нұрланқызы`, бөлмесі 210.|INSERT INTO clubs (title, teacher, room) VALUES ('Сурет', 'Әсем Нұрланқызы', 210); >> SELECT * FROM clubs;
++ `id` бағанын атамаймыз, оның нөмірін база өзі қояды.
++ Қалған үш бағанды жақшаға жаз: `title, teacher, room`.
++ `VALUES` сөзінен кейін мәндерді дәл сол ретпен бер. Мәтін тырнақшада, сан тырнақшасыз жазылады.
+A|Мұғалімі белгісіз|`clubs` кестесіне тек аты белгілі `Театр` үйірмесін қос.|INSERT INTO clubs (title) VALUES ('Театр'); >> SELECT * FROM clubs;
+A|Жаңа оқушы|`students` кестесіне оқушы қос: аты `Арман Тұрсын`, сыныбы `9А`, қаласы `Алматы`.|INSERT INTO students (name, class, city) VALUES ('Арман Тұрсын', '9А', 'Алматы'); >> SELECT id, name, class, city FROM students WHERE id > 12;
+A|Туған күнімен|`students` кестесіне оқушы қос: аты `Бота Қайрат`, сыныбы `9Ә`, туған күні 2011 жылдың 4 сәуірі.|INSERT INTO students (name, class, birth) VALUES ('Бота Қайрат', '9Ә', '2011-04-04'); >> SELECT name, class, birth FROM students WHERE id > 12;
+A|Екі үйірме бірден|Бір INSERT арқылы `clubs` кестесіне `Футбол` (бөлмесі 10) және `Ән` (бөлмесі 115) үйірмелерін қос.|INSERT INTO clubs (title, room) VALUES ('Футбол', 10), ('Ән', 115); >> SELECT title, room FROM clubs;
+A|Баға қою|`marks` кестесіне баға қос: 3-нөмірлі оқушы 2026 жылдың 1 желтоқсанында `Математика` пәнінен 8 алды.|INSERT INTO marks (student_id, subject, mark, day) VALUES (3, 'Математика', 8, '2026-12-01'); >> SELECT student_id, subject, mark, day FROM marks WHERE student_id = 3;
+A|Үйірмеге жазылу|`members` кестесіне жол қос: 5-нөмірлі оқушы 2-нөмірлі үйірмеге 2026 жылдың 15 қарашасында (`joined`) жазылды.|INSERT INTO members (student_id, club_id, joined) VALUES (5, 2, '2026-11-15'); >> SELECT * FROM members WHERE student_id = 5;
+A|Барлық баған|Баған аттарын жазбай, `clubs` кестесіне жол қос. Мәндері кестедегі ретпен: нөмірі 5, аты `Шаңғы`, мұғалімі `Данияр Омаров`, бөлмесі 3.|INSERT INTO clubs VALUES (5, 'Шаңғы', 'Данияр Омаров', 3); >> SELECT * FROM clubs;
+A|Нөмірі қандай?|`clubs` кестесінде 4 үйірме бар, id өзі өседі. Жаңа үйірме қосылса, оның id мәні қандай болады?|=5;бес
+A|Саны бірдей|`INSERT INTO clubs (title, room) VALUES (...)`. Екінші жақшаның ішінде неше мән болуы керек?|=2;екі
+B|Үш оқушы|Бір нұсқаумен `students` кестесіне 11А сыныбының үш оқушысын қос: `Дәурен Сапар` — 77 балл, `Еркежан Болат` — 91 балл, `Зере Әмір` — балы белгісіз.|INSERT INTO students (name, class, score) VALUES ('Дәурен Сапар', '11А', 77), ('Еркежан Болат', '11А', 91), ('Зере Әмір', '11А', NULL); >> SELECT name, class, score FROM students WHERE id > 12;
+B|Тырнақшалы ат|`clubs` кестесіне аты `Клуб 'Дебат'` болатын үйірме қос. Атының ішіндегі тырнақшалар да сақталсын.|INSERT INTO clubs (title) VALUES ('Клуб ''Дебат'''); >> SELECT title FROM clubs WHERE id > 4;
+B|Қатені түзет|Код қате береді: `INSERT INTO clubs (title, room) VALUES ('Би', 120, 'Салтанат');` Салтанат — мұғалімнің аты. Дұрыс кодын жаз.|INSERT INTO clubs (title, room, teacher) VALUES ('Би', 120, 'Салтанат'); >> SELECT title, teacher, room FROM clubs WHERE id > 4;
+B|Бүгінгі баға|`marks` кестесіне баға қос: 10-нөмірлі оқушы `Математика` пәнінен 10 алды. Күні ретінде бүгінгі күнді функция арқылы бер.|INSERT INTO marks (student_id, subject, mark, day) VALUES (10, 'Математика', 10, CURDATE()); >> SELECT student_id, subject, mark, day = CURDATE() AS bugin FROM marks WHERE student_id = 10;
+B|Екі кестеге|`clubs` кестесіне `Сурет` үйірмесін (бөлмесі 210) қос, оның нөмірі 5 болады. Сосын `members` кестесіне қос: 2-нөмірлі оқушы осы үйірмеге 2026-12-05 күні жазылды.|INSERT INTO clubs (title, room) VALUES ('Сурет', 210);\nINSERT INTO members (student_id, club_id, joined) VALUES (2, 5, '2026-12-05'); >> SELECT student_id, club_id, joined FROM members WHERE student_id = 2;
+C|Өз нөмірін бер|`clubs` кестесіне нөмірі 20 болатын `Гитара` үйірмесін қос. Сосын нөмірін айтпай `Дзюдо` үйірмесін қос.|INSERT INTO clubs (id, title) VALUES (20, 'Гитара');\nINSERT INTO clubs (title) VALUES ('Дзюдо'); >> SELECT id, title FROM clubs WHERE id > 4;
+C|Қайталанған нөмір|`clubs` кестесінде нөмірі 1 болатын үйірме бар. Мына код беретін қатенің нөмірін жаз: `INSERT INTO clubs (id, title) VALUES (1, 'Театр');`|=1062;#1062
+C|Дәптерден базаға|Дәптерде былай жазылған: «Тимур Асан мен Ұлжан Рысбек 10Ә сыныбына келді. Тимурдың қаласы Тараз, телефоны 87051230000. Ұлжан туралы басқа дерек жоқ». Екеуін бір нұсқаумен `students` кестесіне қос.|INSERT INTO students (name, class, city, phone) VALUES ('Тимур Асан', '10Ә', 'Тараз', '87051230000'), ('Ұлжан Рысбек', '10Ә', NULL, NULL); >> SELECT name, class, city, phone FROM students WHERE id > 12;
+C|Екі қатені түзет|Код дұрыс жұмыс істемейді: `INSERT INTO marks (student_id, subject, mark, day) VALUES (2, Физика, 9, '05.12.2026');` Күні — 2026 жылдың 5 желтоқсаны. Екі қатесін түзетіп, кодты жаз.|INSERT INTO marks (student_id, subject, mark, day) VALUES (2, 'Физика', 9, '2026-12-05'); >> SELECT student_id, subject, mark, day FROM marks WHERE student_id = 2;
+C|Өз базаңды толтыр|4-сабақта өзің құрған кестеге кемінде 10 жол қос. Арасында бірнеше NULL болсын, бір жолда тырнақша кездессін.|~SELECT * FROM кесте_аты деп орындағанда 10 жол көрінуі керек. Нөмірлері қайталанбасын, күндері 0000-00-00 болып қалмасын.
 
 %% test 10
-t|Кестеге жаңа жол қосатын нұсқау қайсысы?||INSERT INTO|ADD ROW|CREATE ROW|UPDATE|INSERT INTO — «ішіне енгіз».
+t|INSERT INTO сөздерінен кейін бірден не жазылады?||Кестенің аты|Базаның аты|VALUES сөзі|Қосылатын мәндер|Алдымен қай кестеге қосылатыны, сосын бағандар мен мәндер жазылады.
 t|Мәндер тізімі қай сөзден кейін жазылады?||VALUES|DATA|WITH|ROWS|VALUES — «мәндер» деген сөз.
 e|Қай жазу дұрыс?||INSERT INTO t (a) VALUES ('Нан');|INSERT t VALUES a = 'Нан';|INSERT INTO t ('Нан') VALUES (a);|ADD INTO t (a) ('Нан');|Алдымен кесте мен бағандар, сосын VALUES және мәндер.
 t|Мәтін SQL-де қалай жазылады?||Бір тырнақшаның ішінде|Дөңгелек жақшада ғана|Тырнақшасыз|Квадрат жақшада|Мәтін 'Нан' түрінде жазылады.

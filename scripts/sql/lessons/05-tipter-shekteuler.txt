@@ -3,14 +3,14 @@ short: INT, DECIMAL, VARCHAR, DATE, NOT NULL, UNIQUE, CHECK
 lead: Дұрыс тип пен шектеу қойылған кесте қате деректі ішке кіргізбейді. Бұл сабақта әр дерекке лайық тип таңдауды және бағандарға ереже қоюды үйренесің.
 db: d
 
-## tip | Тип деген не?
+## tip | Дерек типі
 **Тип** — бағанда қандай дерек тұратынын айтатын белгі. Бағаға сан, атқа мәтін, туған күнге күн керек. Типті бір рет таңдайсың, сосын база сол ережені өзі сақтайды.
 
 Типтердің негізгі үш тобы бар: сандар, мәтіндер, күн мен уақыт.
 
 @demo types [["Тауардың саны","25","INT","Дана бүтін сан болады, оны қосып есептейміз."],["Салмағы, кг","1.75","DECIMAL","Бөлшек санды дәл сақтайтын тип керек."],["Адамның аты","Айгерім","VARCHAR","Қысқа мәтін, ұзындығының шегі белгілі."],["Мақаланың мәтіні","Он беттік әңгіме…","TEXT","Ұзындығы белгісіз үлкен мәтін."],["Туған күні","2008-05-14","DATE","Күнді DATE типінде сақтаса, реттеуге және жасты есептеуге болады."],["Телефон нөмірі","87011112233","VARCHAR","Телефонды қосып есептемейміз. Санға айналдырсақ, басындағы нөл мен плюс жоғалады."],["Төленген бе?","иә / жоқ","BOOLEAN","Екі мән ғана: 1 немесе 0."],["Банктегі ақша","15000.50","DECIMAL","Ақшада тиын жоғалмауы керек, сондықтан дәл бөлшек тип таңдаймыз."]]
 
-## sandar | Сандар
+## sandar | Сан типтері
 
 | Тип | Не сақтайды | Мысал |
 |---|
@@ -32,7 +32,7 @@ DESCRIBE goods;
 
 ! `DOUBLE` деген бөлшек тип те бар, бірақ ол санды жуықтап сақтайды. Ақшаға әрқашан `DECIMAL` ал, сонда тиын жоғалмайды.
 
-## matin | Мәтіндер
+## matin | Мәтін типтері
 
 | Тип | Қашан керек |
 |---|
@@ -52,7 +52,7 @@ CREATE TABLE clients (
 DESCRIBE clients;
 ```
 
-## kun | Күн мен уақыт
+## kun | Күн және уақыт типтері
 
 | Тип | Түрі | Мысал |
 |---|
@@ -94,7 +94,26 @@ DESCRIBE users;
 4. `CHECK` үшін бұл бетте батырма жоқ, оны SQL кодымен жазасың.
 
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+
+@guess BOOLEAN типін база tinyint(1) деп көрсетеді. Қос бағанда да мән берілмесе, DEFAULT-тағы мән жазылады.
+```sql
+CREATE TABLE t (
+  sale BOOLEAN DEFAULT 0,
+  city VARCHAR(50) DEFAULT 'Тараз'
+);
+DESCRIBE t;
+```
+@guess Бастапқы кілт NOT NULL деп жазылмаса да, бос болмайды: Null бағанында NO тұр.
+```sql
+CREATE TABLE t (
+  id INT PRIMARY KEY,
+  weight DECIMAL(5,2)
+);
+DESCRIBE t;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug CHECK шарты дөңгелек жақшаның ішінде тұруы керек.
 ```sql
@@ -112,7 +131,7 @@ CREATE TABLE t (city DEFAULT 'Алматы' VARCHAR(50));
 CREATE TABLE t (city VARCHAR(50) DEFAULT 'Алматы');
 ```
 
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Дерек | Лайық тип |
@@ -133,29 +152,32 @@ USE sabaq5;
 
 
 %% tasks d
-A|Саны|Қоймадағы тауар данасын сақтайтын бағанға қай тип лайық?|Бүтін сан.|=INT;INTEGER
-A|Ақша|Тиынына дейін дәл сақталатын бағаға қай тип лайық? Тек типтің атын жаз.|DOUBLE емес.|=DECIMAL;DECIMAL(10,2)
-A|Күн|Туған күнді сақтайтын типті жаз.|Уақыты керек емес.|=DATE
-A|Кездесу|`meetings` кестесін құр: `id` — бүтін сан, бастапқы кілт; `day` — күн; `start` — уақыт.|DATE және TIME типтері.|CREATE TABLE meetings (id INT PRIMARY KEY, day DATE, start TIME); >> DESCRIBE meetings;
-A|Бағасы дәл|`goods` кестесін құр: `id` — бүтін сан, бастапқы кілт; `price` — барлығы 8 цифр, үтірден кейін 2 цифр болатын дәл бөлшек.|DECIMAL(8,2)|CREATE TABLE goods (id INT PRIMARY KEY, price DECIMAL(8,2)); >> DESCRIBE goods;
-A|Қайталанбайтын пошта|`accounts` кестесін құр: `id` — бүтін сан, бастапқы кілт; `email` — 100 таңба, қайталанбайды.|UNIQUE|CREATE TABLE accounts (id INT PRIMARY KEY, email VARCHAR(100) UNIQUE); >> DESCRIBE accounts;
-A|Әдепкі мән|`tasks` кестесін құр: `id` — бүтін сан, бастапқы кілт; `status` — 20 таңба, әдепкі мәні `жаңа`.|DEFAULT 'жаңа'|CREATE TABLE tasks (id INT PRIMARY KEY, status VARCHAR(20) DEFAULT 'жаңа'); >> DESCRIBE tasks;
-A|Ұзын мәтін|`notes` кестесін құр: `id` — бүтін сан, бастапқы кілт; `body` — ұзындығы белгісіз үлкен мәтін.|TEXT типіне ұзындық жазылмайды.|CREATE TABLE notes (id INT PRIMARY KEY, body TEXT); >> DESCRIBE notes;
-A|Телефонның типі|Телефон нөміріне INT пен VARCHAR-дың қайсысы лайық?|Телефондарды қосып есептейміз бе?|=VARCHAR
-A|Күнді дұрыс жаз|2027 жылдың 5 қаңтарын SQL түсінетін түрде жаз.|Жыл-ай-күн, ай мен күн екі цифрдан.|=2027-01-05
-B|Оқиғалар|`events` кестесін құр: `id` — база өзі нөмірлейтін бастапқы кілт; `title` — 120 таңба, міндетті; `starts` — күн мен уақыт бірге, міндетті; `free` — иә немесе жоқ, әдепкі мәні 1.|DATETIME және BOOLEAN DEFAULT 1|CREATE TABLE events (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(120) NOT NULL, starts DATETIME NOT NULL, free BOOLEAN DEFAULT 1); >> DESCRIBE events;
-B|Теріс баға өтпесін|`prices` кестесін құр: `id` — бүтін сан, бастапқы кілт; `price` — бүтін сан, 0-ден үлкен болуы шарт.|CHECK (price > 0)|CREATE TABLE prices (id INT PRIMARY KEY, price INT CHECK (price > 0)); >> DESCRIBE prices; !!CHECK
-B|Тізімнен таңдау|`shirts` кестесін құр: `id` — бүтін сан, бастапқы кілт; `size` — тек `S`, `M`, `L` мәндерінің бірі.|ENUM('S','M','L')|CREATE TABLE shirts (id INT PRIMARY KEY, size ENUM('S','M','L')); >> DESCRIBE shirts;
-B|Сыя ма?|`DECIMAL(6,2)` бағанына 12345.50 саны сыя ма? «иә» немесе «жоқ» деп жаз.|Барлығы алты цифр, оның екеуі үтірден кейін. Үтірге дейін нешеуі қалады?|=жоқ
-B|Ұзындығын тап|Бағанда тек мына үш қала тұрады: Тараз, Шымкент, Петропавл. `VARCHAR` жақшасына кемінде қандай сан жазу керек?|Ең ұзын атаудың әріптерін сана.|=9;тоғыз
-C|Тіркелу кестесі|Сайтқа тіркелуге `members` кестесін құр: нөмір (өзі өседі), `login` — 30 таңба, міндетті, қайталанбайды; `birth` — күн; `balance` — үтірден кейін 2, барлығы 10 цифрлы дәл бөлшек, міндетті, әдепкі мәні 0.|NOT NULL UNIQUE қатар жазыла береді. DEFAULT 0 соңында.|CREATE TABLE members (id INT AUTO_INCREMENT PRIMARY KEY, login VARCHAR(30) NOT NULL UNIQUE, birth DATE, balance DECIMAL(10,2) NOT NULL DEFAULT 0); >> DESCRIBE members;
-C|Екі ереже|`people` кестесін құр: `id` — бүтін сан, бастапқы кілт; `height` — метрмен бойы, барлығы 3 цифр, 2-еуі үтірден кейін; `weight` — салмағы, барлығы 5 цифр, 2-еуі үтірден кейін. Екеуі де 0-ден үлкен болсын.|Әр бағанның өз CHECK ережесі болады.|CREATE TABLE people (id INT PRIMARY KEY, height DECIMAL(3,2) CHECK (height > 0), weight DECIMAL(5,2) CHECK (weight > 0)); >> DESCRIBE people; !!CHECK.*CHECK
-C|Нашар кестені жөнде|Біреу бәрін VARCHAR етіп қойған: `orders2 (id VARCHAR(50), total VARCHAR(50), day VARCHAR(50), paid VARCHAR(50))`. Дұрыс типтермен `orders2` кестесін құр: нөмірі өзі өсетін бастапқы кілт, `total` — 10 цифрлы, 2 бөлшегі бар ақша, `day` — күн, `paid` — иә немесе жоқ.|INT, DECIMAL(10,2), DATE, BOOLEAN|CREATE TABLE orders2 (id INT AUTO_INCREMENT PRIMARY KEY, total DECIMAL(10,2), day DATE, paid BOOLEAN); >> DESCRIBE orders2;
-C|Батырмалармен құр|phpMyAdmin-де `kitaphana` базасында код жазбай `readers` кестесін жаса: `id` — өзі өседі, `email` — 100 таңба, қайталанбайды, `city` — 50 таңба, әдепкі мәні `Алматы`.|«Индекс» тізімі және «По умолчанию» → «Как определено:».|~«Структура» бетінде `email` жанында кілт белгісі, `city` жолында «Алматы» тұруы керек. SQL бөлімінде `DESCRIBE readers;` орындап та тексер.
-C|Паспорт кестесі|Адамның толық деректеріне кесте ойлап тап: аты, туған күні, бойы (метрмен), салмағы, телефоны, некеде ме, өмірбаяны. Әр бағанға тип пен шектеу таңдап, себебін жаз.|Бойы — бөлшек сан, телефоны — мәтін.|~Мысал жауап: name VARCHAR(100) NOT NULL, birth DATE, height DECIMAL(3,2), weight DECIMAL(5,2), phone VARCHAR(20), married BOOLEAN DEFAULT 0, bio TEXT.
+A|Саны|Қоймадағы тауар данасын сақтайтын бағанға лайық типтің атын жаз.|=INT;INTEGER
++ Тауар данасы — 25, 40 сияқты бүтін сан. Бөлшегі болмайды.
++ Оны қосып, азайтып есептейміз, сондықтан мәтін типі жарамайды.
++ Бүтін санды `INT` сақтайды.
+A|Ақша|Тиынына дейін дәл сақталуы керек ақшаға лайық типтің атын жаз.|=DECIMAL;DECIMAL(10,2)
+A|Күн|Туған күнді сақтайтын типтің атын жаз.|=DATE
+A|Кездесу|`meetings` кестесін құр: `id` — бүтін сан, бастапқы кілт; `day` — күн; `start` — уақыт.|CREATE TABLE meetings (id INT PRIMARY KEY, day DATE, start TIME); >> DESCRIBE meetings;
+A|Бағасы дәл|`goods` кестесін құр: `id` — бүтін сан, бастапқы кілт; `price` — барлығы 8 цифр, үтірден кейін 2 цифр болатын дәл бөлшек.|CREATE TABLE goods (id INT PRIMARY KEY, price DECIMAL(8,2)); >> DESCRIBE goods;
+A|Қайталанбайтын пошта|`accounts` кестесін құр: `id` — бүтін сан, бастапқы кілт; `email` — 100 таңбалық мәтін, қайталанбайды.|CREATE TABLE accounts (id INT PRIMARY KEY, email VARCHAR(100) UNIQUE); >> DESCRIBE accounts;
+A|Әдепкі мән|`tasks` кестесін құр: `id` — бүтін сан, бастапқы кілт; `status` — 20 таңбалық мәтін, әдепкі мәні `жаңа`.|CREATE TABLE tasks (id INT PRIMARY KEY, status VARCHAR(20) DEFAULT 'жаңа'); >> DESCRIBE tasks;
+A|Ұзын мәтін|`notes` кестесін құр: `id` — бүтін сан, бастапқы кілт; `body` — ұзындығы белгісіз үлкен мәтін.|CREATE TABLE notes (id INT PRIMARY KEY, body TEXT); >> DESCRIBE notes;
+A|Телефонның типі|Телефон нөміріне `INT` пен `VARCHAR` типтерінің қайсысы лайық? Атын жаз.|=VARCHAR
+A|Күнді дұрыс жаз|2027 жылдың 5 қаңтарын SQL түсінетін түрде жаз.|=2027-01-05
+B|Оқиғалар|`events` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `title` — 120 таңбалық мәтін, міндетті; `starts` — күн мен уақыт бірге, міндетті; `free` — иә немесе жоқ, әдепкі мәні 1.|CREATE TABLE events (id INT AUTO_INCREMENT PRIMARY KEY, title VARCHAR(120) NOT NULL, starts DATETIME NOT NULL, free BOOLEAN DEFAULT 1); >> DESCRIBE events;
+B|Теріс баға өтпесін|`prices` кестесін құр: `id` — бүтін сан, бастапқы кілт; `price` — бүтін сан, 0-ден үлкен болуын база тексеріп отырсын.|CREATE TABLE prices (id INT PRIMARY KEY, price INT CHECK (price > 0)); >> DESCRIBE prices; !!CHECK
+B|Тізімнен таңдау|`shirts` кестесін құр: `id` — бүтін сан, бастапқы кілт; `size` — тек `S`, `M`, `L` мәндерінің бірі.|CREATE TABLE shirts (id INT PRIMARY KEY, size ENUM('S','M','L')); >> DESCRIBE shirts;
+B|Сыя ма?|`DECIMAL(6,2)` бағанына 12345.50 саны сыя ма? «иә» немесе «жоқ» деп жаз.|=жоқ
+B|Кемінде неше таңба?|Бағанда тек мына үш қала тұрады: Тараз, Шымкент, Петропавл. Үшеуі де сыятын ең қысқа ұзындықты жаз: `VARCHAR(?)`.|=9;тоғыз
+C|Тіркелу кестесі|Сайтқа тіркелуге `members` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `login` — 30 таңбалық мәтін, міндетті, қайталанбайды; `birth` — күн; `balance` — барлығы 10 цифр, 2-еуі үтірден кейін, міндетті, әдепкі мәні 0.|CREATE TABLE members (id INT AUTO_INCREMENT PRIMARY KEY, login VARCHAR(30) NOT NULL UNIQUE, birth DATE, balance DECIMAL(10,2) NOT NULL DEFAULT 0); >> DESCRIBE members;
+C|Екі ереже|`people` кестесін құр: `id` — бүтін сан, бастапқы кілт; `height` — метрмен бойы, барлығы 3 цифр, 2-еуі үтірден кейін; `weight` — салмағы, барлығы 5 цифр, 2-еуі үтірден кейін. Екеуінің де 0-ден үлкен болуын база тексерсін.|CREATE TABLE people (id INT PRIMARY KEY, height DECIMAL(3,2) CHECK (height > 0), weight DECIMAL(5,2) CHECK (weight > 0)); >> DESCRIBE people; !!CHECK.*CHECK
+C|Нашар кестені жөнде|Біреу бәрін мәтін етіп қойған: `orders2 (id VARCHAR(50), total VARCHAR(50), day VARCHAR(50), paid VARCHAR(50))`. Дұрыс типтермен `orders2` кестесін құр: `id` — бүтін сан, бастапқы кілт, нөмірін база өзі қояды; `total` — ақша, барлығы 10 цифр, 2-еуі үтірден кейін; `day` — күн; `paid` — иә немесе жоқ.|CREATE TABLE orders2 (id INT AUTO_INCREMENT PRIMARY KEY, total DECIMAL(10,2), day DATE, paid BOOLEAN); >> DESCRIBE orders2;
+C|Батырмалармен құр|phpMyAdmin-де `kitaphana` базасында код жазбай `readers` кестесін құр: `id` — нөмірін база өзі қояды; `email` — 100 таңба, қайталанбайды; `city` — 50 таңба, әдепкі мәні `Алматы`.|~«Структура» бетінде `email` жанында кілт белгісі, `city` жолында «Алматы» тұруы керек. SQL бөлімінде `DESCRIBE readers;` орындап та тексер.
+C|Паспорт кестесі|Адам туралы мына деректерге кесте құр: аты, туған күні, бойы (метрмен), салмағы, телефоны, некеде ме, өмірбаяны. Әр бағанның типі мен шектеуін таңдап, себебін жаз.|~Мысал жауап: name VARCHAR(100) NOT NULL, birth DATE, height DECIMAL(3,2), weight DECIMAL(5,2), phone VARCHAR(20), married BOOLEAN DEFAULT 0, bio TEXT.
 
 %% test 10
-t|Тауардың данасына қай тип лайық?||INT|DATE|TEXT|VARCHAR(5)|Дана — бүтін сан.
+t|Қай мән INT типіне сыймайды?||5 миллиард|0|-15|2 миллион|INT шамамен ±2 миллиардқа дейінгі бүтін санды сақтайды.
 t|Ақша сақтауға қай тип дұрыс?||DECIMAL(10,2)|DOUBLE|TEXT|DATE|DECIMAL бөлшекті дәл сақтайды, тиын жоғалмайды.
 t|Ақшаға DECIMAL таңдаудың себебі қандай?||Бөлшекті дәл сақтайды|Мәтінді де қабылдайды|Күнді де сақтайды|Орын алмайды|DECIMAL-да тиын жоғалмайды, ал DOUBLE бөлшекті жуықтап сақтайды.
 t|Телефон нөмірін неге VARCHAR етеміз?||Басындағы 0 мен плюс жоғалмауы үшін|Ол әріптен тұрады|INT деген тип жоқ|Ұзын мәтін болғандықтан|Телефонды қосып есептемейміз, оны сол күйінде сақтаймыз.
@@ -171,9 +193,9 @@ t|BOOLEAN бағанында қандай мәндер тұрады?||1 және
 t|Email бағаны бос қалмауы және қайталанбауы керек. Қай жазу дұрыс?||email VARCHAR(100) NOT NULL UNIQUE|email UNIQUE VARCHAR(100)|NOT NULL email VARCHAR(100)|email VARCHAR(100) DEFAULT UNIQUE|Алдымен аты, сосын типі, соңында шектеулері қатар жазылады.
 e|Осы кодтың қатесі неде?|CREATE TABLE a (\n  age INT CHECK age >= 7\n);|Шарт жақшаға алынбаған|age деген ат болмайды|INT орнына DATE керек|Бағанда кілт жоқ|CHECK сөзінен кейін шарт дөңгелек жақшада тұрады.
 e|Қаланың мәні берілмесе, не жазылады?|city VARCHAR(50) DEFAULT 'Алматы'|Алматы|NULL|50|city|DEFAULT — мән берілмегенде жазылатын әдепкі мән.
-e|Осы кодтың қатесі неде?|CREATE TABLE a (\n  city VARCHAR DEFAULT 'Тараз'\n);|VARCHAR ұзындығы жазылмаған|DEFAULT деген сөз жоқ|Тараз тырнақшасыз жазылуы керек|Кестеде бір ғана баған бар|Дұрысы: city VARCHAR(50) DEFAULT 'Тараз'.
+e|Осы кодтың қатесі неде?|CREATE TABLE a (\n  city VARCHAR(50) DEFAULT Тараз\n);|Әдепкі мән тырнақшаға алынбаған|VARCHAR ұзындығы артық жазылған|DEFAULT сөзі типтен бұрын тұруы керек|Бағанның аты ағылшынша жазылмаған|Мәтін мәні бір тырнақшаға алынады: DEFAULT 'Тараз'.
 t|S, M, L мәндерінің бірін ғана қабылдайтын тип қайсысы?||ENUM('S','M','L')|INT(3)|TEXT|CHECK 3|ENUM дайын тізімнен таңдатады.
-t|NOT NULL пен DEFAULT 0 бірге тұрса, мән берілмегенде не жазылады?||0|NULL|Бос мәтін|Кездейсоқ сан|Әдепкі мән бар, сондықтан 0 жазылады.
+t|DATETIME бағанына жазылатын мән қайсы?||2026-12-24 14:30:00|24.12.2026 14:30|14:30:00 2026-12-24|2026-24-12 14:30:00|Алдымен жыл-ай-күн, сосын сағат:минут:секунд жазылады.
 t|Қоймадағы сан бүтін, әдепкі мәні 0. Қай жазу дұрыс?||stock INT DEFAULT 0|stock DEFAULT INT 0|stock 0 INT|stock INT = 0|Аты, типі, сосын DEFAULT мән.
 t|Адамның бойы 1.75 метр. Қай тип лайық?||DECIMAL(3,2)|INT|DATE|BOOLEAN|Үш цифр, екеуі үтірден кейін: 1.75.
 t|PRIMARY KEY қай екі ережені біріктіреді?||NOT NULL және UNIQUE|DEFAULT және CHECK|TEXT және INT|DATE және TIME|Бастапқы кілт бос болмайды және қайталанбайды.

@@ -3,7 +3,7 @@ short: Сұраныс ішіндегі сұраныс, IN, EXISTS, UNION, VIEW
 lead: «Орташадан қымбат тауарлар қайсы?» Алдымен орташаны, сосын соған қарап тауарларды табу керек. Екі қадамды бір сұранысқа сыйғызамыз.
 db: dukan
 
-## ne | Екі қадам — бір сұраныс
+## ne | Ішкі сұраныс ұғымы
 Екі бөлек сұраныспен бастайық:
 
 ```sql
@@ -37,7 +37,7 @@ FROM products
 WHERE price = (SELECT MAX(price) FROM products);
 ```
 
-## in | Тізім қайтаратын сұраныс
+## in | IN және ішкі сұраныс
 Ішкі сұраныс бірнеше мән қайтарса, `=` орнына `IN` жазылады. Желтоқсанда тапсырыс бергендер:
 
 ```sql
@@ -58,7 +58,7 @@ WHERE id NOT IN (SELECT customer_id FROM orders);
 
 ! Ішкі тізімде бір `NULL` болса, `NOT IN` ештеңе таппайды. Мұндай жағдайда `NOT EXISTS` немесе `LEFT JOIN` сенімдірек.
 
-## exists | EXISTS: бар ма, жоқ па?
+## exists | EXISTS тексеруі
 `EXISTS` ішкі сұраныстың бір жолы болса да табылса, «иә» дейді. Ішкі сұраныс сыртқы жолға сілтей алады, мұндағы `c.id` — сыртқы кестенің нөмірі:
 
 ```sql
@@ -71,7 +71,7 @@ WHERE NOT EXISTS (SELECT 1
 
 База әр сатып алушыға «осының тапсырысы бар ма?» деген сұрақты бөлек қояды.
 
-## select | Баған орнында
+## select | SELECT ішіндегі ішкі сұраныс
 Бір ғана мән қайтаратын сұраныс баған орнында да тұра алады. Әр тауардың орташадан айырмасы:
 
 ```sql
@@ -81,7 +81,7 @@ FROM products
 WHERE category = 'Кеңсе';
 ```
 
-## from | Кесте орнында
+## from | FROM ішіндегі ішкі сұраныс
 Сұраныстың нәтижесі — кесте. Сондықтан оны `FROM` ішіне қоюға болады. Оған міндетті түрде ат беріледі. Орташа тапсырыс қанша тұрады?
 
 ```sql
@@ -94,7 +94,7 @@ FROM (
 ) AS t;
 ```
 
-## union | UNION: нәтижелерді астына жалғау
+## union | Нәтижелерді біріктіру: UNION
 `JOIN` кестелерді **қатар** қосады, ал `UNION` бір нәтижені екіншісінің **астына** жалғайды. Баған саны бірдей болуы керек:
 
 ```sql
@@ -105,7 +105,7 @@ SELECT name, 'тауар' FROM products WHERE category = 'Сусын';
 
 `UNION` қайталанған жолды бір рет қалдырады. Бәрі керек болса, `UNION ALL` жазылады.
 
-## view | VIEW: сұранысқа ат қою
+## view | Сақталған сұраныс: VIEW
 Ұзын сұранысты күнде қайта жазғың келмесе, оған ат бер. Мұны **көрініс** (view) дейді:
 
 ```sql
@@ -130,7 +130,18 @@ SELECT * FROM arzan;
 
 Керек болмаса, оны `DROP VIEW arzan;` жояды. Кестедегі дерекке әсер етпейді.
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+
+@guess Ең арзан тауар — 90 теңгелік Қалам.
+```sql
+SELECT name FROM products WHERE price = (SELECT MIN(price) FROM products);
+```
+@guess UNION қайталанған 1-ді бір рет қалдырады.
+```sql
+SELECT 1 AS san UNION SELECT 1 UNION SELECT 2;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug Ішкі сұраныс бірнеше мән қайтарды, ал теңдік бір мән күтеді.
 ```sql
@@ -156,18 +167,7 @@ SELECT id, name FROM customers UNION SELECT name FROM products;
 SELECT id, name FROM customers UNION SELECT id, name FROM products;
 ```
 
-## boljam | Алдын ала болжа
-
-@guess Ең арзан тауар — 90 теңгелік Қалам.
-```sql
-SELECT name FROM products WHERE price = (SELECT MIN(price) FROM products);
-```
-@guess UNION қайталанған 1-ді бір рет қалдырады.
-```sql
-SELECT 1 AS san UNION SELECT 1 UNION SELECT 2;
-```
-
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Не керек | Код |
@@ -182,26 +182,29 @@ SELECT 1 AS san UNION SELECT 1 UNION SELECT 2;
 @tip Ішкі сұранысты алдымен бөлек орындап көр. Жауабы дұрыс болса, жақшаға алып, орнына қой.
 
 %% tasks mektep
-A|Орташадан жоғары|Балы орташадан жоғары оқушылардың аты мен балын шығар.|score > (SELECT AVG(score) ...)|SELECT name, score FROM students WHERE score > (SELECT AVG(score) FROM students);
-A|Үздік оқушы|Ең жоғары балы бар оқушының атын ішкі сұраныспен тап.|score = (SELECT MAX(score) ...)|SELECT name FROM students WHERE score = (SELECT MAX(score) FROM students); !!SELECT[\s\S]+SELECT
-A|Баға алғандар|Кемінде бір бағасы бар оқушылардың атын IN арқылы шығар.|id IN (SELECT student_id FROM marks)|SELECT name FROM students WHERE id IN (SELECT student_id FROM marks); !!IN
-A|Баға алмағандар|Бірде-бір бағасы жоқ оқушылардың атын NOT IN арқылы шығар.|NOT IN|SELECT name FROM students WHERE id NOT IN (SELECT student_id FROM marks); !!NOT\s+IN
-A|10 алғандар|10 деген баға алған оқушылардың аты мен сыныбын шығар.|SELECT student_id FROM marks WHERE mark = 10|SELECT name, class FROM students WHERE id IN (SELECT student_id FROM marks WHERE mark = 10);
-A|Ең кіші оқушы|Ең кеш туған оқушының аты мен туған күнін шығар.|birth = (SELECT MAX(birth) ...)|SELECT name, birth FROM students WHERE birth = (SELECT MAX(birth) FROM students);
-A|Екі тізім бірге|Оқушылар мен үйірмелер атауын бір бағанға жина: `name`.|SELECT name FROM students UNION SELECT title FROM clubs|SELECT name FROM students UNION SELECT title FROM clubs; !!UNION
-A|Көрініс жаса|9А сыныбы оқушыларының аты мен балын көрсететін `synyp_9a` деген view құр.|CREATE VIEW synyp_9a AS SELECT ...|CREATE VIEW synyp_9a AS SELECT name, score FROM students WHERE class = '9А'; >> SELECT * FROM synyp_9a;
-A|Қай сөз?|Ішкі сұраныс бірнеше мән қайтарса, `=` орнына қай сөз жазылады?|Екі әріп.|=IN
-A|Дерек сақтай ма?|View деректің көшірмесін өзінде сақтай ма? «Иә» немесе «жоқ» деп жауап бер.|Ол тек сұранысты сақтайды.|=жоқ
-B|Айырмасы|Әр оқушының аты мен балының мектеп орташасынан айырмасын (`aiyrma`, бүтінге дейін) шығар. Балы жоқтар кірмесін.|ROUND(score - (SELECT AVG(score) ...))|SELECT name, ROUND(score - (SELECT AVG(score) FROM students)) AS aiyrma FROM students WHERE score IS NOT NULL;
-B|Шахматшылар|`Шахмат` үйірмесіне баратын оқушылардың атын JOIN қолданбай, екі ішкі сұраныспен тап.|IN ішінде тағы бір SELECT|SELECT name FROM students WHERE id IN (SELECT student_id FROM members WHERE club_id = (SELECT id FROM clubs WHERE title = 'Шахмат')); !!SELECT[\s\S]+SELECT[\s\S]+SELECT
-B|Бос үйірме|Мүшесі жоқ үйірмені NOT EXISTS арқылы тап.|WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.club_id = c.id)|SELECT title FROM clubs c WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.club_id = c.id); !!EXISTS
-B|Ең жақсы орташа|Оқушылардың орташа бағаларының ең жоғарысы қанша? Бағаны `eng`.|FROM ішінде топталған сұраныс|SELECT MAX(t.orta) AS eng FROM (SELECT AVG(mark) AS orta FROM marks GROUP BY student_id) AS t;
-B|Журнал көрінісі|`zhurnal` деген view құр: оқушының аты, пәні, бағасы және күні (`name`, `subject`, `mark`, `day`).|marks JOIN students|CREATE VIEW zhurnal AS SELECT s.name, m.subject, m.mark, m.day FROM marks m JOIN students s ON m.student_id = s.id; >> SELECT * FROM zhurnal ORDER BY day, name, subject;
-C|Сыныбының үздігі|Өз сыныбындағы ең жоғары балы бар оқушыларды шығар: `class`, `name`, `score`.|WHERE score = (SELECT MAX(b.score) FROM students b WHERE b.class = a.class)|SELECT a.class, a.name, a.score FROM students a WHERE a.score = (SELECT MAX(b.score) FROM students b WHERE b.class = a.class);
-C@dukan|Орташа тапсырыстан қымбат|Құны орташа тапсырыстан жоғары тапсырыстардың нөмірі мен құнын шығар: `order_id`, `summa`.|Алдымен әр тапсырыстың құнын view етіп сақтап алсаң, жеңілдейді.|SELECT t.order_id, t.summa FROM (SELECT i.order_id, SUM(i.qty * p.price) AS summa FROM order_items i JOIN products p ON i.product_id = p.id GROUP BY i.order_id) AS t WHERE t.summa > (SELECT AVG(u.summa) FROM (SELECT SUM(i.qty * p.price) AS summa FROM order_items i JOIN products p ON i.product_id = p.id GROUP BY i.order_id) AS u);
-C@dukan|Санатының ең қымбаты|Әр санаттағы ең қымбат тауарды шығар: `category`, `name`, `price`. Санаты белгісізі кірмесін.|Ішкі сұраныс сыртқы жолдың санатына сілтейді.|SELECT a.category, a.name, a.price FROM products a WHERE a.price = (SELECT MAX(b.price) FROM products b WHERE b.category = a.category);
-C|Екінші орын|Екінші ең жоғары балды LIMIT қолданбай тап. Бағаны `ekinshi`.|MAX(score), бірақ ең үлкенінен кіші|SELECT MAX(score) AS ekinshi FROM students WHERE score < (SELECT MAX(score) FROM students); !!SELECT[\s\S]+SELECT
-C|Рейтинг кестесі|`reiting` деген view құр: барлық оқушының аты, баға саны (`sany`) және орташасы (`orta`, бір таңбаға дейін). Сосын одан орташасы 9-дан төмен еместерді шығар.|LEFT JOIN, GROUP BY; соңында SELECT * FROM reiting WHERE orta >= 9|CREATE VIEW reiting AS SELECT s.name, COUNT(m.id) AS sany, ROUND(AVG(m.mark), 1) AS orta FROM students s LEFT JOIN marks m ON m.student_id = s.id GROUP BY s.id, s.name;\nSELECT * FROM reiting WHERE orta >= 9; >> SELECT * FROM reiting ORDER BY name;
+A|Орташадан жоғары|Балы орташадан жоғары оқушылардың аты мен балын шығар.|SELECT name, score FROM students WHERE score > (SELECT AVG(score) FROM students);
++ Алдымен орташа балды табатын сұранысты ойла: `SELECT AVG(score) FROM students`.
++ Оны жақшаға алып, шарттың оң жағына қой: `score > (...)`.
++ База жақшаның ішін бірінші есептеп, шыққан санмен әр оқушының балын салыстырады.
+A|Үздік оқушы|Ең жоғары балы бар оқушының атын ішкі сұраныс арқылы шығар.|SELECT name FROM students WHERE score = (SELECT MAX(score) FROM students); !!SELECT[\s\S]+SELECT
+A|Баға алғандар|Кемінде бір бағасы бар оқушылардың атын `IN` арқылы шығар.|SELECT name FROM students WHERE id IN (SELECT student_id FROM marks); !!IN
+A@dukan|Желтоқсанда тапсырыс бермегендер|«Дүкен» базасынан 2026 жылдың желтоқсанында тапсырыс бермеген сатып алушылардың атын `NOT IN` арқылы шығар.|SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders WHERE order_date BETWEEN '2026-12-01' AND '2026-12-31'); !!NOT\s+IN
+A|Домбырашылар|3-нөмірлі үйірмеге (домбыра) баратын оқушылардың атын және сыныбын `IN` арқылы шығар.|SELECT name, class FROM students WHERE id IN (SELECT student_id FROM members WHERE club_id = 3); !!\bIN\b
+A|Ең кіші оқушы|Ең кеш туған оқушының атын және туған күнін ішкі сұраныс арқылы шығар.|SELECT name, birth FROM students WHERE birth = (SELECT MAX(birth) FROM students);
+A|Екі тізім бірге|Оқушылардың аты мен үйірмелердің атын `UNION` арқылы бір `name` бағанына жинап шығар.|SELECT name FROM students UNION SELECT title FROM clubs; !!UNION
+A|Көрініс жаса|9А сыныбы оқушыларының аты мен балын көрсететін `synyp_9a` деген view құр.|CREATE VIEW synyp_9a AS SELECT name, score FROM students WHERE class = '9А'; >> SELECT * FROM synyp_9a;
+A|Райханнан озғандар|Балы 10-нөмірлі оқушының балынан жоғары оқушылардың атын және балын ішкі сұраныс арқылы шығар.|SELECT name, score FROM students WHERE score > (SELECT score FROM students WHERE id = 10); !!SELECT[\s\S]+SELECT
+A|Дерек сақтай ма?|View деректің көшірмесін өзінде сақтай ма? «иә» немесе «жоқ» деп жаз.|=жоқ
+B|Айырмасы|Әр оқушының атын және балының мектептің орташа балынан айырмасын (`aiyrma`) шығар. Айырманы бүтінге дейін дөңгелекте. Балы белгісіз оқушы кірмесін.|SELECT name, ROUND(score - (SELECT AVG(score) FROM students)) AS aiyrma FROM students WHERE score IS NOT NULL;
+B|Шахматшылар|`Шахмат` үйірмесіне баратын оқушылардың атын `JOIN` қолданбай, екі ішкі сұраныс арқылы шығар.|SELECT name FROM students WHERE id IN (SELECT student_id FROM members WHERE club_id = (SELECT id FROM clubs WHERE title = 'Шахмат')); !!SELECT[\s\S]+SELECT[\s\S]+SELECT
+B|Төмен бағасы жоқтар|7-ден төмен бірде-бір бағасы жоқ оқушылардың атын `NOT EXISTS` арқылы шығар. Бағасы мүлде жоқ оқушылар да кіреді.|SELECT name FROM students s WHERE NOT EXISTS (SELECT 1 FROM marks m WHERE m.student_id = s.id AND m.mark < 7); !!EXISTS
+B|Ең жақсы орташа|Әр оқушының орташа бағасы бар. Солардың ең жоғарысын шығар, бағанды `eng` деп ата.|SELECT MAX(t.orta) AS eng FROM (SELECT AVG(mark) AS orta FROM marks GROUP BY student_id) AS t;
+B|Журнал көрінісі|`zhurnal` деген view құр. Ол әр бағаны оқушының атымен бірге көрсетсін: `name`, `subject`, `mark`, `day`.|CREATE VIEW zhurnal AS SELECT s.name, m.subject, m.mark, m.day FROM marks m JOIN students s ON m.student_id = s.id; >> SELECT * FROM zhurnal ORDER BY day, name, subject;
+C|Сыныбының үздігі|Өз сыныбындағы ең жоғары балы бар оқушыларды шығар: `class`, `name`, `score`.|SELECT a.class, a.name, a.score FROM students a WHERE a.score = (SELECT MAX(b.score) FROM students b WHERE b.class = a.class);
+C@dukan|Орташа тапсырыстан қымбат|Тапсырыстың құны — ішіндегі тауарлардың `qty * price` қосындысы. «Дүкен» базасынан құны орташа тапсырыс құнынан жоғары тапсырыстарды шығар: `order_id`, `summa`.|SELECT t.order_id, t.summa FROM (SELECT i.order_id, SUM(i.qty * p.price) AS summa FROM order_items i JOIN products p ON i.product_id = p.id GROUP BY i.order_id) AS t WHERE t.summa > (SELECT AVG(u.summa) FROM (SELECT SUM(i.qty * p.price) AS summa FROM order_items i JOIN products p ON i.product_id = p.id GROUP BY i.order_id) AS u);
+C@dukan|Санатының ең қымбаты|«Дүкен» базасынан әр санаттағы ең қымбат тауарды шығар: `category`, `name`, `price`. Санаты белгісіз тауар кірмесін.|SELECT a.category, a.name, a.price FROM products a WHERE a.price = (SELECT MAX(b.price) FROM products b WHERE b.category = a.category);
+C|LIMIT-сіз екінші балл|Оқушылардың екінші ең жоғары балын `LIMIT` қолданбай шығар. Бағанды `ekinshi` деп ата.|SELECT MAX(score) AS ekinshi FROM students WHERE score < (SELECT MAX(score) FROM students); !!SELECT[\s\S]+SELECT
+C|Рейтинг кестесі|`reiting` деген view құр: барлық оқушының аты (`name`), баға саны (`sany`) және орташасы (`orta`, үтірден кейін бір цифр). Сосын осы view-дан орташасы 9 және одан жоғары оқушыларды шығар.|CREATE VIEW reiting AS SELECT s.name, COUNT(m.id) AS sany, ROUND(AVG(m.mark), 1) AS orta FROM students s LEFT JOIN marks m ON m.student_id = s.id GROUP BY s.id, s.name;\nSELECT * FROM reiting WHERE orta >= 9; >> SELECT * FROM reiting ORDER BY name;
 
 %% test 10
 t|Ішкі сұраныс қайда жазылады?||Жақшаның ішіне|Тырнақшаның ішіне|Бөлек файлға|Кестенің атына|База алдымен жақшадағы сұранысты орындайды.

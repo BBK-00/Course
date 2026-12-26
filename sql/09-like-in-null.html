@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,9 +45,9 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#like">Мәтіннің бөлігімен іздеу</a><a href="#in">Тізімнен табу: IN</a><a href="#between">Аралық: BETWEEN</a><a href="#null">Бос мәнді табу</a><a href="#null-tuzaq">Тасада қалған жол</a><a href="#qate">Жиі кететін қателер</a><a href="#boljam">Алдын ала болжа</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#like">Үлгімен іздеу: LIKE</a><a href="#in">Тізіммен іздеу: IN</a><a href="#between">Аралықпен іздеу: BETWEEN</a><a href="#null">Бос мәнді іздеу: IS NULL</a><a href="#null-tuzaq">NULL және салыстыру</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="like">
-    <h2>Мәтіннің бөлігімен іздеу</h2>
+    <h2>Үлгімен іздеу: LIKE</h2>
     <p><code>=</code> белгісі мәтін толық сәйкес болса ғана табады. Ал <code>LIKE</code> мәтіннің <b>бөлігі</b> бойынша іздейді. Ол екі арнайы таңбаны пайдаланады:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Таңба</th><th>Мағынасы</th></tr></thead><tbody><tr><td><code>%</code></td><td>Кез келген таңбалар: көп те, біреу де, мүлде жоқ та болуы мүмкін</td></tr><tr><td><code>_</code></td><td>Дәл бір кез келген таңба</td></tr></tbody></table></div>
     <p>Аты «С» әрпінен басталатын тауарлар:</p>
@@ -62,7 +62,7 @@
     <p>Керісінше іздеу үшін <code>NOT LIKE</code> жазылады.</p>
   </section>
   <section class="st-sec" id="in">
-    <h2>Тізімнен табу: IN</h2>
+    <h2>Тізіммен іздеу: IN</h2>
     <p>Бірнеше мәннің біреуі керек болса, <code>OR</code>-ды қайталай бермей, <code>IN</code> жазамыз:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, city <span class="st-k">FROM</span> customers
 <span class="st-k">WHERE</span> city <span class="st-k">IN</span> (<span class="st-s">&#39;Алматы&#39;</span>, <span class="st-s">&#39;Астана&#39;</span>, <span class="st-s">&#39;Шымкент&#39;</span>);</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>city</th></tr></thead><tbody><tr><td>Айгерім Серікова</td><td>Алматы</td></tr><tr><td>Нұрлан Ахметов</td><td>Астана</td></tr><tr><td>Дана Омарова</td><td>Алматы</td></tr><tr><td>Ержан Қалиев</td><td>Шымкент</td></tr></tbody></table></div><p class="sq-count">4 жол</p></div></div>
@@ -71,7 +71,7 @@
 <span class="st-k">WHERE</span> id <span class="st-k">NOT</span> <span class="st-k">IN</span> (<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>, <span class="st-n">4</span>, <span class="st-n">5</span>);</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">6</td><td>Қалам</td></tr><tr><td class="num">7</td><td>Калькулятор</td></tr><tr><td class="num">8</td><td>Шоколад</td></tr><tr><td class="num">9</td><td>Су</td></tr><tr><td class="num">10</td><td>Рюкзак</td></tr></tbody></table></div><p class="sq-count">5 жол</p></div></div>
   </section>
   <section class="st-sec" id="between">
-    <h2>Аралық: BETWEEN</h2>
+    <h2>Аралықпен іздеу: BETWEEN</h2>
     <p><code>BETWEEN a AND b</code> — a мен b аралығы. <b>Екі шеті де кіреді.</b></p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, price <span class="st-k">FROM</span> products
 <span class="st-k">WHERE</span> price <span class="st-k">BETWEEN</span> <span class="st-n">200</span> <span class="st-k">AND</span> <span class="st-n">750</span>;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th></tr></thead><tbody><tr><td>Сүт</td><td class="num">450</td></tr><tr><td>Алма шырыны</td><td class="num">750</td></tr><tr><td>Шоколад</td><td class="num">650</td></tr><tr><td>Су</td><td class="num">200</td></tr></tbody></table></div><p class="sq-count">4 жол</p></div></div>
@@ -81,7 +81,7 @@
     <p class="st-note">Кіші сан бірінші тұруы керек. <code>BETWEEN 750 AND 200</code> деп жазсаң, бірде-бір жол шықпайды.</p>
   </section>
   <section class="st-sec" id="null">
-    <h2>Бос мәнді табу</h2>
+    <h2>Бос мәнді іздеу: IS NULL</h2>
     <p><code>NULL</code> — «белгісіз» деген белгі. Белгісізді ештеңемен салыстыра алмайсың. Бір қораптың ішінде не бары белгісіз, екіншісінікі де белгісіз болса, «екеуі бірдей ме?» деген сұрақтың жауабы да белгісіз.</p>
     <p>Сондықтан <code>phone = NULL</code> деген шарт ешқашан орындалмайды:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> customers
@@ -96,7 +96,7 @@
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> <span class="st-k">NULL</span> = <span class="st-k">NULL</span>, <span class="st-k">NULL</span> <span class="st-k">IS</span> <span class="st-k">NULL</span>, <span class="st-n">5</span> &gt; <span class="st-k">NULL</span>, <span class="st-n">5</span> + <span class="st-k">NULL</span>;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>NULL = NULL</th><th class="num">NULL IS NULL</th><th>5 &gt; NULL</th><th>5 + NULL</th></tr></thead><tbody><tr><td class="null">NULL</td><td class="num">1</td><td class="null">NULL</td><td class="null">NULL</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></div>
   </section>
   <section class="st-sec" id="null-tuzaq">
-    <h2>Тасада қалған жол</h2>
+    <h2>NULL және салыстыру</h2>
     <p>Өткен сабақта «Тағам емес» тауарларды іздегенде Рюкзак шықпай қалған еді. Оның санаты <code>NULL</code>. Оны да көргің келсе, бөлек айту керек:</p>
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, category <span class="st-k">FROM</span> products
 <span class="st-k">WHERE</span> category &lt;&gt; <span class="st-s">&#39;Тағам&#39;</span> <span class="st-k">OR</span> category <span class="st-k">IS</span> <span class="st-k">NULL</span>;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>category</th></tr></thead><tbody><tr><td>Шай</td><td>Сусын</td></tr><tr><td>Алма шырыны</td><td>Сусын</td></tr><tr><td>Дәптер</td><td>Кеңсе</td></tr><tr><td>Қалам</td><td>Кеңсе</td></tr><tr><td>Калькулятор</td><td>Кеңсе</td></tr><tr><td>Су</td><td>Сусын</td></tr><tr><td>Рюкзак</td><td class="null">NULL</td></tr></tbody></table></div><p class="sq-count">7 жол</p></div></div>
@@ -104,16 +104,16 @@
     <div class="sq-ex" data-db="dukan"><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name, <span class="st-f">IFNULL</span>(phone, <span class="st-s">&#39;көрсетілмеген&#39;</span>) <span class="st-k">AS</span> telefon
 <span class="st-k">FROM</span> customers;</code></pre></div><div class="sq-out"><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>telefon</th></tr></thead><tbody><tr><td>Айгерім Серікова</td><td>87011112233</td></tr><tr><td>Нұрлан Ахметов</td><td>87022223344</td></tr><tr><td>Дана Омарова</td><td>көрсетілмеген</td></tr><tr><td>Ержан Қалиев</td><td>87044445566</td></tr><tr><td>Сәуле Тілеуова</td><td>көрсетілмеген</td></tr></tbody></table></div><p class="sq-count">5 жол</p></div></div>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
-    <div class="st-bugs"><details><summary><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> name = <span class="st-s">&#39;С%&#39;</span>;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody></tbody></table></div><p class="sq-count">Бос нәтиже: шартқа сай жол жоқ</p><p>LIKE орнына = жазылған. Теңдік белгісі % таңбасын кәдімгі таңба деп түсінеді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> name <span class="st-k">LIKE</span> <span class="st-s">&#39;С%&#39;</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Сүт</td></tr><tr><td>Су</td></tr></tbody></table></div><p class="sq-count">2 жол</p></div></details><details><summary><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> category = <span class="st-k">NULL</span>;</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody></tbody></table></div><p class="sq-count">Бос нәтиже: шартқа сай жол жоқ</p><p>NULL теңдік белгісімен салыстырылған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> category <span class="st-k">IS</span> <span class="st-k">NULL</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Рюкзак</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> id <span class="st-k">IN</span> <span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>;</code><span>қате #1064</span></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;1, 2, 3&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>IN тізімі жақшаға алынбаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> id <span class="st-k">IN</span> (<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>);</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Нан</td></tr><tr><td>Сүт</td></tr><tr><td>Шай</td></tr></tbody></table></div><p class="sq-count">3 жол</p></div></details></div>
+  <section class="st-sec" id="boljau">
+    <h2>Нәтижені болжау</h2>
+    <div class="st-predict sq-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> name <span class="st-k">LIKE</span> <span class="st-s">&#39;__&#39;</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Су</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Астыңғы сызық — дәл бір таңба. Екі таңбадан тұратын жалғыз атау — Су.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name, price <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> price <span class="st-k">BETWEEN</span> <span class="st-n">120</span> <span class="st-k">AND</span> <span class="st-n">200</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th></tr></thead><tbody><tr><td>Нан</td><td class="num">180</td></tr><tr><td>Дәптер</td><td class="num">120</td></tr><tr><td>Су</td><td class="num">200</td></tr></tbody></table></div><p class="sq-count">3 жол</p><p>Шекаралардың екеуі де кіреді: 120 да, 200 де.</p></div></details></div>
   </section>
-  <section class="st-sec" id="boljam">
-    <h2>Алдын ала болжа</h2>
-    <div class="st-predict sq-predict"><details><summary><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> name <span class="st-k">LIKE</span> <span class="st-s">&#39;__&#39;</span>;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Су</td></tr></tbody></table></div><p class="sq-count">1 жол</p><p>Астыңғы сызық — дәл бір таңба. Екі таңбадан тұратын жалғыз атау — Су.</p></div></details><details><summary><code><span class="st-k">SELECT</span> name, price <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> price <span class="st-k">BETWEEN</span> <span class="st-n">120</span> <span class="st-k">AND</span> <span class="st-n">200</span>;</code><span>Жауабын көру</span></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th></tr></thead><tbody><tr><td>Нан</td><td class="num">180</td></tr><tr><td>Дәптер</td><td class="num">120</td></tr><tr><td>Су</td><td class="num">200</td></tr></tbody></table></div><p class="sq-count">3 жол</p><p>Шекаралардың екеуі де кіреді: 120 да, 200 де.</p></div></details></div>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> name = <span class="st-s">&#39;С%&#39;</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody></tbody></table></div><p class="sq-count">Бос нәтиже: шартқа сай жол жоқ</p><p>LIKE орнына = жазылған. Теңдік белгісі % таңбасын кәдімгі таңба деп түсінеді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> name <span class="st-k">LIKE</span> <span class="st-s">&#39;С%&#39;</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Сүт</td></tr><tr><td>Су</td></tr></tbody></table></div><p class="sq-count">2 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> category = <span class="st-k">NULL</span>;</code></summary><div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody></tbody></table></div><p class="sq-count">Бос нәтиже: шартқа сай жол жоқ</p><p>NULL теңдік белгісімен салыстырылған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> category <span class="st-k">IS</span> <span class="st-k">NULL</span>;</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Рюкзак</td></tr></tbody></table></div><p class="sq-count">1 жол</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате #1064</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> id <span class="st-k">IN</span> <span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>;</code></summary><div><div class="sq-msg bad"><code>#1064 - You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#39;1, 2, 3&#39; at line 1</code><p>Жазылу ережесі бұзылған. near сөзінен кейінгі жерді және одан сәл бұрынғысын қара: үтір, жақша, тырнақша, кілт сөз.</p></div><p>IN тізімі жақшаға алынбаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> products <span class="st-k">WHERE</span> id <span class="st-k">IN</span> (<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>);</code></pre></div><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Нан</td></tr><tr><td>Сүт</td></tr><tr><td>Шай</td></tr></tbody></table></div><p class="sq-count">3 жол</p></div></details></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Басталуы</td><td><code>LIKE &#39;С%&#39;</code></td></tr><tr><td>Ішінде бар</td><td><code>LIKE &#39;%сөз%&#39;</code></td></tr><tr><td>Бір таңба</td><td><code>LIKE &#39;_а%&#39;</code></td></tr><tr><td>Тізімнің бірі</td><td><code>IN (1, 2, 3)</code></td></tr><tr><td>Аралық, шеттерімен</td><td><code>BETWEEN 10 AND 20</code></td></tr><tr><td>Мәні жоқ, мәні бар</td><td><code>IS NULL</code>, <code>IS NOT NULL</code></td></tr><tr><td>NULL орнына мәтін</td><td><code>IFNULL(баған, &#39;мәтін&#39;)</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>NULL-ді теңдікпен іздеме, IS NULL деп жаз.</p></aside>
   </section>
@@ -128,73 +128,68 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> А әрпінен</h4>
-        <p>Аты А әрпінен басталатын оқушыларды шығар.</p>
+        <p><b class="pk-ask">Аты А әрпінен басталатын оқушылардың атын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Айдар Сейітов</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Ат <code>name</code> бағанында тұр, оны үлгімен салыстырамыз: <code>LIKE</code>.</li><li>Бірінші әріп — <code>А</code>, одан кейін кез келген таңбалар болуы мүмкін: <code>&#39;А%&#39;</code>.</li><li>Үлгі мәтін болғандықтан, тырнақшаға алынады.</li></ol>
+          <pre class="st-src"><code><span class="st-k">SELECT</span> name <span class="st-k">FROM</span> students <span class="st-k">WHERE</span> name <span class="st-k">LIKE</span> <span class="st-s">&#39;А%&#39;</span>;</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>LIKE &#39;А%&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Ова тегі</h4>
-        <p>Тегі «ова» деп аяқталатын оқушыларды шығар.</p>
+        <p><b class="pk-ask">Тегі «ова» деп аяқталатын оқушылардың атын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Дана Ермекова</td></tr><tr><td>Жанна Оспанова</td></tr><tr><td>Лаура Мұратова</td></tr><tr><td>Райхан Әбдірова</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Дана Ермекова&quot;],[&quot;Жанна Оспанова&quot;],[&quot;Лаура Мұратова&quot;],[&quot;Райхан Әбдірова&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>LIKE &#39;%ова&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Барлық тоғыздар</h4>
-        <p>Сыныбы 9-дан басталатын оқушылардың аты мен сыныбын шығар.</p>
+        <p><b class="pk-ask">Сыныбы 9-дан басталатын оқушылардың аты мен сыныбын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>class</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>9А</td></tr><tr><td>Дана Ермекова</td><td>9А</td></tr><tr><td>Ерлан Жүнісов</td><td>9Ә</td></tr><tr><td>Жанна Оспанова</td><td>9Ә</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;9А&quot;],[&quot;Дана Ермекова&quot;,&quot;9А&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;9Ә&quot;],[&quot;Жанна Оспанова&quot;,&quot;9Ә&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>class LIKE &#39;9%&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Телефоны жоқ</h4>
-        <p>Телефоны белгісіз оқушылардың атын шығар.</p>
+        <p><b class="pk-ask">Телефоны белгісіз оқушылардың атын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Дана Ермекова</td></tr><tr><td>Қанат Бекенов</td></tr><tr><td>Нұржан Төлеген</td></tr><tr><td>Томирис Асқар</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Дана Ермекова&quot;],[&quot;Қанат Бекенов&quot;],[&quot;Нұржан Төлеген&quot;],[&quot;Томирис Асқар&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>IS NULL</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Телефоны бар</h4>
-        <p>Телефоны бар оқушылардың аты мен телефонын шығар.</p>
+        <p><b class="pk-ask">Телефоны бар оқушылардың аты мен телефонын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>phone</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>87771110001</td></tr><tr><td>Ерлан Жүнісов</td><td>87771110003</td></tr><tr><td>Жанна Оспанова</td><td>87051110004</td></tr><tr><td>Лаура Мұратова</td><td>87051110006</td></tr><tr><td>Мадина Сағынтай</td><td>87771110007</td></tr><tr><td>Олжас Кәрімов</td><td>87471110009</td></tr><tr><td>Райхан Әбдірова</td><td>87471110010</td></tr><tr><td>Самат Ибраев</td><td>87771110011</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;87771110001&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;87771110003&quot;],[&quot;Жанна Оспанова&quot;,&quot;87051110004&quot;],[&quot;Лаура Мұратова&quot;,&quot;87051110006&quot;],[&quot;Мадина Сағынтай&quot;,&quot;87771110007&quot;],[&quot;Олжас Кәрімов&quot;,&quot;87471110009&quot;],[&quot;Райхан Әбдірова&quot;,&quot;87471110010&quot;],[&quot;Самат Ибраев&quot;,&quot;87771110011&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>IS NOT NULL</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Үш қала</h4>
-        <p>Астана, Тараз немесе Қарағандыдан келген оқушыларды IN арқылы шығар: аты мен қаласы.</p>
+        <p><b class="pk-ask">Астана, Тараз немесе Қарағандыдан келген оқушылардың аты мен қаласын шығар.</b> <b class="pk-ask">Шартты <code>IN</code> арқылы жаз.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>city</th></tr></thead><tbody><tr><td>Дана Ермекова</td><td>Астана</td></tr><tr><td>Лаура Мұратова</td><td>Тараз</td></tr><tr><td>Мадина Сағынтай</td><td>Астана</td></tr><tr><td>Олжас Кәрімов</td><td>Қарағанды</td></tr><tr><td>Томирис Асқар</td><td>Астана</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;\\bIN\\b&quot;,&quot;rows&quot;:[[&quot;Дана Ермекова&quot;,&quot;Астана&quot;],[&quot;Лаура Мұратова&quot;,&quot;Тараз&quot;],[&quot;Мадина Сағынтай&quot;,&quot;Астана&quot;],[&quot;Олжас Кәрімов&quot;,&quot;Қарағанды&quot;],[&quot;Томирис Асқар&quot;,&quot;Астана&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>city IN (&#39;Астана&#39;, ...)</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Балл аралығы</h4>
-        <p>Балы 70 пен 85 аралығындағы оқушылардың аты мен балын BETWEEN арқылы шығар.</p>
+        <p><b class="pk-ask">Балы 70 пен 85 аралығындағы (екеуі де кіреді) оқушылардың аты мен балын шығар.</b> <b class="pk-ask">Шартты <code>BETWEEN</code> арқылы жаз.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">score</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td class="num">85</td></tr><tr><td>Жанна Оспанова</td><td class="num">74</td></tr><tr><td>Мадина Сағынтай</td><td class="num">81</td></tr><tr><td>Олжас Кәрімов</td><td class="num">73</td></tr><tr><td>Томирис Асқар</td><td class="num">79</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;BETWEEN&quot;,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;85&quot;],[&quot;Жанна Оспанова&quot;,&quot;74&quot;],[&quot;Мадина Сағынтай&quot;,&quot;81&quot;],[&quot;Олжас Кәрімов&quot;,&quot;73&quot;],[&quot;Томирис Асқар&quot;,&quot;79&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>BETWEEN 70 AND 85</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Мұғалімі жоқ</h4>
-        <p>Мұғалімі тағайындалмаған үйірменің атын тап.</p>
+        <p><b class="pk-ask">Мұғалімі белгісіз үйірменің атын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>title</th></tr></thead><tbody><tr><td>Волейбол</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Волейбол&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>teacher IS NULL</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Нөмірлер тізімі</h4>
-        <p>Нөмірі 1, 5 және 9 болатын оқушылардың нөмірі мен атын шығар.</p>
+        <p><b class="pk-ask">Нөмірі 1, 5 және 9 болатын оқушылардың нөмірі мен атын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Айдар Сейітов</td></tr><tr><td class="num">5</td><td>Қанат Бекенов</td></tr><tr><td class="num">9</td><td>Олжас Кәрімов</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Айдар Сейітов&quot;],[&quot;5&quot;,&quot;Қанат Бекенов&quot;],[&quot;9&quot;,&quot;Олжас Кәрімов&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>id IN (1, 5, 9)</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
-        <h4><span class="pk-num" aria-hidden="true">10.</span> Бір аптаның бағалары</h4>
-        <p>2026 жылдың 3 қарашасынан 6 қарашасына дейінгі бағалардың пәнін, бағасын, күнін шығар.</p>
+        <h4><span class="pk-num" aria-hidden="true">10.</span> Қараша басындағы бағалар</h4>
+        <p><b class="pk-ask">2026 жылдың 3 және 6 қарашасының аралығында (екеуі де кіреді) қойылған бағалардың пәнін, бағасын, күнін шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>subject</th><th class="num">mark</th><th>day</th></tr></thead><tbody><tr><td>Математика</td><td class="num">9</td><td>2026-11-03</td></tr><tr><td>Физика</td><td class="num">7</td><td>2026-11-04</td></tr><tr><td>Математика</td><td class="num">10</td><td>2026-11-03</td></tr><tr><td>Информатика</td><td class="num">9</td><td>2026-11-05</td></tr><tr><td>Физика</td><td class="num">5</td><td>2026-11-04</td></tr><tr><td>Информатика</td><td class="num">6</td><td>2026-11-05</td></tr><tr><td>Математика</td><td class="num">7</td><td>2026-11-03</td></tr><tr><td>Информатика</td><td class="num">10</td><td>2026-11-06</td></tr><tr><td>Информатика</td><td class="num">8</td><td>2026-11-06</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Математика&quot;,&quot;9&quot;,&quot;2026-11-03&quot;],[&quot;Физика&quot;,&quot;7&quot;,&quot;2026-11-04&quot;],[&quot;Математика&quot;,&quot;10&quot;,&quot;2026-11-03&quot;],[&quot;Информатика&quot;,&quot;9&quot;,&quot;2026-11-05&quot;],[&quot;Физика&quot;,&quot;5&quot;,&quot;2026-11-04&quot;],[&quot;Информатика&quot;,&quot;6&quot;,&quot;2026-11-05&quot;],[&quot;Математика&quot;,&quot;7&quot;,&quot;2026-11-03&quot;],[&quot;Информатика&quot;,&quot;10&quot;,&quot;2026-11-06&quot;],[&quot;Информатика&quot;,&quot;8&quot;,&quot;2026-11-06&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>day BETWEEN &#39;...&#39; AND &#39;...&#39;</p></details>
       </li>
       </ol>
     </section>
@@ -203,38 +198,33 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Оператор коды</h4>
-        <p>Телефоны 8777 деп басталатын оқушылардың аты мен телефонын шығар.</p>
+        <p><b class="pk-ask">Телефоны 8777 деп басталатын оқушылардың аты мен телефонын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>phone</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>87771110001</td></tr><tr><td>Ерлан Жүнісов</td><td>87771110003</td></tr><tr><td>Мадина Сағынтай</td><td>87771110007</td></tr><tr><td>Самат Ибраев</td><td>87771110011</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;87771110001&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;87771110003&quot;],[&quot;Мадина Сағынтай&quot;,&quot;87771110007&quot;],[&quot;Самат Ибраев&quot;,&quot;87771110011&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>LIKE &#39;8777%&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Екінші әрпі а</h4>
-        <p>Атының екінші әрпі «а» болатын оқушыларды шығар.</p>
+        <p><b class="pk-ask">Атының екінші әрпі «а» болатын оқушылардың атын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Дана Ермекова</td></tr><tr><td>Жанна Оспанова</td></tr><tr><td>Қанат Бекенов</td></tr><tr><td>Лаура Мұратова</td></tr><tr><td>Мадина Сағынтай</td></tr><tr><td>Райхан Әбдірова</td></tr><tr><td>Самат Ибраев</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Дана Ермекова&quot;],[&quot;Жанна Оспанова&quot;],[&quot;Қанат Бекенов&quot;],[&quot;Лаура Мұратова&quot;],[&quot;Мадина Сағынтай&quot;],[&quot;Райхан Әбдірова&quot;],[&quot;Самат Ибраев&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші таңба — кез келген: &#39;_а%&#39;</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Екі пәннен басқа</h4>
-        <p>Математика мен физикадан басқа пәндердің бағаларын шығар: пәні мен бағасы.</p>
+        <p><b class="pk-ask">Математика мен физикадан басқа пәндерден қойылған бағалардың пәнін және бағасын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>subject</th><th class="num">mark</th></tr></thead><tbody><tr><td>Информатика</td><td class="num">9</td></tr><tr><td>Информатика</td><td class="num">6</td></tr><tr><td>Информатика</td><td class="num">10</td></tr><tr><td>Информатика</td><td class="num">8</td></tr><tr><td>Информатика</td><td class="num">9</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Информатика&quot;,&quot;9&quot;],[&quot;Информатика&quot;,&quot;6&quot;],[&quot;Информатика&quot;,&quot;10&quot;],[&quot;Информатика&quot;,&quot;8&quot;],[&quot;Информатика&quot;,&quot;9&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>NOT IN</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Телефон көрсетілмеген</h4>
-        <p>Оқушылардың атын және телефонын <code>telefon</code> деген атпен шығар. Телефоны жоқтарында <code>жоқ</code> деген сөз тұрсын.</p>
+        <p><b class="pk-ask">Оқушылардың атын және телефонын (<code>telefon</code>) шығар.</b> Телефоны жоқтарда <code>жоқ</code> деген сөз тұрсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>telefon</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>87771110001</td></tr><tr><td>Дана Ермекова</td><td>жоқ</td></tr><tr><td>Ерлан Жүнісов</td><td>87771110003</td></tr><tr><td>Жанна Оспанова</td><td>87051110004</td></tr><tr><td>Қанат Бекенов</td><td>жоқ</td></tr><tr><td>Лаура Мұратова</td><td>87051110006</td></tr><tr><td>Мадина Сағынтай</td><td>87771110007</td></tr><tr><td>Нұржан Төлеген</td><td>жоқ</td></tr><tr><td>Олжас Кәрімов</td><td>87471110009</td></tr><tr><td>Райхан Әбдірова</td><td>87471110010</td></tr><tr><td>Самат Ибраев</td><td>87771110011</td></tr><tr><td>Томирис Асқар</td><td>жоқ</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;87771110001&quot;],[&quot;Дана Ермекова&quot;,&quot;жоқ&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;87771110003&quot;],[&quot;Жанна Оспанова&quot;,&quot;87051110004&quot;],[&quot;Қанат Бекенов&quot;,&quot;жоқ&quot;],[&quot;Лаура Мұратова&quot;,&quot;87051110006&quot;],[&quot;Мадина Сағынтай&quot;,&quot;87771110007&quot;],[&quot;Нұржан Төлеген&quot;,&quot;жоқ&quot;],[&quot;Олжас Кәрімов&quot;,&quot;87471110009&quot;],[&quot;Райхан Әбдірова&quot;,&quot;87471110010&quot;],[&quot;Самат Ибраев&quot;,&quot;87771110011&quot;],[&quot;Томирис Асқар&quot;,&quot;жоқ&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>IFNULL(phone, &#39;жоқ&#39;)</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> 2010 жылғылар</h4>
-        <p>2010 жылы туған оқушылардың аты мен туған күнін BETWEEN арқылы шығар.</p>
+        <p><b class="pk-ask">2010 жылы туған оқушылардың аты мен туған күнін шығар.</b> <b class="pk-ask">Шартты <code>BETWEEN</code> арқылы жаз.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>birth</th></tr></thead><tbody><tr><td>Жанна Оспанова</td><td>2010-12-19</td></tr><tr><td>Қанат Бекенов</td><td>2010-04-08</td></tr><tr><td>Лаура Мұратова</td><td>2010-08-23</td></tr><tr><td>Мадина Сағынтай</td><td>2010-01-17</td></tr><tr><td>Нұржан Төлеген</td><td>2010-11-02</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Жанна Оспанова&quot;,&quot;2010-12-19&quot;],[&quot;Қанат Бекенов&quot;,&quot;2010-04-08&quot;],[&quot;Лаура Мұратова&quot;,&quot;2010-08-23&quot;],[&quot;Мадина Сағынтай&quot;,&quot;2010-01-17&quot;],[&quot;Нұржан Төлеген&quot;,&quot;2010-11-02&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>&#39;2010-01-01&#39; мен &#39;2010-12-31&#39;</p></details>
       </li>
       </ol>
     </section>
@@ -243,37 +233,32 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Балы төмендер, белгісізі де</h4>
-        <p>Балы 75-тен төмен немесе балы мүлде жоқ оқушылардың аты мен балын шығар.</p>
+        <p><b class="pk-ask">Балы 75-тен төмен немесе балы мүлде жоқ оқушылардың аты мен балын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">score</th></tr></thead><tbody><tr><td>Ерлан Жүнісов</td><td class="num">67</td></tr><tr><td>Жанна Оспанова</td><td class="num">74</td></tr><tr><td>Қанат Бекенов</td><td class="num">58</td></tr><tr><td>Нұржан Төлеген</td><td class="num">45</td></tr><tr><td>Олжас Кәрімов</td><td class="num">73</td></tr><tr><td>Самат Ибраев</td><td class="null">NULL</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Ерлан Жүнісов&quot;,&quot;67&quot;],[&quot;Жанна Оспанова&quot;,&quot;74&quot;],[&quot;Қанат Бекенов&quot;,&quot;58&quot;],[&quot;Нұржан Төлеген&quot;,&quot;45&quot;],[&quot;Олжас Кәрімов&quot;,&quot;73&quot;],[&quot;Самат Ибраев&quot;,null]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>OR score IS NULL</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Үш шарт</h4>
-        <p>Алматы немесе Астанадан келген, балы 60 пен 90 аралығындағы, телефоны бар оқушылардың атын, қаласын, балын шығар.</p>
+        <p><b class="pk-ask">Алматы немесе Астанадан келген, балы 60 пен 90 аралығындағы, телефоны бар оқушылардың атын, қаласын, балын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>city</th><th class="num">score</th></tr></thead><tbody><tr><td>Айдар Сейітов</td><td>Алматы</td><td class="num">85</td></tr><tr><td>Ерлан Жүнісов</td><td>Алматы</td><td class="num">67</td></tr><tr><td>Мадина Сағынтай</td><td>Астана</td><td class="num">81</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;,&quot;Алматы&quot;,&quot;85&quot;],[&quot;Ерлан Жүнісов&quot;,&quot;Алматы&quot;,&quot;67&quot;],[&quot;Мадина Сағынтай&quot;,&quot;Астана&quot;,&quot;81&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>IN, BETWEEN, IS NOT NULL үшеуін AND қосады.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Іздеу жолағы</h4>
-        <p>Адам іздеу жолағына «ай» деп жазды. Аты-жөнінің кез келген жерінде осы екі әріп қатар келетін оқушыларды шығар.</p>
+        <p>Адам іздеу жолағына «ай» деп жазды. <b class="pk-ask">Аты-жөнінің кез келген жерінде осы екі әріп қатар келетін оқушылардың атын шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th></tr></thead><tbody><tr><td>Айдар Сейітов</td></tr><tr><td>Мадина Сағынтай</td></tr><tr><td>Райхан Әбдірова</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;mektep&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Айдар Сейітов&quot;],[&quot;Мадина Сағынтай&quot;],[&quot;Райхан Әбдірова&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>LIKE &#39;%ай%&#39;. Бас әріп пен кіші әріп бірдей саналады.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
-        <h4><span class="pk-num" aria-hidden="true">19.</span> Неше жол?</h4>
-        <p>12 оқушының біреуінің балы NULL. <code>WHERE score &gt; 50</code> шартына 10 оқушы сай, біреуі 45 балл. Ал <code>WHERE NOT score &gt; 50</code> деп жазсақ, неше жол шығады?</p>
+        <h4><span class="pk-num" aria-hidden="true">19.</span> NOT және NULL</h4>
+        <p>12 оқушының 10-ының балы 50-ден жоғары, біреуінікі — 45, біреуінікі — NULL. <b class="pk-ask"><code>WHERE NOT score &gt; 50</code> шартымен неше жол шығады?</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;1&quot;,&quot;бір&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>NOT белгісізді «иә» етпейді.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Санаты белгісіз тауар</h4>
-        <p>«Дүкен» базасынан кеңсе тауарларынан басқасының бәрін шығар: аты мен санаты. Санаты белгісіз тауар да шығуы керек.</p>
+        <p><b class="pk-ask">«Дүкен» базасынан санаты <code>Кеңсе</code> емес тауарлардың аты мен санатын шығар.</b> Санаты белгісіз тауар да шықсын.</p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>category</th></tr></thead><tbody><tr><td>Нан</td><td>Тағам</td></tr><tr><td>Сүт</td><td>Тағам</td></tr><tr><td>Шай</td><td>Сусын</td></tr><tr><td>Алма шырыны</td><td>Сусын</td></tr><tr><td>Шоколад</td><td>Тағам</td></tr><tr><td>Су</td><td>Сусын</td></tr><tr><td>Рюкзак</td><td class="null">NULL</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Нан&quot;,&quot;Тағам&quot;],[&quot;Сүт&quot;,&quot;Тағам&quot;],[&quot;Шай&quot;,&quot;Сусын&quot;],[&quot;Алма шырыны&quot;,&quot;Сусын&quot;],[&quot;Шоколад&quot;,&quot;Тағам&quot;],[&quot;Су&quot;,&quot;Сусын&quot;],[&quot;Рюкзак&quot;,null]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>category &lt;&gt; &#39;Кеңсе&#39; OR category IS NULL</p></details>
       </li>
       </ol>
     </section>
@@ -287,11 +272,12 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

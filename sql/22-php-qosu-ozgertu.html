@@ -9,14 +9,14 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="/assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/sql-course.css?v=20261226">
+<link rel="stylesheet" href="/assets/python-strings.css?v=7">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -45,16 +45,16 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#zhospar">Қандай файлдар керек?</a><a href="#get-post">GET пен POST</a><a href="#qosu">Тауар қосу</a><a href="#ozgertu">Тауарды өзгерту</a><a href="#oshiru">Тауарды өшіру</a><a href="#satu">Сату: үш өзгеріс бірден</a><a href="#tizim">Бәрін біріктіретін тізім</a><a href="#ari">Интернетке шығармас бұрын</a><a href="#qate">Жиі кететін қателер</a><a href="#este">Қысқаша</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#zhospar">Сайт файлдары</a><a href="#get-post">GET және POST әдістері</a><a href="#qosu">Тауар қосу</a><a href="#ozgertu">Тауарды өзгерту</a><a href="#oshiru">Тауарды өшіру</a><a href="#satu">Сату транзакциясы</a><a href="#tizim">Басты бет</a><a href="#ari">Интернетке шығару талаптары</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="zhospar">
-    <h2>Қандай файлдар керек?</h2>
+    <h2>Сайт файлдары</h2>
     <p>Дерекпен жасалатын төрт негізгі әрекет бар: қосу, оқу, өзгерту, өшіру. Сайттардың көбі осы төртеуінен құралады.</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Файл</th><th>Не істейді</th><th>SQL</th></tr></thead><tbody><tr><td><code>db.php</code></td><td>Базаға қосылады</td><td></td></tr><tr><td><code>index.php</code></td><td>Тізім мен іздеу</td><td><code>SELECT</code></td></tr><tr><td><code>add.php</code></td><td>Жаңа тауар қосады</td><td><code>INSERT</code></td></tr><tr><td><code>edit.php</code></td><td>Тауарды өзгертеді</td><td><code>UPDATE</code></td></tr><tr><td><code>delete.php</code></td><td>Тауарды өшіреді</td><td><code>DELETE</code></td></tr><tr><td><code>sell.php</code></td><td>Тауар сатады</td><td>Транзакция</td></tr></tbody></table></div>
     <p><code>db.php</code> мен <code>style.css</code> өткен сабақта дайын болды. Барлық файл <code>C:\xampp\htdocs\dukan</code> бумасында жатады.</p>
     <div class="st-demo" data-sq="route"><script type="application/json">{"nodes":[["Форма","Аты мен бағасы жазылды"],["add.php","Мәндерді тексереді"],["MySQL","INSERT орындалады"]],"steps":[[0,"Пайдаланушы форманы толтырып, «Сақтау» батырмасын басты."],[1,"Мәндер add.php файлына POST арқылы келді. PHP оларды тексерді."],[2,"Мәндер дұрыс. INSERT орындалып, жаңа жол пайда болды."],[1,"add.php браузерді тізім бетіне қайта жіберді."],[0,"Тізімде жаңа тауар тұр."]]}</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="get-post">
-    <h2>GET пен POST</h2>
+    <h2>GET және POST әдістері</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th></th><th>GET</th><th>POST</th></tr></thead><tbody><tr><td>Мәндер қайда</td><td>Мекенжайда: <code>?q=нан</code></td><td>Сұраныстың ішінде, көрінбейді</td></tr><tr><td>Не үшін</td><td>Іздеу, бетті ашу</td><td>Қосу, өзгерту, өшіру</td></tr><tr><td>PHP-де</td><td><code>$_GET[&#39;q&#39;]</code></td><td><code>$_POST[&#39;name&#39;]</code></td></tr></tbody></table></div>
     <p>Деректі өзгертетін әрекет әрқашан POST арқылы жіберіледі. Әйтпесе сілтемені ашқан адам байқамай тауар өшіріп қоюы мүмкін.</p>
   </section>
@@ -170,7 +170,7 @@ try {
     <p>Пайдаланушы түсініксіз ағылшынша хабардың орнына өзімізге түсінікті сөйлем көреді.</p>
   </section>
   <section class="st-sec" id="satu">
-    <h2>Сату: үш өзгеріс бірден</h2>
+    <h2>Сату транзакциясы</h2>
     <p>Сату кезінде үш нәрсе болады: тапсырыс құрылады, оған тауар жазылады, қоймадағы саны азаяды. Біреуі орындалмай қалса, есеп шатасады. Сондықтан транзакция керек:</p>
     <div class="st-block sq-static"><div class="sq-file">sell.php</div><pre class="st-src"><code><span class="st-k">&lt;?php</span>
 <span class="st-k">require</span> <span class="st-s">&#39;db.php&#39;</span>;
@@ -202,7 +202,7 @@ header(<span class="st-s">&#39;Location: index.php&#39;</span>);</code></pre></d
     <p><code>AND stock &gt;= ?</code> шарты қоймада жоқ тауардың сатылып кетуінен сақтайды. Қарапайым болуы үшін мұнда сатып алушы әрқашан 1-нөмірлі адам, саны — бір дана.</p>
   </section>
   <section class="st-sec" id="tizim">
-    <h2>Бәрін біріктіретін тізім</h2>
+    <h2>Басты бет</h2>
     <p>Енді тізім бетіне сілтемелер мен батырмаларды қосамыз. Бұл — <code>index.php</code> файлының соңғы нұсқасы:</p>
     <div class="st-block sq-static"><div class="sq-file">index.php</div><pre class="st-src"><code><span class="st-k">&lt;?php</span>
 <span class="st-k">require</span> <span class="st-s">&#39;db.php&#39;</span>;
@@ -254,15 +254,15 @@ header(<span class="st-s">&#39;Location: index.php&#39;</span>);</code></pre></d
     <p>Құттықтаймын! Енді сен деректер базасын құрып, оған сұраныс жазып, сайтқа қоса аласың.</p>
   </section>
   <section class="st-sec" id="ari">
-    <h2>Интернетке шығармас бұрын</h2>
+    <h2>Интернетке шығару талаптары</h2>
     <ul class="sq-list"><li><code>root</code> орнына құқығы шектеулі пайдаланушы аш, оған құпиясөз қой.</li><li>Тауарды өзгерту мен өшіру тек жүйеге кірген қызметкерге ашық болсын.</li><li>Құпиясөзді базаға ашық жазба. Оны <code>password_hash</code> арқылы сақтап, <code>password_verify</code> арқылы тексер.</li><li>Базаның көшірмесін күн сайын жасап тұр.</li></ul>
   </section>
-  <section class="st-sec" id="qate">
-    <h2>Жиі кететін қателер</h2>
+  <section class="st-sec" id="qateler">
+    <h2>Типтік қателерді талдау</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Не болды</th><th>Себебі</th><th>Түзетуі</th></tr></thead><tbody><tr><td>Бетті жаңартқан сайын тауар қосылады</td><td><code>header(&#39;Location: ...&#39;)</code> жоқ</td><td>Сақтаған соң басқа бетке жібер</td></tr><tr><td><code>Headers already sent</code></td><td><code>&lt;?php</code> алдында бос орын не мәтін бар</td><td>Файл дәл <code>&lt;?php</code> деп басталсын</td></tr><tr><td>Барлық тауар бірдей болып қалды</td><td><code>UPDATE</code> ішінде <code>WHERE</code> ұмытылған</td><td><code>WHERE id = ?</code> қос</td></tr><tr><td><code>Invalid parameter number</code></td><td><code>?</code> саны мен мән саны тең емес</td><td>Екеуін санап шық</td></tr><tr><td>Форма жіберілді, бірақ <code>$_POST</code> бос</td><td>Формада <code>method=&quot;post&quot;</code> немесе өрісте <code>name</code> жоқ</td><td>HTML-ді тексер</td></tr></tbody></table></div>
   </section>
-  <section class="st-sec" id="este">
-    <h2>Қысқаша</h2>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Не керек</th><th>Код</th></tr></thead><tbody><tr><td>Форма жіберілді ме</td><td><code>$_SERVER[&#39;REQUEST_METHOD&#39;] === &#39;POST&#39;</code></td></tr><tr><td>Қосу</td><td><code>prepare(&#39;INSERT INTO t (a, b) VALUES (?, ?)&#39;)</code></td></tr><tr><td>Өзгерту</td><td><code>prepare(&#39;UPDATE t SET a = ? WHERE id = ?&#39;)</code></td></tr><tr><td>Өшіру</td><td><code>prepare(&#39;DELETE FROM t WHERE id = ?&#39;)</code></td></tr><tr><td>Жаңа нөмір</td><td><code>$db-&gt;lastInsertId()</code></td></tr><tr><td>Басқа бетке жіберу</td><td><code>header(&#39;Location: index.php&#39;); exit;</code></td></tr><tr><td>Транзакция</td><td><code>beginTransaction()</code>, <code>commit()</code>, <code>rollBack()</code></td></tr></tbody></table></div></div>
     <aside class="pt-tip"><b>Есте сақта</b><p>Тексер, prepare арқылы сақта, басқа бетке жібер. Қосу да, өзгерту де, өшіру де осы үш қадамнан тұрады.</p></aside>
   </section>
@@ -277,67 +277,62 @@ header(<span class="st-s">&#39;Location: index.php&#39;</span>);</code></pre></d
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Қосу сұранысы</h4>
-        <p>Форма <code>Өшіргіш</code>, 60, 100 деген мәндерді жіберді. Базаға баратын INSERT жаз: <code>name</code>, <code>price</code>, <code>stock</code>.</p>
+        <p>Форма аты <code>Өшіргіш</code>, бағасы 60, саны 100 деген мәндерді жіберді. <b class="pk-ask">Осы тауарды <code>products</code> кестесіне қос.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th><th class="num">stock</th></tr></thead><tbody><tr><td>Өшіргіш</td><td class="num">60</td><td class="num">100</td></tr></tbody></table></div></div>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Жаңа тауар <code>products</code> кестесіне қосылады: <code>INSERT INTO products</code>.</li><li>Форма үш мән жіберді, сондықтан үш бағанды ата: <code>name, price, stock</code>.</li><li>Мәндерді сол ретпен <code>VALUES</code> ішіне жаз. PHP кодында олардың орнында <code>?</code> тұрады.</li></ol>
+          <pre class="st-src"><code><span class="st-k">INSERT</span> <span class="st-k">INTO</span> products (name, price, stock) <span class="st-k">VALUES</span> (<span class="st-s">&#39;Өшіргіш&#39;</span>, <span class="st-n">60</span>, <span class="st-n">100</span>);</code></pre>
+        </div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT name, price, stock FROM products WHERE id &gt; 10;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Өшіргіш&quot;,&quot;60&quot;,&quot;100&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>INSERT INTO products (...) VALUES (...)</p></details>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Өзгерту сұранысы</h4>
-        <p><code>edit.php?id=9</code> беті Судың бағасын 220, санын 80 етті. UPDATE жаз.</p>
+        <p><code>edit.php?id=9</code> бетінде Судың бағасы 220, саны 80 болып өзгерді. <b class="pk-ask">Осыны базаға сақтайтын <code>UPDATE</code> жаз.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th class="num">price</th><th class="num">stock</th></tr></thead><tbody><tr><td>Нан</td><td class="num">180</td><td class="num">40</td></tr><tr><td>Сүт</td><td class="num">450</td><td class="num">25</td></tr><tr><td>Шай</td><td class="num">1200</td><td class="num">18</td></tr><tr><td>Алма шырыны</td><td class="num">750</td><td class="num">0</td></tr><tr><td>Дәптер</td><td class="num">120</td><td class="num">200</td></tr><tr><td>Қалам</td><td class="num">90</td><td class="num">350</td></tr><tr><td>Калькулятор</td><td class="num">4500</td><td class="num">12</td></tr><tr><td>Шоколад</td><td class="num">650</td><td class="num">60</td></tr><tr><td>Су</td><td class="num">220</td><td class="num">80</td></tr><tr><td>Рюкзак</td><td class="num">12500</td><td class="num">5</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT name, price, stock FROM products;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;Нан&quot;,&quot;180&quot;,&quot;40&quot;],[&quot;Сүт&quot;,&quot;450&quot;,&quot;25&quot;],[&quot;Шай&quot;,&quot;1200&quot;,&quot;18&quot;],[&quot;Алма шырыны&quot;,&quot;750&quot;,&quot;0&quot;],[&quot;Дәптер&quot;,&quot;120&quot;,&quot;200&quot;],[&quot;Қалам&quot;,&quot;90&quot;,&quot;350&quot;],[&quot;Калькулятор&quot;,&quot;4500&quot;,&quot;12&quot;],[&quot;Шоколад&quot;,&quot;650&quot;,&quot;60&quot;],[&quot;Су&quot;,&quot;220&quot;,&quot;80&quot;],[&quot;Рюкзак&quot;,&quot;12500&quot;,&quot;5&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>WHERE id = 9</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Өшіру сұранысы</h4>
-        <p>4-нөмірлі тауар ешқашан сатылмаған. Оны өшіретін сұранысты жаз.</p>
+        <p>4-нөмірлі тауар ешқашан сатылмаған. <b class="pk-ask">Оны <code>products</code> кестесінен өшір.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th></tr></thead><tbody><tr><td class="num">1</td><td>Нан</td></tr><tr><td class="num">2</td><td>Сүт</td></tr><tr><td class="num">3</td><td>Шай</td></tr><tr><td class="num">5</td><td>Дәптер</td></tr><tr><td class="num">6</td><td>Қалам</td></tr><tr><td class="num">7</td><td>Калькулятор</td></tr><tr><td class="num">8</td><td>Шоколад</td></tr><tr><td class="num">9</td><td>Су</td></tr><tr><td class="num">10</td><td>Рюкзак</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT id, name FROM products;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Нан&quot;],[&quot;2&quot;,&quot;Сүт&quot;],[&quot;3&quot;,&quot;Шай&quot;],[&quot;5&quot;,&quot;Дәптер&quot;],[&quot;6&quot;,&quot;Қалам&quot;],[&quot;7&quot;,&quot;Калькулятор&quot;],[&quot;8&quot;,&quot;Шоколад&quot;],[&quot;9&quot;,&quot;Су&quot;],[&quot;10&quot;,&quot;Рюкзак&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>DELETE FROM ... WHERE</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Қоймадан азайту</h4>
-        <p>9-нөмірлі тауардан 1 дана сатылды. Саны жеткілікті болса ғана азайтатын UPDATE жаз.</p>
+        <p>9-нөмірлі тауардан 1 дана сатылды. <b class="pk-ask">Қоймадағы саны кемінде 1 болғанда ғана оны 1-ге азайтатын <code>UPDATE</code> жаз.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th class="num">stock</th></tr></thead><tbody><tr><td class="num">1</td><td class="num">40</td></tr><tr><td class="num">2</td><td class="num">25</td></tr><tr><td class="num">3</td><td class="num">18</td></tr><tr><td class="num">4</td><td class="num">0</td></tr><tr><td class="num">5</td><td class="num">200</td></tr><tr><td class="num">6</td><td class="num">350</td></tr><tr><td class="num">7</td><td class="num">12</td></tr><tr><td class="num">8</td><td class="num">60</td></tr><tr><td class="num">9</td><td class="num">89</td></tr><tr><td class="num">10</td><td class="num">5</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT id, stock FROM products;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;AND&quot;,&quot;rows&quot;:[[&quot;1&quot;,&quot;40&quot;],[&quot;2&quot;,&quot;25&quot;],[&quot;3&quot;,&quot;18&quot;],[&quot;4&quot;,&quot;0&quot;],[&quot;5&quot;,&quot;200&quot;],[&quot;6&quot;,&quot;350&quot;],[&quot;7&quot;,&quot;12&quot;],[&quot;8&quot;,&quot;60&quot;],[&quot;9&quot;,&quot;89&quot;],[&quot;10&quot;,&quot;5&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>stock = stock - 1 ... AND stock &gt;= 1</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> POST мәні</h4>
-        <p>Формада <code>&lt;input name=&quot;phone&quot;&gt;</code> тұр. PHP-де POST мәнін қалай оқимыз?</p>
+        <p>Формада <code>&lt;input name=&quot;phone&quot;&gt;</code> өрісі бар, форма POST әдісімен жіберіледі. <b class="pk-ask">Осы мәнді PHP-де оқитын өрнекті жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;$_POST[&#39;phone&#39;]&quot;,&quot;$_POST[\&quot;phone\&quot;]&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>$_POST[...]</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Жаңа нөмір</h4>
-        <p>INSERT-тен кейін жаңа жолдың нөмірін беретін әдісті жаз.</p>
+        <p><b class="pk-ask">PDO-да <code>INSERT</code> орындалған соң жаңа жолдың нөмірін беретін әдістің атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;lastInsertId&quot;,&quot;lastInsertId()&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>last-тан басталады.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Қай тәсіл?</h4>
-        <p>Тауарды өшіретін форма GET пе, POST па?</p>
+        <p><b class="pk-ask">Тауарды өшіретін форма GET пен POST әдістерінің қайсысымен жіберілуі керек?</b> <b class="pk-ask">Атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;POST&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Деректі өзгертеді.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Неше сұрақ белгісі?</h4>
-        <p><code>INSERT INTO t (a, b, c) VALUES (...)</code> ішіне неше <code>?</code> жазылады?</p>
+        <p><b class="pk-ask"><code>INSERT INTO t (a, b, c) VALUES (...)</code> ішіне неше <code>?</code> жазылады?</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;3&quot;,&quot;үш&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр бағанға біреу.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Бос орынды кес</h4>
-        <p>Мәтіннің басы мен соңындағы бос орынды алып тастайтын PHP функциясын жаз.</p>
+        <p><b class="pk-ask">Мәтіннің басы мен соңындағы бос орынды алып тастайтын PHP функциясының атын жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;trim&quot;,&quot;trim()&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Төрт әріп.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Бірінші іске қосу</h4>
-        <p>Алты файлды <code>htdocs\dukan</code> бумасына сақтап, жаңа тауар қос.</p>
+        <p><b class="pk-ask">Сабақтағы алты файлды <code>htdocs\dukan</code> бумасына сал.</b> <b class="pk-ask">Сайтты ашып, форма арқылы жаңа тауар қос.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Тауар тізімде де, phpMyAdmin-дегі products кестесінде де көрінуі керек.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Мекенжай: http://localhost/dukan/</p></details>
       </li>
       </ol>
     </section>
@@ -345,36 +340,31 @@ header(<span class="st-s">&#39;Location: index.php&#39;</span>);</code></pre></d
       <h3>B деңгейі <small>орташа есептер</small></h3>
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
-        <h4><span class="pk-num" aria-hidden="true">11.</span> Телефон қосу</h4>
-        <p>Жаңа сатып алушыны қос: <code>Арман Жұмабек</code>, <code>Тараз</code>, <code>87055556677</code>. Сосын оның нөмірімен 2026-12-24 күніне тапсырыс жаз. Нөмірін LAST_INSERT_ID() арқылы ал.</p>
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Жаңа адамның тапсырысы</h4>
+        <p><b class="pk-ask"><code>customers</code> кестесіне адам қос: <code>Арман Жұмабек</code>, қаласы <code>Тараз</code>, телефоны <code>87055556677</code>.</b> <b class="pk-ask">Сосын <code>orders</code> кестесіне оның 2026-12-24 күнгі тапсырысын қос.</b> Адамның нөмірін <code>LAST_INSERT_ID()</code> функциясынан ал.</p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th>name</th><th>city</th><th>phone</th><th>order_date</th></tr></thead><tbody><tr><td>Арман Жұмабек</td><td>Тараз</td><td>87055556677</td><td>2026-12-24</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT c.name, c.city, c.phone, o.order_date FROM customers c JOIN orders o ON o.customer_id = c.id WHERE c.id &gt; 5;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;LAST_INSERT_ID&quot;,&quot;rows&quot;:[[&quot;Арман Жұмабек&quot;,&quot;Тараз&quot;,&quot;87055556677&quot;,&quot;2026-12-24&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>VALUES (LAST_INSERT_ID(), &#39;2026-12-24&#39;)</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Санат өрісі</h4>
-        <p><code>add.php</code> мен <code>edit.php</code> беттеріне санат таңдайтын <code>&lt;select&gt;</code> қос.</p>
+        <p><b class="pk-ask"><code>add.php</code> мен <code>edit.php</code> беттеріне санат таңдайтын <code>&lt;select&gt;</code> өрісін қос.</b> Санаттар тізімі базадан алынсын, таңдалған санат тауармен бірге сақталсын.</p>
         <p class="sq-see"><b>Қалай тексеремін?</b> INSERT ішінде category бағаны мен төртінші ? пайда болуы керек. Сақталған тауардың санаты phpMyAdmin-де көрінеді.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Санаттар тізімін SELECT DISTINCT арқылы базадан ал.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Өзгертуді де тексер</h4>
-        <p><code>edit.php</code> файлында бос ат пен теріс баға тексерілмейді. <code>add.php</code> үлгісімен тексеру қос.</p>
+        <p><code>edit.php</code> файлында бос ат пен теріс баға тексерілмейді. <b class="pk-ask"><code>add.php</code> файлындағыдай тексеру қос.</b></p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Атын өшіріп, сақтап көр: базадағы ат өзгермей, бетте қызыл хабарлама шығуы керек. Браузер жібермей қойса, required сөзін уақытша алып таста.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>$qate айнымалысы</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
-        <h4><span class="pk-num" aria-hidden="true">14.</span> Сату транзакциясы</h4>
-        <p>SQL арқылы сат: 2-нөмірлі адам 5 Су (9-нөмір) алды, тапсырыс нөмірі 7, күні 2026-12-24. Қойманы да азайт.</p>
-        <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">customer_id</th><th class="num">product_id</th><th class="num">qty</th><th class="num">stock</th></tr></thead><tbody><tr><td class="num">2</td><td class="num">9</td><td class="num">5</td><td class="num">85</td></tr></tbody></table></div></div>
-        <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT o.customer_id, i.product_id, i.qty, p.stock FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id WHERE o.id = 7;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;COMMIT&quot;,&quot;rows&quot;:[[&quot;2&quot;,&quot;9&quot;,&quot;5&quot;,&quot;85&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үш өзгеріс, бір транзакция</p></details>
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Тапсырысты қайтару</h4>
+        <p>Сатып алушы 4-нөмірлі тапсырысты қайтарды, ішінде 1 Рюкзак (10-нөмірлі тауар) бар. <b class="pk-ask">Бір транзакцияда үш жұмыс орында: Рюкзактың қоймадағы санына 1 қос, <code>order_items</code> кестесінен тапсырыстың жолын өшір, <code>orders</code> кестесінен тапсырыстың өзін өшір.</b></p>
+        <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">qoima</th><th class="num">tapsyrys</th><th class="num">zholdar</th></tr></thead><tbody><tr><td class="num">6</td><td class="num">5</td><td class="num">13</td></tr></tbody></table></div></div>
+        <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT (SELECT stock FROM products WHERE id = 10) AS qoima, (SELECT COUNT(*) FROM orders) AS tapsyrys, (SELECT COUNT(*) FROM order_items) AS zholdar;&quot;,&quot;ordered&quot;:false,&quot;must&quot;:&quot;COMMIT&quot;,&quot;rows&quot;:[[&quot;6&quot;,&quot;5&quot;,&quot;13&quot;]]}'></div>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Қате қайда?</h4>
-        <p><code>$s = $db-&gt;prepare(&#39;UPDATE products SET price = ? WHERE id = ?&#39;); $s-&gt;execute([$id, $price]);</code> Код қатесіз орындалады, бірақ нәтижесі дұрыс емес. Не шатасқан? Бір сөзбен жаз.</p>
+        <p><code>$s = $db-&gt;prepare(&#39;UPDATE products SET price = ? WHERE id = ?&#39;); $s-&gt;execute([$id, $price]);</code> Код қатесіз орындалады, бірақ нәтижесі дұрыс емес. <b class="pk-ask">Мәндердің несі шатасқан?</b> <b class="pk-ask">Бір сөзбен жаз.</b></p>
         <div class="sq-task" data-task='{&quot;answers&quot;:[&quot;реті&quot;,&quot;рет&quot;,&quot;орны&quot;,&quot;мәндердің реті&quot;]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші ? қай мәнді күтеді?</p></details>
       </li>
       </ol>
     </section>
@@ -383,35 +373,30 @@ header(<span class="st-s">&#39;Location: index.php&#39;</span>);</code></pre></d
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Сатушы таңдасын</h4>
-        <p><code>sell.php</code> үшін бөлек форма жаса: сатып алушы тізімнен таңдалсын, саны жазылсын. Қоймада жетпесе, «Қоймада тек N дана бар» деген хабар шықсын.</p>
+        <p><b class="pk-ask"><code>sell.php</code> үшін бөлек форма жаса: сатып алушы тізімнен таңдалсын, саны қолмен жазылсын.</b> Қоймадағы сан жетпесе, «Қоймада тек N дана бар» деген хабар шықсын.</p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Қоймадағыдан көп сан жазып көр: тапсырыс құрылмай, қойма өзгермеуі керек. orders кестесінде артық жол жоғын тексер.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Тізімді customers кестесінен ал.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Айлық есеп</h4>
-        <p><code>esep.php</code> бетіне керек сұраныс: әр айдағы тапсырыс саны (<code>tapsyrys</code>) және түскен ақша (<code>tabys</code>). Бағандары: <code>zhyl</code>, <code>ai</code>, <code>tapsyrys</code>, <code>tabys</code>.</p>
+        <p><b class="pk-ask"><code>esep.php</code> бетіне керек сұранысты жаз.</b> <b class="pk-ask">Әр ай бойынша жылын (<code>zhyl</code>), айын (<code>ai</code>), тапсырыс санын (<code>tapsyrys</code>) және түскен ақшаны (<code>tabys</code>) шығар.</b></p>
         <div class="sq-want"><b>Шығуы керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">zhyl</th><th class="num">ai</th><th class="num">tapsyrys</th><th class="num">tabys</th></tr></thead><tbody><tr><td class="num">2026</td><td class="num">11</td><td class="num">3</td><td class="num">11960</td></tr><tr><td class="num">2026</td><td class="num">12</td><td class="num">3</td><td class="num">17140</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;2026&quot;,&quot;11&quot;,&quot;3&quot;,&quot;11960&quot;],[&quot;2026&quot;,&quot;12&quot;,&quot;3&quot;,&quot;17140&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>COUNT(DISTINCT o.id)</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Кіру беті</h4>
-        <p><code>users</code> кестесін (<code>login</code>, <code>password_hash</code>) құрып, кіру бетін жаса. Кірмеген адам <code>add.php</code>, <code>edit.php</code>, <code>delete.php</code> беттерін аша алмасын.</p>
+        <p><b class="pk-ask"><code>users</code> кестесін (<code>login</code>, <code>password_hash</code>) құрып, кіру бетін жаса.</b> Жүйеге кірмеген адам <code>add.php</code>, <code>edit.php</code>, <code>delete.php</code> беттерін аша алмасын.</p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Базада құпиясөздің өзі емес, $2y$ деп басталатын ұзын мәтін тұруы керек. Жүйеге кірмей add.php ашсаң, кіру бетіне жіберілуің керек.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>session_start(), password_hash, password_verify</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Өшірмей жасыру</h4>
-        <p>Сатылған тауар өшпейді, бірақ тізімнен кетуі керек. <code>products</code> кестесіне <code>hidden</code> бағанын қос (бүтін сан, міндетті, әдепкі 0) және 7-нөмірлі тауарды жасыр.</p>
+        <p>Сатылған тауарды өшіруге болмайды, бірақ оны тізімнен жасыруға болады. <b class="pk-ask"><code>products</code> кестесіне <code>hidden</code> бағанын (бүтін сан, міндетті, әдепкі мәні 0) қос.</b> <b class="pk-ask">Сосын 7-нөмірлі тауардың осы бағанына 1 жаз.</b></p>
         <div class="sq-want"><b>Соңында кестеде осылай көрінуі керек</b><div class="sq-scroll"><table class="sq-table"><thead><tr><th class="num">id</th><th>name</th><th class="num">hidden</th></tr></thead><tbody><tr><td class="num">1</td><td>Нан</td><td class="num">0</td></tr><tr><td class="num">2</td><td>Сүт</td><td class="num">0</td></tr><tr><td class="num">3</td><td>Шай</td><td class="num">0</td></tr><tr><td class="num">4</td><td>Алма шырыны</td><td class="num">0</td></tr><tr><td class="num">5</td><td>Дәптер</td><td class="num">0</td></tr><tr><td class="num">6</td><td>Қалам</td><td class="num">0</td></tr><tr><td class="num">7</td><td>Калькулятор</td><td class="num">1</td></tr><tr><td class="num">8</td><td>Шоколад</td><td class="num">0</td></tr><tr><td class="num">9</td><td>Су</td><td class="num">0</td></tr><tr><td class="num">10</td><td>Рюкзак</td><td class="num">0</td></tr></tbody></table></div></div>
         <div class="sq-task" data-task='{&quot;db&quot;:&quot;dukan&quot;,&quot;probe&quot;:&quot;SELECT id, name, hidden FROM products;&quot;,&quot;ordered&quot;:false,&quot;rows&quot;:[[&quot;1&quot;,&quot;Нан&quot;,&quot;0&quot;],[&quot;2&quot;,&quot;Сүт&quot;,&quot;0&quot;],[&quot;3&quot;,&quot;Шай&quot;,&quot;0&quot;],[&quot;4&quot;,&quot;Алма шырыны&quot;,&quot;0&quot;],[&quot;5&quot;,&quot;Дәптер&quot;,&quot;0&quot;],[&quot;6&quot;,&quot;Қалам&quot;,&quot;0&quot;],[&quot;7&quot;,&quot;Калькулятор&quot;,&quot;1&quot;],[&quot;8&quot;,&quot;Шоколад&quot;,&quot;0&quot;],[&quot;9&quot;,&quot;Су&quot;,&quot;0&quot;],[&quot;10&quot;,&quot;Рюкзак&quot;,&quot;0&quot;]]}'></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>ALTER TABLE, сосын UPDATE</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Қорытынды жоба</h4>
-        <p>Өз тақырыбыңды таңда: кітапхана, спорт клубы, мектеп журналы немесе кафе. Базасын құр және PHP бетін жаса. Кемінде үш кесте, екі сыртқы кілт, тізім, іздеу, қосу, өзгерту, өшіру және бір есеп беті болсын.</p>
+        <p>Өз тақырыбыңды таңда: кітапхана, спорт клубы, мектеп журналы немесе кафе. <b class="pk-ask">Соған база құр және PHP сайт жаса.</b> Кемінде үш кесте мен екі сыртқы кілт болсын. Сайтта тізім, іздеу, қосу, өзгерту, өшіру және бір есеп беті болсын.</p>
         <p class="sq-see"><b>Қалай тексеремін?</b> Тексеру тізімі: әр кестеде бастапқы кілт бар; байланыс «Дизайнер» бөлімінде көрінеді; мәндер тек ? арқылы барады; мәтін htmlspecialchars арқылы шығады; қате енгізгенде бет бұзылмайды; базаның .sql көшірмесі сақталған.</p>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен қағазға кестелер мен байланыстарын сал.</p></details>
       </li>
       </ol>
     </section>
@@ -425,11 +410,12 @@ header(<span class="st-s">&#39;Location: index.php&#39;</span>);</code></pre></d
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/v6-lesson.js?v=20261224"></script>
+<script src="/assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=8"></script>
 <script src="/assets/mint-learning.js?v=4"></script>
-<script src="/assets/sql-engine.js?v=20261226"></script>
-<script src="/assets/sql-view.js?v=20261226"></script>
-<script src="/assets/sql-course.js?v=20261226"></script>
+<script src="/assets/sql-engine.js?v=20261227"></script>
+<script src="/assets/sql-view.js?v=20261227"></script>
+<script src="/assets/sql-course.js?v=20261227"></script>
 </body>
 </html>

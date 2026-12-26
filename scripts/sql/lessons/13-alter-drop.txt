@@ -3,7 +3,7 @@ short: ALTER TABLE, DROP, TRUNCATE
 lead: Кесте құрып, дерек толтырдың. Сосын оған тағы бір баған керек екені белгілі болды. Кестені қайта құрудың қажеті жоқ, ALTER TABLE оны ішіндегі дерегімен бірге өзгертеді.
 db: dukan
 
-## ne | Дерек пен құрылыс
+## ne | Дерек және кесте құрылысы
 Өткен сабақта жолдардағы **деректі** өзгерттік. Енді кестенің **құрылысын**, яғни бағандарын өзгертеміз.
 
 | Нені өзгертеміз | Нұсқау |
@@ -11,7 +11,7 @@ db: dukan
 | Жолдардағы мән | `UPDATE` |
 | Кестенің бағандары | `ALTER TABLE` |
 
-## add | Баған қосу
+## add | Баған қосу: ADD
 Дүкенге тауардың штрих-коды керек болды:
 
 ```sql
@@ -30,7 +30,7 @@ SELECT id, name, unit FROM products LIMIT 3;
 
 `AFTER name` — «name бағанынан кейін қой» деген сөз. Ең басына қою үшін `FIRST` жазылады.
 
-## modify | Бағанның типін өзгерту
+## modify | Баған типін өзгерту: MODIFY
 `MODIFY` бағанның атын қалдырып, типі мен ережесін жаңартады. Бағаны тиынымен сақтайтын болдық:
 
 ```sql
@@ -49,7 +49,7 @@ MODIFY name VARCHAR(5) NOT NULL;
 SELECT name FROM products WHERE id IN (4, 7);
 ```
 
-## change | Атын өзгерту
+## change | Баған атын өзгерту: CHANGE
 `CHANGE` бағанның ескі атын, сосын жаңа атын және толық типін жазуды талап етеді:
 
 ```sql
@@ -68,7 +68,7 @@ SHOW TABLES;
 
 ! Баған немесе кесте атын өзгертсең, сайттағы ескі атпен жазылған сұраныстар бірден жұмысын тоқтатады. Сондықтан атты басында ойланып қойған дұрыс.
 
-## drop | Бағанды жою
+## drop | Бағанды жою: DROP
 
 ```sql
 ALTER TABLE customers
@@ -78,7 +78,7 @@ DESCRIBE customers;
 
 Бағанмен бірге ондағы барлық дерек жойылады.
 
-## shart | Шектеу мен индекс қосу
+## shart | Дайын кестеге шектеу қосу
 Кесте дайын болса да, жаңа ереже қоса аласың. Бір пошта екі адамға тіркелмесін:
 
 ```sql
@@ -93,7 +93,7 @@ DESCRIBE customers;
 ALTER TABLE customers ADD UNIQUE (city);
 ```
 
-## tazalau | DELETE, TRUNCATE, DROP
+## tazalau | DELETE, TRUNCATE, DROP айырмасы
 Үш нұсқау да «өшіреді», бірақ айырмасы үлкен:
 
 | Нұсқау | Не өшеді | WHERE бола ма | Нөмірлер |
@@ -118,7 +118,7 @@ INSERT INTO cities (name) VALUES ('Ақтау');
 SELECT * FROM cities;
 ```
 
-## pma | Батырмалармен өзгерту
+## pma | phpMyAdmin арқылы өзгерту
 Осы өзгерістерді «Структура» бетінде де жасауға болады.
 
 @pma Кестенің құрылысын өзгерту
@@ -130,7 +130,20 @@ SELECT * FROM cities;
 
 @img pma-structura.webp | 1280 | 520 | «Структура» беті: баған қосу, өзгерту және жою.
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+
+@guess MODIFY ішінде NOT NULL қайта жазылмады, сондықтан ереже жойылды: name жолының Null бағанында YES тұр.
+```sql
+ALTER TABLE products MODIFY name VARCHAR(200);
+DESCRIBE products;
+```
+@guess Жаңа бағанға әдепкі мән берілген, ол бар жолдарға да жазылды.
+```sql
+ALTER TABLE customers ADD bonus INT NOT NULL DEFAULT 100;
+SELECT id, name, bonus FROM customers;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug Баған қосқанда типін ұмытып кеткен.
 ```sql
@@ -156,7 +169,7 @@ ALTER TABLE products ADD price INT;
 ALTER TABLE products ADD old_price INT;
 ```
 
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Не керек | Код |
@@ -178,26 +191,29 @@ CREATE TABLE cities (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50) NOT NUL
 INSERT INTO cities (name) VALUES ('Алматы'), ('Астана'), ('Тараз');
 
 %% tasks mektep
-A|Пошта бағаны|`students` кестесіне 100 таңбалық `email` бағанын қос.|ALTER TABLE ... ADD|ALTER TABLE students ADD email VARCHAR(100); >> DESCRIBE students;
-A|Үйірме күні|`clubs` кестесіне 20 таңбалық `weekday` бағанын қос, әдепкі мәні `дүйсенбі` болсын.|DEFAULT 'дүйсенбі'|ALTER TABLE clubs ADD weekday VARCHAR(20) DEFAULT 'дүйсенбі'; >> SELECT title, weekday FROM clubs;
-A|Ұзынырақ ат|`clubs` кестесіндегі `title` бағанын 120 таңбалық, міндетті ет.|MODIFY title VARCHAR(120) NOT NULL|ALTER TABLE clubs MODIFY title VARCHAR(120) NOT NULL; >> DESCRIBE clubs;
-A|Аты өзгерсін|`students` кестесіндегі `phone` бағанының атын `tel` деп өзгерт, типі 20 таңбалық мәтін болып қалсын.|CHANGE phone tel VARCHAR(20)|ALTER TABLE students CHANGE phone tel VARCHAR(20); >> DESCRIBE students;
-A|Артық баған|`clubs` кестесінен `room` бағанын жой.|DROP room|ALTER TABLE clubs DROP room; >> SELECT * FROM clubs;
-A|Кестенің жаңа аты|`marks` кестесінің атын `grades` деп өзгерт.|RENAME TO|ALTER TABLE marks RENAME TO grades; >> SHOW TABLES;
-A@qala|Басынан баста|`cities` кестесін TRUNCATE арқылы тазалап, `Орал` қаласын қос. Нөмірі 1 болуы керек.|Екі нұсқау.|TRUNCATE TABLE cities;\nINSERT INTO cities (name) VALUES ('Орал'); >> SELECT * FROM cities;
-A@qala|Халқы|`cities` кестесіне `people` деген бүтін сан бағанын `id` бағанынан кейін қос.|AFTER id|ALTER TABLE cities ADD people INT AFTER id; >> DESCRIBE cities;
-A|Қай нұсқау?|Кестенің құрылысын өзгертетін екі сөзден тұратын нұсқауды жаз.|Бірінші сөзі ALTER.|=ALTER TABLE
-A|Кестенің өзін жоятын|DELETE, TRUNCATE, DROP. Қайсысы кестенің өзін де жояды?|Ол базаны да жоя алады.|=DROP;DROP TABLE
-B|Екі өзгеріс қатар|Бір ALTER ішінде екі өзгеріс жасауға болады, олар үтірмен бөлінеді. `clubs` кестесіне `fee` (бүтін сан, міндетті, әдепкі мәні 0) бағанын қос және `teacher` бағанын жой.|ADD ..., DROP ...|ALTER TABLE clubs ADD fee INT NOT NULL DEFAULT 0, DROP teacher; >> SELECT * FROM clubs;
-B|Баға бөлшек болсын|`marks` кестесіндегі `mark` бағанын `DECIMAL(4,1)` типіне өзгерт, міндетті болып қалсын. Сосын 1-нөмірлі бағаны 9.5 ет.|Алдымен MODIFY, сосын UPDATE|ALTER TABLE marks MODIFY mark DECIMAL(4,1) NOT NULL;\nUPDATE marks SET mark = 9.5 WHERE id = 1; >> SELECT id, subject, mark FROM marks WHERE id <= 3;
-B|Қайталанбас ат|Екі үйірменің аты бірдей болмауы керек. `clubs` кестесінің `title` бағанына қайталанбау ережесін қос.|ADD UNIQUE (title)|ALTER TABLE clubs ADD UNIQUE (title); >> DESCRIBE clubs;
-B|Толтырып үлгер|`students` кестесіне `level` бағанын (10 таңба) қосып, балы 80-нен төмен емес оқушыларға `жоғары` деп жаз.|ADD, сосын UPDATE ... WHERE|ALTER TABLE students ADD level VARCHAR(10);\nUPDATE students SET level = 'жоғары' WHERE score >= 80; >> SELECT name, score, level FROM students;
-B|Қандай ереже жоғалды?|`title VARCHAR(50) NOT NULL` бағанына `MODIFY title VARCHAR(80)` орындалды. Қандай ереже жойылып кетті? Екі сөзбен жаз.|MODIFY сипаттаманы толық ауыстырады.|=NOT NULL
-C|Аты мен тегін бөл|`students` кестесіне 50 таңбалық `surname` бағанын қосып, оған тегін жаз. Тегі — аты-жөннің соңғы сөзі.|SUBSTRING_INDEX(name, ' ', -1)|ALTER TABLE students ADD surname VARCHAR(50);\nUPDATE students SET surname = SUBSTRING_INDEX(name, ' ', -1); >> SELECT name, surname FROM students;
-C|Жақсы ат|`marks` кестесіндегі `day` бағанын `marked_at` деп өзгерт, типі `DATE`, міндетті. Сосын `teacher` бағанын (100 таңба) `subject` бағанынан кейін қос.|CHANGE, сосын ADD ... AFTER|ALTER TABLE marks CHANGE day marked_at DATE NOT NULL;\nALTER TABLE marks ADD teacher VARCHAR(100) AFTER subject; >> DESCRIBE marks;
-C|Шарт қосу|`marks` кестесіне баға 1 мен 10 аралығында болуы керек деген тексеру қос.|ADD CHECK (mark BETWEEN 1 AND 10)|ALTER TABLE marks ADD CHECK (mark BETWEEN 1 AND 10);\nINSERT INTO marks (student_id, subject, mark, day) VALUES (1, 'Химия', 10, '2026-12-01'); >> SELECT subject, mark FROM marks WHERE student_id = 1; !!CHECK
-C|Неге өшпейді?|`TRUNCATE TABLE clubs;` орындасаң, база қате береді. Себебі қай кестеде? Кестенің атын жаз.|clubs кестесіне сілтейтін сыртқы кілт қайда?|=members
-C|Өз кестеңді жетілдір|Өз компьютеріңде бұрын құрған кестеңе үш өзгеріс жаса: баған қос, біреуінің типін өзгерт, біреуінің атын ауыстыр. Әр қадамнан кейін DESCRIBE орында.|phpMyAdmin-нің «Структура» бөлімі де осы нұсқауларды өзі жазып береді.|~Деректердің орнында тұрғанын SELECT арқылы тексер. Ескі ережелер (NOT NULL, DEFAULT) жоғалмағанын DESCRIBE көрсетеді.
+A|Пошта бағаны|`students` кестесіне 100 таңбалық мәтін сақтайтын `email` бағанын қос.|ALTER TABLE students ADD email VARCHAR(100); >> DESCRIBE students;
++ Өзгеретін кестені көрсет: `ALTER TABLE students`.
++ Жаңа баған `ADD` сөзімен қосылады, одан кейін бағанның аты тұрады: `ADD email`.
++ Соңына типін жаз: 100 таңбалық мәтін — `VARCHAR(100)`.
+A|Үйірме күні|`clubs` кестесіне 20 таңбалық `weekday` бағанын қос. Әдепкі мәні `дүйсенбі` болсын.|ALTER TABLE clubs ADD weekday VARCHAR(20) DEFAULT 'дүйсенбі'; >> SELECT title, weekday FROM clubs;
+A|Ұзынырақ ат|`clubs` кестесіндегі `title` бағанының ұзындығын 120 таңбаға өзгерт. Баған міндетті болып қалсын.|ALTER TABLE clubs MODIFY title VARCHAR(120) NOT NULL; >> DESCRIBE clubs;
+A|Аты өзгерсін|`students` кестесіндегі `phone` бағанының атын `tel` деп өзгерт. Типі 20 таңбалық мәтін болып қалсын.|ALTER TABLE students CHANGE phone tel VARCHAR(20); >> DESCRIBE students;
+A|Артық баған|`clubs` кестесінен `room` бағанын жой.|ALTER TABLE clubs DROP room; >> SELECT * FROM clubs;
+A|Кестенің жаңа аты|`marks` кестесінің атын `grades` деп өзгерт.|ALTER TABLE marks RENAME TO grades; >> SHOW TABLES;
+A@qala|Басынан баста|`cities` кестесін `TRUNCATE` арқылы тазала да, `Орал` қаласын қос. Оның нөмірі 1 болуы керек.|TRUNCATE TABLE cities;\nINSERT INTO cities (name) VALUES ('Орал'); >> SELECT * FROM cities;
+A@qala|Халқы|`cities` кестесіне `people` деген бүтін сан бағанын қос. Ол `id` бағанынан кейін тұрсын.|ALTER TABLE cities ADD people INT AFTER id; >> DESCRIBE cities;
+A|Қай нұсқау?|Кестенің құрылысын өзгертетін екі сөзден тұратын нұсқауды жаз.|=ALTER TABLE
+A|Кестенің өзін жоятын|`DELETE`, `TRUNCATE`, `DROP`. Осылардың кестенің өзін де жоятынын жаз.|=DROP;DROP TABLE
+B|Екі өзгеріс қатар|Бір `ALTER TABLE` ішінде өзгерістер үтірмен бөлінеді. Осылай `clubs` кестесіне `fee` бағанын (бүтін сан, міндетті, әдепкі мәні 0) қос және `teacher` бағанын жой.|ALTER TABLE clubs ADD fee INT NOT NULL DEFAULT 0, DROP teacher; >> SELECT * FROM clubs;
+B|Баға бөлшек болсын|`marks` кестесіндегі `mark` бағанын `DECIMAL(4,1)` типіне өзгерт, міндетті болып қалсын. Сосын 1-нөмірлі бағаны 9.5-ке өзгерт.|ALTER TABLE marks MODIFY mark DECIMAL(4,1) NOT NULL;\nUPDATE marks SET mark = 9.5 WHERE id = 1; >> SELECT id, subject, mark FROM marks WHERE id <= 3;
+B|Қайталанбас ат|Екі үйірменің аты бірдей болмауы керек. `clubs` кестесінің `title` бағанына қайталанбау шектеуін қос.|ALTER TABLE clubs ADD UNIQUE (title); >> DESCRIBE clubs;
+B|Толтырып үлгер|`students` кестесіне `level` бағанын (10 таңбалық мәтін) қос. Сосын балы 80 және одан жоғары оқушылардың осы бағанына `жоғары` деп жаз.|ALTER TABLE students ADD level VARCHAR(10);\nUPDATE students SET level = 'жоғары' WHERE score >= 80; >> SELECT name, score, level FROM students;
+B|Қандай ереже жоғалды?|`title VARCHAR(50) NOT NULL` бағанына `MODIFY title VARCHAR(80)` орындалды. Жойылып кеткен шектеуді екі сөзбен жаз.|=NOT NULL
+C|Аты мен тегін бөл|`students` кестесіне 50 таңбалық `surname` бағанын қос. Сосын оған оқушының тегін жаз: `SUBSTRING_INDEX(name, ' ', -1)` аты-жөннің соңғы сөзін береді.|ALTER TABLE students ADD surname VARCHAR(50);\nUPDATE students SET surname = SUBSTRING_INDEX(name, ' ', -1); >> SELECT name, surname FROM students;
+C|Аты анық баған|`marks` кестесіндегі `day` бағанының атын `marked_at` деп өзгерт, типі `DATE`, міндетті болып қалсын. Сосын `subject` бағанынан кейін 100 таңбалық `teacher` бағанын қос.|ALTER TABLE marks CHANGE day marked_at DATE NOT NULL;\nALTER TABLE marks ADD teacher VARCHAR(100) AFTER subject; >> DESCRIBE marks;
+C|Баға шегі|Дайын кестеге тексеру `ADD CHECK (шарт)` арқылы қосылады. `marks` кестесіне баға 1 мен 10 аралығында болсын деген тексеру қос. Сосын 1-нөмірлі оқушыға `Химия` пәнінен 10 деген бағаны 2026-12-01 күнімен қос.|ALTER TABLE marks ADD CHECK (mark BETWEEN 1 AND 10);\nINSERT INTO marks (student_id, subject, mark, day) VALUES (1, 'Химия', 10, '2026-12-01'); >> SELECT subject, mark FROM marks WHERE student_id = 1; !!CHECK
+C|Неге өшпейді?|`TRUNCATE TABLE clubs;` орындасаң, база қате береді: бұл кестеге басқа кесте сілтейді. Сол кестенің атын жаз.|=members
+C|Өз кестеңді жетілдір|Өз компьютеріңде бұрын құрған кестеңе үш өзгеріс жаса: жаңа баған қос, бір бағанның типін өзгерт, бір бағанның атын ауыстыр. Әр қадамнан кейін `DESCRIBE` орында.|~Деректердің орнында тұрғанын SELECT арқылы тексер. Ескі ережелер (NOT NULL, DEFAULT) жоғалмағанын DESCRIBE көрсетеді.
 
 %% test 10
 t|Кестенің бағандарын өзгертетін нұсқау қайсысы?||ALTER TABLE|UPDATE|INSERT|SELECT|ALTER — «өзгерт», ол кестенің құрылысына әсер етеді.

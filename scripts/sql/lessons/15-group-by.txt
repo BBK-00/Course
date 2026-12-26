@@ -3,7 +3,7 @@ short: Әр топқа бөлек есеп және топты іріктеу
 lead: Енді бүкіл кестеге емес, әр санатқа, әр қалаға, әр айға бөлек есеп шығарамыз. Бұл — SQL-дің ең күшті құралдарының бірі.
 db: dukan
 
-## ne | Топтау деген не?
+## ne | Топтау ұғымы: GROUP BY
 Сөмкедегі тиындарды санағанда алдымен оларды құнына қарай бөліп қоясың: жүздіктер бөлек, елуліктер бөлек. Сосын әр үйіндіні санайсың. `GROUP BY` дәл осылай істейді.
 
 Әр санатта неше тауар бар?
@@ -32,7 +32,7 @@ ORDER BY adam DESC, city
 
 Санаты `NULL` болған тауарлар бөлек топ болады.
 
-## qosu | Әр топқа бірнеше есеп
+## qosu | Топқа бірнеше есеп шығару
 Топтың ішінде бес функцияның кез келгенін қолдануға болады:
 
 ```sql
@@ -45,7 +45,7 @@ FROM products
 GROUP BY category;
 ```
 
-## erezhe | Басты ереже
+## erezhe | Топтау ережесі
 `GROUP BY` бар сұраныста `SELECT` ішіне екі нәрсе ғана жазылады:
 - топтаған баған;
 - агрегат функция.
@@ -109,7 +109,7 @@ ORDER BY sany DESC
 | 6 | `ORDER BY` | Реттейді |
 | 7 | `LIMIT` | Керегін қалдырады |
 
-## ayi | Ай бойынша есеп
+## ayi | Ай бойынша топтау
 Дайын функцияның нәтижесі бойынша да топтауға болады. Әр айда неше тапсырыс түсті?
 
 ```sql
@@ -122,7 +122,18 @@ GROUP BY YEAR(order_date), MONTH(order_date);
 
 Екі баған бойынша топтасақ, екеуінің әр жұбы бөлек топ болады. Сондықтан 2025 жылдың желтоқсаны мен 2026 жылдың желтоқсаны қосылып кетпейді.
 
-## qate | Жиі кететін қателер
+## boljau | Нәтижені болжау
+
+@guess Үш санат және NULL тобы бар. Кеңседе — 3, Сусында — 3, Тағамда — 3, NULL тобында — 1.
+```sql
+SELECT category, COUNT(*) FROM products GROUP BY category;
+```
+@guess Айгерімнің (1-нөмір) үш тапсырысы бар, қалғандарында біреуден.
+```sql
+SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) >= 2;
+```
+
+## qateler | Типтік қателерді талдау
 
 @bug Топ санын WHERE ішінде тексеруге болмайды, ол кезде топ әлі жоқ. HAVING керек.
 ```sql
@@ -148,18 +159,7 @@ SELECT city, COUNT(*) AS n FROM customers ORDER BY n GROUP BY city;
 SELECT city, COUNT(*) AS n FROM customers GROUP BY city ORDER BY n, city;
 ```
 
-## boljam | Алдын ала болжа
-
-@guess Үш санат және NULL тобы бар. Кеңседе — 3, Сусында — 3, Тағамда — 3, NULL тобында — 1.
-```sql
-SELECT category, COUNT(*) FROM products GROUP BY category;
-```
-@guess Айгерімнің (1-нөмір) үш тапсырысы бар, қалғандарында біреуден.
-```sql
-SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) >= 2;
-```
-
-## este | Қысқаша
+## nusqaulyq | Ықшам нұсқаулық
 
 @sheet
 | Не керек | Код |
@@ -173,26 +173,29 @@ SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) >=
 @tip SELECT ішінде не топтаған баған, не агрегат функция тұрсын. WHERE — жолға, HAVING — топқа.
 
 %% tasks mektep
-A|Сыныптағы оқушылар|Әр сыныпта неше оқушы барын шығар: `class`, `sany`.|GROUP BY class|SELECT class, COUNT(*) AS sany FROM students GROUP BY class;
-A|Қала бойынша|Әр қаладан неше оқушы келгенін шығар: `city`, `sany`.|GROUP BY city|SELECT city, COUNT(*) AS sany FROM students GROUP BY city;
-A|Пәннің орташасы|Әр пәннің орташа бағасын шығар: `subject`, `orta`.|AVG(mark) AS orta|SELECT subject, AVG(mark) AS orta FROM marks GROUP BY subject;
-A|Сыныптың үздігі|Әр сыныптағы ең жоғары балды шығар: `class`, `eng`.|MAX(score)|SELECT class, MAX(score) AS eng FROM students GROUP BY class;
-A|Үйірме мүшелері|`members` кестесінен әр үйірмеде неше оқушы барын шығар: `club_id`, `sany`.|GROUP BY club_id|SELECT club_id, COUNT(*) AS sany FROM members GROUP BY club_id;
-A|Оқушының бағалары|Әр оқушының неше бағасы барын шығар: `student_id`, `sany`.|GROUP BY student_id|SELECT student_id, COUNT(*) AS sany FROM marks GROUP BY student_id;
-A|Туған жылы|Әр жылы неше оқушы туғанын шығар: `zhyl`, `sany`.|GROUP BY YEAR(birth)|SELECT YEAR(birth) AS zhyl, COUNT(*) AS sany FROM students GROUP BY YEAR(birth);
-A|Көп келген қалалар|Екіден көп оқушы келген қалаларды шығар: `city`, `sany`.|HAVING COUNT(*) > 2|SELECT city, COUNT(*) AS sany FROM students GROUP BY city HAVING COUNT(*) > 2;
-A|Ең төмен баға|Әр пәннен қойылған ең төмен бағаны шығар: `subject`, `eng_az`.|MIN(mark)|SELECT subject, MIN(mark) AS eng_az FROM marks GROUP BY subject;
-A|Қай сөз?|Дайын топтарды іріктейтін сөзді жаз.|WHERE емес.|=HAVING
-B|Рейтинг|Сыныптарды орташа балы бойынша жоғарысынан төменіне қарай шығар: `class`, `orta` (бір таңбаға дейін).|ROUND(AVG(score), 1), ORDER BY orta DESC|SELECT class, ROUND(AVG(score), 1) AS orta FROM students GROUP BY class ORDER BY orta DESC;
-B|Жақсы бағалар саны|Әр пәннен 9 және 10 деген баға неше рет қойылғанын шығар: `subject`, `sany`.|Алдымен WHERE mark >= 9|SELECT subject, COUNT(*) AS sany FROM marks WHERE mark >= 9 GROUP BY subject;
-B|Белсенді оқушылар|Екі немесе одан көп үйірмеге қатысатын оқушылардың нөмірін және үйірме санын (`sany`) шығар.|HAVING COUNT(*) >= 2|SELECT student_id, COUNT(*) AS sany FROM members GROUP BY student_id HAVING COUNT(*) >= 2;
-B|Ең танымал пән|Ең көп баға қойылған бір пәнді шығар: `subject`, `sany`.|ORDER BY sany DESC LIMIT 1|SELECT subject, COUNT(*) AS sany FROM marks GROUP BY subject ORDER BY sany DESC LIMIT 1;
-B|Сынып тізімі|Әр сыныптың оқушыларын бір жолға жина: `class`, `oqushylar`. Аттары нөмірі бойынша тұрсын.|GROUP_CONCAT(name ORDER BY id)|SELECT class, GROUP_CONCAT(name ORDER BY id) AS oqushylar FROM students GROUP BY class;
-C|Орташасы жоғары|Кемінде екі бағасы бар және орташасы 8-ден жоғары оқушыларды шығар: `student_id`, `sany`, `orta`.|HAVING ішінде екі шарт AND арқылы.|SELECT student_id, COUNT(*) AS sany, AVG(mark) AS orta FROM marks GROUP BY student_id HAVING COUNT(*) >= 2 AND AVG(mark) > 8;
-C|Құрдастар|Бір сыныпта бір жылы туған екі немесе одан көп оқушы болса, сол жұпты шығар: `class`, `zhyl`, `sany`.|GROUP BY class, YEAR(birth)|SELECT class, YEAR(birth) AS zhyl, COUNT(*) AS sany FROM students GROUP BY class, YEAR(birth) HAVING COUNT(*) >= 2;
-C|Күн бойынша|Екі және одан көп баға қойылған күндерді шығар: `day`, `sany`, `orta` (бүтінге дейін). Күні бойынша реттелсін.|ROUND(AVG(mark))|SELECT day, COUNT(*) AS sany, ROUND(AVG(mark)) AS orta FROM marks GROUP BY day HAVING COUNT(*) >= 2 ORDER BY day;
-C@dukan|Ең көп сатылған|«Дүкен» базасындағы `order_items` кестесінен жалпы саны (`dana`) бойынша ең көп сатылған үш тауардың нөмірін шығар. Саны тең болса, нөмірі кішісі бірінші тұрсын.|SUM(qty), ORDER BY dana DESC, product_id LIMIT 3|SELECT product_id, SUM(qty) AS dana FROM order_items GROUP BY product_id ORDER BY dana DESC, product_id LIMIT 3;
-C|Деңгей бойынша|Оқушыларды деңгейге бөліп сана: балы 80-нен төмен емес — `жоғары`, қалғаны — `орташа`. Балы жоқтар есепке кірмесін. Бағандары: `dengey`, `sany`.|GROUP BY IF(score >= 80, 'жоғары', 'орташа')|SELECT IF(score >= 80, 'жоғары', 'орташа') AS dengey, COUNT(*) AS sany FROM students WHERE score IS NOT NULL GROUP BY IF(score >= 80, 'жоғары', 'орташа');
+A|Сыныптағы оқушылар|Әр сыныптағы оқушы санын шығар: `class`, `sany`.|SELECT class, COUNT(*) AS sany FROM students GROUP BY class;
++ Әр сыныпқа бір жол керек, демек сынып бойынша топтаймыз: `GROUP BY class`.
++ Топтағы жолдарды `COUNT(*)` санайды, оған `sany` деген ат береміз.
++ `SELECT` ішінде топтаған баған мен агрегат функция ғана тұрады.
+A|Қала бойынша|Әр қаладан келген оқушылардың санын шығар: `city`, `sany`.|SELECT city, COUNT(*) AS sany FROM students GROUP BY city;
+A|Пәннің орташасы|Әр пәннің орташа бағасын шығар: `subject`, `orta`.|SELECT subject, AVG(mark) AS orta FROM marks GROUP BY subject;
+A|Сыныптың үздігі|Әр сыныптағы ең жоғары балды шығар: `class`, `eng`.|SELECT class, MAX(score) AS eng FROM students GROUP BY class;
+A|Үйірме мүшелері|`members` кестесінен әр үйірменің мүше санын шығар: `club_id`, `sany`.|SELECT club_id, COUNT(*) AS sany FROM members GROUP BY club_id;
+A|Әр оқушының баға саны|`marks` кестесінен әр оқушының неше бағасы барын шығар: `student_id`, `sany`.|SELECT student_id, COUNT(*) AS sany FROM marks GROUP BY student_id;
+A|Жыл бойынша санақ|Әр жылы туған оқушылардың санын шығар: `zhyl`, `sany`.|SELECT YEAR(birth) AS zhyl, COUNT(*) AS sany FROM students GROUP BY YEAR(birth);
+A|Көп келген қалалар|Екіден көп оқушы келген қалаларды шығар: `city`, `sany`.|SELECT city, COUNT(*) AS sany FROM students GROUP BY city HAVING COUNT(*) > 2;
+A|Ең төмен баға|Әр пәннен қойылған ең төмен бағаны шығар: `subject`, `eng_az`.|SELECT subject, MIN(mark) AS eng_az FROM marks GROUP BY subject;
+A|Алғашқы қосылған күн|`members` кестесінен әр үйірмеге алғашқы оқушы жазылған күнді шығар: `club_id`, `algash`.|SELECT club_id, MIN(joined) AS algash FROM members GROUP BY club_id;
+B|Рейтинг|Сыныптарды орташа балы жоғарысынан төменіне қарай шығар: `class`, `orta`. Орташасын үтірден кейін бір цифрға дейін дөңгелекте.|SELECT class, ROUND(AVG(score), 1) AS orta FROM students GROUP BY class ORDER BY orta DESC;
+B|Жақсы бағалар саны|Әр пәннен 9 және одан жоғары баға неше рет қойылғанын шығар: `subject`, `sany`.|SELECT subject, COUNT(*) AS sany FROM marks WHERE mark >= 9 GROUP BY subject;
+B|Бірнеше үйірмеге барушылар|`members` кестесінен екі немесе одан көп үйірмеге жазылған оқушыларды шығар: `student_id`, `sany`.|SELECT student_id, COUNT(*) AS sany FROM members GROUP BY student_id HAVING COUNT(*) >= 2;
+B|Ең танымал пән|Ең көп баға қойылған бір пәнді шығар: `subject`, `sany`.|SELECT subject, COUNT(*) AS sany FROM marks GROUP BY subject ORDER BY sany DESC LIMIT 1;
+B|Сынып тізімі|`GROUP_CONCAT` арқылы әр сыныптың оқушыларын бір жолға жинап шығар: `class`, `oqushylar`. Аттары нөмірі бойынша тұрсын.|SELECT class, GROUP_CONCAT(name ORDER BY id) AS oqushylar FROM students GROUP BY class;
+C|Орташасы жоғары|Кемінде екі бағасы бар және орташасы 8-ден жоғары оқушыларды шығар: `student_id`, `sany`, `orta`.|SELECT student_id, COUNT(*) AS sany, AVG(mark) AS orta FROM marks GROUP BY student_id HAVING COUNT(*) >= 2 AND AVG(mark) > 8;
+C|Құрдастар|Бір сыныпта бір жылы туған екі немесе одан көп оқушысы бар топтарды шығар: `class`, `zhyl`, `sany`.|SELECT class, YEAR(birth) AS zhyl, COUNT(*) AS sany FROM students GROUP BY class, YEAR(birth) HAVING COUNT(*) >= 2;
+C|Күн бойынша|Екі және одан көп баға қойылған күндерді күні бойынша реттеп шығар: `day`, `sany`, `orta`. Орташасын бүтінге дейін дөңгелекте.|SELECT day, COUNT(*) AS sany, ROUND(AVG(mark)) AS orta FROM marks GROUP BY day HAVING COUNT(*) >= 2 ORDER BY day;
+C@dukan|Ең көп сатылған|«Дүкен» базасындағы `order_items` кестесінен ең көп сатылған үш тауарды шығар: `product_id`, `dana`. Саны тең болса, нөмірі кішісі бірінші тұрсын.|SELECT product_id, SUM(qty) AS dana FROM order_items GROUP BY product_id ORDER BY dana DESC, product_id LIMIT 3;
+C|Деңгей бойынша|Оқушыларды екі деңгейге бөліп сана: балы 80 және одан жоғары — `жоғары`, қалғаны — `орташа`. Балы белгісіз оқушы кірмесін. Әр деңгейді және ондағы оқушы санын шығар: `dengey`, `sany`.|SELECT IF(score >= 80, 'жоғары', 'орташа') AS dengey, COUNT(*) AS sany FROM students WHERE score IS NOT NULL GROUP BY IF(score >= 80, 'жоғары', 'орташа');
 
 %% test 10
 t|GROUP BY не істейді?||Мәні бірдей жолдарды топқа жинайды|Жолдарды реттейді|Бағандарды біріктіреді|Кестелерді қосады|Әр топтан бір жол шығады.
@@ -208,7 +211,7 @@ c||[shop] SELECT client_id FROM sales GROUP BY client_id HAVING SUM(total) > 750
 c||[shop] SELECT client_id, SUM(total) FROM sales WHERE total > 4000 GROUP BY client_id;|1, 5000\n2, 7000|1, 8000\n2, 7000|2, 7000|1, 3000|3000 теңгелік жол топтаудан бұрын алынып тасталды.
 c|Қандай жауап шығады?|[pupils] SELECT city, COUNT(*) FROM pupils WHERE COUNT(*) > 1 GROUP BY city;|Қате #1111|Алматы, 2|Бос нәтиже|2|Агрегат функция WHERE ішінде жұмыс істемейді, HAVING керек.
 c||[pupils] SELECT COUNT(*) FROM pupils GROUP BY city ORDER BY COUNT(*) DESC LIMIT 1;|2|4|1|Алматы|Ең үлкен топта екі оқушы бар.
-e|Сұраныс бөліктерінің дұрыс реті қайсысы?||WHERE, GROUP BY, HAVING, ORDER BY|GROUP BY, WHERE, HAVING, ORDER BY|WHERE, HAVING, GROUP BY, ORDER BY|ORDER BY, WHERE, GROUP BY, HAVING|Іріктейміз, топтаймыз, топты іріктейміз, реттейміз.
+e|Топтау бар сұраныстың бөліктері қай ретпен жазылады?||WHERE, GROUP BY, HAVING, ORDER BY|GROUP BY, WHERE, HAVING, ORDER BY|WHERE, HAVING, GROUP BY, ORDER BY|ORDER BY, WHERE, GROUP BY, HAVING|Іріктейміз, топтаймыз, топты іріктейміз, реттейміз.
 e|«Әр қаладағы орташа балл» сұранысын таңда.||SELECT city, AVG(score) FROM t GROUP BY city;|SELECT city, AVG(score) FROM t;|SELECT AVG(city) FROM t GROUP BY score;|SELECT city FROM t HAVING AVG(score);|Қала бойынша топтап, әр топтың орташасын аламыз.
 e|«Үштен көп тауары бар санаттар» шартын таңда.||HAVING COUNT(*) > 3|WHERE COUNT(*) > 3|LIMIT 3|ORDER BY COUNT(*) > 3|Топ саны HAVING ішінде тексеріледі.
 t|GROUP BY class, city жазылса, топтар қалай жиналады?||Сынып пен қаланың әр жұбы — бөлек топ|Тек сынып бойынша|Тек қала бойынша|Екі бөлек кесте шығады|Екі мәні де бірдей жолдар бір топқа түседі.
