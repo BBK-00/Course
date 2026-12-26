@@ -15,7 +15,7 @@
     const ideas = document.querySelector('#theory .pt-ideas');
     const sec = document.createElement('section');
     sec.className = 'pt-section pt-summary';
-    sec.innerHTML = '<h2>Бүгінгі негізгі ойлар</h2>';
+    sec.innerHTML = '<h2>Сабақтың негізгі тұжырымдары</h2>';
     if (ideas) sec.append(ideas.cloneNode(true));
     document.querySelectorAll('#theory .pt-tip').forEach(t => sec.append(t.cloneNode(true)));
     if (document.querySelector('[data-python-practice]')) {

@@ -10,7 +10,11 @@ export const highlight = code => code.split(KEYWORDS).map((w, i) => {
   return `<span class="st-${kind}">${esc(w)}</span>`;
 }).join('');
 /* `код` белгісі бар қысқа мәтін */
-export const md = text => esc(text).replace(/`([^`]+)`/g, (_, code) => code.includes('\n') ? `<code class="st-multi">${code}</code>` : `<code>${code}</code>`).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+export const md = text => esc(text).split(/(`[^`]+`)/).map((part, i) => {
+  if (!(i % 2)) return part;
+  const code = part.slice(1, -1).replace(/\*/g, '&#42;');
+  return code.includes('\n') ? `<code class="st-multi">${code}</code>` : `<code>${code}</code>`;
+}).join('').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/&#42;/g, '*');
 
 const examples = [];
 export const p = text => `<p>${md(text)}</p>`;
@@ -23,16 +27,18 @@ export function rows(list) {
 /* Код және астындағы экран */
 export function block(code, out, input = '') {
   examples.push({ code, out, input });
-  return `<div class="st-block"><pre class="st-src"><code>${highlight(code)}</code></pre>${input ? `<p class="st-given">Енгізілгені: <code>${esc(input).replace(/\n/g, '</code> және <code>')}</code></p>` : ''}<pre class="st-screen" aria-label="Экранға шығатыны">${esc(out)}</pre></div>`;
+  return `<div class="st-block"><pre class="st-src"><code>${highlight(code)}</code></pre>${input ? `<p class="st-given">Енгізілгені: <code>${esc(input).replace(/\n/g, '</code> және <code>')}</code></p>` : ''}${screen(out)}</div>`;
 }
 export const table = (head, body) => `<div class="st-scroll"><table class="st-table"><thead><tr>${head.map(h => `<th>${md(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 export const demo = (name, data) => `<div class="st-demo" data-demo="${name}">${data ? `<script type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : ''}<noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>`;
 export const note = text => `<p class="st-note">${md(text)}</p>`;
 export const split = (left, right) => `<div class="st-split"><div>${left}</div><div>${right}</div></div>`;
+/* Ашылатын карточканың басы: нөмірі, белгісі, батырмасы. Астында код тұрады */
+const cardHead = (i, badge, ask, code) => `<summary><span class="st-bar"><b class="st-no">${i + 1}</b>${badge}<span class="st-open"><i>${ask}</i><i>Жасыру</i></span></span><code>${highlight(code)}</code></summary>`;
 /* Алдымен болжайды, содан кейін басып тексереді */
 export function predict(list) {
   for (const [code, out] of list) examples.push({ code, out });
-  return `<div class="st-predict">${list.map(([code, out, why]) => `<details><summary><code>${highlight(code)}</code><span>Жауабын көру</span></summary><div><output>${esc(out)}</output><p>${md(why)}</p></div></details>`).join('')}</div>`;
+  return `<div class="st-predict">${list.map(([code, out, why], i) => `<details>${cardHead(i, '<span class="st-badge ask">Не шығады?</span>', 'Жауабын көру', code)}<div><output>${esc(out)}</output><p>${md(why)}</p></div></details>`).join('')}</div>`;
 }
 /* Дайын кодтың нақты Python-дағы шығысы. Код өзгерсе: node scripts/build-python-traces.mjs */
 const outputsFile = new URL('./python-outputs.json', import.meta.url);
@@ -46,13 +52,13 @@ function realOutput(code, input = '') {
 const screen = (text, bad) => text === '' ? '<pre class="st-screen empty">Экранға ештеңе шықпайды</pre>' : `<pre class="st-screen${bad ? ' bad' : ''}" aria-label="Экранға шығатыны">${esc(text)}</pre>`;
 /* Қате код пен дұрыс нұсқасы: екеуі де толық жазылады, астында экранға шығатыны. setup — алғашқы жолдары */
 export function mistakes(list) {
-  return `<div class="st-bugs">${list.map(m => {
+  return `<div class="st-bugs">${list.map((m, i) => {
     const bad = (m.setup || '') + m.bad, fix = (m.setup || '') + m.fix;
     /* skip — шексіз цикл сияқты, іске қосуға болмайтын код. Экранын shows айтады */
     if (!m.skip) examples.push({ code: bad, error: m.error || null, input: m.input, shown: realOutput(bad, m.input) });
     examples.push({ code: fix, input: m.input, shown: realOutput(fix, m.input) });
     const given = m.input ? `<p class="st-given">Енгізілгені: <code>${esc(m.input)}</code></p>` : '';
-    return `<details><summary><code>${highlight(bad)}</code><span>${esc(m.label || m.error || 'қате шықпайды, бірақ нәтиже бұрыс')}</span></summary><div>${given}${screen(m.skip ? m.shows : realOutput(bad, m.input), m.skip || m.error)}<p>${md(m.why)}</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>${highlight(fix)}</code></pre>${given}${screen(realOutput(fix, m.input))}</div></div></details>`;
+    return `<details>${cardHead(i, `<span class="st-badge${m.error ? '' : ' quiet'}">${esc(m.label || m.error || 'Нәтижесі бұрыс')}</span>`, 'Қатесін көру', bad)}<div>${given}${screen(m.skip ? m.shows : realOutput(bad, m.input), m.skip || m.error)}<p>${md(m.why)}</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>${highlight(fix)}</code></pre>${given}${screen(realOutput(fix, m.input))}</div></div></details>`;
   }).join('')}</div>`;
 }
 /* Қадамдап орындау: әр tab — нақты код және дайын кадрлар */
@@ -76,12 +82,12 @@ export function run(tabs) {
     return { name: tab.name, input: tab.input, code: code.map(highlight), frames };
   }));
 }
-export const sheet = (list, tip) => `<div class="pt-ideas st-sheet">${table(['Код', 'Не істейді'], list)}</div>${tip ? `<aside class="pt-tip"><b>Есте сақта</b><p>${md(tip)}</p></aside>` : ''}`;
+export const sheet = (list, tip) => `<p class="st-p">Сабақтың маңызды тұстары бір жерде.</p><div class="pt-ideas st-sheet">${table(['Код', 'Не істейді'], list)}</div>${tip ? `<aside class="pt-tip"><b>Есте сақта</b><p>${md(tip)}</p></aside>` : ''}`;
 
 /* Сабақтарда қайталанатын бөлімдер */
-export const bugs = (intro, list) => ['qateler', 'Қай жерде қате?', p(intro) + mistakes(list)];
-export const guess = (list, intro = 'Нәтижесін ойша айт, содан кейін басып тексер.') => ['boljau', 'Алдымен болжап көр', p(intro) + predict(list)];
-export const recap = (list, tip) => ['shpargalka', 'Шпаргалка', sheet(list, tip)];
+export const bugs = (intro, list) => ['qateler', 'Типтік қателерді талдау', p(intro) + mistakes(list)];
+export const guess = (list, intro = 'Нәтижесін ойша айт, содан кейін басып тексер.') => ['boljau', 'Нәтижені болжау', p(intro) + predict(list)];
+export const recap = (list, tip) => ['nusqaulyq', 'Ықшам нұсқаулық', sheet(list, tip)];
 
 export function build(make) {
   examples.length = 0;

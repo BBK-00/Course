@@ -9,13 +9,13 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-strings.css?v=6">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -43,7 +43,7 @@
     </a></li>
     <li><a class="topic" href="04-arifmetika.html">
       <div class="topic-top"><span class="num">04</span></div>
-      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Арифметика, амалдардың орындалу реті, түрлендіру және өзіндік жаттығу.</span>
+      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Жеті арифметикалық амалды, олардың ретін және мәтінді санға айналдыруды үйрен.</span>
     </a></li>
     <li><a class="topic" href="05-salystyru-logika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">05</span></div>
@@ -58,19 +58,19 @@
     <ol class="topics">
     <li><a class="topic" href="07-if-operatory.html">
       <div class="topic-top"><span class="num">07</span></div>
-      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">if шарты, блок-схема, код жазу және өзіндік тест.</span>
+      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">Бағдарлама шартты тексеріп, жолды орындау керек пе, жоқ па, өзі шешеді.</span>
     </a></li>
     <li><a class="topic" href="08-if-else-elif.html">
       <div class="topic-top"><span class="num">08</span></div>
-      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">if–else және elif, интерактивті мысалдар мен шекаралық есептер.</span>
+      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">Екі не одан көп жолдың ішінен дәл біреуін таңдайтын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="09-kuramdy-shart.html">
       <div class="topic-top"><span class="num">09</span></div>
-      <span class="t">Құрамды шарттарды программалау</span><span class="s">and, or, not, ақиқат кестесі және өзіндік жаттығу.</span>
+      <span class="t">Құрамды шарттарды программалау</span><span class="s">Бір if ішінде бірнеше талапты and, or, not арқылы қатар тексер.</span>
     </a></li>
     <li><a class="topic" href="10-kiristirilgen-shart.html">
       <div class="topic-top"><span class="num">10</span></div>
-      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Кірістірілген шарттар, else жұбы, кодты талдау және өзіндік жаттығу.</span>
+      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Бірінші сұрақтың жауабына қарай екінші сұрақты қоятын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="11-tarmaqtalu-praktika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">11</span></div>
@@ -81,7 +81,7 @@
     <ol class="topics">
     <li><a class="topic" href="12-for-range.html">
       <div class="topic-top"><span class="num">12</span></div>
-      <span class="t">for циклі және range() функциясы</span><span class="s">range(), қадамдық анимация, жинақтаушы қорап және өзіндік жаттығу.</span>
+      <span class="t">for циклі және range() функциясы</span><span class="s">Бір әрекетті қажетінше қайталат: сандарды шығар, сана, қос және сүзгіден өткіз.</span>
     </a></li>
     <li><a class="topic" href="13-while-cikli.html" data-theory-fallback>
       <div class="topic-top"><span class="num">13</span></div>
@@ -154,21 +154,21 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#keste">Тізімдердің тізімі</a><a href="#indeks">Алдымен жол, сосын баған</a><a href="#aralau">Кестені аралау</a><a href="#shygaru">Кестені әдемі шығару</a><a href="#engizu">Кестені пернетақтадан оқу</a><a href="#nol">Нөлдік кесте және * 2 тұзағы</a><a href="#shart">Шартпен іздеу</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#keste">Екі өлшемді массив ұғымы</a><a href="#indeks">Элементтің жол және баған индексі</a><a href="#aralau">Екі өлшемді массивті аралау</a><a href="#shygaru">Екі өлшемді массивті кесте түрінде шығару</a><a href="#engizu">Екі өлшемді массивті енгізу</a><a href="#nol">Нөлдік массив құру</a><a href="#shart">Элементтерді шарт бойынша іздеу</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="keste">
-    <h2>Тізімдердің тізімі</h2>
+    <h2>Екі өлшемді массив ұғымы</h2>
     <p>Кинотеатрдағы орынды екі сан анықтайды: қатар және орын. Екі өлшемді массив те солай құрылған. Сыртқы тізімнің әр элементі — бір жол, ол да тізім.</p><div class="st-rows"><div><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>, <span class="st-n">6</span>],</code></div><div><code>     [<span class="st-n">1</span>, <span class="st-n">3</span>, <span class="st-n">5</span>]]</code></div><div><code><span class="st-k">print</span>(<span class="st-k">len</span>(a))</code><output>2</output></div><div><code><span class="st-k">print</span>(<span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code><output>3</output></div><div><code><span class="st-k">print</span>(a[<span class="st-n">1</span>])</code><output>[1, 3, 5]</output></div><div><code><span class="st-k">print</span>(a[<span class="st-n">1</span>][<span class="st-n">2</span>])</code><output>5</output></div></div>
   </section>
   <section class="st-sec" id="indeks">
-    <h2>Алдымен жол, сосын баған</h2>
+    <h2>Элементтің жол және баған индексі</h2>
     <p>Ұяшықты бас. <code>a[r]</code> бүкіл жолды алады, <code>a[r][c]</code> сол жолдан бір элементті таңдайды.</p><div class="st-demo" data-demo="table"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Екі индекс те 0-ден басталады. Теріс индекс те жарайды: <code>a[0][-1]</code> — бірінші жолдың соңғы элементі.</p>
   </section>
   <section class="st-sec" id="aralau">
-    <h2>Кестені аралау</h2>
+    <h2>Екі өлшемді массивті аралау</h2>
     <p>Сыртқы цикл жолдарды, ішкісі сол жолдың элементтерін береді. Мәнді өзгерту немесе орнын білу керек болса, индекспен арала.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Мәндер бойынша","code":["a = [[\u003cspan class=\"st-n\">2\u003c/span>, \u003cspan class=\"st-n\">4\u003c/span>, \u003cspan class=\"st-n\">6\u003c/span>], [\u003cspan class=\"st-n\">1\u003c/span>, \u003cspan class=\"st-n\">3\u003c/span>, \u003cspan class=\"st-n\">5\u003c/span>]]","\u003cspan class=\"st-k\">for\u003c/span> row \u003cspan class=\"st-k\">in\u003c/span> a:","    \u003cspan class=\"st-k\">for\u003c/span> x \u003cspan class=\"st-k\">in\u003c/span> row:","        \u003cspan class=\"st-k\">print\u003c/span>(x, end=\u003cspan class=\"st-s\">&quot; &quot;\u003c/span>)","    \u003cspan class=\"st-k\">print\u003c/span>()"],"frames":[{"line":1,"vars":[],"out":"","note":"2 жол, 3 баған.","grid":[["2","4","6"],["1","3","5"]],"at":[]},{"line":2,"vars":[["row","[2, 4, 6]"]],"out":"","note":"row — бүтін бір жол: [2, 4, 6].","grid":[["2","4","6"],["1","3","5"]],"at":[],"new":[]},{"line":3,"vars":[["row","[2, 4, 6]"],["x","2"]],"out":"","note":"Кезекті мән: x = 2.","grid":[["2","4","6"],["1","3","5"]],"at":[0,0],"new":[]},{"line":4,"vars":[["row","[2, 4, 6]"],["x","2"]],"out":"2 ","note":"Нәтиже экранға шықты.","grid":[["2","4","6"],["1","3","5"]],"at":[0,0],"new":[]},{"line":3,"vars":[["row","[2, 4, 6]"],["x","4"]],"out":"2 ","note":"Кезекті мән: x = 4.","grid":[["2","4","6"],["1","3","5"]],"at":[0,1],"new":[]},{"line":4,"vars":[["row","[2, 4, 6]"],["x","4"]],"out":"2 4 ","note":"Нәтиже экранға шықты.","grid":[["2","4","6"],["1","3","5"]],"at":[0,1],"new":[]},{"line":3,"vars":[["row","[2, 4, 6]"],["x","6"]],"out":"2 4 ","note":"Кезекті мән: x = 6.","grid":[["2","4","6"],["1","3","5"]],"at":[0,2],"new":[]},{"line":4,"vars":[["row","[2, 4, 6]"],["x","6"]],"out":"2 4 6 ","note":"Нәтиже экранға шықты.","grid":[["2","4","6"],["1","3","5"]],"at":[0,2],"new":[]},{"line":3,"vars":[["row","[2, 4, 6]"],["x","6"]],"out":"2 4 6 ","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["2","4","6"],["1","3","5"]],"at":[],"new":[]},{"line":5,"vars":[["row","[2, 4, 6]"],["x","6"]],"out":"2 4 6 ","note":"Жол бітті, келесі қатарға көшеміз.","grid":[["2","4","6"],["1","3","5"]],"at":[0,null],"new":[]},{"line":2,"vars":[["row","[1, 3, 5]"],["x","6"]],"out":"2 4 6 ","note":"row — бүтін бір жол: [1, 3, 5].","grid":[["2","4","6"],["1","3","5"]],"at":[1,null],"new":[]},{"line":3,"vars":[["row","[1, 3, 5]"],["x","1"]],"out":"2 4 6 ","note":"Кезекті мән: x = 1.","grid":[["2","4","6"],["1","3","5"]],"at":[1,0],"new":[]},{"line":4,"vars":[["row","[1, 3, 5]"],["x","1"]],"out":"2 4 6 \n1 ","note":"Нәтиже экранға шықты.","grid":[["2","4","6"],["1","3","5"]],"at":[1,0],"new":[]},{"line":3,"vars":[["row","[1, 3, 5]"],["x","3"]],"out":"2 4 6 \n1 ","note":"Кезекті мән: x = 3.","grid":[["2","4","6"],["1","3","5"]],"at":[1,1],"new":[]},{"line":4,"vars":[["row","[1, 3, 5]"],["x","3"]],"out":"2 4 6 \n1 3 ","note":"Нәтиже экранға шықты.","grid":[["2","4","6"],["1","3","5"]],"at":[1,1],"new":[]},{"line":3,"vars":[["row","[1, 3, 5]"],["x","5"]],"out":"2 4 6 \n1 3 ","note":"Кезекті мән: x = 5.","grid":[["2","4","6"],["1","3","5"]],"at":[1,2],"new":[]},{"line":4,"vars":[["row","[1, 3, 5]"],["x","5"]],"out":"2 4 6 \n1 3 5 ","note":"Нәтиже экранға шықты.","grid":[["2","4","6"],["1","3","5"]],"at":[1,2],"new":[]},{"line":3,"vars":[["row","[1, 3, 5]"],["x","5"]],"out":"2 4 6 \n1 3 5 ","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["2","4","6"],["1","3","5"]],"at":[],"new":[]},{"line":5,"vars":[["row","[1, 3, 5]"],["x","5"]],"out":"2 4 6 \n1 3 5 ","note":"Жол бітті, келесі қатарға көшеміз.","grid":[["2","4","6"],["1","3","5"]],"at":[1,null],"new":[]},{"line":2,"vars":[["row","[1, 3, 5]"],["x","5"]],"out":"2 4 6 \n1 3 5 ","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["2","4","6"],["1","3","5"]],"at":[],"new":[]}]},{"name":"Индекстер бойынша","code":["a = [[\u003cspan class=\"st-n\">2\u003c/span>, \u003cspan class=\"st-n\">4\u003c/span>, \u003cspan class=\"st-n\">6\u003c/span>], [\u003cspan class=\"st-n\">1\u003c/span>, \u003cspan class=\"st-n\">3\u003c/span>, \u003cspan class=\"st-n\">5\u003c/span>]]","\u003cspan class=\"st-k\">for\u003c/span> r \u003cspan class=\"st-k\">in\u003c/span> \u003cspan class=\"st-k\">range\u003c/span>(\u003cspan class=\"st-k\">len\u003c/span>(a)):","    \u003cspan class=\"st-k\">for\u003c/span> c \u003cspan class=\"st-k\">in\u003c/span> \u003cspan class=\"st-k\">range\u003c/span>(\u003cspan class=\"st-k\">len\u003c/span>(a[r])):","        a[r][c] *= \u003cspan class=\"st-n\">10\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(a)"],"frames":[{"line":1,"vars":[],"out":"","note":"2 жол, 3 баған.","grid":[["2","4","6"],["1","3","5"]],"at":[]},{"line":2,"vars":[["r","0"]],"out":"","note":"Кезекті мән: r = 0.","grid":[["2","4","6"],["1","3","5"]],"at":[],"new":[]},{"line":3,"vars":[["r","0"],["c","0"]],"out":"","note":"Кезекті мән: c = 0.","grid":[["2","4","6"],["1","3","5"]],"at":[0,0],"new":[]},{"line":4,"vars":[["r","0"],["c","0"]],"out":"","note":"a[0][0] он есе өсті.","grid":[["20","4","6"],["1","3","5"]],"at":[0,0],"new":[[0,0]]},{"line":3,"vars":[["r","0"],["c","1"]],"out":"","note":"Кезекті мән: c = 1.","grid":[["20","4","6"],["1","3","5"]],"at":[0,1],"new":[]},{"line":4,"vars":[["r","0"],["c","1"]],"out":"","note":"a[0][1] он есе өсті.","grid":[["20","40","6"],["1","3","5"]],"at":[0,1],"new":[[0,1]]},{"line":3,"vars":[["r","0"],["c","2"]],"out":"","note":"Кезекті мән: c = 2.","grid":[["20","40","6"],["1","3","5"]],"at":[0,2],"new":[]},{"line":4,"vars":[["r","0"],["c","2"]],"out":"","note":"a[0][2] он есе өсті.","grid":[["20","40","60"],["1","3","5"]],"at":[0,2],"new":[[0,2]]},{"line":3,"vars":[["r","0"],["c","2"]],"out":"","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["20","40","60"],["1","3","5"]],"at":[],"new":[]},{"line":2,"vars":[["r","1"],["c","2"]],"out":"","note":"Кезекті мән: r = 1.","grid":[["20","40","60"],["1","3","5"]],"at":[1,null],"new":[]},{"line":3,"vars":[["r","1"],["c","0"]],"out":"","note":"Кезекті мән: c = 0.","grid":[["20","40","60"],["1","3","5"]],"at":[1,0],"new":[]},{"line":4,"vars":[["r","1"],["c","0"]],"out":"","note":"a[1][0] он есе өсті.","grid":[["20","40","60"],["10","3","5"]],"at":[1,0],"new":[[1,0]]},{"line":3,"vars":[["r","1"],["c","1"]],"out":"","note":"Кезекті мән: c = 1.","grid":[["20","40","60"],["10","3","5"]],"at":[1,1],"new":[]},{"line":4,"vars":[["r","1"],["c","1"]],"out":"","note":"a[1][1] он есе өсті.","grid":[["20","40","60"],["10","30","5"]],"at":[1,1],"new":[[1,1]]},{"line":3,"vars":[["r","1"],["c","2"]],"out":"","note":"Кезекті мән: c = 2.","grid":[["20","40","60"],["10","30","5"]],"at":[1,2],"new":[]},{"line":4,"vars":[["r","1"],["c","2"]],"out":"","note":"a[1][2] он есе өсті.","grid":[["20","40","60"],["10","30","50"]],"at":[1,2],"new":[[1,2]]},{"line":3,"vars":[["r","1"],["c","2"]],"out":"","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["20","40","60"],["10","30","50"]],"at":[],"new":[]},{"line":2,"vars":[["r","1"],["c","2"]],"out":"","note":"Мәндер таусылды, бұл цикл аяқталды.","grid":[["20","40","60"],["10","30","50"]],"at":[],"new":[]},{"line":5,"vars":[["r","1"],["c","2"]],"out":"[[20, 40, 60], [10, 30, 50]]","note":"Нәтиже экранға шықты.","grid":[["20","40","60"],["10","30","50"]],"at":[],"new":[]}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="shygaru">
-    <h2>Кестені әдемі шығару</h2>
+    <h2>Екі өлшемді массивті кесте түрінде шығару</h2>
     <p><code>print(a)</code> бәрін бір жолға шығарады. <code>print(*row)</code> ішіндегі жұлдызша жолды жеке мәндерге жайып береді, сондықтан ішкі цикл керек болмайды.</p><div class="st-split"><div><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>], [<span class="st-n">1</span>, <span class="st-n">3</span>]]
 <span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[[2, 4], [1, 3]]</pre></div></div><div><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>], [<span class="st-n">1</span>, <span class="st-n">3</span>]]
 <span class="st-k">for</span> row <span class="st-k">in</span> a:
@@ -176,7 +176,7 @@
 1 3</pre></div></div></div>
   </section>
   <section class="st-sec" id="engizu">
-    <h2>Кестені пернетақтадан оқу</h2>
+    <h2>Екі өлшемді массивті енгізу</h2>
     <p>Алдымен өлшемі, сосын әр жолы бөлек жолда беріледі. Әр жолды тізімге айналдырып, кестеге қосамыз.</p><div class="st-block"><pre class="st-src"><code>n, m = map(<span class="st-k">int</span>, <span class="st-k">input</span>().split())
 a = []
 <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(n):
@@ -185,11 +185,11 @@ a = []
 <span class="st-k">print</span>(a)</code></pre><p class="st-given">Енгізілгені: <code>2 3</code> және <code>1 2 3</code> және <code>4 5 6</code></p><pre class="st-screen" aria-label="Экранға шығатыны">[[1, 2, 3], [4, 5, 6]]</pre></div>
   </section>
   <section class="st-sec" id="nol">
-    <h2>Нөлдік кесте және * 2 тұзағы</h2>
+    <h2>Нөлдік массив құру</h2>
     <p>Дайын өлшемді бос кесте керек болса, генератор қолдан. <code>[[0] * 3] * 2</code> деп жазсаң, бір жол екі рет көрсетіледі. Екеуінде де бір ұяшықты өзгертіп көр.</p><div class="st-demo" data-demo="rowsalias"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="shart">
-    <h2>Шартпен іздеу</h2>
+    <h2>Элементтерді шарт бойынша іздеу</h2>
     <p>Қаңқа бір өлшемді тізімдегідей, тек цикл екеу болады.</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">3</span>, <span class="st-n">8</span>], [<span class="st-n">5</span>, <span class="st-n">2</span>]]
 k = <span class="st-n">0</span>
 <span class="st-k">for</span> r <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">2</span>):
@@ -202,40 +202,40 @@ k = <span class="st-n">0</span>
 Саны: 2</pre></div>
   </section>
   <section class="st-sec" id="boljau">
-    <h2>Алдымен болжап көр</h2>
-    <p>Нәтижесін ойша айт, содан кейін басып тексер.</p><div class="st-predict"><details><summary><code>a = [[<span class="st-n">4</span>, <span class="st-n">7</span>], [<span class="st-n">1</span>, <span class="st-n">8</span>]]
-<span class="st-k">print</span>(a[<span class="st-n">0</span>][-<span class="st-n">1</span>])</code><span>Жауабын көру</span></summary><div><output>7</output><p>Бірінші жолдың соңғысы.</p></div></details><details><summary><code>a = [[<span class="st-n">2</span>, <span class="st-n">5</span>], [<span class="st-n">7</span>, <span class="st-n">9</span>]]
+    <h2>Нәтижені болжау</h2>
+    <p>Нәтижесін ойша айт, содан кейін басып тексер.</p><div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">4</span>, <span class="st-n">7</span>], [<span class="st-n">1</span>, <span class="st-n">8</span>]]
+<span class="st-k">print</span>(a[<span class="st-n">0</span>][-<span class="st-n">1</span>])</code></summary><div><output>7</output><p>Бірінші жолдың соңғысы.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">2</span>, <span class="st-n">5</span>], [<span class="st-n">7</span>, <span class="st-n">9</span>]]
 <span class="st-k">for</span> row <span class="st-k">in</span> a:
-    <span class="st-k">print</span>(row[<span class="st-n">0</span>], end=<span class="st-s">&quot; &quot;</span>)</code><span>Жауабын көру</span></summary><div><output>2 7 </output><p>Әр жолдың бірінші элементі, яғни 0-баған.</p></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+    <span class="st-k">print</span>(row[<span class="st-n">0</span>], end=<span class="st-s">&quot; &quot;</span>)</code></summary><div><output>2 7 </output><p>Әр жолдың бірінші элементі, яғни 0-баған.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
 a[<span class="st-n">1</span>][<span class="st-n">0</span>] = <span class="st-n">9</span>
-<span class="st-k">print</span>(a)</code><span>Жауабын көру</span></summary><div><output>[[1, 2], [9, 4]]</output><p>1-жол, 0-баған.</p></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>], [<span class="st-n">4</span>, <span class="st-n">5</span>, <span class="st-n">6</span>]]
-<span class="st-k">print</span>(<span class="st-k">len</span>(a) * <span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code><span>Жауабын көру</span></summary><div><output>6</output><p>Жол саны баған санына көбейтілсе, барлық элемент саны шығады.</p></div></details></div>
+<span class="st-k">print</span>(a)</code></summary><div><output>[[1, 2], [9, 4]]</output><p>1-жол, 0-баған.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>, <span class="st-n">3</span>], [<span class="st-n">4</span>, <span class="st-n">5</span>, <span class="st-n">6</span>]]
+<span class="st-k">print</span>(<span class="st-k">len</span>(a) * <span class="st-k">len</span>(a[<span class="st-n">0</span>]))</code></summary><div><output>6</output><p>Жол саны баған санына көбейтілсе, барлық элемент саны шығады.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Қай жерде қате?</h2>
-    <p>Көбі жол мен бағанды шатастырудан шығады.</p><div class="st-bugs"><details><summary><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>], [<span class="st-n">6</span>, <span class="st-n">8</span>]]
-<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">2</span>])</code><span>IndexError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndexError: list index out of range</pre><p>Бағандардың соңғы индексі 1.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>], [<span class="st-n">6</span>, <span class="st-n">8</span>]]
-<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">1</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">4</pre></div></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
-<span class="st-k">print</span>(a[<span class="st-n">0</span>, <span class="st-n">1</span>])</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: list indices must be integers or slices, not tuple</pre><p>Әр индекс өз жақшасында жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
-<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">1</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">2</pre></div></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
-<span class="st-k">print</span>(a[<span class="st-n">1</span>][<span class="st-n">0</span>])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">3</pre><p>Бірінші жолдың екінші элементі (2) керек еді, 3 шықты. Индекстердің орны ауысқан.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
-<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">1</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">2</pre></div></div></details><details><summary><code>a = [[<span class="st-n">0</span>, <span class="st-n">0</span>]] * <span class="st-n">2</span>
+    <h2>Типтік қателерді талдау</h2>
+    <p>Көбі жол мен бағанды шатастырудан шығады.</p><div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">IndexError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>], [<span class="st-n">6</span>, <span class="st-n">8</span>]]
+<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">2</span>])</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndexError: list index out of range</pre><p>Бағандардың соңғы индексі 1.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">2</span>, <span class="st-n">4</span>], [<span class="st-n">6</span>, <span class="st-n">8</span>]]
+<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">1</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">4</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">TypeError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+<span class="st-k">print</span>(a[<span class="st-n">0</span>, <span class="st-n">1</span>])</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: list indices must be integers or slices, not tuple</pre><p>Әр индекс өз жақшасында жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">1</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">2</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+<span class="st-k">print</span>(a[<span class="st-n">1</span>][<span class="st-n">0</span>])</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">3</pre><p>Бірінші жолдың екінші элементі (2) керек еді, 3 шықты. Индекстердің орны ауысқан.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+<span class="st-k">print</span>(a[<span class="st-n">0</span>][<span class="st-n">1</span>])</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">2</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">0</span>, <span class="st-n">0</span>]] * <span class="st-n">2</span>
 a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n">5</span>
-<span class="st-k">print</span>(a)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">[[5, 0], [5, 0]]</pre><p>Екі жол да өзгерді: олар бір тізім.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">0</span>, <span class="st-n">0</span>] <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">2</span>)]
+<span class="st-k">print</span>(a)</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">[[5, 0], [5, 0]]</pre><p>Екі жол да өзгерді: олар бір тізім.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">0</span>, <span class="st-n">0</span>] <span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">2</span>)]
 a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n">5</span>
-<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[[5, 0], [0, 0]]</pre></div></div></details><details><summary><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+<span class="st-k">print</span>(a)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">[[5, 0], [0, 0]]</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">5</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
 <span class="st-k">for</span> row <span class="st-k">in</span> a:
     <span class="st-k">for</span> x <span class="st-k">in</span> row:
-        <span class="st-k">print</span>(x, end=<span class="st-s">&quot; &quot;</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">1 2 3 4 </pre><p>Бәрі бір жолға шықты: жол соңында <code>print()</code> жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
+        <span class="st-k">print</span>(x, end=<span class="st-s">&quot; &quot;</span>)</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">1 2 3 4 </pre><p>Бәрі бір жолға шықты: жол соңында <code>print()</code> жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a = [[<span class="st-n">1</span>, <span class="st-n">2</span>], [<span class="st-n">3</span>, <span class="st-n">4</span>]]
 <span class="st-k">for</span> row <span class="st-k">in</span> a:
     <span class="st-k">for</span> x <span class="st-k">in</span> row:
         <span class="st-k">print</span>(x, end=<span class="st-s">&quot; &quot;</span>)
     <span class="st-k">print</span>()</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1 2 
 3 4 </pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="shpargalka">
-    <h2>Шпаргалка</h2>
-    <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>a = [[1, 2], [3, 4]]</code></td><td>2 × 2 кесте</td></tr><tr><td><code>a[r]</code></td><td>Бүкіл жол</td></tr><tr><td><code>a[r][c]</code></td><td>Бір элемент: жол, баған</td></tr><tr><td><code class="st-multi">for row in a:
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
+    <p class="st-p">Сабақтың маңызды тұстары бір жерде.</p><div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>a = [[1, 2], [3, 4]]</code></td><td>2 × 2 кесте</td></tr><tr><td><code>a[r]</code></td><td>Бүкіл жол</td></tr><tr><td><code>a[r][c]</code></td><td>Бір элемент: жол, баған</td></tr><tr><td><code class="st-multi">for row in a:
     for x in row:
         print(x)</code></td><td>Барлық элементті аралау</td></tr><tr><td><code>print(*row)</code></td><td>Жолды жақшасыз шығару</td></tr><tr><td><code>[[0] * m for i in range(n)]</code></td><td>n × m нөлдік кесте</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Алдымен жол, сосын баған. Нөлдік кестені генератормен құр.</p></aside>
   </section>
@@ -249,89 +249,89 @@ a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n"
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Ұяшықты шығару</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r және c индекстері берілген, екеуі де 0-ден басталады. Сол ұяшықтағы санды шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r және c индекстері берілген, екеуі де 0-ден басталады. <b class="pk-ask">Сол ұяшықтағы санды шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 2 3
 4 5 6
 1 2</pre></div><div><b>Шығыс</b><pre>6</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен жол, содан кейін баған: a[r][c].</p></details>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Бірінші жолдан n мен m-ді оқы.</li><li>n рет қайталап, әр жолды сандар тізіміне айналдыр да, a-ға қос.</li><li>Соңғы жолдан r мен c-ны оқып, a[r][c] мәнін шығар.</li></ol>
+          <pre class="st-src"><code>n, m = map(<span class="st-k">int</span>, <span class="st-k">input</span>().split())
+a = []
+<span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(n):
+    a.append(list(map(<span class="st-k">int</span>, <span class="st-k">input</span>().split())))
+r, c = map(<span class="st-k">int</span>, <span class="st-k">input</span>().split())
+<span class="st-k">print</span>(a[r][c])</code></pre>
+        </div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Ортасындағы сан</h4>
-        <p>Бірінші жолда тақ n саны, келесі n жолда n × n кесте берілген. Дәл ортасындағы санды шығар.</p>
+        <p>Бірінші жолда тақ n саны, келесі n жолда n × n кесте берілген. <b class="pk-ask">Дәл ортасындағы санды шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3
 1 2 3
 4 5 6
 7 8 9</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі индексі де n // 2.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Бір жолын шығару</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r индексі берілген. Кестенің r индексті жолын шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r индексі берілген. <b class="pk-ask">Кестенің r индексті жолын шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 2 3
 4 5 6
 1</pre></div><div><b>Шығыс</b><pre>4 5 6</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>a[r] бүкіл жолды тізім түрінде береді.</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Соңғы баған</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы бағандағы сандарды бір жолға шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. <b class="pk-ask">Соңғы бағандағы сандарды бір жолға шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 2 3
 4 5 6</pre></div><div><b>Шығыс</b><pre>3 6</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолдың соңғы элементі: row[-1].</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Ұяшықты өзгерту</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r, c және x берілген. r-жол, c-бағандағы санды x-ке ауыстырып, кестені шығар. Индекстер 0-ден басталады.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда r, c және x берілген. <b class="pk-ask">r-жол, c-бағандағы санды x-ке ауыстырып, кестені шығар.</b> Индекстер 0-ден басталады.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 2 3
 4 5 6
 0 1 9</pre></div><div><b>Шығыс</b><pre>1 9 3
 4 5 6</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Меншіктеу үлгісі: a[r][c] = x. Содан кейін жолдарды print(*row) арқылы шығар.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Бірдей санмен толтыру</h4>
-        <p>Бір жолда n, m және x берілген. n жол, m бағаннан тұратын, барлық ұяшығы x болатын кестені шығар.</p>
+        <p>Бір жолда n, m және x берілген. <b class="pk-ask">n жол, m бағаннан тұратын, барлық ұяшығы x болатын кестені шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3 7</pre></div><div><b>Шығыс</b><pre>7 7 7
 7 7 7</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Кестені генератормен құр: [[x] * m for i in range(n)].</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Жұп сандар</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Кестеде кемінде бір жұп сан бар. Барлық жұп санды солдан оңға, жоғарыдан төмен ретімен бір жолға шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Кестеде кемінде бір жұп сан бар. <b class="pk-ask">Барлық жұп санды солдан оңға, жоғарыдан төмен ретімен бір жолға шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 2 3
 4 5 6</pre></div><div><b>Шығыс</b><pre>2 4 6</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі цикл және бір if. Жұп сандарды жаңа тізімге жина.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Теріс сандар саны</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Кестеде неше теріс сан бар екенін шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. <b class="pk-ask">Кестеде неше теріс сан бар екенін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 -2 3
 -4 5 -6</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Санауышты екі циклдің алдында 0-ге теңе.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Кестеде бар ма?</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда x берілген. x кестеде болса «Иә», болмаса «Жоқ» деп шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда x берілген. <b class="pk-ask">x кестеде болса «Иә», болмаса «Жоқ» деп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 2 3
 4 5 6
 5</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолға x in row шартын қолдан.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Барлығын бірге арттыру</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Әр санға 1 қосып, кестені шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. <b class="pk-ask">Әр санға 1 қосып, кестені шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 2 3
 4 5 6</pre></div><div><b>Шығыс</b><pre>2 3 4
 5 6 7</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Өзгерту үшін индекспен арала: a[r][c] += 1.</p></details>
       </li>
       </ol>
     </section>
@@ -339,45 +339,40 @@ a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n"
       <h3>B деңгейі <small>орташа есептер</small></h3>
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
-        <h4><span class="pk-num" aria-hidden="true">11.</span> Теріс сандарды нөлдеу</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Барлық теріс санды 0-ге ауыстырып, кестені шығар.</p>
+        <h4><span class="pk-num" aria-hidden="true">11.</span> Меже бойынша белгілеу</h4>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. <b class="pk-ask">10-нан үлкен әр санды 1-ге, қалғанын 0-ге ауыстырып, кестені шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
-1 -2 3
--4 5 -6</pre></div><div><b>Шығыс</b><pre>1 0 3
-0 5 0</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі индекспен арала, шарты a[r][c] &lt; 0.</p></details>
+4 12 10
+11 0 25</pre></div><div><b>Шығыс</b><pre>0 1 0
+1 0 1</pre></div></div>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Санның орны</h4>
-        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда x берілген. x-тің алғаш кездескен орнын, жол мен баған индексін, бос орын арқылы шығар. Кестені жоғарыдан төмен, солдан оңға қара. x болмаса, «Жоқ» деп шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда кестенің m саннан тұратын жолдары берілген. Соңғы жолда x берілген. <b class="pk-ask">x-тің алғаш кездескен орнын, жол мен баған индексін, бос орын арқылы шығар.</b> Кестені жоғарыдан төмен, солдан оңға қара. <b class="pk-ask">x болмаса, «Жоқ» деп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3
 1 7 3
 7 5 6
 7</pre></div><div><b>Шығыс</b><pre>0 1</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>break тек ішкі циклді тоқтатады, сондықтан «табылды» белгісін де ұста.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Ретімен толтыру</h4>
-        <p>Бір жолда n және m берілген. n × m кестені 1-ден бастап солдан оңға, жоғарыдан төмен өсетін сандармен толтырып шығар.</p>
+        <p>Бір жолда n және m берілген. <b class="pk-ask">n × m кестені 1-ден бастап солдан оңға, жоғарыдан төмен өсетін сандармен толтырып шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2 3</pre></div><div><b>Шығыс</b><pre>1 2 3
 4 5 6</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Санауышты әр ұяшықтан кейін бірге арттыр немесе r * m + c + 1 формуласын қолдан.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
-        <h4><span class="pk-num" aria-hidden="true">14.</span> Көбейту кестесі</h4>
-        <p>n саны берілген. n × n көбейту кестесін құрып шығар: бірінші ұяшықта 1, соңғысында n × n.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>1 2 3
-2 4 6
-3 6 9</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>a[r][c] = (r + 1) * (c + 1), себебі индекстер 0-ден басталады.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">14.</span> Индекстердің қосындысы</h4>
+        <p>Бір жолда n және m берілген. <b class="pk-ask">Әр ұяшығында өз жолы мен бағанының индекстерінің қосындысы тұратын n × m кестені құрып шығар.</b> Индекстер 0-ден басталады.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3 4</pre></div><div><b>Шығыс</b><pre>0 1 2 3
+1 2 3 4
+2 3 4 5</pre></div></div>
       </li>
       <li class="pk-task" id="esep-15" value="15">
-        <h4><span class="pk-num" aria-hidden="true">15.</span> Шахмат тақтасы</h4>
-        <p>Бір жолда n және m берілген. 0 мен 1 шахмат тақтасындай кезектесетін n × m кестені шығар. Сол жақ жоғарғы бұрышта 0 тұрады.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>3 4</pre></div><div><b>Шығыс</b><pre>0 1 0 1
-1 0 1 0
-0 1 0 1</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>(r + c) % 2 мәніне қара.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">15.</span> Жолақ тақта</h4>
+        <p>Бір жолда n және m берілген. <b class="pk-ask">Жолдары кезектесетін n × m кестені шығар: бірінші жолы тек 0, екіншісі тек 1, үшіншісі қайта 0.</b></p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3 4</pre></div><div><b>Шығыс</b><pre>0 0 0 0
+1 1 1 1
+0 0 0 0</pre></div></div>
       </li>
       </ol>
     </section>
@@ -386,49 +381,44 @@ a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n"
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Рамка</h4>
-        <p>Бір жолда n және m берілген. Шеті 1, іші 0 болатын n × m кестені шығар.</p>
+        <p>Бір жолда n және m берілген. <b class="pk-ask">Шеті 1, іші 0 болатын n × m кестені шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>4 5</pre></div><div><b>Шығыс</b><pre>1 1 1 1 1
 1 0 0 0 1
 1 0 0 0 1
 1 1 1 1 1</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Ұяшық шетте тұр, егер r бірінші не соңғы жол немесе c бірінші не соңғы баған болса.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Жылан жүрісі</h4>
-        <p>Бір жолда n және m берілген. n × m кестені 1-ден бастап жылан ізімен толтыр: бірінші жол солдан оңға, екіншісі оңнан солға, одан әрі кезектеседі. Кестені шығар.</p>
+        <p>Бір жолда n және m берілген. n × m кестені 1-ден бастап жылан ізімен толтыр: бірінші жол солдан оңға, екіншісі оңнан солға, одан әрі кезектеседі. <b class="pk-ask">Кестені шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3 4</pre></div><div><b>Шығыс</b><pre>1 2 3 4
 8 7 6 5
 9 10 11 12</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолды әдеттегідей толтырып, жолдың индексі тақ болса, оны [::-1] арқылы аудар.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Кинотеатр</h4>
-        <p>Бірінші жолда n және m, келесі n жолда залдың орындары берілген: 0 бос, 1 бос емес. Соңғы жолда k берілген. Қатар тұрған k бос орны бар алғашқы қатардың нөмірін шығар, қатарлар 1-ден саналады. Ондай қатар болмаса, 0 шығар.</p>
+        <p>Бірінші жолда n және m, келесі n жолда залдың орындары берілген: 0 бос, 1 бос емес. Соңғы жолда k берілген. <b class="pk-ask">Қатар тұрған k бос орны бар алғашқы қатардың нөмірін шығар, қатарлар 1-ден саналады.</b> <b class="pk-ask">Ондай қатар болмаса, 0 шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3 4
 0 1 0 1
 1 0 0 1
 0 0 0 0
 2</pre></div><div><b>Шығыс</b><pre>2</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр қатарда бос орындарды қатар сана. Бос емес орынға жеткенде санауышты 0-ге түсір.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
-        <h4><span class="pk-num" aria-hidden="true">19.</span> Сапёр</h4>
-        <p>Бірінші жолда n және m, келесі n жолда алаң берілген: 1 мина, 0 бос ұяшық. Кестені қайта шығар: минаның орнына -1, бос ұяшыққа көрші сегіз ұяшықтағы миналардың санын жаз.</p>
+        <h4><span class="pk-num" aria-hidden="true">19.</span> Мина іздеу</h4>
+        <p>Бірінші жолда n және m, келесі n жолда алаң берілген: 1 мина, 0 бос ұяшық. <b class="pk-ask">Кестені қайта шығар: минаның орнына -1, бос ұяшыққа көрші сегіз ұяшықтағы миналардың санын жаз.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3 3
 1 0 0
 0 0 0
 0 0 1</pre></div><div><b>Шығыс</b><pre>-1 1 0
 1 2 1
 0 1 -1</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр бос ұяшықтың айналасын r - 1-ден r + 1-ге, c - 1-ден c + 1-ге дейін арала. Индекс кестеден шығып кетпеуін тексер.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
-        <h4><span class="pk-num" aria-hidden="true">20.</span> Крестик-нолик</h4>
-        <p>Үш жолда ойын алаңы берілген, әр жолда бос орынмен бөлінген үш таңба: X, O немесе бос ұяшық үшін нүкте. Бір таңба жолды, бағанды немесе диагональды толтырса, соны шығар. Ешкім жеңбесе, «Жоқ» деп шығар. Екі ойыншы қатар жеңбейді.</p>
+        <h4><span class="pk-num" aria-hidden="true">20.</span> X пен O ойыны</h4>
+        <p>Үш жолда ойын алаңы берілген, әр жолда бос орынмен бөлінген үш таңба: X, O немесе бос ұяшық үшін нүкте. <b class="pk-ask">Бір таңба жолды, бағанды немесе диагональды толтырса, соны шығар.</b> <b class="pk-ask">Ешкім жеңбесе, «Жоқ» деп шығар.</b> Екі ойыншы қатар жеңбейді.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>X O O
 . X O
 . . X</pre></div><div><b>Шығыс</b><pre>X</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Барлық сегіз сызықты бір тізімге жина: 3 жол, 3 баған, 2 диагональ. Әрқайсысында үш таңба тең бе, сол нүкте емес пе, соны тексер.</p></details>
       </li>
       </ol>
     </section>
@@ -443,11 +433,12 @@ a[<span class="st-n">0</span>][<span class="st-n">0</span>] = <span class="st-n"
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=3"></script>
 <script src="/assets/python-strings.js?v=3"></script>
-<script src="../assets/v6-lesson.js?v=20261224"></script>
+<script src="../assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
-<script src="/assets/python-course-shell.js?v=8"></script><script src="/assets/rail-toggle.js?v=1"></script>
+<script src="/assets/python-course-shell.js?v=9"></script><script src="/assets/rail-toggle.js?v=1"></script>
 </body>
 </html>

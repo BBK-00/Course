@@ -58,8 +58,13 @@ for (const [n, items] of Object.entries(sheets)) {
   const levels = items.map(item => item.level).join('');
   assert(/^A+B+C+$/.test(levels), n + ': ' + levels);
   assert.equal(new Set(items.map(item => item.title)).size, items.length);
+  assert(items.length >= 5 && items.length <= 20);
+  /* Бірінші есептің ғана шығару жолы бар, қалғандарының шешімі бетке шықпайды */
+  assert(items[0].solve.length && items.slice(1).every(item => !item.solve));
+  assert.equal(html.match(/class="pk-solve"/g).length, 1);
+  assert(html.match(/class="pk-ask"/g).length >= items.length, n + ': есепте не сұралғаны көрінбейді');
   for (const item of items) {
-    assert(item.prompt && item.hint && item.cases.length);
+    assert(item.prompt && item.cases.length);
     if (item.cases.length > 1) assert(new Set(item.cases.map(([, out]) => out)).size > 1, item.title);
     check(item.ref, item.cases, n + ' ' + item.level + ' ' + item.title);
   }

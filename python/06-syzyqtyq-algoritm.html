@@ -9,13 +9,13 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-strings.css?v=6">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -43,7 +43,7 @@
     </a></li>
     <li><a class="topic" href="04-arifmetika.html">
       <div class="topic-top"><span class="num">04</span></div>
-      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Арифметика, амалдардың орындалу реті, түрлендіру және өзіндік жаттығу.</span>
+      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Жеті арифметикалық амалды, олардың ретін және мәтінді санға айналдыруды үйрен.</span>
     </a></li>
     <li><a class="topic" href="05-salystyru-logika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">05</span></div>
@@ -58,19 +58,19 @@
     <ol class="topics">
     <li><a class="topic" href="07-if-operatory.html">
       <div class="topic-top"><span class="num">07</span></div>
-      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">if шарты, блок-схема, код жазу және өзіндік тест.</span>
+      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">Бағдарлама шартты тексеріп, жолды орындау керек пе, жоқ па, өзі шешеді.</span>
     </a></li>
     <li><a class="topic" href="08-if-else-elif.html">
       <div class="topic-top"><span class="num">08</span></div>
-      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">if–else және elif, интерактивті мысалдар мен шекаралық есептер.</span>
+      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">Екі не одан көп жолдың ішінен дәл біреуін таңдайтын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="09-kuramdy-shart.html">
       <div class="topic-top"><span class="num">09</span></div>
-      <span class="t">Құрамды шарттарды программалау</span><span class="s">and, or, not, ақиқат кестесі және өзіндік жаттығу.</span>
+      <span class="t">Құрамды шарттарды программалау</span><span class="s">Бір if ішінде бірнеше талапты and, or, not арқылы қатар тексер.</span>
     </a></li>
     <li><a class="topic" href="10-kiristirilgen-shart.html">
       <div class="topic-top"><span class="num">10</span></div>
-      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Кірістірілген шарттар, else жұбы, кодты талдау және өзіндік жаттығу.</span>
+      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Бірінші сұрақтың жауабына қарай екінші сұрақты қоятын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="11-tarmaqtalu-praktika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">11</span></div>
@@ -81,7 +81,7 @@
     <ol class="topics">
     <li><a class="topic" href="12-for-range.html">
       <div class="topic-top"><span class="num">12</span></div>
-      <span class="t">for циклі және range() функциясы</span><span class="s">range(), қадамдық анимация, жинақтаушы қорап және өзіндік жаттығу.</span>
+      <span class="t">for циклі және range() функциясы</span><span class="s">Бір әрекетті қажетінше қайталат: сандарды шығар, сана, қос және сүзгіден өткіз.</span>
     </a></li>
     <li><a class="topic" href="13-while-cikli.html" data-theory-fallback>
       <div class="topic-top"><span class="num">13</span></div>
@@ -154,13 +154,13 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#algoritm">Сызықтық алгоритм</a><a href="#jospar">Есептен кодқа</a><a href="#cifr">Санның цифрларын бөліп алу</a><a href="#uaqyt">Толығы және қалғаны</a><a href="#almasu">Екі мәнді алмастыру</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#algoritm">Сызықтық алгоритм ұғымы</a><a href="#jospar">Есепті шешу кезеңдері</a><a href="#cifr">Санды цифрларға жіктеу</a><a href="#uaqyt">Бүтін бөлік пен қалдықты есепте қолдану</a><a href="#almasu">Айнымалылардың мәндерін алмастыру</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="algoritm">
-    <h2>Сызықтық алгоритм</h2>
+    <h2>Сызықтық алгоритм ұғымы</h2>
     <p>Алгоритм — нәтижеге жеткізетін нақты қадамдар тізбегі. Сызықтық алгоритмде қадамдар жоғарыдан төмен қарай, әрқайсысы бір рет орындалады. Таңдау да, қайталау да жоқ.</p><div class="st-scroll"><table class="st-table"><thead><tr><th>Қадам</th><th>Сұрағы</th><th>Кодта</th></tr></thead><tbody><tr><td>1. Енгізу</td><td>Не берілген?</td><td><code>input()</code></td></tr><tr><td>2. Өңдеу</td><td>Қандай формула керек?</td><td>Есептеу және <code>=</code></td></tr><tr><td>3. Шығару</td><td>Не табу керек?</td><td><code>print()</code></td></tr></tbody></table></div><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Аудан","input":"6\n4","code":["width = \u003cspan class=\"st-k\">int\u003c/span>(\u003cspan class=\"st-k\">input\u003c/span>())","height = \u003cspan class=\"st-k\">int\u003c/span>(\u003cspan class=\"st-k\">input\u003c/span>())","area = width * height","\u003cspan class=\"st-k\">print\u003c/span>(area)"],"frames":[{"line":1,"vars":[["width","6"]],"out":"","note":"Ені оқылды: 6."},{"line":2,"vars":[["width","6"],["height","4"]],"out":"","note":"Ұзындығы оқылды: 4."},{"line":3,"vars":[["width","6"],["height","4"],["area","24"]],"out":"","note":"6 * 4 = 24. Формулаға керек екі мән дайын тұр."},{"line":4,"vars":[["width","6"],["height","4"],["area","24"]],"out":"24","note":"Нәтиже экранға шықты."}]},{"name":"Қайтарым ақша","input":"130\n4\n1000","code":["price = \u003cspan class=\"st-k\">int\u003c/span>(\u003cspan class=\"st-k\">input\u003c/span>())","count = \u003cspan class=\"st-k\">int\u003c/span>(\u003cspan class=\"st-k\">input\u003c/span>())","paid = \u003cspan class=\"st-k\">int\u003c/span>(\u003cspan class=\"st-k\">input\u003c/span>())","change = paid - price * count","\u003cspan class=\"st-k\">print\u003c/span>(change)"],"frames":[{"line":1,"vars":[["price","130"]],"out":"","note":"Бір дәптердің бағасы: 130 теңге."},{"line":2,"vars":[["price","130"],["count","4"]],"out":"","note":"Саны: 4."},{"line":3,"vars":[["price","130"],["count","4"],["paid","1000"]],"out":"","note":"Берілген ақша: 1000 теңге."},{"line":4,"vars":[["price","130"],["count","4"],["paid","1000"],["change","480"]],"out":"","note":"Алдымен 130 * 4 = 520, сосын 1000 - 520 = 480."},{"line":5,"vars":[["price","130"],["count","4"],["paid","1000"],["change","480"]],"out":"480","note":"Нәтиже экранға шықты."}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Айнымалыны қолданбас бұрын оған мән бер. Формула енгізуден кейін тұрады.</p>
   </section>
   <section class="st-sec" id="jospar">
-    <h2>Есептен кодқа</h2>
+    <h2>Есепті шешу кезеңдері</h2>
     <p>Код жазбас бұрын екі сұраққа жауап бер: не берілген, не табу керек? Сосын мысалды қолмен шығарып көр.</p><p><b>Есеп.</b> Екі сынақтың балы берілген. Орташасын тап.</p><div class="st-scroll"><table class="st-table"><thead><tr><th>Ойлау</th><th>Код</th></tr></thead><tbody><tr><td>Берілгені: екі сан</td><td><code class="st-multi">a = int(input())
 b = int(input())</code></td></tr><tr><td>Формула: қосындыны 2-ге бөлу</td><td><code>avg = (a + b) / 2</code></td></tr><tr><td>Тексеру: 80 бен 91</td><td>(80 + 91) / 2 = 85.5</td></tr></tbody></table></div><div class="st-block"><pre class="st-src"><code>a = <span class="st-k">int</span>(<span class="st-k">input</span>())
 b = <span class="st-k">int</span>(<span class="st-k">input</span>())
@@ -168,37 +168,37 @@ avg = (a + b) / <span class="st-n">2</span>
 <span class="st-k">print</span>(<span class="st-s">&quot;Орташа балл:&quot;</span>, avg)</code></pre><p class="st-given">Енгізілгені: <code>80</code> және <code>91</code></p><pre class="st-screen" aria-label="Экранға шығатыны">Орташа балл: 85.5</pre></div>
   </section>
   <section class="st-sec" id="cifr">
-    <h2>Санның цифрларын бөліп алу</h2>
+    <h2>Санды цифрларға жіктеу</h2>
     <p><code>% 10</code> соңғы цифрды береді, <code>// 10</code> соңғы цифрды алып тастайды. Осы екеуімен кез келген цифрға жетуге болады. Үш таңбалы сан жаз.</p><div class="st-demo" data-demo="places"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="uaqyt">
-    <h2>Толығы және қалғаны</h2>
+    <h2>Бүтін бөлік пен қалдықты есепте қолдану</h2>
     <p>Топқа бөлетін есептерде <code>//</code> неше толық топ шығатынын, <code>%</code> қанша қалатынын айтады. Секундты минутқа айналдырып көр.</p><div class="st-demo" data-demo="minutes"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p>Кәмпит те солай бөлінеді: 17 кәмпитті 5 балаға үлестірсең, <code>17 // 5</code> — әрқайсысына 3-тен, <code>17 % 5</code> — 2-еуі қалады.</p>
   </section>
   <section class="st-sec" id="almasu">
-    <h2>Екі мәнді алмастыру</h2>
+    <h2>Айнымалылардың мәндерін алмастыру</h2>
     <p>Екі стақандағы сусынды алмастыру үшін үшінші бос стақан керек. Айнымалыларда да солай: <code>a = b</code> деген сәтте a-ның ескі мәні жоғалады.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Қате тәсіл","code":["a = \u003cspan class=\"st-n\">3\u003c/span>","b = \u003cspan class=\"st-n\">8\u003c/span>","a = b","b = a","\u003cspan class=\"st-k\">print\u003c/span>(a, b)"],"frames":[{"line":1,"vars":[["a","3"]],"out":"","note":"a — 3."},{"line":2,"vars":[["a","3"],["b","8"]],"out":"","note":"b — 8."},{"line":3,"vars":[["a","8"],["b","8"]],"out":"","note":"a енді 8. 3 саны жоғалды!"},{"line":4,"vars":[["a","8"],["b","8"]],"out":"","note":"b-ге 8 қайта жазылды."},{"line":5,"vars":[["a","8"],["b","8"]],"out":"8 8","note":"Нәтиже экранға шықты."}]},{"name":"Үшінші айнымалы","code":["a = \u003cspan class=\"st-n\">3\u003c/span>","b = \u003cspan class=\"st-n\">8\u003c/span>","temp = a","a = b","b = temp","\u003cspan class=\"st-k\">print\u003c/span>(a, b)"],"frames":[{"line":1,"vars":[["a","3"]],"out":"","note":"a — 3."},{"line":2,"vars":[["a","3"],["b","8"]],"out":"","note":"b — 8."},{"line":3,"vars":[["a","3"],["b","8"],["temp","3"]],"out":"","note":"a-ның ескі мәнін temp сақтап тұр: 3."},{"line":4,"vars":[["a","8"],["b","8"],["temp","3"]],"out":"","note":"Енді a-ны өзгерте беруге болады."},{"line":5,"vars":[["a","8"],["b","3"],["temp","3"]],"out":"","note":"b-ге сақтаулы 3 берілді."},{"line":6,"vars":[["a","8"],["b","3"],["temp","3"]],"out":"8 3","note":"Нәтиже экранға шықты."}]},{"name":"Python тәсілі","code":["a = \u003cspan class=\"st-n\">3\u003c/span>","b = \u003cspan class=\"st-n\">8\u003c/span>","a, b = b, a","\u003cspan class=\"st-k\">print\u003c/span>(a, b)"],"frames":[{"line":1,"vars":[["a","3"]],"out":"","note":"a — 3."},{"line":2,"vars":[["a","3"],["b","8"]],"out":"","note":"b — 8."},{"line":3,"vars":[["a","8"],["b","3"]],"out":"","note":"Оң жақтағы екі мән алдымен оқылады, сосын таратылады."},{"line":4,"vars":[["a","8"],["b","3"]],"out":"8 3","note":"Нәтиже экранға шықты."}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="boljau">
-    <h2>Алдымен болжап көр</h2>
-    <p>Нәтижесін ойша айт, содан кейін басып тексер.</p><div class="st-predict"><details><summary><code><span class="st-k">print</span>(<span class="st-n">2</span> * (<span class="st-n">3</span> + <span class="st-n">6</span>))</code><span>Жауабын көру</span></summary><div><output>18</output><p>Периметр: алдымен жақша.</p></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">560</span> - <span class="st-n">130</span> * <span class="st-n">4</span>)</code><span>Жауабын көру</span></summary><div><output>40</output><p>Көбейту азайтудан бұрын орындалады.</p></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">75</span> // <span class="st-n">60</span>, <span class="st-n">75</span> % <span class="st-n">60</span>)</code><span>Жауабын көру</span></summary><div><output>1 15</output><p>75 секунд — 1 минут 15 секунд.</p></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">583</span> // <span class="st-n">10</span> % <span class="st-n">10</span>)</code><span>Жауабын көру</span></summary><div><output>8</output><p>583 // 10 = 58, ал 58-дің соңғы цифры — 8.</p></div></details></div>
+    <h2>Нәтижені болжау</h2>
+    <p>Нәтижесін ойша айт, содан кейін басып тексер.</p><div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">2</span> * (<span class="st-n">3</span> + <span class="st-n">6</span>))</code></summary><div><output>18</output><p>Периметр: алдымен жақша.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">560</span> - <span class="st-n">130</span> * <span class="st-n">4</span>)</code></summary><div><output>40</output><p>Көбейту азайтудан бұрын орындалады.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">75</span> // <span class="st-n">60</span>, <span class="st-n">75</span> % <span class="st-n">60</span>)</code></summary><div><output>1 15</output><p>75 секунд — 1 минут 15 секунд.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">583</span> // <span class="st-n">10</span> % <span class="st-n">10</span>)</code></summary><div><output>8</output><p>583 // 10 = 58, ал 58-дің соңғы цифры — 8.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Қай жерде қате?</h2>
-    <p>Соңғы екеуін мысалды қолмен тексергенде ғана байқайсың.</p><div class="st-bugs"><details><summary><code>area = w * h
+    <h2>Типтік қателерді талдау</h2>
+    <p>Соңғы екеуін мысалды қолмен тексергенде ғана байқайсың.</p><div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">NameError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>area = w * h
 w = <span class="st-n">6</span>
-h = <span class="st-n">4</span></code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;w&#39; is not defined</pre><p>Формула мәндерден бұрын тұр.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>w = <span class="st-n">6</span>
+h = <span class="st-n">4</span></code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;w&#39; is not defined</pre><p>Формула мәндерден бұрын тұр.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>w = <span class="st-n">6</span>
 h = <span class="st-n">4</span>
 area = w * h
-<span class="st-k">print</span>(area)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">24</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">2</span> (<span class="st-n">3</span> + <span class="st-n">6</span>))</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: &#39;int&#39; object is not callable</pre><p>Математикада көбейту белгісі түсіп қалады, Python-да әрқашан жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-n">2</span> * (<span class="st-n">3</span> + <span class="st-n">6</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">18</pre></div></div></details><details><summary><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
-<span class="st-k">print</span>(a + b / <span class="st-n">2</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">7.0</pre><p>Тек b екіге бөлінді, 7.0 шықты. Орташасы 5.0 болуы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
-<span class="st-k">print</span>((a + b) / <span class="st-n">2</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">5.0</pre></div></div></details><details><summary><code>price = <span class="st-k">input</span>()
-<span class="st-k">print</span>(price * <span class="st-n">2</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><p class="st-given">Енгізілгені: <code>50</code></p><pre class="st-screen" aria-label="Экранға шығатыны">5050</pre><p>50 енгізсең, 5050 шығады: price — мәтін.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>price = <span class="st-k">int</span>(<span class="st-k">input</span>())
+<span class="st-k">print</span>(area)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">24</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">TypeError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">2</span> (<span class="st-n">3</span> + <span class="st-n">6</span>))</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: &#39;int&#39; object is not callable</pre><p>Математикада көбейту белгісі түсіп қалады, Python-да әрқашан жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-n">2</span> * (<span class="st-n">3</span> + <span class="st-n">6</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">18</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
+<span class="st-k">print</span>(a + b / <span class="st-n">2</span>)</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">7.0</pre><p>Тек b екіге бөлінді, 7.0 шықты. Орташасы 5.0 болуы керек.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>a, b = <span class="st-n">4</span>, <span class="st-n">6</span>
+<span class="st-k">print</span>((a + b) / <span class="st-n">2</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">5.0</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>price = <span class="st-k">input</span>()
+<span class="st-k">print</span>(price * <span class="st-n">2</span>)</code></summary><div><p class="st-given">Енгізілгені: <code>50</code></p><pre class="st-screen" aria-label="Экранға шығатыны">5050</pre><p>50 енгізсең, 5050 шығады: price — мәтін.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>price = <span class="st-k">int</span>(<span class="st-k">input</span>())
 <span class="st-k">print</span>(price * <span class="st-n">2</span>)</code></pre><p class="st-given">Енгізілгені: <code>50</code></p><pre class="st-screen" aria-label="Экранға шығатыны">100</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="shpargalka">
-    <h2>Шпаргалка</h2>
-    <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code class="st-multi">a = int(input())
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
+    <p class="st-p">Сабақтың маңызды тұстары бір жерде.</p><div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code class="st-multi">a = int(input())
 b = a * 2
 print(b)</code></td><td>Енгізу, өңдеу, шығару</td></tr><tr><td><code>(a + b) / 2</code></td><td>Орташа</td></tr><tr><td><code>n % 10</code></td><td>Соңғы цифр</td></tr><tr><td><code>n // 10</code></td><td>Соңғы цифрсыз қалған сан</td></tr><tr><td><code>t // 60</code>, <code>t % 60</code></td><td>Толық минут және қалған секунд</td></tr><tr><td><code>a, b = b, a</code></td><td>Мәндерді алмастыру</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Алдымен мысалды қолмен шығар, содан кейін код жаз және нәтижесін салыстыр.</p></aside>
   </section>
@@ -212,71 +212,67 @@ print(b)</code></td><td>Енгізу, өңдеу, шығару</td></tr><tr><td>
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Шаршы</h4>
-        <p>Шаршының қабырғасы бүтін сан түрінде берілген. Ауданы мен периметрін екі жолға шығар.</p>
+        <p>Шаршының қабырғасы бүтін сан түрінде берілген. <b class="pk-ask">Ауданы мен периметрін екі жолға шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>5</pre></div><div><b>Шығыс</b><pre>25
 20</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Аудан: a * a. Периметр: 4 * a.</p></details>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Не берілген? Қабырға a. Оны оқы.</li><li>Ауданы a * a, периметрі 4 * a.</li><li>Әрқайсысын бөлек print() арқылы шығар.</li></ol>
+          <pre class="st-src"><code>a = <span class="st-k">int</span>(<span class="st-k">input</span>())
+<span class="st-k">print</span>(a * a)
+<span class="st-k">print</span>(<span class="st-n">4</span> * a)</code></pre>
+        </div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Километрден метрге</h4>
-        <p>Қашықтық километрмен бөлшек сан түрінде берілген. Оны метрге айналдырып шығар.</p>
+        <p>Қашықтық километрмен бөлшек сан түрінде берілген. <b class="pk-ask">Оны метрге айналдырып шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2.5</pre></div><div><b>Шығыс</b><pre>2500.0</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>1 км = 1000 м.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
-        <h4><span class="pk-num" aria-hidden="true">3.</span> Тіктөртбұрыш</h4>
-        <p>Ені мен ұзындығы екі жолда бүтін сан түрінде берілген. Ауданы мен периметрін екі жолға шығар.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>3
-7</pre></div><div><b>Шығыс</b><pre>21
-20</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Периметр: 2 * (a + b).</p></details>
+        <h4><span class="pk-num" aria-hidden="true">3.</span> Текше</h4>
+        <p>Текшенің қыры a бүтін сан түрінде берілген. <b class="pk-ask">Көлемі мен барлық алты жағының жалпы ауданын екі жолға шығар.</b> Бір жағы — қабырғасы a болатын шаршы.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>27
+54</pre></div></div>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Сатып алу</h4>
-        <p>Бір тауардың бағасы мен саны екі жолда берілген. Жалпы құнын шығар.</p>
+        <p>Бір тауардың бағасы мен саны екі жолда берілген. <b class="pk-ask">Жалпы құнын шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>350
 4</pre></div><div><b>Шығыс</b><pre>1400</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бағаны санына көбейт.</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Сағат пен минут</h4>
-        <p>Минут саны берілген. Неше толық сағат және неше минут екенін бос орын арқылы шығар.</p>
+        <p>Минут саны берілген. <b class="pk-ask">Неше толық сағат және неше минут екенін бос орын арқылы шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>135</pre></div><div><b>Шығыс</b><pre>2 15</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>60-қа бөлудің бүтін бөлігі мен қалдығын ал.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Екі цифрдың қосындысы</h4>
-        <p>Екі таңбалы оң сан берілген. Цифрларының қосындысын шығар.</p>
+        <p>Екі таңбалы оң сан берілген. <b class="pk-ask">Цифрларының қосындысын шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>47</pre></div><div><b>Шығыс</b><pre>11</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>n // 10 және n % 10.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Дөңгелек</h4>
-        <p>Дөңгелектің радиусы берілген. Ауданын екі таңбаға дейін дөңгелектеп шығар. π орнына 3.14 ал.</p>
+        <p>Дөңгелектің радиусы берілген. <b class="pk-ask">Ауданын екі таңбаға дейін дөңгелектеп шығар. π орнына 3.14 ал.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2</pre></div><div><b>Шығыс</b><pre>12.56</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>S = 3.14 * r ** 2</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
-        <h4><span class="pk-num" aria-hidden="true">8.</span> Орын алмастыру</h4>
-        <p>a және b бүтін сандары екі жолда берілген. Мәндерін алмастырып, a мен b-ны бір жолға шығар.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>3
-8</pre></div><div><b>Шығыс</b><pre>8 3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>a, b = b, a</p></details>
+        <h4><span class="pk-num" aria-hidden="true">8.</span> Бояу мөлшері</h4>
+        <p>Қабырғаның ені мен биіктігі метрмен екі жолда берілген. Бір литр бояу 8 шаршы метрге жетеді. <b class="pk-ask">Неше литр бояу керек екенін екі таңбаға дейін дөңгелектеп шығар.</b></p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>4
+3</pre></div><div><b>Шығыс</b><pre>1.5</pre></div></div>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Қайтарым</h4>
-        <p>Тауардың бағасы, саны және берілген ақша үш жолда көрсетілген. Ақша жеткілікті. Қайтарымды шығар.</p>
+        <p>Тауардың бағасы, саны және берілген ақша үш жолда көрсетілген. Ақша жеткілікті. <b class="pk-ask">Қайтарымды шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>450
 3
 2000</pre></div><div><b>Шығыс</b><pre>650</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Төленген ақшадан жалпы құнын азайт.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Дене салмағының индексі</h4>
-        <p>Салмағы килограммен, бойы метрмен екі жолда берілген. Индексті бір таңбаға дейін дөңгелектеп шығар.</p>
+        <p>Салмағы килограммен, бойы метрмен екі жолда берілген. Индекс — салмақты бойдың квадратына бөлгендегі мән. <b class="pk-ask">Индексті бір таңбаға дейін дөңгелектеп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>60
 1.7</pre></div><div><b>Шығыс</b><pre>20.8</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Салмақты бойдың квадратына бөл.</p></details>
       </li>
       </ol>
     </section>
@@ -285,36 +281,31 @@ print(b)</code></td><td>Енгізу, өңдеу, шығару</td></tr><tr><td>
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Жолға кететін уақыт</h4>
-        <p>Жолдың ұзындығы (км) мен жылдамдық (км/сағ) екі жолда берілген. Уақытты сағатпен, екі таңбаға дейін дөңгелектеп шығар.</p>
+        <p>Жолдың ұзындығы (км) мен жылдамдық (км/сағ) екі жолда берілген. <b class="pk-ask">Уақытты сағатпен, екі таңбаға дейін дөңгелектеп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>100
 60</pre></div><div><b>Шығыс</b><pre>1.67</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Уақыт = жол / жылдамдық.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
-        <h4><span class="pk-num" aria-hidden="true">12.</span> Үш цифрдың қосындысы</h4>
-        <p>Үш таңбалы оң сан берілген. Цифрларының қосындысын шығар.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>583</pre></div><div><b>Шығыс</b><pre>16</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Ортаңғы цифр: n // 10 % 10.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">12.</span> Шеткі цифрлар</h4>
+        <p>Үш таңбалы оң сан берілген. <b class="pk-ask">Бірінші және соңғы цифрының қосындысын шығар.</b></p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>583</pre></div><div><b>Шығыс</b><pre>8</pre></div></div>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Сағат, минут, секунд</h4>
-        <p>Секунд саны берілген. Оны толық сағат, минут және секундқа бөліп, бос орын арқылы шығар.</p>
+        <p>Секунд саны берілген. <b class="pk-ask">Оны толық сағат, минут және секундқа бөліп, бос орын арқылы шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3725</pre></div><div><b>Шығыс</b><pre>1 2 5</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бір сағатта 3600 секунд. Сағаттан қалған секундты минутқа бөл.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Жеңілдік</h4>
-        <p>Тауардың бағасы мен жеңілдік пайызы екі жолда бүтін сан түрінде берілген. Жеңілдікпен төленетін соманы шығар.</p>
+        <p>Тауардың бағасы мен жеңілдік пайызы екі жолда бүтін сан түрінде берілген. <b class="pk-ask">Жеңілдікпен төленетін соманы шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>8000
 15</pre></div><div><b>Шығыс</b><pre>6800.0</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жеңілдік мөлшері: price * p / 100. Оны бағадан азайт.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Екі нүкте</h4>
-        <p>Жазықтықтағы екі нүкте берілген: бірінші жолда x1 y1, екінші жолда x2 y2, барлығы бүтін сан. Арақашықтығын екі таңбаға дейін дөңгелектеп шығар.</p>
+        <p>Жазықтықтағы екі нүкте берілген: бірінші жолда x1 y1, екінші жолда x2 y2, барлығы бүтін сан. Арақашықтық — x айырмасы мен y айырмасының квадраттары қосындысының түбірі. <b class="pk-ask">Арақашықтығын екі таңбаға дейін дөңгелектеп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>1 2
 4 6</pre></div><div><b>Шығыс</b><pre>5.0</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Координаталар айырмаларының квадраттарын қосып, 0.5 дәрежеге шығар.</p></details>
       </li>
       </ol>
     </section>
@@ -322,39 +313,34 @@ print(b)</code></td><td>Енгізу, өңдеу, шығару</td></tr><tr><td>
       <h3>C деңгейі <small>күрделі есептер</small></h3>
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
-        <h4><span class="pk-num" aria-hidden="true">16.</span> Санды кері жазу</h4>
-        <p>Соңғы цифры 0 емес үш таңбалы сан берілген. Оны кері ретпен жазғанда шығатын санды тап.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>583</pre></div><div><b>Шығыс</b><pre>385</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үш цифрды бөліп ал. Соңғысын 100-ге, ортаңғысын 10-ға көбейтіп қос.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Нөмірді екі рет жазу</h4>
+        <p>Екі таңбалы оң сан берілген. <b class="pk-ask">Оны екі рет қатар жазғанда шығатын төрт таңбалы санды шығар.</b> Мәтін қолданба, тек амалдармен есепте.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>47</pre></div><div><b>Шығыс</b><pre>4747</pre></div></div>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Ең аз купюра</h4>
-        <p>100-ге бөлінетін сома берілген. Оны 1000, 500 және 100 теңгеліктермен ең аз санмен жина. Әр купюраның санын бөлек жолға шығар.</p>
+        <p>100-ге бөлінетін сома берілген. Оны 1000, 500 және 100 теңгеліктермен ең аз санмен жина. <b class="pk-ask">Әр купюраның санын бөлек жолға шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3800</pre></div><div><b>Шығыс</b><pre>3
 1
 3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үлкен купюрадан баста: санын // табады, қалған соманы % береді.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Екі уақыттың айырмасы</h4>
-        <p>Бір тәулік ішіндегі екі уақыт берілген: әр жолда сағат пен минут бос орынмен жазылған. Екінші уақыт кешірек. Арасында неше сағат, неше минут өткенін шығар.</p>
+        <p>Бір тәулік ішіндегі екі уақыт берілген: әр жолда сағат пен минут бос орынмен жазылған. Екінші уақыт кешірек. <b class="pk-ask">Арасында неше сағат, неше минут өткенін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>8 45
 10 20</pre></div><div><b>Шығыс</b><pre>1 35</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі уақытты да минутқа айналдырып, айырмасын қайтадан сағат пен минутқа бөл.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Қарсы жүрген екі көлік</h4>
-        <p>Екі қала арасы s км. Екі көлік бір уақытта бір-біріне қарсы v1 және v2 км/сағ жылдамдықпен шықты. s, v1, v2 үш жолда бүтін сан түрінде берілген. Неше минуттан кейін кездесетінін жақын бүтін санға дейін дөңгелектеп шығар.</p>
+        <p>Екі қала арасы s км. Екі көлік бір уақытта бір-біріне қарсы v1 және v2 км/сағ жылдамдықпен шықты. s, v1, v2 үш жолда бүтін сан түрінде берілген. <b class="pk-ask">Неше минуттан кейін кездесетінін жақын бүтін санға дейін дөңгелектеп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>150
 60
 40</pre></div><div><b>Шығыс</b><pre>90</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жылдамдықтарды қос. Сағатты минутқа айналдыру үшін 60-қа көбейт.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Ортаңғы цифрды алып тастау</h4>
-        <p>Үш таңбалы сан берілген. Ортаңғы цифрын алып тастағанда қалатын екі таңбалы санды шығар.</p>
+        <p>Үш таңбалы сан берілген. <b class="pk-ask">Ортаңғы цифрын алып тастағанда қалатын екі таңбалы санды шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>583</pre></div><div><b>Шығыс</b><pre>53</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жүздік цифрды 10-ға көбейтіп, бірлік цифрды қос.</p></details>
       </li>
       </ol>
     </section>
@@ -369,11 +355,12 @@ print(b)</code></td><td>Енгізу, өңдеу, шығару</td></tr><tr><td>
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=3"></script>
 <script src="/assets/python-strings.js?v=3"></script>
-<script src="../assets/v6-lesson.js?v=20261224"></script>
+<script src="../assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
-<script src="/assets/python-course-shell.js?v=8"></script><script src="/assets/rail-toggle.js?v=1"></script>
+<script src="/assets/python-course-shell.js?v=9"></script><script src="/assets/rail-toggle.js?v=1"></script>
 </body>
 </html>

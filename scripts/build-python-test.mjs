@@ -5,9 +5,6 @@ import { pathToFileURL } from 'node:url';
 
 const source = new URL('./python-test-questions.txt', import.meta.url);
 const target = new URL('../assets/python-test/', import.meta.url);
-// Қайталау сабақтары: әр сабақтан код — 2, теория — 1, қате табу — 2 сұрақ
-const reviews = { 11: [7, 8, 9, 10], 16: [12, 13, 14, 15] };
-const take = { c: 2, t: 1, e: 2 };
 
 export function parseQuestions(text) {
   const lessons = {};
@@ -27,12 +24,6 @@ export function parseQuestions(text) {
     if (!reason) throw Error(where + ': түсіндірме жоқ');
     lesson.questions.push({ type, prompt: prompt || 'Экранға не шығады?', code, input, options, reason, output: type === 'c' && !prompt });
   });
-  for (const [number, sources] of Object.entries(reviews)) {
-    for (const from of sources) for (const [type, n] of Object.entries(take)) {
-      const list = lessons[from].questions.filter(q => q.type === type);
-      for (let i = 0; i < n; i++) lessons[number].questions.push(list[Math.floor((i + .5) * list.length / n)]);
-    }
-  }
   for (const [number, { count, questions }] of Object.entries(lessons)) {
     if (questions.length < count * 1.4) throw Error(number + '-сабақ: ' + count + ' сұрақтық тестке қор аз (' + questions.length + ')');
     if (new Set(questions.map(q => JSON.stringify([q.prompt, q.code, q.input]))).size !== questions.length) throw Error(number + '-сабақ: қайталанған сұрақ бар');

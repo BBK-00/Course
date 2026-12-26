@@ -9,13 +9,13 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-strings.css?v=6">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -43,7 +43,7 @@
     </a></li>
     <li><a class="topic" href="04-arifmetika.html">
       <div class="topic-top"><span class="num">04</span></div>
-      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Арифметика, амалдардың орындалу реті, түрлендіру және өзіндік жаттығу.</span>
+      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Жеті арифметикалық амалды, олардың ретін және мәтінді санға айналдыруды үйрен.</span>
     </a></li>
     <li><a class="topic" href="05-salystyru-logika.html" data-theory-fallback aria-current="page">
       <div class="topic-top"><span class="num">05</span></div>
@@ -58,19 +58,19 @@
     <ol class="topics">
     <li><a class="topic" href="07-if-operatory.html">
       <div class="topic-top"><span class="num">07</span></div>
-      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">if шарты, блок-схема, код жазу және өзіндік тест.</span>
+      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">Бағдарлама шартты тексеріп, жолды орындау керек пе, жоқ па, өзі шешеді.</span>
     </a></li>
     <li><a class="topic" href="08-if-else-elif.html">
       <div class="topic-top"><span class="num">08</span></div>
-      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">if–else және elif, интерактивті мысалдар мен шекаралық есептер.</span>
+      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">Екі не одан көп жолдың ішінен дәл біреуін таңдайтын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="09-kuramdy-shart.html">
       <div class="topic-top"><span class="num">09</span></div>
-      <span class="t">Құрамды шарттарды программалау</span><span class="s">and, or, not, ақиқат кестесі және өзіндік жаттығу.</span>
+      <span class="t">Құрамды шарттарды программалау</span><span class="s">Бір if ішінде бірнеше талапты and, or, not арқылы қатар тексер.</span>
     </a></li>
     <li><a class="topic" href="10-kiristirilgen-shart.html">
       <div class="topic-top"><span class="num">10</span></div>
-      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Кірістірілген шарттар, else жұбы, кодты талдау және өзіндік жаттығу.</span>
+      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Бірінші сұрақтың жауабына қарай екінші сұрақты қоятын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="11-tarmaqtalu-praktika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">11</span></div>
@@ -81,7 +81,7 @@
     <ol class="topics">
     <li><a class="topic" href="12-for-range.html">
       <div class="topic-top"><span class="num">12</span></div>
-      <span class="t">for циклі және range() функциясы</span><span class="s">range(), қадамдық анимация, жинақтаушы қорап және өзіндік жаттығу.</span>
+      <span class="t">for циклі және range() функциясы</span><span class="s">Бір әрекетті қажетінше қайталат: сандарды шығар, сана, қос және сүзгіден өткіз.</span>
     </a></li>
     <li><a class="topic" href="13-while-cikli.html" data-theory-fallback>
       <div class="topic-top"><span class="num">13</span></div>
@@ -154,50 +154,46 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#salystyru">Салыстыру — иә не жоқ деген сұрақ</a><a href="#jauap">Жауапты айнымалыға сақтауға болады</a><a href="#logika">and, or, not</a><a href="#aralyq">Аралықты тексеру</a><a href="#kezek">Қайсысы бірінші орындалады?</a><a href="#tuzaq">Мәтін мен бөлшек сандағы тұзақтар</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#salystyru">Салыстыру операторлары</a><a href="#jauap">Логикалық мәнді айнымалыда сақтау</a><a href="#logika">Логикалық операторлар: and, or, not</a><a href="#aralyq">Санның аралыққа тиістілігін тексеру</a><a href="#kezek">Логикалық өрнектің орындалу реті</a><a href="#tuzaq">Мәтін мен нақты сандарды салыстыру</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="salystyru">
-    <h2>Салыстыру — иә не жоқ деген сұрақ</h2>
+    <h2>Салыстыру операторлары</h2>
     <p>Python екі мәнді салыстырып, <code>True</code> (ақиқат) немесе <code>False</code> (жалған) деп жауап береді. Екі санды өзгертіп, алты сұрақтың жауабын қатар көр.</p><div class="st-demo" data-demo="compare"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note"><code>=</code> мән береді, <code>==</code> тең бе деп сұрайды. <code>&gt;=</code> ішінде теңдік белгісі екінші тұрады, <code>=&gt;</code> деп жазылмайды.</p>
   </section>
   <section class="st-sec" id="jauap">
-    <h2>Жауапты айнымалыға сақтауға болады</h2>
+    <h2>Логикалық мәнді айнымалыда сақтау</h2>
     <p>Салыстырудың нәтижесі — <code>bool</code> типіндегі кәдімгі мән. Оған ат берсең, код сөйлем сияқты оқылады.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Рұқсат","code":["score = \u003cspan class=\"st-n\">72\u003c/span>","sent = \u003cspan class=\"st-k\">False\u003c/span>","passed = score &gt;= \u003cspan class=\"st-n\">60\u003c/span>","allowed = passed \u003cspan class=\"st-k\">and\u003c/span> sent","\u003cspan class=\"st-k\">print\u003c/span>(passed, allowed)"],"frames":[{"line":1,"vars":[["score","72"]],"out":"","note":"Балл сақталды."},{"line":2,"vars":[["score","72"],["sent","False"]],"out":"","note":"Жұмыс әлі жіберілмеген."},{"line":3,"vars":[["score","72"],["sent","False"],["passed","True"]],"out":"","note":"72 >= 60 — True. Жауап passed айнымалысына жазылды."},{"line":4,"vars":[["score","72"],["sent","False"],["passed","True"],["allowed","False"]],"out":"","note":"True and False — False. Екі шарт та керек еді."},{"line":5,"vars":[["score","72"],["sent","False"],["passed","True"],["allowed","False"]],"out":"True False","note":"Нәтиже экранға шықты."}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="logika">
-    <h2>and, or, not</h2>
+    <h2>Логикалық операторлар: and, or, not</h2>
     <p>Бірнеше шартты бір жауапқа біріктіретін үш сөз бар. A мен B мәнін ауыстырып, үш нәтиженің қашан өзгеретінін бақыла.</p><div class="st-demo" data-demo="logic"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><div class="st-scroll"><table class="st-table"><thead><tr><th>Сөз</th><th>Мағынасы</th><th>Қашан True?</th></tr></thead><tbody><tr><td><code>and</code></td><td>және</td><td>Екі жағы да True болса</td></tr><tr><td><code>or</code></td><td>немесе</td><td>Кемінде бір жағы True болса</td></tr><tr><td><code>not</code></td><td>емес</td><td>Мән False болса</td></tr></tbody></table></div>
   </section>
   <section class="st-sec" id="aralyq">
-    <h2>Аралықты тексеру</h2>
+    <h2>Санның аралыққа тиістілігін тексеру</h2>
     <p>Сан сәулесіндегі нүктені жылжыт. Боялған бөлік — шарт True болатын жер. Шеткі дөңгелек боялған болса, шекараның өзі де кіреді.</p><div class="st-demo" data-demo="ranges"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p>Python математикадағыдай қысқа жазуға рұқсат береді: <code>10 &lt;= x &lt;= 20</code>. Бұл <code>10 &lt;= x and x &lt;= 20</code> дегенмен бірдей.</p><p class="st-note">Аралықтың іші — <code>and</code>, сырты — <code>or</code>. <code>x &lt; 10 and x &gt; 20</code> ешқашан True болмайды: сан бір мезетте екі жақта тұра алмайды.</p>
   </section>
   <section class="st-sec" id="kezek">
-    <h2>Қайсысы бірінші орындалады?</h2>
-    <p>Алдымен арифметика, содан кейін салыстыру, <code>not</code>, <code>and</code>, ең соңында <code>or</code>. Күмәндансаң, жақша қой.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-n">2</span> + <span class="st-n">3</span> &gt; <span class="st-n">4</span>)</code><output>True</output></div><div><code><span class="st-k">print</span>(<span class="st-k">not</span> <span class="st-n">3</span> &gt; <span class="st-n">5</span>)</code><output>True</output></div><div><code><span class="st-k">print</span>(<span class="st-k">True</span> <span class="st-k">or</span> <span class="st-k">False</span> <span class="st-k">and</span> <span class="st-k">False</span>)</code><output>True</output></div><div><code><span class="st-k">print</span>((<span class="st-k">True</span> <span class="st-k">or</span> <span class="st-k">False</span>) <span class="st-k">and</span> <span class="st-k">False</span>)</code><output>False</output></div></div><p>Python жауап белгілі болған жерде тоқтайды. <code>and</code> сол жағында False көрсе, оң жағын есептемейді. Мұны нөлге бөлуден қорғану үшін пайдаланамыз.</p><div class="st-block"><pre class="st-src"><code>b = <span class="st-n">0</span>
-<span class="st-k">print</span>(b != <span class="st-n">0</span> <span class="st-k">and</span> <span class="st-n">10</span> / b &gt; <span class="st-n">2</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">False</pre></div>
+    <h2>Логикалық өрнектің орындалу реті</h2>
+    <p>Алдымен арифметика, содан кейін салыстыру, <code>not</code>, <code>and</code>, ең соңында <code>or</code>. Күмәндансаң, жақша қой.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-n">2</span> + <span class="st-n">3</span> &gt; <span class="st-n">4</span>)</code><output>True</output></div><div><code><span class="st-k">print</span>(<span class="st-k">not</span> <span class="st-n">3</span> &gt; <span class="st-n">5</span>)</code><output>True</output></div><div><code><span class="st-k">print</span>(<span class="st-k">True</span> <span class="st-k">or</span> <span class="st-k">False</span> <span class="st-k">and</span> <span class="st-k">False</span>)</code><output>True</output></div><div><code><span class="st-k">print</span>((<span class="st-k">True</span> <span class="st-k">or</span> <span class="st-k">False</span>) <span class="st-k">and</span> <span class="st-k">False</span>)</code><output>False</output></div></div>
   </section>
   <section class="st-sec" id="tuzaq">
-    <h2>Мәтін мен бөлшек сандағы тұзақтар</h2>
+    <h2>Мәтін мен нақты сандарды салыстыру</h2>
     <p><code>&quot;5&quot;</code> пен <code>5</code> тең емес: біреуі мәтін, екіншісі сан. Ал бөлшек сандар жадта жуықтап сақталады, сондықтан оларды <code>==</code> арқылы тексерме.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-s">&quot;5&quot;</span> == <span class="st-n">5</span>)</code><output>False</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Алма&quot;</span> == <span class="st-s">&quot;алма&quot;</span>)</code><output>False</output></div><div><code><span class="st-k">print</span>(<span class="st-n">0.1</span> + <span class="st-n">0.2</span> == <span class="st-n">0.3</span>)</code><output>False</output></div><div><code><span class="st-k">print</span>(abs(<span class="st-n">0.1</span> + <span class="st-n">0.2</span> - <span class="st-n">0.3</span>) &lt; <span class="st-n">0.000001</span>)</code><output>True</output></div></div><p class="st-note">Бөлшек сандардың теңдігін «айырмасы өте аз ба?» деп тексер.</p>
   </section>
   <section class="st-sec" id="boljau">
-    <h2>Алдымен болжап көр</h2>
-    <p>Нәтижесін ойша айт, содан кейін басып тексер.</p><div class="st-predict"><details><summary><code><span class="st-k">print</span>(<span class="st-n">5</span> &gt;= <span class="st-n">5</span>)</code><span>Жауабын көру</span></summary><div><output>True</output><p>«Үлкен немесе тең»: теңдігі жеткілікті.</p></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">3</span> != <span class="st-n">3</span>)</code><span>Жауабын көру</span></summary><div><output>False</output><p>«Тең емес пе?» деген сұраққа жауап — жоқ, тең.</p></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">7</span> &gt; <span class="st-n">5</span> <span class="st-k">and</span> <span class="st-n">7</span> &lt; <span class="st-n">7</span>)</code><span>Жауабын көру</span></summary><div><output>False</output><p>7 &lt; 7 жалған, ал and екеуін де талап етеді.</p></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">1</span> &lt; <span class="st-n">5</span> &lt; <span class="st-n">7</span>)</code><span>Жауабын көру</span></summary><div><output>True</output><p>1 &lt; 5 те, 5 &lt; 7 де дұрыс.</p></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-k">not</span> (<span class="st-n">8</span> &lt; <span class="st-n">5</span>))</code><span>Жауабын көру</span></summary><div><output>True</output><p>8 &lt; 5 — False, not оны керісінше аударады.</p></div></details><details><summary><code>x = <span class="st-n">5</span>
-<span class="st-k">print</span>(x == <span class="st-n">1</span> <span class="st-k">or</span> <span class="st-n">2</span>)</code><span>Жауабын көру</span></summary><div><output>2</output><p>Python мұны <code>(x == 1) or 2</code> деп оқиды. Сол жағы жалған, сондықтан оң жағындағы 2 шығады. Дұрысы: <code>x == 1 or x == 2</code>.</p></div></details></div>
+    <h2>Нәтижені болжау</h2>
+    <p>Нәтижесін ойша айт, содан кейін басып тексер.</p><div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">5</span> &gt;= <span class="st-n">5</span>)</code></summary><div><output>True</output><p>«Үлкен немесе тең»: теңдігі жеткілікті.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">3</span> != <span class="st-n">3</span>)</code></summary><div><output>False</output><p>«Тең емес пе?» деген сұраққа жауап — жоқ, тең.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">7</span> &gt; <span class="st-n">5</span> <span class="st-k">and</span> <span class="st-n">7</span> &lt; <span class="st-n">7</span>)</code></summary><div><output>False</output><p>7 &lt; 7 жалған, ал and екеуін де талап етеді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">1</span> &lt; <span class="st-n">5</span> &lt; <span class="st-n">7</span>)</code></summary><div><output>True</output><p>1 &lt; 5 те, 5 &lt; 7 де дұрыс.</p></div></details><details><summary><span class="st-bar"><b class="st-no">5</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-k">not</span> (<span class="st-n">8</span> &lt; <span class="st-n">5</span>))</code></summary><div><output>True</output><p>8 &lt; 5 — False, not оны керісінше аударады.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Қай жерде қате?</h2>
-    <p>Соңғы екеуінде қате хабары шықпайды, бірақ жауап бұрыс.</p><div class="st-bugs"><details><summary><code>x = <span class="st-n">3</span>
-<span class="st-k">print</span>(x =&gt; <span class="st-n">3</span>)</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax</pre><p>Белгілердің орны ауысқан.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">3</span>
-<span class="st-k">print</span>(x &gt;= <span class="st-n">3</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">True</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-n">5</span> &gt; <span class="st-n">3</span> &amp;&amp; <span class="st-n">2</span> &gt; <span class="st-n">1</span>)</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax</pre><p>Python-да &amp;&amp; жоқ, сөзбен жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-n">5</span> &gt; <span class="st-n">3</span> <span class="st-k">and</span> <span class="st-n">2</span> &gt; <span class="st-n">1</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">True</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;7&quot;</span> &gt; <span class="st-n">5</span>)</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: &#39;&gt;&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;</pre><p>Мәтін мен санның қайсысы үлкенін анықтау мүмкін емес.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">int</span>(<span class="st-s">&quot;7&quot;</span>) &gt; <span class="st-n">5</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">True</pre></div></div></details><details><summary><code>x = <span class="st-n">50</span>
-<span class="st-k">print</span>(x &gt;= <span class="st-n">1</span> <span class="st-k">or</span> x &lt;= <span class="st-n">10</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">True</pre><p>1 мен 10 аралығы керек еді. <code>or</code> болғандықтан, кез келген сан өтеді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">50</span>
-<span class="st-k">print</span>(x &gt;= <span class="st-n">1</span> <span class="st-k">and</span> x &lt;= <span class="st-n">10</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">False</pre></div></div></details><details><summary><code>x = <span class="st-n">5</span>
-<span class="st-k">print</span>(x == <span class="st-n">1</span> <span class="st-k">or</span> <span class="st-n">2</span>)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">2</pre><p>Екінші жағында салыстыру жоқ. Әр шартты толық жаз.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">5</span>
-<span class="st-k">print</span>(x == <span class="st-n">1</span> <span class="st-k">or</span> x == <span class="st-n">2</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">False</pre></div></div></details></div>
+    <h2>Типтік қателерді талдау</h2>
+    <p>Соңғысында қате хабары шықпайды, бірақ жауап бұрыс.</p><div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">SyntaxError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>x = <span class="st-n">3</span>
+<span class="st-k">print</span>(x =&gt; <span class="st-n">3</span>)</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax</pre><p>Белгілердің орны ауысқан.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">3</span>
+<span class="st-k">print</span>(x &gt;= <span class="st-n">3</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">True</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">SyntaxError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-n">5</span> &gt; <span class="st-n">3</span> &amp;&amp; <span class="st-n">2</span> &gt; <span class="st-n">1</span>)</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: invalid syntax</pre><p>Python-да &amp;&amp; жоқ, сөзбен жазылады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-n">5</span> &gt; <span class="st-n">3</span> <span class="st-k">and</span> <span class="st-n">2</span> &gt; <span class="st-n">1</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">True</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">TypeError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-s">&quot;7&quot;</span> &gt; <span class="st-n">5</span>)</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: &#39;&gt;&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;</pre><p>Мәтін мен санның қайсысы үлкенін анықтау мүмкін емес.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-k">int</span>(<span class="st-s">&quot;7&quot;</span>) &gt; <span class="st-n">5</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">True</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>x = <span class="st-n">50</span>
+<span class="st-k">print</span>(x &gt;= <span class="st-n">1</span> <span class="st-k">or</span> x &lt;= <span class="st-n">10</span>)</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">True</pre><p>1 мен 10 аралығы керек еді. <code>or</code> болғандықтан, кез келген сан өтеді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>x = <span class="st-n">50</span>
+<span class="st-k">print</span>(x &gt;= <span class="st-n">1</span> <span class="st-k">and</span> x &lt;= <span class="st-n">10</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">False</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="shpargalka">
-    <h2>Шпаргалка</h2>
-    <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>==</code>, <code>!=</code></td><td>Тең, тең емес</td></tr><tr><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>Кіші, кіші не тең, үлкен, үлкен не тең</td></tr><tr><td><code>a and b</code></td><td>Екеуі де ақиқат болса</td></tr><tr><td><code>a or b</code></td><td>Біреуі ақиқат болса</td></tr><tr><td><code>not a</code></td><td>Керісінше</td></tr><tr><td><code>10 &lt;= x &lt;= 20</code></td><td>Аралықтың ішінде</td></tr><tr><td><code>x &lt; 10 or x &gt; 20</code></td><td>Аралықтан тыс</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Реті: салыстыру, not, and, or. Аралықтың іші үшін and, сырты үшін or.</p></aside>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
+    <p class="st-p">Сабақтың маңызды тұстары бір жерде.</p><div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>==</code>, <code>!=</code></td><td>Тең, тең емес</td></tr><tr><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td><td>Кіші, кіші не тең, үлкен, үлкен не тең</td></tr><tr><td><code>a and b</code></td><td>Екеуі де ақиқат болса</td></tr><tr><td><code>a or b</code></td><td>Біреуі ақиқат болса</td></tr><tr><td><code>not a</code></td><td>Керісінше</td></tr><tr><td><code>10 &lt;= x &lt;= 20</code></td><td>Аралықтың ішінде</td></tr><tr><td><code>x &lt; 10 or x &gt; 20</code></td><td>Аралықтан тыс</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Реті: салыстыру, not, and, or. Аралықтың іші үшін and, сырты үшін or.</p></aside>
   </section>
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
@@ -209,67 +205,63 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Оң сан ба?</h4>
-        <p>Бүтін сан берілген. Ол оң болса True, әйтпесе False шығар.</p>
+        <p>Бүтін сан берілген. <b class="pk-ask">Ол оң болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>5</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>print(n &gt; 0) жеткілікті. Нөл оң сан емес.</p></details>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Санды int(input()) арқылы оқы.</li><li>n &gt; 0 салыстыруының мәні True не False болады. Соны бірден шығар.</li></ol>
+          <pre class="st-src"><code>n = <span class="st-k">int</span>(<span class="st-k">input</span>())
+<span class="st-k">print</span>(n &gt; <span class="st-n">0</span>)</code></pre>
+        </div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Жұп сан ба?</h4>
-        <p>Бүтін сан берілген. Ол жұп болса True, әйтпесе False шығар.</p>
+        <p>Бүтін сан берілген. <b class="pk-ask">Ол жұп болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>8</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>2-ге бөлгендегі қалдықты 0-мен салыстыр.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Тең бе?</h4>
-        <p>Екі бүтін сан екі жолда берілген. Тең болса True, әйтпесе False шығар.</p>
+        <p>Екі бүтін сан екі жолда берілген. <b class="pk-ask">Тең болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>4
 4</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Салыстыру белгісі екі теңдіктен тұрады: ==.</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Жеткілікті балл</h4>
-        <p>Балл берілген. 60 немесе одан жоғары болса True, әйтпесе False шығар.</p>
+        <p>Балл берілген. <b class="pk-ask">60 немесе одан жоғары болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>60</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>«Кем емес» дегеніміз — &gt;=.</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Әртүрлі сөздер</h4>
-        <p>Екі сөз екі жолда берілген. Олар бірдей болмаса True, бірдей болса False шығар.</p>
+        <p>Екі сөз екі жолда берілген. <b class="pk-ask">Олар бірдей болмаса True, бірдей болса False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>мектеп
 Мектеп</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Тең емес белгісі — !=. Бас әріп пен кіші әріп бөлек саналады.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Аралықта ма?</h4>
-        <p>Бүтін x берілген. Ол 10 мен 20 аралығында болса True, әйтпесе False шығар. Шекаралар кіреді.</p>
+        <p>Бүтін x берілген. <b class="pk-ask">Ол 10 мен 20 аралығында болса True, әйтпесе False шығар.</b> Шекаралар кіреді.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>10</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>10 &lt;= x &lt;= 20</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Екеуі де оң</h4>
-        <p>Екі бүтін сан екі жолда берілген. Екеуі де оң болса ғана True шығар.</p>
+        <p>Екі бүтін сан екі жолда берілген. <b class="pk-ask">Екеуі де оң болса ғана True шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3
 7</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі шартты and арқылы біріктір.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Ең болмаса біреуі нөл</h4>
-        <p>Екі бүтін сан екі жолда берілген. Кемінде біреуі нөлге тең болса True, әйтпесе False шығар.</p>
+        <p>Екі бүтін сан екі жолда берілген. <b class="pk-ask">Кемінде біреуі нөлге тең болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>0
 5</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>or үшін бір шарттың ақиқат болуы жеткілікті.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Керісінше жауап</h4>
-        <p>Бүтін n берілген. n 100-ден үлкен деген шарттың жауабын not арқылы керісіне айналдырып шығар.</p>
+        <p>Бүтін n берілген. <b class="pk-ask">n 100-ден үлкен деген шарттың жауабын not арқылы керісіне айналдырып шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>50</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Шартты жақшаға алып, алдына not қой.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Үшке де, төртке де</h4>
-        <p>Бүтін сан берілген. Ол 3-ке де, 4-ке де қалдықсыз бөлінсе True, әйтпесе False шығар.</p>
+        <p>Бүтін сан берілген. <b class="pk-ask">Ол 3-ке де, 4-ке де қалдықсыз бөлінсе True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>24</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі қалдық та 0-ге тең болуы керек.</p></details>
       </li>
       </ol>
     </section>
@@ -278,34 +270,29 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Екі таңбалы сан</h4>
-        <p>Бүтін сан берілген. Екі таңбалы болса True, әйтпесе False шығар. Теріс сандарды да ескер.</p>
+        <p>Бүтін сан берілген. <b class="pk-ask">Екі таңбалы болса True, әйтпесе False шығар.</b> Теріс сандарды да ескер.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>-45</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>abs(n) мәні 10 мен 99 аралығында болуы керек.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Үшке иә, беске жоқ</h4>
-        <p>Бүтін сан берілген. Ол 3-ке бөлініп, бірақ 5-ке бөлінбесе True, әйтпесе False шығар.</p>
+        <p>Бүтін сан берілген. <b class="pk-ask">Ол 3-ке бөлініп, бірақ 5-ке бөлінбесе True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>9</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші қалдық 0-ге тең, екіншісі 0-ге тең емес.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Тегін кіру</h4>
-        <p>Келушінің жасы берілген. 7 жасқа толмағандар мен 65 жастан бастап тегін кіреді. Тегін болса True, әйтпесе False шығар.</p>
+        <p>Келушінің жасы берілген. 7 жасқа толмағандар мен 65 жастан бастап тегін кіреді. <b class="pk-ask">Тегін болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>65</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі бөлек аралық бар, сондықтан or керек.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Соңғы цифрлары бірдей</h4>
-        <p>Екі оң бүтін сан екі жолда берілген. Соңғы цифрлары бірдей болса True, әйтпесе False шығар.</p>
+        <p>Екі оң бүтін сан екі жолда берілген. <b class="pk-ask">Соңғы цифрлары бірдей болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>127
 47</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр санның 10-ға бөлгендегі қалдығын салыстыр.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Аралықтан тыс</h4>
-        <p>Бүтін x берілген. Ол 1 мен 100 аралығынан тыс болса True, әйтпесе False шығар. 1 мен 100-дің өзі аралыққа кіреді.</p>
+        <p>Бүтін x берілген. <b class="pk-ask">Ол 1 мен 100 аралығынан тыс болса True, әйтпесе False шығар.</b> 1 мен 100-дің өзі аралыққа кіреді.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>0</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Не 1-ден кіші, не 100-ден үлкен.</p></details>
       </li>
       </ol>
     </section>
@@ -313,40 +300,35 @@
       <h3>C деңгейі <small>күрделі есептер</small></h3>
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
-        <h4><span class="pk-num" aria-hidden="true">16.</span> Кібісе жыл</h4>
-        <p>Жыл берілген. Кібісе болса True, әйтпесе False шығар. Кібісе жыл 4-ке бөлінеді, бірақ 100-ге бөлінбейді, немесе 400-ге бөлінеді.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>2024</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Сөйлемді сол қалпында and және or арқылы жаз.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">16.</span> Бақытты билет</h4>
+        <p>Төрт таңбалы билет нөмірі берілген. <b class="pk-ask">Алғашқы екі цифрының қосындысы соңғы екі цифрының қосындысына тең болса True, әйтпесе False шығар.</b></p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5005</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Тек біреуі жұп</h4>
-        <p>Екі бүтін сан екі жолда берілген. Дәл біреуі ғана жұп болса True, әйтпесе False шығар.</p>
+        <p>Екі бүтін сан екі жолда берілген. <b class="pk-ask">Дәл біреуі ғана жұп болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>4
 7</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі санның жұптығын жеке айнымалыларға сақтап, оларды != арқылы салыстыр.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Үшбұрыш бола ма?</h4>
-        <p>Үш бүтін қабырға ұзындығы үш жолда берілген. Олардан үшбұрыш құруға болса True, әйтпесе False шығар.</p>
+        <p>Үш бүтін қабырға ұзындығы үш жолда берілген. <b class="pk-ask">Олардан үшбұрыш құруға болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3
 4
 5</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Кез келген екі қабырғаның қосындысы үшіншісінен үлкен болуы керек. Үш шартты біріктір.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Шахмат торы</h4>
-        <p>Шахмат тақтасындағы екі шаршының жолы мен бағаны 1-ден 8-ге дейінгі сандармен берілген: бірінші жолда r1 c1, екінші жолда r2 c2. Шаршылардың түсі бірдей болса True, әйтпесе False шығар.</p>
+        <p>Шахмат тақтасындағы екі шаршының жолы мен бағаны 1-ден 8-ге дейінгі сандармен берілген: бірінші жолда r1 c1, екінші жолда r2 c2. <b class="pk-ask">Шаршылардың түсі бірдей болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>1 1
 2 6</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жол мен бағанның қосындысының жұптығы шаршының түсін анықтайды.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Рұқсат беру</h4>
-        <p>Үш жолда жасы, билеті бар ма (1 немесе 0), ересекпен бірге ме (1 немесе 0) берілген. Кіру үшін билет міндетті және жасы 16-дан кем болмауы немесе ересекпен бірге болуы керек. Рұқсат болса True, әйтпесе False шығар.</p>
+        <p>Үш жолда жасы, билеті бар ма (1 немесе 0), ересекпен бірге ме (1 немесе 0) берілген. Кіру үшін билет міндетті және жасы 16-дан кем болмауы немесе ересекпен бірге болуы керек. <b class="pk-ask">Рұқсат болса True, әйтпесе False шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>12
 1
 1</pre></div><div><b>Шығыс</b><pre>True</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>or бөлігін жақшаға ал, әйтпесе and бұрын орындалады.</p></details>
       </li>
       </ol>
     </section>
@@ -361,11 +343,12 @@
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=3"></script>
 <script src="/assets/python-strings.js?v=3"></script>
-<script src="../assets/v6-lesson.js?v=20261224"></script>
+<script src="../assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
-<script src="/assets/python-course-shell.js?v=8"></script><script src="/assets/rail-toggle.js?v=1"></script>
+<script src="/assets/python-course-shell.js?v=9"></script><script src="/assets/rail-toggle.js?v=1"></script>
 </body>
 </html>

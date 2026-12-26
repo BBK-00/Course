@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { theory } from '../scripts/python-theory-data.mjs';
+import { theory, comingSoon } from '../scripts/python-theory-data.mjs';
 import { stringLessons } from '../scripts/python-strings-lessons.mjs';
 import { fullLessons, extras } from '../scripts/python-full-lessons.mjs';
 import { parseIndex } from '../src/studio-pages.js';
@@ -10,7 +10,9 @@ const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 const topics = parseIndex(read('../python/index.html'), 'python');
 assert.deepEqual(topics.map(topic => topic.num), Array.from({ length: 24 }, (_, i) => i + 1));
 assert(topics.every(topic => topic.open));
-assert.deepEqual(topics.filter(topic => topic.fallback).map(topic => topic.num), theory.map(lesson => lesson.n));
+assert.deepEqual(topics.filter(topic => topic.fallback).map(topic => topic.num), theory.filter(lesson => !lesson.graded).map(lesson => lesson.n));
+const shell = read('../assets/python-course-shell.js');
+for (const [title] of comingSoon) assert(shell.includes("'" + title + "'") && read('../python/index.html').includes('<b>' + title + '</b>'), title);
 for (const topic of topics) read('..' + topic.path + '.html');
 
 const isWindows = process.platform === 'win32';

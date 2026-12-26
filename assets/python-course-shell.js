@@ -219,8 +219,18 @@
       link.append(mark, lesson.title);
       group.append(link);
     }
-    rail.append(group);
+    soon.before(group);
   }).catch(() => {});
+  /* Тізімі scripts/python-theory-data.mjs ішіндегі comingSoon-мен бірдей (test/python-theory.test.mjs тексереді) */
+  const soon = document.createElement('details');
+  soon.className = 'mint-rail-soon';
+  soon.innerHTML = '<summary>Жуырда ашылады<span>⌄</span></summary>';
+  for (const title of ['Жолдарды бекіту', 'Массивтерді бекіту', 'Сұрыптау және екіге бөліп іздеу', 'Функциялар', 'Кортеж, жиын және сөздік', 'Модульдер және қателерді өңдеу', 'Файлдармен жұмыс', 'Рекурсия', 'Қорытынды жоба']) {
+    const item = document.createElement('p');
+    item.textContent = title;
+    soon.append(item);
+  }
+  rail.append(soon);
   layout.insertBefore(rail, content);
   /* Кең экранда тақырыптар тізімі сол жақта тұрақты тұрады, батырма керек емес.
      Тар экранда тізім жабық, сабақтың үстіндегі «Тақырыптар» батырмасымен ашылады. */

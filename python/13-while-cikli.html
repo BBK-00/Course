@@ -9,13 +9,13 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-strings.css?v=6">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -43,7 +43,7 @@
     </a></li>
     <li><a class="topic" href="04-arifmetika.html">
       <div class="topic-top"><span class="num">04</span></div>
-      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Арифметика, амалдардың орындалу реті, түрлендіру және өзіндік жаттығу.</span>
+      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Жеті арифметикалық амалды, олардың ретін және мәтінді санға айналдыруды үйрен.</span>
     </a></li>
     <li><a class="topic" href="05-salystyru-logika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">05</span></div>
@@ -58,19 +58,19 @@
     <ol class="topics">
     <li><a class="topic" href="07-if-operatory.html">
       <div class="topic-top"><span class="num">07</span></div>
-      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">if шарты, блок-схема, код жазу және өзіндік тест.</span>
+      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">Бағдарлама шартты тексеріп, жолды орындау керек пе, жоқ па, өзі шешеді.</span>
     </a></li>
     <li><a class="topic" href="08-if-else-elif.html">
       <div class="topic-top"><span class="num">08</span></div>
-      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">if–else және elif, интерактивті мысалдар мен шекаралық есептер.</span>
+      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">Екі не одан көп жолдың ішінен дәл біреуін таңдайтын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="09-kuramdy-shart.html">
       <div class="topic-top"><span class="num">09</span></div>
-      <span class="t">Құрамды шарттарды программалау</span><span class="s">and, or, not, ақиқат кестесі және өзіндік жаттығу.</span>
+      <span class="t">Құрамды шарттарды программалау</span><span class="s">Бір if ішінде бірнеше талапты and, or, not арқылы қатар тексер.</span>
     </a></li>
     <li><a class="topic" href="10-kiristirilgen-shart.html">
       <div class="topic-top"><span class="num">10</span></div>
-      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Кірістірілген шарттар, else жұбы, кодты талдау және өзіндік жаттығу.</span>
+      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Бірінші сұрақтың жауабына қарай екінші сұрақты қоятын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="11-tarmaqtalu-praktika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">11</span></div>
@@ -81,7 +81,7 @@
     <ol class="topics">
     <li><a class="topic" href="12-for-range.html">
       <div class="topic-top"><span class="num">12</span></div>
-      <span class="t">for циклі және range() функциясы</span><span class="s">range(), қадамдық анимация, жинақтаушы қорап және өзіндік жаттығу.</span>
+      <span class="t">for циклі және range() функциясы</span><span class="s">Бір әрекетті қажетінше қайталат: сандарды шығар, сана, қос және сүзгіден өткіз.</span>
     </a></li>
     <li><a class="topic" href="13-while-cikli.html" data-theory-fallback aria-current="page">
       <div class="topic-top"><span class="num">13</span></div>
@@ -154,25 +154,25 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#oi">while: шарт ақиқат болып тұрғанша</a><a href="#zerthana">Цикл зертханасы</a><a href="#jinaq">Мақсатқа жеткенше жинау</a><a href="#cifr">Санның цифрларын аралау</a><a href="#belgi">Тоқтау белгісіне дейін оқу</a><a href="#tandau">for әлде while?</a><a href="#boljau">Алдымен болжап көр</a><a href="#qateler">Қай жерде қате?</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#oi">while циклінің жұмыс принципі</a><a href="#zerthana">while циклінің құрамдас бөліктері</a><a href="#jinaq">Берілген мәнге жеткенше жинақтау</a><a href="#cifr">Санның цифрларын өңдеу</a><a href="#belgi">Тоқтату белгісіне дейін енгізу</a><a href="#tandau">for және while циклдерін салыстыру</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="oi">
-    <h2>while: шарт ақиқат болып тұрғанша</h2>
+    <h2>while циклінің жұмыс принципі</h2>
     <p><code>for</code> санаулы рет айналады. <code>while</code> болса шартқа қарайды: «шелек толмай тұрғанда су құй». Неше айналым болатынын алдын ала білмейміз.</p><p>Дұрыс циклде үш бөлік бар: <b>бастапқы мән</b>, <b>шарт</b> және шарттағы айнымалыны <b>өзгерту</b>.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Кері санау","code":["n = \u003cspan class=\"st-n\">3\u003c/span>","\u003cspan class=\"st-k\">while\u003c/span> n &gt; \u003cspan class=\"st-n\">0\u003c/span>:","    \u003cspan class=\"st-k\">print\u003c/span>(n)","    n -= \u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(\u003cspan class=\"st-s\">&quot;Бітті&quot;\u003c/span>)"],"frames":[{"line":1,"vars":[["n","3"]],"out":"","note":"Бастапқы мән: 3."},{"line":2,"vars":[["n","3"],["n > 0","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":3,"vars":[["n","3"]],"out":"3","note":"Нәтиже экранға шықты."},{"line":4,"vars":[["n","2"]],"out":"3","note":"n бірге азайды, енді 2. Python шартқа қайтады."},{"line":2,"vars":[["n","2"],["n > 0","True"]],"out":"3","note":"Шарт ақиқат, ішіне кіреміз."},{"line":3,"vars":[["n","2"]],"out":"3\n2","note":"Нәтиже экранға шықты."},{"line":4,"vars":[["n","1"]],"out":"3\n2","note":"n бірге азайды, енді 1. Python шартқа қайтады."},{"line":2,"vars":[["n","1"],["n > 0","True"]],"out":"3\n2","note":"Шарт ақиқат, ішіне кіреміз."},{"line":3,"vars":[["n","1"]],"out":"3\n2\n1","note":"Нәтиже экранға шықты."},{"line":4,"vars":[["n","0"]],"out":"3\n2\n1","note":"n бірге азайды, енді 0. Python шартқа қайтады."},{"line":2,"vars":[["n","0"],["n > 0","False"]],"out":"3\n2\n1","note":"Шарт жалған, цикл тоқтайды."},{"line":5,"vars":[["n","0"]],"out":"3\n2\n1\nБітті","note":"Циклден кейінгі жол бір рет орындалады."}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Шарт әр айналымның <b>басында</b> ғана тексеріледі. Ол бірден жалған болса, денесі бірде-бір рет орындалмайды.</p>
   </section>
   <section class="st-sec" id="zerthana">
-    <h2>Цикл зертханасы</h2>
+    <h2>while циклінің құрамдас бөліктері</h2>
     <p>Үш бөлікті өзің құрастыр. Қандай жағдайда цикл тоқтамай қалады?</p><div class="st-demo" data-demo="whilelab"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p>Шексіз циклге түсіп қалсаң, бағдарламаны тоқтату батырмасын бас. Терминалда <code>Ctrl+C</code>.</p>
   </section>
   <section class="st-sec" id="jinaq">
-    <h2>Мақсатқа жеткенше жинау</h2>
+    <h2>Берілген мәнге жеткенше жинақтау</h2>
     <p>Күн сайын 700 теңге жинасаң, 3000 теңге неше күнде жиналады? Айналым санын бағдарламаның өзі табады.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Жинақ","code":["money = \u003cspan class=\"st-n\">0\u003c/span>","day = \u003cspan class=\"st-n\">0\u003c/span>","\u003cspan class=\"st-k\">while\u003c/span> money &lt; \u003cspan class=\"st-n\">3000\u003c/span>:","    money += \u003cspan class=\"st-n\">700\u003c/span>","    day += \u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(day, money)"],"frames":[{"line":1,"vars":[["money","0"]],"out":"","note":"Ақша әзірге жоқ."},{"line":2,"vars":[["money","0"],["day","0"]],"out":"","note":"Күн санауышы."},{"line":3,"vars":[["money","0"],["day","0"],["money \u003c 3000","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["money","700"],["day","0"]],"out":"","note":"Тағы 700 қосылды: 700."},{"line":5,"vars":[["money","700"],["day","1"]],"out":"","note":"1-күн аяқталды."},{"line":3,"vars":[["money","700"],["day","1"],["money \u003c 3000","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["money","1400"],["day","1"]],"out":"","note":"Тағы 700 қосылды: 1400."},{"line":5,"vars":[["money","1400"],["day","2"]],"out":"","note":"2-күн аяқталды."},{"line":3,"vars":[["money","1400"],["day","2"],["money \u003c 3000","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["money","2100"],["day","2"]],"out":"","note":"Тағы 700 қосылды: 2100."},{"line":5,"vars":[["money","2100"],["day","3"]],"out":"","note":"3-күн аяқталды."},{"line":3,"vars":[["money","2100"],["day","3"],["money \u003c 3000","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["money","2800"],["day","3"]],"out":"","note":"Тағы 700 қосылды: 2800."},{"line":5,"vars":[["money","2800"],["day","4"]],"out":"","note":"4-күн аяқталды."},{"line":3,"vars":[["money","2800"],["day","4"],["money \u003c 3000","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["money","3500"],["day","4"]],"out":"","note":"Тағы 700 қосылды: 3500."},{"line":5,"vars":[["money","3500"],["day","5"]],"out":"","note":"5-күн аяқталды."},{"line":3,"vars":[["money","3500"],["day","5"],["money \u003c 3000","False"]],"out":"","note":"Шарт жалған, цикл тоқтайды."},{"line":6,"vars":[["money","3500"],["day","5"]],"out":"5 3500","note":"5 күн керек болды. Ақша 3000-нан асып кетті, бұл қалыпты."}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="cifr">
-    <h2>Санның цифрларын аралау</h2>
+    <h2>Санның цифрларын өңдеу</h2>
     <p><code>n % 10</code> соңғы цифрды береді, <code>n //= 10</code> оны алып тастайды. Сан 0-ге айналғанша қайталасақ, барлық цифрдан өтеміз.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"Цифрлар қосындысы","code":["n = \u003cspan class=\"st-n\">507\u003c/span>","s = \u003cspan class=\"st-n\">0\u003c/span>","\u003cspan class=\"st-k\">while\u003c/span> n &gt; \u003cspan class=\"st-n\">0\u003c/span>:","    s += n % \u003cspan class=\"st-n\">10\u003c/span>","    n //= \u003cspan class=\"st-n\">10\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(s)"],"frames":[{"line":1,"vars":[["n","507"]],"out":"","note":"Берілген сан."},{"line":2,"vars":[["n","507"],["s","0"]],"out":"","note":"Қосынды 0-ден басталады."},{"line":3,"vars":[["n","507"],["s","0"],["n > 0","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["n","507"],["s","7"]],"out":"","note":"Соңғы цифр 7 қосылды, s = 7."},{"line":5,"vars":[["n","50"],["s","7"]],"out":"","note":"Ол цифр алып тасталды, n = 50."},{"line":3,"vars":[["n","50"],["s","7"],["n > 0","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["n","50"],["s","7"]],"out":"","note":"Соңғы цифр 0 қосылды, s = 7."},{"line":5,"vars":[["n","5"],["s","7"]],"out":"","note":"Ол цифр алып тасталды, n = 5."},{"line":3,"vars":[["n","5"],["s","7"],["n > 0","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["n","5"],["s","12"]],"out":"","note":"Соңғы цифр 5 қосылды, s = 12."},{"line":5,"vars":[["n","0"],["s","12"]],"out":"","note":"Ол цифр алып тасталды, n = 0."},{"line":3,"vars":[["n","0"],["s","12"],["n > 0","False"]],"out":"","note":"Шарт жалған, цикл тоқтайды."},{"line":6,"vars":[["n","0"],["s","12"]],"out":"12","note":"Нәтиже экранға шықты."}]},{"name":"Цифрлар саны","code":["n = \u003cspan class=\"st-n\">507\u003c/span>","k = \u003cspan class=\"st-n\">0\u003c/span>","\u003cspan class=\"st-k\">while\u003c/span> n &gt; \u003cspan class=\"st-n\">0\u003c/span>:","    n //= \u003cspan class=\"st-n\">10\u003c/span>","    k += \u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(k)"],"frames":[{"line":1,"vars":[["n","507"]],"out":"","note":"Берілген сан."},{"line":2,"vars":[["n","507"],["k","0"]],"out":"","note":"Санауыш."},{"line":3,"vars":[["n","507"],["k","0"],["n > 0","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["n","50"],["k","0"]],"out":"","note":"Бір цифр алынды, n = 50."},{"line":5,"vars":[["n","50"],["k","1"]],"out":"","note":"k = 1."},{"line":3,"vars":[["n","50"],["k","1"],["n > 0","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["n","5"],["k","1"]],"out":"","note":"Бір цифр алынды, n = 5."},{"line":5,"vars":[["n","5"],["k","2"]],"out":"","note":"k = 2."},{"line":3,"vars":[["n","5"],["k","2"],["n > 0","True"]],"out":"","note":"Шарт ақиқат, ішіне кіреміз."},{"line":4,"vars":[["n","0"],["k","2"]],"out":"","note":"Бір цифр алынды, n = 0."},{"line":5,"vars":[["n","0"],["k","3"]],"out":"","note":"k = 3."},{"line":3,"vars":[["n","0"],["k","3"],["n > 0","False"]],"out":"","note":"Шарт жалған, цикл тоқтайды."},{"line":6,"vars":[["n","0"],["k","3"]],"out":"3","note":"Нәтиже экранға шықты."}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="belgi">
-    <h2>Тоқтау белгісіне дейін оқу</h2>
+    <h2>Тоқтату белгісіне дейін енгізу</h2>
     <p>Пайдаланушы сандарды енгізе береді, 0 жазса, тоқтаймыз. Бірінші санды циклден бұрын оқимыз, әйтпесе шартта салыстыратын мән болмайды.</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-n">0</span>
 x = <span class="st-k">int</span>(<span class="st-k">input</span>())
 <span class="st-k">while</span> x != <span class="st-n">0</span>:
@@ -181,7 +181,7 @@ x = <span class="st-k">int</span>(<span class="st-k">input</span>())
 <span class="st-k">print</span>(s)</code></pre><p class="st-given">Енгізілгені: <code>4</code> және <code>9</code> және <code>2</code> және <code>0</code></p><pre class="st-screen" aria-label="Экранға шығатыны">15</pre></div><p>Дәл осылай қате енгізуді қайта сұратуға болады: <code>while age &lt; 0:</code> ішінде жасты қайта оқы.</p>
   </section>
   <section class="st-sec" id="tandau">
-    <h2>for әлде while?</h2>
+    <h2>for және while циклдерін салыстыру</h2>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Жағдай</th><th>Цикл</th></tr></thead><tbody><tr><td>Айналым саны белгілі: 10 рет, 1-ден n-ге дейін</td><td><code>for i in range(...)</code></td></tr><tr><td>Мәтіннің не тізімнің әр элементі</td><td><code>for x in ...</code></td></tr><tr><td>Белгілі бір жағдайға жеткенше</td><td><code>while шарт:</code></td></tr><tr><td>Пайдаланушы тоқта дегенше</td><td><code>while x != 0:</code></td></tr></tbody></table></div><p>Екі код бірдей жұмыс істейді. <code>while</code> ішінде бастапқы мән мен қадамды өзің бақылайсың.</p><div class="st-split"><div><div class="st-block"><pre class="st-src"><code><span class="st-k">for</span> i <span class="st-k">in</span> <span class="st-k">range</span>(<span class="st-n">1</span>, <span class="st-n">4</span>):
     <span class="st-k">print</span>(i)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">1
 2
@@ -193,26 +193,23 @@ x = <span class="st-k">int</span>(<span class="st-k">input</span>())
 3</pre></div></div></div>
   </section>
   <section class="st-sec" id="boljau">
-    <h2>Алдымен болжап көр</h2>
-    <p>Цикл біткенде айнымалы неге тең болатынын айт.</p><div class="st-predict"><details><summary><code>n = <span class="st-n">0</span>
+    <h2>Нәтижені болжау</h2>
+    <p>Цикл біткенде айнымалы неге тең болатынын айт.</p><div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code>n = <span class="st-n">0</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
     <span class="st-k">print</span>(n)
-<span class="st-k">print</span>(<span class="st-n">9</span>)</code><span>Жауабын көру</span></summary><div><output>9</output><p>Шарт бірден жалған, цикл өткізіліп кетті.</p></div></details><details><summary><code>x = <span class="st-n">1</span>
+<span class="st-k">print</span>(<span class="st-n">9</span>)</code></summary><div><output>9</output><p>Шарт бірден жалған, цикл өткізіліп кетті.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code>x = <span class="st-n">1</span>
 <span class="st-k">while</span> x &lt; <span class="st-n">7</span>:
     x *= <span class="st-n">2</span>
-<span class="st-k">print</span>(x)</code><span>Жауабын көру</span></summary><div><output>8</output><p>1, 2, 4, 8. Шарт 4-те әлі ақиқат еді.</p></div></details><details><summary><code>i = <span class="st-n">2</span>
-<span class="st-k">while</span> i &lt; <span class="st-n">7</span>:
-    i += <span class="st-n">2</span>
-<span class="st-k">print</span>(i)</code><span>Жауабын көру</span></summary><div><output>8</output><p>i = 6 болғанда тағы бір айналым болады.</p></div></details><details><summary><code>x = <span class="st-n">10</span>
+<span class="st-k">print</span>(x)</code></summary><div><output>8</output><p>1, 2, 4, 8. Шарт 4-те әлі ақиқат еді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Не шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><code>x = <span class="st-n">10</span>
 <span class="st-k">while</span> x &gt; <span class="st-n">3</span>:
     x -= <span class="st-n">3</span>
-<span class="st-k">print</span>(x)</code><span>Жауабын көру</span></summary><div><output>1</output><p>10, 7, 4, 1. Шарт 1-де ғана жалған болды.</p></div></details></div>
+<span class="st-k">print</span>(x)</code></summary><div><output>1</output><p>10, 7, 4, 1. Шарт 1-де ғана жалған болды.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Қай жерде қате?</h2>
-    <p>«Тоқтамайды» деп белгіленгендерін іске қоспа: алдымен қай айнымалы өзгеретінін тап.</p><div class="st-bugs"><details><summary><code>n = <span class="st-n">3</span>
+    <h2>Типтік қателерді талдау</h2>
+    <p>«Тоқтамайды» деп белгіленгендерін іске қоспа: алдымен қай айнымалы өзгеретінін тап.</p><div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge quiet">тоқтамайды</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
-    <span class="st-k">print</span>(n)</code><span>тоқтамайды</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">3
+    <span class="st-k">print</span>(n)</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">3
 3
 3
 ... тоқтамайды</pre><p>n өзгермейді, шарт мәңгі ақиқат.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>n = <span class="st-n">3</span>
@@ -220,10 +217,10 @@ x = <span class="st-k">int</span>(<span class="st-k">input</span>())
     <span class="st-k">print</span>(n)
     n -= <span class="st-n">1</span></code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3
 2
-1</pre></div></div></details><details><summary><code>i = <span class="st-n">0</span>
+1</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge quiet">тоқтамайды</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>i = <span class="st-n">0</span>
 <span class="st-k">while</span> i &lt; <span class="st-n">3</span>:
     <span class="st-k">print</span>(i)
-i += <span class="st-n">1</span></code><span>тоқтамайды</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">0
+i += <span class="st-n">1</span></code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">0
 0
 0
 ... тоқтамайды</pre><p><code>i += 1</code> шегініссіз тұр, сондықтан циклге кірмейді.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>i = <span class="st-n">0</span>
@@ -231,19 +228,19 @@ i += <span class="st-n">1</span></code><span>тоқтамайды</span></summar
     <span class="st-k">print</span>(i)
     i += <span class="st-n">1</span></code></pre><pre class="st-screen" aria-label="Экранға шығатыны">0
 1
-2</pre></div></div></details><details><summary><code>n = <span class="st-n">3</span>
+2</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">SyntaxError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>
-    n -= <span class="st-n">1</span></code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: expected &#39;:&#39;</pre><p>Шарттан кейін қос нүкте жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>n = <span class="st-n">3</span>
+    n -= <span class="st-n">1</span></code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: expected &#39;:&#39;</pre><p>Шарттан кейін қос нүкте жоқ.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>n = <span class="st-n">3</span>
 <span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
     n -= <span class="st-n">1</span>
-<span class="st-k">print</span>(n)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">0</pre></div></div></details><details><summary><code><span class="st-k">while</span> k &lt; <span class="st-n">3</span>:
-    k += <span class="st-n">1</span></code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;k&#39; is not defined</pre><p>k-ге бастапқы мән берілмеген.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>k = <span class="st-n">0</span>
+<span class="st-k">print</span>(n)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">0</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge">NameError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">while</span> k &lt; <span class="st-n">3</span>:
+    k += <span class="st-n">1</span></code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;k&#39; is not defined</pre><p>k-ге бастапқы мән берілмеген.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>k = <span class="st-n">0</span>
 <span class="st-k">while</span> k &lt; <span class="st-n">3</span>:
     k += <span class="st-n">1</span>
-<span class="st-k">print</span>(k)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3</pre></div></div></details><details><summary><code>i = <span class="st-n">1</span>
+<span class="st-k">print</span>(k)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">5</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>i = <span class="st-n">1</span>
 <span class="st-k">while</span> i &lt;= <span class="st-n">3</span>:
     i += <span class="st-n">1</span>
-    <span class="st-k">print</span>(i)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">2
+    <span class="st-k">print</span>(i)</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">2
 3
 4</pre><p>1, 2, 3 орнына 2, 3, 4 шығады: мән шығарылмай тұрып өсіп кетті.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>i = <span class="st-n">1</span>
 <span class="st-k">while</span> i &lt;= <span class="st-n">3</span>:
@@ -252,9 +249,9 @@ i += <span class="st-n">1</span></code><span>тоқтамайды</span></summar
 2
 3</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="shpargalka">
-    <h2>Шпаргалка</h2>
-    <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code class="st-multi">n = 3
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
+    <p class="st-p">Сабақтың маңызды тұстары бір жерде.</p><div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code class="st-multi">n = 3
 while n &gt; 0:
     print(n)
     n -= 1</code></td><td>Бастапқы мән, шарт, әрекет, өзгерту</td></tr><tr><td><code>n % 10</code>, <code>n //= 10</code></td><td>Соңғы цифрды алу, алып тастау</td></tr><tr><td><code>while x != 0:</code></td><td>Тоқтау белгісіне дейін</td></tr><tr><td><code>Ctrl+C</code></td><td>Шексіз циклді тоқтату</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Бастапқы мән, шарт, өзгерту. Үшеуінің бірі жоқ болса, цикл дұрыс жүрмейді.</p></aside>
@@ -269,79 +266,78 @@ while n &gt; 0:
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Оннан бірге дейін</h4>
-        <p>while циклімен 10-нан 1-ге дейін кері санап, сандарды бір жолға бос орын арқылы шығар.</p>
+        <p><b class="pk-ask">while циклімен 10-нан 1-ге дейін кері санап, сандарды бір жолға бос орын арқылы шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>10 9 8 7 6 5 4 3 2 1 </pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>n = 10 деп баста. Шарт: n &gt; 0. Әр айналымда 1-ге азайт.</p></details>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Циклден бұрын n = 10 деп ал.</li><li>Шарты n &gt; 0: 1-ге дейін жалғасады.</li><li>Санды шығарған соң n-ді 1-ге азайт, әйтпесе цикл тоқтамайды.</li></ol>
+          <pre class="st-src"><code>n = <span class="st-n">10</span>
+<span class="st-k">while</span> n &gt; <span class="st-n">0</span>:
+    <span class="st-k">print</span>(n, end=<span class="st-s">&quot; &quot;</span>)
+    n -= <span class="st-n">1</span></code></pre>
+        </div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
-        <h4><span class="pk-num" aria-hidden="true">2.</span> Бірден n-ге дейін</h4>
-        <p>Оң бүтін n берілген. while циклімен 1-ден n-ге дейінгі сандарды жаңа жолдарға шығар.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>3</pre></div><div><b>Шығыс</b><pre>1
-2
-3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>i = 1 деп баста, шарты i &lt;= n. i-ді арттыруды ұмытпа.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">2.</span> Бестен азайту</h4>
+        <p>Оң бүтін n берілген. <b class="pk-ask">n-нен бастап 5-тен азайтып отыр да, 0-ден үлкен сандарды жаңа жолдарға шығар.</b></p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>17</pre></div><div><b>Шығыс</b><pre>17
+12
+7
+2</pre></div></div>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Екінің дәрежелері</h4>
-        <p>Оң бүтін n берілген. n-нен кіші барлық 2-нің дәрежесін 1-ден бастап жаңа жолдарға шығар.</p>
+        <p>Оң бүтін n берілген. <b class="pk-ask">n-нен кіші барлық 2-нің дәрежесін 1-ден бастап жаңа жолдарға шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>20</pre></div><div><b>Шығыс</b><pre>1
 2
 4
 8
 16</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>x = 1 деп баста, әр айналымда 2-ге көбейт.</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Цифрлар саны</h4>
-        <p>Оң бүтін n берілген. Неше цифрдан тұратынын while арқылы тап.</p>
+        <p>Оң бүтін n берілген. <b class="pk-ask">Неше цифрдан тұратынын while арқылы тап.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>4728</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр айналымда соңғы цифрды n //= 10 арқылы алып таста да, санауышқа 1 қос.</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Цифрлардың қосындысы</h4>
-        <p>Оң бүтін санның цифрларының қосындысын шығар.</p>
+        <p><b class="pk-ask">Оң бүтін санның цифрларының қосындысын шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>4728</pre></div><div><b>Шығыс</b><pre>21</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Соңғы цифрды n % 10 арқылы алып, қосындыға қос, содан кейін оны саннан алып таста.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Нөлге дейін санау</h4>
-        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. 0-ге дейін неше сан енгізілгенін шығар.</p>
+        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. <b class="pk-ask">0-ге дейін неше сан енгізілгенін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>5
 -2
 8
 0</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші санды циклден бұрын оқы, келесісін цикл соңында оқы.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Нөлге дейін қосу</h4>
-        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. Барлығының қосындысын шығар.</p>
+        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. <b class="pk-ask">Барлығының қосындысын шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>5
 -2
 8
 0</pre></div><div><b>Шығыс</b><pre>11</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>while x != 0: ішінде алдымен қос, содан кейін келесі санды оқы.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Тақ сандар</h4>
-        <p>Оң бүтін n берілген. n-нен аспайтын тақ сандарды while арқылы бір жолға бос орын арқылы шығар.</p>
+        <p>Оң бүтін n берілген. <b class="pk-ask">n-нен аспайтын тақ сандарды while арқылы бір жолға бос орын арқылы шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>10</pre></div><div><b>Шығыс</b><pre>1 3 5 7 9 </pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>i = 1 деп баста, әр айналымда 2 қос.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Қорап толтыру</h4>
-        <p>Қорапқа 50 алма сыяды. Оған әр жолы n алма салынады. Алма саны 50-ге жеткенше не асқанша неше рет салу керек екенін шығар.</p>
+        <p>Қорапқа 50 алма сыяды. Оған әр жолы n алма салынады. <b class="pk-ask">Алма саны 50-ге жеткенше не асқанша неше рет салу керек екенін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>12</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алма саны 50-ден кіші болып тұрғанда қоса бер, әр қосқанды сана.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Дұрыс жауапқа дейін</h4>
-        <p>2 + 2 неше болады? Әр жолда бір жауап берілген, соңғысы дұрыс. Қате жауап келген сайын «Қате», соңында «Дұрыс» деп шығар.</p>
+        <p>2 + 2 неше болады? Әр жолда бір жауап берілген, соңғысы дұрыс. <b class="pk-ask">Қате жауап келген сайын «Қате», соңында «Дұрыс» деп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>5
 22
 4</pre></div><div><b>Шығыс</b><pre>Қате
 Қате
 Дұрыс</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>while x != 4: ішінде «Қате» деп шығарып, келесі жауапты оқы.</p></details>
       </li>
       </ol>
     </section>
@@ -350,37 +346,32 @@ while n &gt; 0:
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Ең үлкен цифр</h4>
-        <p>Оң бүтін санның ең үлкен цифрын шығар.</p>
+        <p><b class="pk-ask">Оң бүтін санның ең үлкен цифрын шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>4728</pre></div><div><b>Шығыс</b><pre>8</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>m = 0 деп баста. Әр цифрды m-мен салыстыр.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Санды кері жазу</h4>
-        <p>Соңғы цифры 0 емес оң бүтін сан берілген. Оның цифрларын кері ретпен жазғанда шығатын санды тап.</p>
+        <p>Соңғы цифры 0 емес оң бүтін сан берілген. <b class="pk-ask">Оның цифрларын кері ретпен жазғанда шығатын санды тап.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>1234</pre></div><div><b>Шығыс</b><pre>4321</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>r = r * 10 + n % 10</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Жинақ мақсаты</h4>
-        <p>Бірінші жолда мақсатты сома, екінші жолда айына салынатын ақша берілген. Айдың соңында жиналған бүкіл сомаға 1 пайыз қосылады. Мақсатқа неше айда жететінін шығар.</p>
+        <p>Бірінші жолда мақсатты сома, екінші жолда айына салынатын ақша берілген. Айдың соңында жиналған бүкіл сомаға 1 пайыз қосылады. <b class="pk-ask">Мақсатқа неше айда жететінін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>3000
 1000</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр айналымда s = (s + a) * 1.01 және ай санауышын 1-ге арттыр.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Тізбектің орташасы</h4>
-        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. 0 тізбекке кірмейді. Сандардың орташасын бір таңбаға дейін дөңгелектеп шығар. Бірде-бір сан болмаса, «Сан жоқ» деп жаз.</p>
+        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. 0 тізбекке кірмейді. <b class="pk-ask">Сандардың орташасын бір таңбаға дейін дөңгелектеп шығар.</b> <b class="pk-ask">Бірде-бір сан болмаса, «Сан жоқ» деп жаз.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>4
 5
 9
 0</pre></div><div><b>Шығыс</b><pre>6.0</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Қосынды мен санауышты қатар жина. Бөлмес бұрын санауыштың 0 емес екенін тексер.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Екінің дәрежесі ме?</h4>
-        <p>Оң бүтін сан берілген. Ол 2-нің дәрежесі болса «Иә», әйтпесе «Жоқ» деп шығар. 1 де 2-нің дәрежесіне жатады.</p>
+        <p>Оң бүтін сан берілген. <b class="pk-ask">Ол 2-нің дәрежесі болса «Иә», әйтпесе «Жоқ» деп шығар.</b> 1 де 2-нің дәрежесіне жатады.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>32</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Сан жұп болып тұрғанда 2-ге бөле бер. Соңында 1 қалса, жауап «Иә».</p></details>
       </li>
       </ol>
     </section>
@@ -389,37 +380,34 @@ while n &gt; 0:
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Ең үлкен ортақ бөлгіш</h4>
-        <p>Екі оң бүтін сан екі жолда берілген. Евклид тәсілімен ең үлкен ортақ бөлгішін тап.</p>
+        <p>Екі оң бүтін сан екі жолда берілген. <b class="pk-ask">Евклид тәсілімен ең үлкен ортақ бөлгішін тап.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>24
 36</pre></div><div><b>Шығыс</b><pre>12</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>while b != 0: ішінде a, b = b, a % b. Жауабы — a.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Коллатц тізбегі</h4>
-        <p>Оң бүтін n берілген. Сан жұп болса 2-ге бөлінеді, тақ болса 3-ке көбейтіліп, 1 қосылады. 1-ге жеткенше осылай жалғасады. Неше қадам керек екенін шығар.</p>
+        <p>Оң бүтін n берілген. Сан жұп болса 2-ге бөлінеді, тақ болса 3-ке көбейтіліп, 1 қосылады. 1-ге жеткенше осылай жалғасады. <b class="pk-ask">Неше қадам керек екенін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>6</pre></div><div><b>Шығыс</b><pre>8</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Шарты: while n != 1. Ішінде if–else.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
-        <h4><span class="pk-num" aria-hidden="true">18.</span> Палиндром сан</h4>
-        <p>Оң бүтін сан берілген. Ол екі жағынан бірдей оқылса «Иә», әйтпесе «Жоқ» деп шығар. Санды мәтінге айналдырма.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>12321</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бастапқы санды бөлек айнымалыға сақта, кері санды құрып, екеуін салыстыр.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">18.</span> Соңындағы нөлдер</h4>
+        <p>Оң бүтін сан берілген. <b class="pk-ask">Оның соңында қатарынан неше нөл тұрғанын шығар.</b> Санды мәтінге айналдырма.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>5000</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Екілік жүйе</h4>
-        <p>Оң бүтін n берілген. Оның екілік жүйедегі жазылуын шығар. bin() қолданба.</p>
+        <p>Оң бүтін n берілген. <b class="pk-ask">Оның екілік жүйедегі жазылуын шығар.</b> bin() қолданба.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>10</pre></div><div><b>Шығыс</b><pre>1010</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Қалдық n % 2 оңнан солға қарай шығады. Нәтижені сан етіп жина: әр қалдықты 1, 10, 100... орнына көбейтіп қос.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
-        <h4><span class="pk-num" aria-hidden="true">20.</span> Екінші үлкен</h4>
-        <p>Әр жолда бір оң бүтін сан берілген, соңғысы 0. Тізбекте кемінде екі сан бар. Ең үлкенінен кейінгі екінші мәнді шығар. Ең үлкені екі рет кездессе, екіншісі де соған тең.</p>
-        <div class="pk-io"><div><b>Кіріс</b><pre>4
-9
-7
-0</pre></div><div><b>Шығыс</b><pre>7</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі айнымалы сақта. Жаңа сан біріншісінен үлкен болса, бұрынғысы екінші орынға түседі.</p></details>
+        <h4><span class="pk-num" aria-hidden="true">20.</span> Қатар тұрған тең сандар</h4>
+        <p>Әр жолда бір бүтін сан берілген, соңғысы 0. <b class="pk-ask">Қатар тұрған екі сан неше рет тең болғанын шығар.</b> Соңғы 0 есепке кірмейді.</p>
+        <div class="pk-io"><div><b>Кіріс</b><pre>3
+3
+5
+5
+5
+0</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
       </li>
       </ol>
     </section>
@@ -434,11 +422,12 @@ while n &gt; 0:
 <script src="../assets/lesson-core.js?v=20261111"></script>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
-<script src="/assets/python-lessons.js?v=2"></script>
+<script src="/assets/python-lessons.js?v=3"></script>
 <script src="/assets/python-strings.js?v=3"></script>
-<script src="../assets/v6-lesson.js?v=20261224"></script>
+<script src="../assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
-<script src="/assets/python-course-shell.js?v=8"></script><script src="/assets/rail-toggle.js?v=1"></script>
+<script src="/assets/python-course-shell.js?v=9"></script><script src="/assets/rail-toggle.js?v=1"></script>
 </body>
 </html>

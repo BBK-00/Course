@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="../assets/python-lesson-tabs.css?v=2">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <!-- extra-css:start -->
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-strings.css?v=6">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <!-- extra-css:end -->
 </head>
 <body class="student-lesson python-theory mint-lesson" data-tone="blue">
@@ -25,12 +25,12 @@
 <header class="mint-header" data-mint-header></header>
 <main class="mint-lesson-shell" id="main"><article class="mint-lesson-main"><div class="mint-lesson-toolbar"><a href="/#subjects">← Курстарға қайту</a></div><div class="mint-lesson-banner"><span>1-сабақ</span><h1>IDE-мен танысу. Python тілінің алфавиті және синтаксисі</h1></div><div class="mint-lesson-card"><nav class="mint-tabs" role="tablist" aria-label="Сабақ бөлімдері"><button role="tab" id="mint-theory-tab" aria-controls="theory" aria-selected="true">Түсіндіру</button><button role="tab" id="mint-test-tab" aria-controls="task" aria-selected="false">Тест</button><button role="tab" id="mint-tasks-tab" aria-controls="esepter" aria-selected="false">Тапсырмалар</button></nav>
   <div id="theory" role="tabpanel" aria-labelledby="mint-theory-tab">
-  <section class="mint-lesson-intro"><h2>Сабақта не үйренеміз?</h2><p>Python тіліндегі алғашқы бағдарламаңды жазып, іске қосасың және қателердің себебін түсінуді үйренесің.</p><ul class="mint-objectives"><li>IDE және Python интерпретаторының қызметін ажырату</li><li>Тілдің алфавиті мен негізгі синтаксис ережелерін қолдану</li><li>print() арқылы мәтін мен есептің нәтижесін шығару</li></ul></section><nav class="mint-contents" aria-label="Сабақ мазмұны"><a href="#basics">Python және IDE</a><a href="#setup">Орнату</a><a href="#ideas">Алфавит және синтаксис</a><a href="#first-code">Алғашқы код</a><a href="#visual">Көрнекі мысал</a><a href="#example">Қадамдық орындау</a><a href="#errors">Қателер</a></nav><div class="mint-full-theory"><div class="pt-content">
+  <section class="mint-lesson-intro"><h2>Сабақтың мақсаты</h2><p>Python тіліндегі алғашқы бағдарламаңды жазып, іске қосасың және қателердің себебін түсінуді үйренесің.</p><ul class="mint-objectives"><li>IDE және Python интерпретаторының қызметін ажырату</li><li>Тілдің алфавиті мен негізгі синтаксис ережелерін қолдану</li><li>print() арқылы мәтін мен есептің нәтижесін шығару</li></ul></section><nav class="mint-contents" aria-label="Сабақ мазмұны"><a href="#basics">Python және IDE</a><a href="#setup">Орнату</a><a href="#ideas">Алфавит және синтаксис</a><a href="#first-code">Алғашқы код</a><a href="#visual">Көрнекі мысал</a><a href="#example">Қадамдық орындау</a><a href="#errors">Қателер</a></nav><div class="mint-full-theory"><div class="pt-content">
 
-  <section class="pt-section mint-topic-section" id="basics"><h2>1. Python және бағдарламалау ортасы</h2><p>Python — синтаксисі оқуға ыңғайлы жоғары деңгейлі бағдарламалау тілі. Python интерпретаторы бастапқы кодты орындап, оның нәтижесін көрсетеді.</p><p>IDE (Integrated Development Environment) — код жазу, іске қосу және қате іздеу құралдарын біріктіретін орта. Python интерпретаторы жазылған нұсқауларды орындайды. VS Code — кеңейтімдер арқылы Python-мен жұмыс істейтін код редакторы, PyCharm — Python үшін әзірленген IDE.</p><div class="mint-workflow"><div><b>Редактор</b><code>print("Сәлем")</code><small>Кодты жазамыз</small></div><span aria-hidden="true">→</span><div><b>Интерпретатор</b><code>Python</code><small>Кодты орындайды</small></div><span aria-hidden="true">→</span><div><b>Консоль</b><code>Сәлем</code><small>Нәтижені көрсетеді</small></div></div><p><code>.py</code> — Python бағдарламасы сақталатын файлдың кеңейтімі. Мысалы, <code>hello.py</code>.</p></section>
-<section class="pt-section pt-setup" id="setup" aria-labelledby="setup-title">
+  <section class="pt-section mint-topic-section" id="basics" data-hint="Python, IDE және интерпретатор деген не"><h2>1. Python тілі және бағдарламалау ортасы</h2><p>Python — синтаксисі оқуға ыңғайлы жоғары деңгейлі бағдарламалау тілі. Python интерпретаторы бастапқы кодты орындап, оның нәтижесін көрсетеді.</p><p>IDE (Integrated Development Environment) — код жазу, іске қосу және қате іздеу құралдарын біріктіретін орта. Python интерпретаторы жазылған нұсқауларды орындайды. VS Code — кеңейтімдер арқылы Python-мен жұмыс істейтін код редакторы, PyCharm — Python үшін әзірленген IDE.</p><div class="mint-workflow"><div><b>Редактор</b><code>print("Сәлем")</code><small>Кодты жазамыз</small></div><span aria-hidden="true">→</span><div><b>Интерпретатор</b><code>Python</code><small>Кодты орындайды</small></div><span aria-hidden="true">→</span><div><b>Консоль</b><code>Сәлем</code><small>Нәтижені көрсетеді</small></div></div><p><code>.py</code> — Python бағдарламасы сақталатын файлдың кеңейтімі. Мысалы, <code>hello.py</code>.</p></section>
+<section class="pt-section pt-setup" id="setup" data-hint="Браузерде, VS Code-та немесе PyCharm-да" aria-labelledby="setup-title">
 
-    <h2 id="setup-title">2. Python-ды қай жерде жазамыз?</h2>
+    <h2 id="setup-title">2. Бағдарламалау ортасын дайындау</h2>
     <p>Кодты браузерде бірден сынауға болады. Компьютерде файлдармен жұмыс істеу үшін Python орнатып, VS Code немесе PyCharm таңда.</p>
     <div class="pt-setup-options">
       <details open>
@@ -92,9 +92,9 @@
       </details>
     </div>
   </section>
-<section class="pt-section mint-topic-section" id="ideas"><h2>3. Тілдің алфавиті және синтаксисі</h2><p>Алфавит — бағдарлама жазуға қолданылатын таңбалар жиынтығы. Синтаксис — сол таңбалардан дұрыс нұсқау құрастыру ережелері.</p><div class="mint-rule-grid"><article><h3>Әріптер мен цифрлар</h3><code>A–Z, a–z, 0–9, _</code><p>Python Unicode таңбаларын да қолдайды. Атаулар әріптен немесе астын сызу белгісінен басталады, цифрдан басталмайды. Бос орын қолданылмайды.</p></article><article><h3>Арнайы таңбалар</h3><code>+ - * / = ( ) : , #</code><p>Амалдар, жақша, үтір, тырнақша және басқа таңбалар кодтың құрылымы мен орындалуын анықтайды.</p></article><article><h3>Кілт сөздер</h3><code>if, else, for, while, True</code><p>Тілде арнайы мағынасы бар сөздер. Оларды атау ретінде қолдануға болмайды. print — кірістірілген функция.</p></article><article><h3>Регистр және шегініс</h3><code>print ≠ Print</code><p>Үлкен және кіші әріптер ажыратылады. Блок ішіндегі шегініс біркелкі болуы керек. Әдетте 4 бос орын пайдаланылады.</p></article></div><h3>Негізгі жазу ережелері</h3><div class="mint-table-wrap"><table class="mint-rule-table"><thead><tr><th>Ереже</th><th>Дұрыс мысал</th><th>Түсініктеме</th></tr></thead><tbody><tr><td>Мәтін</td><td><code>print("Сәлем")</code></td><td>Тырнақша мәтіннің шекарасын белгілейді.</td></tr><tr><td>Арифметика</td><td><code>print(5 + 2)</code></td><td>Өрнек есептеліп, 7 шығады.</td></tr><tr><td>Түсініктеме</td><td><code># Бұл — түсініктеме</code></td><td># таңбасынан кейінгі мәтін орындалмайды.</td></tr><tr><td>Нұсқаулар</td><td><code>print(1)<br>print(2)</code></td><td>Әдетте әр нұсқау жеке жолға жазылады.</td></tr></tbody></table></div></section><section class="mint-intro pt-section" id="first-code"><h2>4. Алғашқы бағдарлама</h2><p><code>print()</code> функциясы жақша ішіндегі мәндерді консольге шығарады. Мәтін тырнақшаға алынады, сан мен арифметикалық өрнек тырнақшасыз жазылады.</p><div id="mint-editor" class="mint-editor"></div><aside class="mint-hint"><span aria-hidden="true">💡</span><div><b>Неліктен 12 шығады?</b><p>7 + 5 тырнақшасыз жазылғандықтан, Python оны есептейді. Тырнақша қойылса, экранға 7 + 5 мәтіні шығады.</p></div></aside></section>  <section class="pt-section pt-visual" id="visual" aria-labelledby="visual-title">
+<section class="pt-section mint-topic-section" id="ideas" data-hint="Қандай таңбалар бар, код қалай жазылады"><h2>3. Python тілінің алфавиті және синтаксисі</h2><p>Алфавит — бағдарлама жазуға қолданылатын таңбалар жиынтығы. Синтаксис — сол таңбалардан дұрыс нұсқау құрастыру ережелері.</p><div class="mint-rule-grid"><article><h3>Әріптер мен цифрлар</h3><code>A–Z, a–z, 0–9, _</code><p>Python Unicode таңбаларын да қолдайды. Атаулар әріптен немесе астын сызу белгісінен басталады, цифрдан басталмайды. Бос орын қолданылмайды.</p></article><article><h3>Арнайы таңбалар</h3><code>+ - * / = ( ) : , #</code><p>Амалдар, жақша, үтір, тырнақша және басқа таңбалар кодтың құрылымы мен орындалуын анықтайды.</p></article><article><h3>Кілт сөздер</h3><code>if, else, for, while, True</code><p>Тілде арнайы мағынасы бар сөздер. Оларды атау ретінде қолдануға болмайды. print — кірістірілген функция.</p></article><article><h3>Регистр және шегініс</h3><code>print ≠ Print</code><p>Үлкен және кіші әріптер ажыратылады. Блок ішіндегі шегініс біркелкі болуы керек. Әдетте 4 бос орын пайдаланылады.</p></article></div><h3>Негізгі жазу ережелері</h3><div class="mint-table-wrap"><table class="mint-rule-table"><thead><tr><th>Ереже</th><th>Дұрыс мысал</th><th>Түсініктеме</th></tr></thead><tbody><tr><td>Мәтін</td><td><code>print("Сәлем")</code></td><td>Тырнақша мәтіннің шекарасын белгілейді.</td></tr><tr><td>Арифметика</td><td><code>print(5 + 2)</code></td><td>Өрнек есептеліп, 7 шығады.</td></tr><tr><td>Түсініктеме</td><td><code># Бұл — түсініктеме</code></td><td># таңбасынан кейінгі мәтін орындалмайды.</td></tr><tr><td>Нұсқаулар</td><td><code>print(1)<br>print(2)</code></td><td>Әдетте әр нұсқау жеке жолға жазылады.</td></tr></tbody></table></div></section><section class="mint-intro pt-section" id="first-code" data-hint="Алғашқы кодты осы жерде іске қос"><h2>4. Алғашқы бағдарлама</h2><p><code>print()</code> функциясы жақша ішіндегі мәндерді консольге шығарады. Мәтін тырнақшаға алынады, сан мен арифметикалық өрнек тырнақшасыз жазылады.</p><div id="mint-editor" class="mint-editor"></div><aside class="mint-hint"><span aria-hidden="true">💡</span><div><b>Неліктен 12 шығады?</b><p>7 + 5 тырнақшасыз жазылғандықтан, Python оны есептейді. Тырнақша қойылса, экранға 7 + 5 мәтіні шығады.</p></div></aside></section>  <section class="pt-section pt-visual" id="visual" data-hint="Редактордан экранға дейінгі жол" aria-labelledby="visual-title">
 
-    <h2 id="visual-title">5. Код экранға қалай жетеді?</h2>
+    <h2 id="visual-title">5. Кодтың орындалу кезеңдері</h2>
     <p>Екі мысалды ауыстыр. Python мәтін мен өрнекті қалай өңдейтінін салыстыр.</p>
     <div class="pt-choices" role="group" aria-label="Көрнекі мысал нұсқалары" hidden><button type="button" class="btn" aria-pressed="true">Мәтін</button><button type="button" class="btn" aria-pressed="false">Өрнек</button></div>
     <div class="pt-visual-demo" data-kind="flow">
@@ -102,9 +102,9 @@
       <div class="pt-visual-result"><code id="visualCode">print(&quot;Сәлем&quot;)</code><p id="visualCaption" role="status">Тырнақша ішіндегі таңбалар консольге сол күйінде шығады.</p></div>
     </div>
   </section>
-  <section class="pt-section pt-example" id="example" aria-labelledby="example-title">
+  <section class="pt-section pt-example" id="example" data-hint="Кодты бір жолдан орындап көр" aria-labelledby="example-title">
 
-    <h2 id="example-title">6. Қадамдық мысал</h2>
+    <h2 id="example-title">6. Бағдарламаның қадамдық орындалуы</h2>
     <p>Кодтың негізгі қадамдарын қарап, мәндер мен экрандағы нәтиженің өзгерісін бақыла.</p>
     <div class="pt-lab">
       <div class="pt-code"><span class="pt-window-label">Python коды</span>
@@ -127,15 +127,15 @@
 5</pre></noscript>
   </section>
   <aside class="pt-tip"><b>Есте сақта</b><p>print(&quot;2 + 3&quot;) мәтінді сол күйінде шығарады. print(2 + 3) өрнекті есептейді.</p></aside>
-  <section class="pt-section mint-topic-section" id="errors"><h2>7. Жиі кездесетін қателер</h2><p>Қате хабарламасын оқып, оның түрін және көрсетілген жолды анықта. Түзетілген кодты редакторда қайта орында.</p><div class="mint-table-wrap"><table class="mint-rule-table"><thead><tr><th>Қате код</th><th>Себебі</th><th>Дұрыс код</th></tr></thead><tbody><tr><td><code>print("Сәлем"</code></td><td>SyntaxError — жабылатын жақша жоқ.</td><td><code>print("Сәлем")</code></td></tr><tr><td><code>Print("Сәлем")</code></td><td>NameError — Print атауы анықталмаған.</td><td><code>print("Сәлем")</code></td></tr><tr><td><code>print(5 + )</code></td><td>SyntaxError — өрнек аяқталмаған.</td><td><code>print(5 + 2)</code></td></tr></tbody></table></div></section>
+  <section class="pt-section mint-topic-section" id="errors" data-hint="Үш қате және олардың түзетілген түрі"><h2>7. Типтік қателерді талдау</h2><p>Қате хабарламасын оқып, оның түрін және көрсетілген жолды анықта. Түзетілген кодты редакторда қайта орында.</p><div class="mint-table-wrap"><table class="mint-rule-table"><thead><tr><th>Қате код</th><th>Себебі</th><th>Дұрыс код</th></tr></thead><tbody><tr><td><code>print("Сәлем"</code></td><td>SyntaxError — жабылатын жақша жоқ.</td><td><code>print("Сәлем")</code></td></tr><tr><td><code>Print("Сәлем")</code></td><td>NameError — Print атауы анықталмаған.</td><td><code>print("Сәлем")</code></td></tr><tr><td><code>print(5 + )</code></td><td>SyntaxError — өрнек аяқталмаған.</td><td><code>print(5 + 2)</code></td></tr></tbody></table></div></section>
 <!-- extra:start -->
-<section class="pt-section mint-topic-section python-strings st-extra" id="more"><h2 class="st-h">8. print() туралы тағы не білу керек?</h2>
+<section class="pt-section mint-topic-section python-strings st-extra" id="more" data-hint="Бірнеше мән шығару, бос жол, қате хабарын оқу"><h2 class="st-h">8. print() функциясының қосымша мүмкіндіктері</h2>
 <p class="st-p">Бір <code>print()</code> бірнеше мән шығара алады: оларды үтірмен бөл, арасына бос орынды Python өзі қояды. Тырнақша жалғыз да, қос та болады, бірақ ашылғаны мен жабылғаны бірдей болуы керек.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Нәтиже:&quot;</span>, <span class="st-n">2</span> + <span class="st-n">6</span>)</code><output>Нәтиже: 8</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&#39;Python&#39;</span>)</code><output>Python</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>, <span class="st-s">&quot;Б&quot;</span>)</code><output>А Б</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;Бір&quot;</span>)  <span class="st-c"># бұл бөлік орындалмайды</span></code><output>Бір</output></div></div><p class="st-p">Нұсқаулар жоғарыдан төмен қарай орындалады. Бос <code>print()</code> бір бос жол қалдырады.</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Код&quot;</span>)
 <span class="st-k">print</span>()
 <span class="st-k">print</span>(<span class="st-s">&quot;Дайын&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Код
 
-Дайын</pre></div><p class="st-p"><b>Қате хабарын оқу.</b> Соңғы жолында қатенің аты, оның алдында жол нөмірі (<code>line 3</code>) тұрады. Іздеуді сол жолдан баста. Мына үшеуінің себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><code><span class="st-k">print</span>(&quot;Сәлем!)</code><span>SyntaxError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: unterminated string literal (detected at line 1)</pre><p class="st-p">Тырнақша жабылмаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем!&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем!</pre></div></div></details><details><summary><code><span class="st-k">print</span>(Сәлем)</code><span>NameError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;Сәлем&#39; is not defined</pre><p class="st-p">Тырнақша жоқ, сондықтан Python оны белгісіз ат деп қабылдайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем</pre></div></div></details><details><summary><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
-    <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code><span>IndentationError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndentationError: unexpected indent</pre><p class="st-p">Екінші жолдың алдында артық шегініс бар.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+Дайын</pre></div><p class="st-p"><b>Қате хабарын оқу.</b> Соңғы жолында қатенің аты, оның алдында жол нөмірі (<code>line 3</code>) тұрады. Іздеуді сол жолдан баста. Мына үшеуінің себебін тап та, ашып тексер.</p><div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">SyntaxError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(&quot;Сәлем!)</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">SyntaxError: unterminated string literal (detected at line 1)</pre><p class="st-p">Тырнақша жабылмаған.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем!&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем!</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">NameError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(Сәлем)</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">NameError: name &#39;Сәлем&#39; is not defined</pre><p class="st-p">Тырнақша жоқ, сондықтан Python оны белгісіз ат деп қабылдайды.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">Сәлем</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">IndentationError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
+    <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">IndentationError: unexpected indent</pre><p class="st-p">Екінші жолдың алдында артық шегініс бар.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;А&quot;</span>)
 <span class="st-k">print</span>(<span class="st-s">&quot;Ә&quot;</span>)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">А
 Ә</pre></div></div></details></div><p class="st-note">Кодты өзгерткен соң қайта іске қос, әйтпесе экранда ескі нәтиже тұрады. Python нұсқасын терминалда <code>python --version</code> көрсетеді.</p></section>
 <!-- extra:end -->
@@ -153,68 +153,63 @@
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Алғашқы сәлем</h4>
-        <p>Экранға «Сәлем, Python!» мәтінін шығар.</p>
+        <p><b class="pk-ask">Экранға «Сәлем, Python!» мәтінін шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Сәлем, Python!</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтінді тырнақшаға алып, print() жақшасының ішіне жаз.</p></details>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Экранға шығару үшін print() керек.</li><li>Мәтінді тырнақшаға ал.</li></ol>
+          <pre class="st-src"><code><span class="st-k">print</span>(<span class="st-s">&quot;Сәлем, Python!&quot;</span>)</code></pre>
+        </div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Екі жол</h4>
-        <p>Бірінші жолға «Мен», екінші жолға «Python үйренемін» деп шығар.</p>
+        <p><b class="pk-ask">Бірінші жолға «Мен», екінші жолға «Python үйренемін» деп шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Мен
 Python үйренемін</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолға бөлек print() жаз.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Қосынды</h4>
-        <p>25 пен 17-нің қосындысын Python есептеп шығарсын.</p>
+        <p><b class="pk-ask">25 пен 17-нің қосындысын Python есептеп шығарсын.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>42</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Өрнекті тырнақшасыз жаз.</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Мәтін мен нәтиже</h4>
-        <p>«Қосынды:» сөзін және 8 + 6 өрнегінің мәнін бір жолға шығар.</p>
+        <p><b class="pk-ask">«Қосынды:» сөзін және 8 + 6 өрнегінің мәнін бір жолға шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Қосынды: 14</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтін мен өрнекті үтірмен бөл. Арасына бос орынды Python өзі қояды.</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Мәтін күйіндегі өрнек</h4>
-        <p>Экранға 5 + 3 жазуын есептемей, сол күйінде шығар.</p>
+        <p><b class="pk-ask">Экранға 5 + 3 жазуын есептемей, сол күйінде шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>5 + 3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Тырнақша ішіндегі өрнек есептелмейді.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Үш мән бір жолда</h4>
-        <p>Бір ғана print() қолданып, 10, 20 және 30 сандарын бір жолға шығар.</p>
+        <p><b class="pk-ask">Бір ғана print() қолданып, 10, 20 және 30 сандарын бір жолға шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>10 20 30</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Мәндерді үтірмен бөл.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Бос жол</h4>
-        <p>«Басы» және «Соңы» сөздерін шығар. Екеуінің арасында бір бос жол қалсын.</p>
+        <p><b class="pk-ask">«Басы» және «Соңы» сөздерін шығар.</b> Екеуінің арасында бір бос жол қалсын.</p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Басы
 
 Соңы</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жақшасы бос print() бір бос жол қалдырады.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Орындалмайтын жол</h4>
-        <p>Кодтың бірінші жолына «Менің бағдарламам» деген түсініктеме жаз. Экранға тек «Дайын» сөзі шықсын.</p>
+        <p><b class="pk-ask">Кодтың бірінші жолына «Менің бағдарламам» деген түсініктеме жаз.</b> <b class="pk-ask">Экранға тек «Дайын» сөзі шықсын.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Дайын</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Түсініктеме # белгісінен басталады, оны Python орындамайды.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Айырма</h4>
-        <p>2026 мен 2007-нің айырмасын Python есептеп шығарсын.</p>
+        <p><b class="pk-ask">2026 мен 2007-нің айырмасын Python есептеп шығарсын.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>19</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Азайту белгісі: -</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Апта күндері</h4>
-        <p>Дүйсенбі, Сәрсенбі, Жұма сөздерін әрқайсысын жаңа жолға шығар.</p>
+        <p><b class="pk-ask">Дүйсенбі, Сәрсенбі, Жұма сөздерін әрқайсысын жаңа жолға шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Дүйсенбі
 Сәрсенбі
 Жұма</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Үш print() қажет. Әрқайсысы жаңа жолдан басталады.</p></details>
       </li>
       </ol>
     </section>
@@ -223,39 +218,34 @@ Python үйренемін</pre></div></div>
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Өрнек пен жауабы</h4>
-        <p>Бір жолға алдымен 12 + 30 = мәтінін, содан кейін осы өрнектің мәнін шығар. Мәнін өзің жазба, Python есептесін.</p>
+        <p><b class="pk-ask">Бір жолға алдымен 12 + 30 = мәтінін, содан кейін осы өрнектің мәнін шығар.</b> <b class="pk-ask">Мәнін өзің жазба, Python есептесін.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>12 + 30 = 42</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бірінші мән тырнақшада, екіншісі тырнақшасыз тұрады.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Мәтін ішіндегі тырнақша</h4>
-        <p>Экранға Кітап аты: &quot;Абай жолы&quot; деп шығар. Кітап атының қос тырнақшасы экранда көрінсін.</p>
+        <p><b class="pk-ask">Экранға Кітап аты: &quot;Абай жолы&quot; деп шығар.</b> <b class="pk-ask">Кітап атының қос тырнақшасы экранда көрінсін.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Кітап аты: &quot;Абай жолы&quot;</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Сыртқы тырнақшаны жалғыз етіп ал.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Дүкен чегі</h4>
-        <p>Нан 180 теңге, сүт 450 теңге тұрады. Екі тауарды бағасымен бөлек жолдарға, үшінші жолға жалпы соманы шығар. Соманы Python есептесін.</p>
+        <p>Нан 180 теңге, сүт 450 теңге тұрады. <b class="pk-ask">Екі тауарды бағасымен бөлек жолдарға, үшінші жолға жалпы соманы шығар.</b> <b class="pk-ask">Соманы Python есептесін.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Нан 180
 Сүт 450
 Барлығы: 630</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Соңғы жолда «Барлығы:» мәтіні мен 180 + 450 өрнегін үтірмен бөл.</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Жұлдызша баспалдақ</h4>
-        <p>Жұлдызшалардан баспалдақ сал: бірінші жолда 1, екіншіде 2, үшіншіде 3, төртіншіде 4 жұлдызша.</p>
+        <p><b class="pk-ask">Жұлдызшалардан баспалдақ сал: бірінші жолда 1, екіншіде 2, үшіншіде 3, төртіншіде 4 жұлдызша.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>*
 **
 ***
 ****</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр жолды тырнақша ішінде бөлек print() арқылы шығар.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Алдымен жақша</h4>
-        <p>Экранға екі жол шығар: алдымен 2 + 3 * 4 өрнегінің мәнін, содан кейін (2 + 3) * 4 өрнегінің мәнін. Нәтижелері неге әртүрлі екенін ойлан.</p>
+        <p><b class="pk-ask">Экранға екі жол шығар: алдымен 2 + 3 * 4 өрнегінің мәнін, содан кейін (2 + 3) * 4 өрнегінің мәнін.</b> Нәтижелері неге әртүрлі екенін ойлан.</p>
         <div class="pk-io"><div><b>Шығыс</b><pre>14
 20</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>* — көбейту белгісі. Python алдымен жақшаны, содан кейін көбейтуді орындайды.</p></details>
       </li>
       </ol>
     </section>
@@ -264,43 +254,41 @@ Python үйренемін</pre></div></div>
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Үш қатені түзет</h4>
-        <p>Мына код үш жерде қате: Print(&quot;Бір&quot;), print(&quot;Екі), print(Үш). Қателерді түзетіп, бағдарлама үш сөзді үш жолға шығаратындай ет.</p>
+        <p>Төмендегі кодта үш қате бар. <b class="pk-ask">Қателерді түзетіп, үш сөзді үш жолға шығар.</b></p>
+        <pre class="pk-code"><code>Print(<span class="st-s">&quot;Бір&quot;</span>)
+<span class="st-k">print</span>(&quot;Екі)
+<span class="st-k">print</span>(Үш)</code></pre>
         <div class="pk-io"><div><b>Шығыс</b><pre>Бір
 Екі
 Үш</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Функция атының бірінші әрпіне және әр тырнақшаның ашылып, жабылғанына қара.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Аптадағы минуттар</h4>
-        <p>Бір аптада неше минут бар екенін бір өрнекпен есептеп, «Аптада» және «минут» сөздерінің арасына шығар.</p>
+        <p>Бір аптада неше минут бар екенін бір өрнекпен есепте. <b class="pk-ask">«Аптада» және «минут» сөздерінің арасына сол санды қойып, бір жолға шығар.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Аптада 10080 минут</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Аптада 7 күн, күнде 24 сағат, сағатта 60 минут. Үш мәнді үтірмен бөл.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Жақтау ішіндегі сөз</h4>
-        <p>Жұлдызшалардан жақтау сызып, ішіне Python сөзін жаз. Барлық жолдың ұзындығы бірдей болсын.</p>
+        <p><b class="pk-ask">Жұлдызшалардан жақтау сызып, ішіне Python сөзін жаз.</b> Барлық жолдың ұзындығы бірдей болсын.</p>
         <div class="pk-io"><div><b>Шығыс</b><pre>**********
 * Python *
 **********</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Ортаңғы жолда сөздің екі жағынан бір бос орын мен бір жұлдызша тұрады. Ұзындығы 10 таңба.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Шырша</h4>
-        <p>Биіктігі 4 жол болатын шырша сал. Жолдардағы жұлдызша саны: 1, 3, 5, 7.</p>
+        <p><b class="pk-ask">Биіктігі 4 жол болатын шырша сал.</b> Жолдардағы жұлдызша саны: 1, 3, 5, 7.</p>
         <div class="pk-io"><div><b>Шығыс</b><pre>   *
   ***
  *****
 *******</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жұлдызшалардың алдына бос орын қой: 3, 2, 1, 0.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Есеп-шот кестесі</h4>
-        <p>Дәптер 250 теңгеден 4 дана, қалам 120 теңгеден 3 дана алынды. Бірінші екі жолға әр тауардың аты мен құнын, үшінші жолға сызықша -----, төртінші жолға жалпы соманы шығар. Барлық құнды Python есептесін.</p>
+        <p>Дәптер 250 теңгеден 4 дана, қалам 120 теңгеден 3 дана алынды. <b class="pk-ask">Бірінші екі жолға әр тауардың аты мен құнын, үшінші жолға сызықша -----, төртінші жолға жалпы соманы шығар.</b> <b class="pk-ask">Барлық құнды Python есептесін.</b></p>
         <div class="pk-io"><div><b>Шығыс</b><pre>Дәптер: 1000
 Қалам: 360
 -----
 Барлығы: 1360</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Жалпы сома бір өрнекпен табылады: 250 * 4 + 120 * 3.</p></details>
       </li>
       </ol>
     </section>
@@ -318,7 +306,7 @@ Python үйренемін</pre></div></div>
 <script src="../assets/python-theory.js?v=20261221-check"></script>
 
 <script src="../assets/python-practice.js?v=3"></script>
-<script src="/assets/lesson-core.js"></script><script src="/assets/join.js?v=20261223"></script><script src="/assets/mint-learning.js?v=3"></script><script src="/assets/mint-first-lesson.js?v=6"></script><script src="/assets/mint-exam.js?v=7"></script><script src="/assets/python-course-shell.js?v=8"></script><script src="/assets/rail-toggle.js?v=1"></script><!-- extra-js:start -->
+<script src="/assets/lesson-core.js"></script><script src="/assets/join.js?v=20261223"></script><script src="/assets/mint-learning.js?v=3"></script><script src="/assets/mint-first-lesson.js?v=8"></script><script src="/assets/lesson-accordion.js?v=1"></script><script src="/assets/mint-exam.js?v=7"></script><script src="/assets/python-course-shell.js?v=9"></script><script src="/assets/rail-toggle.js?v=1"></script><!-- extra-js:start -->
 <script src="/assets/python-strings.js?v=3"></script>
 <!-- extra-js:end -->
 </body>

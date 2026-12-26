@@ -1,4 +1,4 @@
-/* Python сабақтарының (2–6, 11–16, 20–24) интерактивті бөліктері.
+/* Python сабақтарының (2–16, 20–24) интерактивті бөліктері.
    Мазмұны: scripts/python-lessons-*.mjs. Іске қосатын: assets/python-strings.js */
 window.LessonDemos = kit => {
   'use strict';
@@ -37,6 +37,158 @@ window.LessonDemos = kit => {
 
   return {
     boxes, grid, /* trace көрінісіне де керек */
+
+    /* 4-сабақ: жеті амал қатар */
+    ops(root) {
+      let a = 17, b = 5;
+      const list = [['a + b', 'қосу', () => a + b], ['a - b', 'азайту', () => a - b], ['a * b', 'көбейту', () => a * b], ['a / b', 'бөлу', () => pyFloat(a / b)], ['a // b', 'бүтін бөлігі', () => Math.floor(a / b)], ['a % b', 'қалдығы', () => a % b], ['a ** b', 'дәрежелеу', () => String(BigInt(a) ** BigInt(b))]];
+      const view = h('div', { class: 'lx-ops', 'aria-live': 'polite' }), run = program(), note = why();
+      const paint = () => {
+        view.replaceChildren(...list.map(([code, name, fn]) => h('div', {}, h('code', {}, code), h('span', {}, name), h('b', {}, String(fn())))));
+        run.set(['a = ' + a, 'b = ' + b, ...list.map(([code]) => 'print("' + code + ' =", ' + code + ')')], list.map(([code, , fn]) => code + ' = ' + fn()).join('\n'));
+        note.textContent = a + ' ішінде ' + b + ' саны ' + Math.floor(a / b) + ' рет толық бар, қалдығы ' + a % b + '. Тексеру: ' + Math.floor(a / b) + ' * ' + b + ' + ' + a % b + ' = ' + a + '.';
+      };
+      root.append(h('div', { class: 'lx-pair' }, slider('a', 0, 40, a, v => { a = v; paint(); }).node, slider('b', 1, 9, b, v => { b = v; paint(); }).node), view, note, run.node); paint();
+    },
+
+    /* 7–10-сабақтар: мәнді өзгертсең, кодтың қай жолдары орындалғаны көрінеді */
+    flow(root, names) {
+      const num = (name, min, max, value) => ({ name, min, max, value }), flag = (name, value, text) => ({ name, flag: true, value, text });
+      const FLOWS = {
+        heat: { name: 'Ыстық күн', vars: [num('temp', -10, 45, 33)], chart: ['temp > 30', 'print("Су іш")', 'өткізіп кетеді'], lines: [['if temp > 30:', v => v.temp > 30], ['    print("Су іш")', () => 'Су іш'], ['print("Дайын")', () => 'Дайын']] },
+        sale: { name: 'Жеңілдік', vars: [num('total', 0, 10000, 6000)], step: 500, chart: ['total >= 5000', 'total -= 500', 'өткізіп кетеді'], lines: [['if total >= 5000:', v => v.total >= 5000], ['    total -= 500', v => { v.total -= 500; }], ['print("Төлейсің:", total)', v => 'Төлейсің: ' + v.total]] },
+        parity: { name: 'Жұп не тақ', vars: [num('n', 0, 30, 7)], chart: ['n % 2 == 0', 'print("Жұп")', 'print("Тақ")'], lines: [['if n % 2 == 0:', v => v.n % 2 === 0], ['    print("Жұп")', () => 'Жұп'], ['else:'], ['    print("Тақ")', () => 'Тақ']] },
+        pass: { name: 'Сынақ', vars: [num('ball', 0, 100, 49)], chart: ['ball >= 50', 'print("Өтті")', 'print("Өтпеді")'], lines: [['if ball >= 50:', v => v.ball >= 50], ['    print("Өтті")', () => 'Өтті'], ['else:'], ['    print("Өтпеді")', () => 'Өтпеді']] },
+        weather: { name: 'Ауа райы', vars: [num('t', -30, 40, 12)], lines: [['if t < 0:', v => v.t < 0], ['    print("Суық")', () => 'Суық'], ['elif t <= 20:', v => v.t <= 20], ['    print("Салқын")', () => 'Салқын'], ['else:'], ['    print("Жылы")', () => 'Жылы']] },
+        sign: { name: 'Санның таңбасы', vars: [num('n', -10, 10, 0)], lines: [['if n > 0:', v => v.n > 0], ['    print("Оң")', () => 'Оң'], ['elif n < 0:', v => v.n < 0], ['    print("Теріс")', () => 'Теріс'], ['else:'], ['    print("Нөл")', () => 'Нөл']] },
+        cinema: { name: 'Кинотеатр (and)', vars: [flag('ticket', true, 'билет бар'), num('age', 5, 30, 14)], lines: [['if ticket and age >= 16:', v => v.ticket && v.age >= 16], ['    print("Кіруге болады")', () => 'Кіруге болады'], ['else:'], ['    print("Кіруге болмайды")', () => 'Кіруге болмайды']] },
+        free: { name: 'Тегін кіру (or)', vars: [num('age', 1, 90, 40)], lines: [['if age < 7 or age >= 65:', v => v.age < 7 || v.age >= 65], ['    print("Тегін")', () => 'Тегін'], ['else:'], ['    print("Билет ал")', () => 'Билет ал']] },
+        shop: { name: 'Дүкен (not)', vars: [flag('closed', false, 'дүкен жабық')], lines: [['if not closed:', v => !v.closed], ['    print("Кіріңіз")', () => 'Кіріңіз'], ['else:'], ['    print("Жабық")', () => 'Жабық']] },
+        plane: { name: 'Координата ширегі', plane: true, vars: [num('x', -5, 5, 3), num('y', -5, 5, -2)], lines: [['if x > 0 and y > 0:', v => v.x > 0 && v.y > 0], ['    print("I ширек")', () => 'I ширек'], ['elif x < 0 and y > 0:', v => v.x < 0 && v.y > 0], ['    print("II ширек")', () => 'II ширек'], ['elif x < 0 and y < 0:', v => v.x < 0 && v.y < 0], ['    print("III ширек")', () => 'III ширек'], ['elif x > 0 and y < 0:', v => v.x > 0 && v.y < 0], ['    print("IV ширек")', () => 'IV ширек'], ['else:'], ['    print("Осьтің бойында")', () => 'Осьтің бойында']] },
+        club: { name: 'Тіркелу және жас', vars: [flag('member', true, 'тіркелген'), num('age', 7, 25, 14)], lines: [['if member:', v => v.member], ['    if age >= 16:', v => v.age >= 16], ['        print("Үлкен топ")', () => 'Үлкен топ'], ['    else:'], ['        print("Кіші топ")', () => 'Кіші топ'], ['else:'], ['    print("Алдымен тіркел")', () => 'Алдымен тіркел']] },
+        safe: { name: 'Қауіпсіз бөлу', vars: [num('a', 0, 30, 12), num('b', 0, 6, 0)], lines: [['if b != 0:', v => v.b !== 0], ['    if a % b == 0:', v => v.a % v.b === 0], ['        print("Бөлінеді:", a // b)', v => 'Бөлінеді: ' + v.a / v.b], ['    else:'], ['        print("Қалдық бар")', () => 'Қалдық бар'], ['else:'], ['    print("Нөлге бөлуге болмайды")', () => 'Нөлге бөлуге болмайды']] },
+      };
+      const NS = 'http://www.w3.org/2000/svg';
+      const chart = ([ask, yes, no], ok) => {
+        const svg = document.createElementNS(NS, 'svg'), short = s => s.length > 17 ? 12 : 13.5;
+        svg.setAttribute('viewBox', '0 0 340 210'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', ask + (ok ? ' ақиқат' : ' жалған'));
+        const text = (x, y, s, size) => '<text x="' + x + '" y="' + y + '" style="font-size:' + (size || short(s)) + 'px">' + s.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>';
+        const side = (x, on, label, s) => '<g class="' + (on ? 'on' : '') + '"><path class="wire" d="M' + (x < 170 ? 92 : 248) + ' 50H' + x + 'V104"/><path class="tip" d="M' + (x - 5) + ' 98l5 8 5-8"/>' + text(x + (x < 170 ? -4 : 4), 36, label, 13) + '<rect x="' + (x - 76) + '" y="107" width="152" height="38" rx="9"/>' + text(x, 127, s) + '<path class="wire" d="M' + x + ' 145V180H170"/></g>';
+        svg.innerHTML = side(80, ok, 'True', yes) + side(260, !ok, 'False', no) + '<path class="ask" d="M170 14L250 50L170 86L90 50Z"/>' + text(170, 51, ask, ask.length > 12 ? 12 : 13.5) + '<circle cx="170" cy="180" r="7"/>' + text(170, 202, 'келесі жол', 12.5);
+        return h('div', { class: 'lx-chart' }, svg);
+      };
+      const plane = v => {
+        const svg = document.createElementNS(NS, 'svg'), px = 110 + v.x * 19, py = 110 - v.y * 19, q = v.x > 0 && v.y > 0 ? [110, 6] : v.x < 0 && v.y > 0 ? [6, 6] : v.x < 0 && v.y < 0 ? [6, 110] : v.x > 0 && v.y < 0 ? [110, 110] : null;
+        svg.setAttribute('viewBox', '0 0 220 220'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Нүкте (' + v.x + ', ' + v.y + ')');
+        svg.innerHTML = (q ? '<rect class="zone" x="' + q[0] + '" y="' + q[1] + '" width="104" height="104"/>' : '') + '<path class="wire" d="M4 110H216M110 216V4"/>' + [['I', 162, 58], ['II', 58, 58], ['III', 58, 162], ['IV', 162, 162]].map(([s, x, y]) => '<text x="' + x + '" y="' + y + '">' + s + '</text>').join('') + '<text x="210" y="98">x</text><text x="122" y="12">y</text><circle class="dot" cx="' + px + '" cy="' + py + '" r="8"/>';
+        return h('div', { class: 'lx-chart lx-plane' }, svg);
+      };
+      const controls = h('div', { class: 'lx-pair' }), picture = h('div'), code = h('div'), checks = h('ul', { class: 'st-lamps', 'aria-live': 'polite' }), out = screen(), note = why();
+      const load = i => {
+        const f = FLOWS[names[i]], values = Object.fromEntries(f.vars.map(x => [x.name, x.value]));
+        const show = v => typeof v === 'boolean' ? bool(v) : String(v);
+        const paint = () => {
+          const v = { ...values }, state = [], marks = [], printed = [], asked = [];
+          for (const [text, fn] of f.lines) {
+            const depth = (text.length - text.trimStart().length) / 4, word = text.trim().split(/[\s:]/)[0];
+            const active = state.slice(0, depth).every(s => s.enter);
+            if (word === 'if' || word === 'elif') {
+              const test = active && (word === 'if' || !state[depth].taken), r = test && fn(v);
+              if (test) asked.push([text.trim().replace(/^\w+ |:$/g, ''), r]);
+              state[depth] = { taken: !active || r || (word === 'elif' && state[depth].taken), enter: active && r };
+              marks.push(test ? r ? 'now' : 'no' : 'rest');
+            } else if (word === 'else') {
+              const enter = active && !state[depth].taken; state[depth] = { taken: true, enter }; marks.push(enter ? 'now' : 'rest');
+            } else {
+              marks.push(active ? 'now' : 'rest');
+              if (active) { const s = fn(v); if (s !== undefined) printed.push(s); }
+            }
+          }
+          code.replaceChildren(source([...f.vars.map(x => x.name + ' = ' + show(values[x.name])), ...f.lines.map(l => l[0])], [...f.vars.map(() => ''), ...marks]));
+          checks.replaceChildren(...asked.map(([t, r]) => h('li', { class: r ? 'yes' : '' }, h('code', {}, t), h('span', {}), h('b', {}, bool(r)))));
+          print(out, printed.join('\n'));
+          picture.replaceChildren(...(f.chart ? [chart(f.chart, asked[0][1])] : f.plane ? [plane(v)] : []));
+          note.textContent = asked.length === 1 ? (asked[0][1] ? 'Шарт ақиқат: if ішіндегі жол орындалды.' : f.lines.some(l => l[0].trim() === 'else:') ? 'Шарт жалған: else ішіндегі жол орындалды.' : 'Шарт жалған: if ішіндегі жол өткізілді.') : asked.length + ' шарт тексерілді. Боялмаған жолдар орындалған жоқ.';
+        };
+        controls.replaceChildren(...f.vars.map(x => {
+          if (!x.flag) { const s = slider(x.name, x.min, x.max, x.value, n => { values[x.name] = n; paint(); }); if (f.step) s.node.querySelector('input').step = f.step; return s.node; }
+          const b = h('button', { type: 'button', class: 'lx-switch', onclick: () => { values[x.name] = !values[x.name]; turn(); paint(); } });
+          const turn = () => { b.setAttribute('aria-pressed', String(values[x.name])); b.replaceChildren(h('code', {}, x.name + ' = ' + bool(values[x.name])), h('span', {}, x.text)); };
+          turn(); return b;
+        }));
+        controls.className = f.vars.length > 1 ? 'lx-pair' : '';
+        paint();
+      };
+      const pick = choose(names.map(n => FLOWS[n].name), load, 'Мысал');
+      if (names.length > 1) root.append(pick.bar);
+      root.append(controls, h('div', { class: 'st-lab' }, h('div', { class: 'lx-stack' }, code, checks), h('div', { class: 'lx-stack' }, picture, out, note))); pick.start();
+    },
+
+    /* 12-сабақ: блок-схема бойымен қадамдау */
+    forloop(root) {
+      const all = [
+        { name: 'Сандарды шығару', code: ['for i in range(1, 6):', '    print(i)'], act: 'print(i)', step: s => { s.out.push(s.i); } , why: i => i + ' саны экранға шықты.' },
+        { name: 'Санауыш', start: ['k', 0], act: 'k += 1', code: ['k = 0', 'for i in range(1, 6):', '    k += 1', 'print(k)'], step: s => { s.k++; }, why: (i, s) => 'Тағы бір айналым: k = ' + s.k + '.' },
+        { name: 'Қосынды', start: ['s', 0], act: 's += i', code: ['s = 0', 'for i in range(1, 6):', '    s += i', 'print(s)'], step: s => { s.s += s.i; }, why: (i, s) => i + ' қосылды: s = ' + s.s + '.' },
+        { name: 'Көбейтінді', start: ['p', 1], act: 'p *= i', code: ['p = 1', 'for i in range(1, 6):', '    p *= i', 'print(p)'], step: s => { s.p *= s.i; }, why: (i, s) => i + '-ге көбейтілді: p = ' + s.p + '.' },
+      ];
+      const list = [1, 2, 3, 4, 5];
+      let tab, frames, k = 0, timer = null;
+      const make = t => {
+        const s = { out: [] }, f = [], loop = t.start ? 1 : 0, key = t.start && t.start[0];
+        const add = (node, line, at, note) => f.push({ node, line, at, note, vars: [...(s.i ? [['i', s.i]] : []), ...(key ? [[key, s[key]]] : [])], out: s.out.join('\n') });
+        if (key) { s[key] = t.start[1]; add('start', 0, -1, 'Циклден бұрын ' + key + ' = ' + s[key] + '.'); }
+        list.forEach((x, i) => {
+          add('ask', loop, i - 1, (i ? 'Цикл басына қайттық. ' : '') + 'Қатарда сан қалды ма? Иә.');
+          s.i = x; add('next', loop, i, 'i айнымалысы ' + x + ' болды.');
+          t.step(s); add('act', loop + 1, i, t.why(x, s));
+        });
+        add('ask', loop, 5, 'Қатарда сан қалды ма? Жоқ, цикл аяқталды.');
+        if (key) { s.out.push(s[key]); add('end', loop + 2, 5, 'Нәтиже циклден кейін бір рет шығады.'); }
+        return f;
+      };
+      const chart = h('div', { class: 'lx-chart lx-loop' }), row = h('div'), src = h('div'), vars = h('div', { class: 'st-vars' }), note = why(), out = screen();
+      const box = (id, y, text, on) => '<g class="' + (on === id ? 'on' : '') + '"><rect x="72" y="' + y + '" width="156" height="34" rx="9"/><text x="150" y="' + (y + 18) + '">' + text + '</text></g>';
+      const paint = () => {
+        const f = frames[k], n = f.node, last = f.at === 5;
+        chart.innerHTML = '<svg viewBox="0 0 300 ' + (tab.start ? 326 : 286) + '" role="img" aria-label="Циклдің блок-схемасы"><path class="wire" d="M150 36V56M150 128V146M150 180V196M150 230V246H34V92H62M238 92H272V' + (tab.start ? '286H232' : '262') + '"/><path class="tip" d="M55 87l8 5-8 5"/>'
+          + (tab.start ? box('start', 4, tab.code[0], n) : '<circle cx="150" cy="24" r="9"/>')
+          + '<g class="' + (n === 'ask' ? last ? 'on stop' : 'on' : '') + '"><path class="ask" d="M150 56L238 92L150 128L62 92Z"/><text x="150" y="86" style="font-size:12px">Қатарда сан</text><text x="150" y="101" style="font-size:12px">қалды ма?</text></g><text x="170" y="140" style="font-size:12.5px">иә</text><text x="258" y="80" style="font-size:12.5px">жоқ</text>'
+          + box('next', 146, 'i = келесі сан', n) + box('act', 196, tab.act, n) + (tab.start ? box('end', 269, tab.code.at(-1), n) : '<text x="258" y="278" style="font-size:12.5px">соңы</text>') + '</svg>';
+        row.replaceChildren(boxes(list, { index: false, state: i => i === f.at ? 'now' : i < f.at ? 'on' : '' }));
+        src.replaceChildren(source(tab.code, tab.code.map((_, i) => i === f.line ? 'now' : '')));
+        vars.replaceChildren(...f.vars.map(([a, b]) => h('div', {}, h('span', {}, a), h('b', {}, String(b)))));
+        note.textContent = f.note; out.textContent = f.out || 'Экран әзірге бос'; out.classList.toggle('empty', !f.out);
+        back.disabled = k === 0; next.disabled = k === frames.length - 1; count.textContent = (k + 1) + ' / ' + frames.length;
+        play.textContent = timer ? 'Кідірту' : k === frames.length - 1 ? 'Қайта ойнату' : 'Ойнату';
+      };
+      const stop = () => { clearInterval(timer); timer = null; };
+      const move = d => { stop(); k += d; paint(); };
+      const back = h('button', { type: 'button', class: 'btn', onclick: () => move(-1) }, 'Артқа'), next = h('button', { type: 'button', class: 'btn primary', onclick: () => move(1) }, 'Келесі қадам');
+      const play = h('button', { type: 'button', class: 'btn', onclick: () => {
+        if (timer) stop(); else { if (k === frames.length - 1) k = 0; timer = setInterval(() => { k++; if (k === frames.length - 1) stop(); paint(); }, 900); }
+        paint();
+      } }), count = h('span', { class: 'st-count' });
+      const pick = choose(all.map(t => t.name), i => { stop(); tab = all[i]; frames = make(tab); k = 0; out.style.minHeight = 'calc(' + frames.at(-1).out.split('\n').length * 1.55 + 'em + 24px)'; paint(); }, 'Мысал');
+      root.append(pick.bar, row, h('div', { class: 'st-lab lx-looplab' }, chart, h('div', { class: 'lx-stack' }, src, vars, note, out)), h('div', { class: 'st-steps' }, back, next, play, count));
+      document.addEventListener('visibilitychange', () => { if (document.hidden && timer) { stop(); paint(); } });
+      pick.start();
+    },
+    rangelab(root) {
+      const v = { start: 1, stop: 6, step: 1 }, view = h('div'), run = program(), note = why();
+      const presets = [['range(5)', 0, 5, 1], ['range(1, 6)', 1, 6, 1], ['range(2, 11, 2)', 2, 11, 2], ['range(10, 0, -3)', 10, 0, -3], ['range(5, 1)', 5, 1, 1]];
+      const paint = () => {
+        const list = [], { start, stop, step } = v;
+        if (step) for (let i = start; step > 0 ? i < stop : i > stop; i += step) list.push(i);
+        const call = 'range(' + (step === 1 ? start === 0 ? stop : start + ', ' + stop : start + ', ' + stop + ', ' + step) + ')';
+        view.replaceChildren(list.length ? h('div', { class: 'lx-range-row' }, boxes(list, { index: false, state: () => 'on' }), h('span', { class: 'lx-stop' }, h('b', {}, String(stop)), h('small', {}, 'кірмейді'))) : h('p', { class: 'st-empty' }, step ? 'Қатар бос: бірде-бір сан жоқ.' : 'Қадам 0 бола алмайды.'));
+        run.set(['for i in ' + call + ':', '    print(i, end=" ")'], step ? list.length ? list.join(' ') : null : 'ValueError: range() arg 3 must not be zero', { bad: !step });
+        note.textContent = !step ? 'Қадам 0 болса, сан өзгермейді, сондықтан Python қате береді.' : list.length ? list.length + ' сан. ' + (step > 0 ? 'Қадам оң: сандар өседі.' : 'Қадам теріс: сандар кемиді.') : step > 0 ? 'Қадам оң, бірақ басы шекарадан кіші емес.' : 'Қадам теріс, бірақ басы шекарадан үлкен емес.';
+      };
+      const s = [['start', 'басы', -5, 12], ['stop', 'шекара', -5, 12], ['step', 'қадам', -3, 3]].map(([key, name, a, b]) => slider(name, a, b, v[key], n => { v[key] = n; pick.clear(); paint(); }));
+      const pick = choose(presets.map(x => x[0]), i => { [v.start, v.stop, v.step] = presets[i].slice(1); s.forEach((x, k) => x.set([v.start, v.stop, v.step][k])); paint(); }, 'Дайын мысалдар', 1);
+      root.append(pick.bar, h('div', { class: 'lx-three' }, s.map(x => x.node)), view, run.node, note); pick.start();
+    },
 
     varname(root) {
       const reserved = 'and as assert async await break class continue def del elif else except finally for from global if import in is lambda not or pass raise return try while with yield nonlocal None True False'.split(' ');
@@ -396,7 +548,7 @@ window.LessonDemos = kit => {
         ['Жол', (r, c, k) => r === k, k => ['for c in range(n):', '    s += a[' + k + '][c]'], k => 'Жол тұрақты: r = ' + k + '. Баған өзгереді.'],
         ['Баған', (r, c, k) => c === k, k => ['for r in range(n):', '    s += a[r][' + k + ']'], k => 'Баған тұрақты: c = ' + k + '. Жол өзгереді.'],
         ['Негізгі диагональ', (r, c) => r === c, () => ['for i in range(n):', '    s += a[i][i]'], () => 'Жол мен баған нөмірі бірдей: 0 0, 1 1, 2 2, 3 3.'],
-        ['Қосымша диагональ', (r, c) => r + c === n - 1, () => ['for i in range(n):', '    s += a[i][n - 1 - i]'], () => 'Екі нөмірдің қосындысы әрқашан 3: 0 3, 1 2, 2 1, 3 0.'],
+        ['Қосалқы диагональ', (r, c) => r + c === n - 1, () => ['for i in range(n):', '    s += a[i][n - 1 - i]'], () => 'Екі нөмірдің қосындысы әрқашан 3: 0 3, 1 2, 2 1, 3 0.'],
       ];
       let m = 0, k = 1;
       const view = h('div'), text = h('div'), out = screen(), note = why();

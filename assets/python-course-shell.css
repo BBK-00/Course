@@ -74,3 +74,9 @@ body.mint-python-legacy{--primary:#008578;--primary-2:#00685f;--primary-soft:#e1
   .mint-python-page .python-course-layout.rail-closed>.v6-main{width:100%}
   .python-course-layout.rail-closed>.rail-toggle{margin:0;top:14px;width:44px;height:44px;justify-self:start}
 }
+/* >=, ==, != таңбалары бір белгіге қосылып кетпесін */
+body,body *{font-variant-ligatures:none}
+
+/* әлі жазылмаған сабақтар */
+.python-course-layout .mint-rail-soon summary{color:#526178}
+.python-course-layout .mint-rail-soon p{margin:0;padding:7px 9px;font-size:14px;line-height:1.45;color:#5b6f80}

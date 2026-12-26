@@ -9,13 +9,13 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/lesson.css">
 <link rel="stylesheet" href="../assets/python-theory.css?v=20261220-v6">
-<link rel="stylesheet" href="/assets/python-tasks.css?v=3">
+<link rel="stylesheet" href="/assets/python-tasks.css?v=4">
 <link rel="stylesheet" href="../assets/v6.css?v=20261220-v6">
 <link rel="stylesheet" href="/assets/mint-learning.css?v=2">
-<link rel="stylesheet" href="/assets/python-course-shell.css?v=9">
+<link rel="stylesheet" href="/assets/python-course-shell.css?v=11">
 <link rel="stylesheet" href="/assets/mint-exam.css?v=8">
-<link rel="stylesheet" href="/assets/python-strings.css?v=3">
-<link rel="stylesheet" href="/assets/python-lessons.css?v=2">
+<link rel="stylesheet" href="/assets/python-strings.css?v=6">
+<link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 </head>
 <body class="v6 student-lesson python-theory python-strings" data-page="lesson" data-tone="teal">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -43,7 +43,7 @@
     </a></li>
     <li><a class="topic" href="04-arifmetika.html">
       <div class="topic-top"><span class="num">04</span></div>
-      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Арифметика, амалдардың орындалу реті, түрлендіру және өзіндік жаттығу.</span>
+      <span class="t">Арифметикалық операторлар және типтерді түрлендіру</span><span class="s">Жеті арифметикалық амалды, олардың ретін және мәтінді санға айналдыруды үйрен.</span>
     </a></li>
     <li><a class="topic" href="05-salystyru-logika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">05</span></div>
@@ -58,19 +58,19 @@
     <ol class="topics">
     <li><a class="topic" href="07-if-operatory.html">
       <div class="topic-top"><span class="num">07</span></div>
-      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">if шарты, блок-схема, код жазу және өзіндік тест.</span>
+      <span class="t">Тармақталған алгоритмдер. if шарты операторы</span><span class="s">Бағдарлама шартты тексеріп, жолды орындау керек пе, жоқ па, өзі шешеді.</span>
     </a></li>
     <li><a class="topic" href="08-if-else-elif.html">
       <div class="topic-top"><span class="num">08</span></div>
-      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">if–else және elif, интерактивті мысалдар мен шекаралық есептер.</span>
+      <span class="t">Толық тармақталу: if–else және elif</span><span class="s">Екі не одан көп жолдың ішінен дәл біреуін таңдайтын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="09-kuramdy-shart.html">
       <div class="topic-top"><span class="num">09</span></div>
-      <span class="t">Құрамды шарттарды программалау</span><span class="s">and, or, not, ақиқат кестесі және өзіндік жаттығу.</span>
+      <span class="t">Құрамды шарттарды программалау</span><span class="s">Бір if ішінде бірнеше талапты and, or, not арқылы қатар тексер.</span>
     </a></li>
     <li><a class="topic" href="10-kiristirilgen-shart.html">
       <div class="topic-top"><span class="num">10</span></div>
-      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Кірістірілген шарттар, else жұбы, кодты талдау және өзіндік жаттығу.</span>
+      <span class="t">Кірістірілген шарттарды программалау</span><span class="s">Бірінші сұрақтың жауабына қарай екінші сұрақты қоятын бағдарлама жаз.</span>
     </a></li>
     <li><a class="topic" href="11-tarmaqtalu-praktika.html" data-theory-fallback>
       <div class="topic-top"><span class="num">11</span></div>
@@ -81,7 +81,7 @@
     <ol class="topics">
     <li><a class="topic" href="12-for-range.html">
       <div class="topic-top"><span class="num">12</span></div>
-      <span class="t">for циклі және range() функциясы</span><span class="s">range(), қадамдық анимация, жинақтаушы қорап және өзіндік жаттығу.</span>
+      <span class="t">for циклі және range() функциясы</span><span class="s">Бір әрекетті қажетінше қайталат: сандарды шығар, сана, қос және сүзгіден өткіз.</span>
     </a></li>
     <li><a class="topic" href="13-while-cikli.html" data-theory-fallback>
       <div class="topic-top"><span class="num">13</span></div>
@@ -154,51 +154,51 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#adis">Әдіс: жолға берілетін бұйрық</a><a href="#izdeu">Іздеу: терезе жылжиды</a><a href="#auystyru">Ауыстыру: replace()</a><a href="#tazalau">Шетін тазалау: strip()</a><a href="#quram">Жол туралы сұрақтар</a><a href="#suzgi">Сүзгі: цикл мен шарт бірге</a><a href="#qateler">Неге дұрыс істемейді?</a><a href="#shpargalka">Шпаргалка</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#adis">Жолдық әдіс ұғымы</a><a href="#izdeu">Жолдан іздеу: find()</a><a href="#auystyru">Мәтін бөлігін ауыстыру: replace()</a><a href="#tazalau">Шеткі бос орындарды жою: strip()</a><a href="#quram">Жолдың құрамын тексеру әдістері</a><a href="#suzgi">Таңбаларды шарт бойынша сүзу</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="adis">
-    <h2>Әдіс: жолға берілетін бұйрық</h2>
+    <h2>Жолдық әдіс ұғымы</h2>
     <p>Әдіс — белгілі бір мәнге тиесілі функция. Жолдан кейін нүкте қойып шақырасың: <code>жол.әдіс()</code>. Мәтін жазып, бұйрық таңда.</p><div class="st-demo" data-demo="case"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p>Байқадың ба: s сол күйінде қалады. Әдіс жаңа жол қайтарады, оны сақтау өз қолыңда.</p><div class="st-rows"><div><code>s = <span class="st-s">&quot;python&quot;</span></code></div><div><code>s.upper()</code></div><div><code><span class="st-k">print</span>(s)</code><output>python</output></div><div><code>s = s.upper()</code></div><div><code><span class="st-k">print</span>(s)</code><output>PYTHON</output></div></div>
   </section>
   <section class="st-sec" id="izdeu">
-    <h2>Іздеу: терезе жылжиды</h2>
+    <h2>Жолдан іздеу: find()</h2>
     <p><code>find()</code> ізделген бөлікті жолдың басынан бастап, бір-бір таңбадан жылжып салыстырады. Сәйкес келген жерде тоқтап, оның индексін береді. Іздеуді іске қосып қара.</p><div class="st-demo" data-demo="find"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p>Төрт әдіс бір жұмысты әртүрлі аяқтайды:</p><div class="st-scroll"><table class="st-table"><thead><tr><th>Әдіс</th><th>Табылса</th><th>Табылмаса</th></tr></thead><tbody><tr><td><code>find()</code></td><td>Бірінші сәйкестіктің индексі</td><td><code>-1</code></td></tr><tr><td><code>rfind()</code></td><td>Соңғы сәйкестіктің индексі</td><td><code>-1</code></td></tr><tr><td><code>index()</code></td><td>Бірінші сәйкестіктің индексі</td><td><code>ValueError</code> қатесі</td></tr><tr><td><code>count()</code></td><td>Неше рет кездесетіні</td><td><code>0</code></td></tr></tbody></table></div><div class="st-rows"><div><code>s = <span class="st-s">&quot;banana&quot;</span></code></div><div><code><span class="st-k">print</span>(s.find(<span class="st-s">&quot;na&quot;</span>))</code><output>2</output></div><div><code><span class="st-k">print</span>(s.rfind(<span class="st-s">&quot;a&quot;</span>))</code><output>5</output></div><div><code><span class="st-k">print</span>(s.index(<span class="st-s">&quot;n&quot;</span>))</code><output>2</output></div><div><code><span class="st-k">print</span>(s.count(<span class="st-s">&quot;a&quot;</span>))</code><output>3</output></div><div><code><span class="st-k">print</span>(s.find(<span class="st-s">&quot;x&quot;</span>))</code><output>-1</output></div></div>
   </section>
   <section class="st-sec" id="auystyru">
-    <h2>Ауыстыру: replace()</h2>
+    <h2>Мәтін бөлігін ауыстыру: replace()</h2>
     <p><code>replace(ескі, жаңа)</code> барлық сәйкестікті ауыстырады. Үшінші мән берсең, тек сонша рет ауысады. Жаңа мәтін бос болса, ескісі жай өшеді.</p><div class="st-demo" data-demo="replace"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="tazalau">
-    <h2>Шетін тазалау: strip()</h2>
+    <h2>Шеткі бос орындарды жою: strip()</h2>
     <p>Адам енгізген мәтіннің шетінде байқалмайтын бос орын қалып қояды. Сонда <code>&quot;Аян &quot;</code> мен <code>&quot;Аян&quot;</code> тең болмайды. Қай жағын тазалау керегін таңда.</p><div class="st-demo" data-demo="strip"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Ортадағы бос орын сақталады. Оны да өшіру керек болса, <code>s.replace(&quot; &quot;, &quot;&quot;)</code>.</p>
   </section>
   <section class="st-sec" id="quram">
-    <h2>Жол туралы сұрақтар</h2>
-    <p>Бұл әдістер сұраққа <code>True</code> немесе <code>False</code> деп жауап береді. Мәтінді өзгертіп, қай жауап ауысатынын бақыла.</p><div class="st-demo" data-demo="checks"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p>Басы мен соңын <code>startswith()</code> және <code>endswith()</code> тексереді. Мысалы, қалтадан керек файлдарды сүзуге болады.</p><div class="st-demo" data-demo="files"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
+    <h2>Жолдың құрамын тексеру әдістері</h2>
+    <p>Бұл әдістер сұраққа <code>True</code> немесе <code>False</code> деп жауап береді. Мәтінді өзгертіп, қай жауап ауысатынын бақыла.</p><div class="st-demo" data-demo="checks"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p>Әріптің үлкен-кішісін <code>isupper()</code> және <code>islower()</code> тексереді. Сандар мен белгілерге олар қарамайды.</p><div class="st-rows"><div><code><span class="st-k">print</span>(<span class="st-s">&quot;A&quot;</span>.isupper(), <span class="st-s">&quot;a&quot;</span>.isupper())</code><output>True False</output></div><div><code><span class="st-k">print</span>(<span class="st-s">&quot;python 3&quot;</span>.islower())</code><output>True</output></div></div><p>Басы мен соңын <code>startswith()</code> және <code>endswith()</code> тексереді. Мысалы, қалтадан керек файлдарды сүзуге болады.</p><div class="st-demo" data-demo="files"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
   </section>
   <section class="st-sec" id="suzgi">
-    <h2>Сүзгі: цикл мен шарт бірге</h2>
+    <h2>Таңбаларды шарт бойынша сүзу</h2>
     <p>Таңбаларды бір-бірден алып, шартқа салып көреміз. Өткендерін санаймыз немесе жаңа жолға жинаймыз. Төрт есептің қаңқасы бірдей, тек шарты басқа.</p><div class="st-demo" data-demo="trace"><script type="application/json">[{"name":"a әрпін санау","text":"banana","code":["s = \u003cspan class=\"st-s\">&quot;banana&quot;\u003c/span>","count = \u003cspan class=\"st-n\">0\u003c/span>","\u003cspan class=\"st-k\">for\u003c/span> ch \u003cspan class=\"st-k\">in\u003c/span> s:","    \u003cspan class=\"st-k\">if\u003c/span> ch == \u003cspan class=\"st-s\">&quot;a&quot;\u003c/span>:","        count += \u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(count)"],"frames":[{"line":4,"at":0,"hits":[],"vars":[["ch","b"],["ch == \"a\"","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":1,"hits":[1],"vars":[["ch","a"],["ch == \"a\"","True"],["count",1]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":4,"at":2,"hits":[1],"vars":[["ch","n"],["ch == \"a\"","False"],["count",1]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":3,"hits":[1,3],"vars":[["ch","a"],["ch == \"a\"","True"],["count",2]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":4,"at":4,"hits":[1,3],"vars":[["ch","n"],["ch == \"a\"","False"],["count",2]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":5,"hits":[1,3,5],"vars":[["ch","a"],["ch == \"a\"","True"],["count",3]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":6,"at":null,"hits":[1,3,5],"vars":[["count",3]],"out":"3","note":"Барлық таңба тексерілді."}]},{"name":"Дауыстыларды санау","text":"hello world","code":["s = \u003cspan class=\"st-s\">&quot;Hello World&quot;\u003c/span>.lower()","count = \u003cspan class=\"st-n\">0\u003c/span>","\u003cspan class=\"st-k\">for\u003c/span> ch \u003cspan class=\"st-k\">in\u003c/span> s:","    \u003cspan class=\"st-k\">if\u003c/span> ch \u003cspan class=\"st-k\">in\u003c/span> \u003cspan class=\"st-s\">&quot;aeiou&quot;\u003c/span>:","        count += \u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(count)"],"frames":[{"line":4,"at":0,"hits":[],"vars":[["ch","h"],["ch in \"aeiou\"","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":1,"hits":[1],"vars":[["ch","e"],["ch in \"aeiou\"","True"],["count",1]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":4,"at":2,"hits":[1],"vars":[["ch","l"],["ch in \"aeiou\"","False"],["count",1]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":3,"hits":[1],"vars":[["ch","l"],["ch in \"aeiou\"","False"],["count",1]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":4,"hits":[1,4],"vars":[["ch","o"],["ch in \"aeiou\"","True"],["count",2]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":4,"at":5,"hits":[1,4],"vars":[["ch"," "],["ch in \"aeiou\"","False"],["count",2]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":6,"hits":[1,4],"vars":[["ch","w"],["ch in \"aeiou\"","False"],["count",2]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":7,"hits":[1,4,7],"vars":[["ch","o"],["ch in \"aeiou\"","True"],["count",3]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":4,"at":8,"hits":[1,4,7],"vars":[["ch","r"],["ch in \"aeiou\"","False"],["count",3]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":9,"hits":[1,4,7],"vars":[["ch","l"],["ch in \"aeiou\"","False"],["count",3]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":10,"hits":[1,4,7],"vars":[["ch","d"],["ch in \"aeiou\"","False"],["count",3]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":6,"at":null,"hits":[1,4,7],"vars":[["count",3]],"out":"3","note":"Барлық таңба тексерілді."}]},{"name":"Цифрларды санау","text":"Python123abc45","code":["s = \u003cspan class=\"st-s\">&quot;Python123abc45&quot;\u003c/span>","count = \u003cspan class=\"st-n\">0\u003c/span>","\u003cspan class=\"st-k\">for\u003c/span> ch \u003cspan class=\"st-k\">in\u003c/span> s:","    \u003cspan class=\"st-k\">if\u003c/span> ch.isdigit():","        count += \u003cspan class=\"st-n\">1\u003c/span>","\u003cspan class=\"st-k\">print\u003c/span>(count)"],"frames":[{"line":4,"at":0,"hits":[],"vars":[["ch","P"],["ch.isdigit()","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":1,"hits":[],"vars":[["ch","y"],["ch.isdigit()","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":2,"hits":[],"vars":[["ch","t"],["ch.isdigit()","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":3,"hits":[],"vars":[["ch","h"],["ch.isdigit()","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":4,"hits":[],"vars":[["ch","o"],["ch.isdigit()","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":5,"hits":[],"vars":[["ch","n"],["ch.isdigit()","False"],["count",0]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":6,"hits":[6],"vars":[["ch","1"],["ch.isdigit()","True"],["count",1]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":5,"at":7,"hits":[6,7],"vars":[["ch","2"],["ch.isdigit()","True"],["count",2]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":5,"at":8,"hits":[6,7,8],"vars":[["ch","3"],["ch.isdigit()","True"],["count",3]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":4,"at":9,"hits":[6,7,8],"vars":[["ch","a"],["ch.isdigit()","False"],["count",3]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":10,"hits":[6,7,8],"vars":[["ch","b"],["ch.isdigit()","False"],["count",3]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":4,"at":11,"hits":[6,7,8],"vars":[["ch","c"],["ch.isdigit()","False"],["count",3]],"out":"","note":"Шарт жалған, count өзгермейді."},{"line":5,"at":12,"hits":[6,7,8,12],"vars":[["ch","4"],["ch.isdigit()","True"],["count",4]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":5,"at":13,"hits":[6,7,8,12,13],"vars":[["ch","5"],["ch.isdigit()","True"],["count",5]],"out":"","note":"Шарт орындалды, count бірге өсті."},{"line":6,"at":null,"hits":[6,7,8,12,13],"vars":[["count",5]],"out":"5","note":"Барлық таңба тексерілді."}]},{"name":"Тек әріптерді қалдыру","text":"P1y2t3h4o5n","code":["s = \u003cspan class=\"st-s\">&quot;P1y2t3h4o5n&quot;\u003c/span>","result = \u003cspan class=\"st-s\">&quot;&quot;\u003c/span>","\u003cspan class=\"st-k\">for\u003c/span> ch \u003cspan class=\"st-k\">in\u003c/span> s:","    \u003cspan class=\"st-k\">if\u003c/span> ch.isalpha():","        result += ch","\u003cspan class=\"st-k\">print\u003c/span>(result)"],"frames":[{"line":5,"at":0,"hits":[0],"vars":[["ch","P"],["ch.isalpha()","True"],["result","P"]],"out":"","note":"Әріп екен, result соңына жалғаймыз."},{"line":4,"at":1,"hits":[0],"vars":[["ch","1"],["ch.isalpha()","False"],["result","P"]],"out":"","note":"Әріп емес, өткізіп жібереміз."},{"line":5,"at":2,"hits":[0,2],"vars":[["ch","y"],["ch.isalpha()","True"],["result","Py"]],"out":"","note":"Әріп екен, result соңына жалғаймыз."},{"line":4,"at":3,"hits":[0,2],"vars":[["ch","2"],["ch.isalpha()","False"],["result","Py"]],"out":"","note":"Әріп емес, өткізіп жібереміз."},{"line":5,"at":4,"hits":[0,2,4],"vars":[["ch","t"],["ch.isalpha()","True"],["result","Pyt"]],"out":"","note":"Әріп екен, result соңына жалғаймыз."},{"line":4,"at":5,"hits":[0,2,4],"vars":[["ch","3"],["ch.isalpha()","False"],["result","Pyt"]],"out":"","note":"Әріп емес, өткізіп жібереміз."},{"line":5,"at":6,"hits":[0,2,4,6],"vars":[["ch","h"],["ch.isalpha()","True"],["result","Pyth"]],"out":"","note":"Әріп екен, result соңына жалғаймыз."},{"line":4,"at":7,"hits":[0,2,4,6],"vars":[["ch","4"],["ch.isalpha()","False"],["result","Pyth"]],"out":"","note":"Әріп емес, өткізіп жібереміз."},{"line":5,"at":8,"hits":[0,2,4,6,8],"vars":[["ch","o"],["ch.isalpha()","True"],["result","Pytho"]],"out":"","note":"Әріп екен, result соңына жалғаймыз."},{"line":4,"at":9,"hits":[0,2,4,6,8],"vars":[["ch","5"],["ch.isalpha()","False"],["result","Pytho"]],"out":"","note":"Әріп емес, өткізіп жібереміз."},{"line":5,"at":10,"hits":[0,2,4,6,8,10],"vars":[["ch","n"],["ch.isalpha()","True"],["result","Python"]],"out":"","note":"Әріп екен, result соңына жалғаймыз."},{"line":6,"at":null,"hits":[0,2,4,6,8,10],"vars":[["result","Python"]],"out":"Python","note":"Қажет таңбалардан жаңа жол құралды."}]}]</script><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div><p class="st-note">Бір ғана әріпті санау үшін <code>s.count(&quot;a&quot;)</code> жеткілікті. Шарт күрделі болса, цикл керек.</p>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Неге дұрыс істемейді?</h2>
-    <p>Мұндағы үш қатеде Python ештеңе хабарламайды. Ондай қатені табу қиынырақ.</p><div class="st-bugs"><details><summary><code>s = <span class="st-s">&quot;python&quot;</span>
-<span class="st-k">print</span>(s.upper)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">&lt;built-in method upper of str object at 0x...&gt;</pre><p>Жақша жоқ, сондықтан әдіс шақырылмады. Экранға оның сипаттамасы шығады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;python&quot;</span>
-<span class="st-k">print</span>(s.upper())</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">PYTHON</pre></div></div></details><details><summary><code>s = <span class="st-s">&quot;banana&quot;</span>
+    <h2>Типтік қателерді талдау</h2>
+    <p>Мұндағы үш қатеде Python ештеңе хабарламайды. Ондай қатені табу қиынырақ.</p><div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>s = <span class="st-s">&quot;python&quot;</span>
+<span class="st-k">print</span>(s.upper)</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">&lt;built-in method upper of str object at 0x...&gt;</pre><p>Жақша жоқ, сондықтан әдіс шақырылмады. Экранға оның сипаттамасы шығады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;python&quot;</span>
+<span class="st-k">print</span>(s.upper())</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">PYTHON</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>s = <span class="st-s">&quot;banana&quot;</span>
 s.replace(<span class="st-s">&quot;a&quot;</span>, <span class="st-s">&quot;o&quot;</span>)
-<span class="st-k">print</span>(s)</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">banana</pre><p>Жаңа жол жасалды, бірақ еш жерге сақталмады. s бұрынғыдай.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;banana&quot;</span>
+<span class="st-k">print</span>(s)</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">banana</pre><p>Жаңа жол жасалды, бірақ еш жерге сақталмады. s бұрынғыдай.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;banana&quot;</span>
 s = s.replace(<span class="st-s">&quot;a&quot;</span>, <span class="st-s">&quot;o&quot;</span>)
-<span class="st-k">print</span>(s)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">bonono</pre></div></div></details><details><summary><code>s = <span class="st-s">&quot;banana&quot;</span>
-<span class="st-k">print</span>(s.index(<span class="st-s">&quot;x&quot;</span>))</code><span>ValueError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: substring not found</pre><p><code>index()</code> таппаса, бағдарламаны тоқтатады. Бар-жоғы белгісіз болса, <code>find()</code> қолдан.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;banana&quot;</span>
-<span class="st-k">print</span>(s.find(<span class="st-s">&quot;x&quot;</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">-1</pre></div></div></details><details><summary><code>s = <span class="st-s">&quot;banana&quot;</span>
-<span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code><span>қате шықпайды, бірақ нәтиже бұрыс</span></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">a</pre><p><code>find()</code> -1 қайтарды, ал <code>s[-1]</code> — соңғы таңба. Бөтен әріп шығады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;banana&quot;</span>
+<span class="st-k">print</span>(s)</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">bonono</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">ValueError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>s = <span class="st-s">&quot;banana&quot;</span>
+<span class="st-k">print</span>(s.index(<span class="st-s">&quot;x&quot;</span>))</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">ValueError: substring not found</pre><p><code>index()</code> таппаса, бағдарламаны тоқтатады. Бар-жоғы белгісіз болса, <code>find()</code> қолдан.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;banana&quot;</span>
+<span class="st-k">print</span>(s.find(<span class="st-s">&quot;x&quot;</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">-1</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge quiet">Нәтижесі бұрыс</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>s = <span class="st-s">&quot;banana&quot;</span>
+<span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code></summary><div><pre class="st-screen" aria-label="Экранға шығатыны">a</pre><p><code>find()</code> -1 қайтарды, ал <code>s[-1]</code> — соңғы таңба. Бөтен әріп шығады.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;banana&quot;</span>
 <span class="st-k">if</span> <span class="st-s">&quot;x&quot;</span> <span class="st-k">in</span> s:
-    <span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code></pre><pre class="st-screen empty">Экранға ештеңе шықпайды</pre></div></div></details><details><summary><code>s = <span class="st-s">&quot;2026&quot;</span>
-<span class="st-k">print</span>(s.replace(<span class="st-n">2</span>, <span class="st-n">3</span>))</code><span>TypeError</span></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: replace() argument 1 must be str, not int</pre><p><code>replace()</code> мәтін күтеді, сан емес.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;2026&quot;</span>
+    <span class="st-k">print</span>(s[s.find(<span class="st-s">&quot;x&quot;</span>)])</code></pre><pre class="st-screen empty">Экранға ештеңе шықпайды</pre></div></div></details><details><summary><span class="st-bar"><b class="st-no">5</b><span class="st-badge">TypeError</span><span class="st-open"><i>Қатесін көру</i><i>Жасыру</i></span></span><code>s = <span class="st-s">&quot;2026&quot;</span>
+<span class="st-k">print</span>(s.replace(<span class="st-n">2</span>, <span class="st-n">3</span>))</code></summary><div><pre class="st-screen bad" aria-label="Экранға шығатыны">TypeError: replace() argument 1 must be str, not int</pre><p><code>replace()</code> мәтін күтеді, сан емес.</p><p class="st-fix">Дұрысы:</p><div class="st-block"><pre class="st-src"><code>s = <span class="st-s">&quot;2026&quot;</span>
 <span class="st-k">print</span>(s.replace(<span class="st-s">&quot;2&quot;</span>, <span class="st-s">&quot;3&quot;</span>))</code></pre><pre class="st-screen" aria-label="Экранға шығатыны">3036</pre></div></div></details></div>
   </section>
-  <section class="st-sec" id="shpargalka">
-    <h2>Шпаргалка</h2>
-    <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>s.upper()</code>, <code>s.lower()</code></td><td>Бәрі бас әріп, бәрі кіші әріп</td></tr><tr><td><code>s.capitalize()</code></td><td>Бірінші әріп үлкен, қалғаны кіші</td></tr><tr><td><code>s.title()</code></td><td>Әр сөз бас әріптен</td></tr><tr><td><code>s.swapcase()</code></td><td>Үлкені кіші, кішісі үлкен болады</td></tr><tr><td><code>s.find(x)</code>, <code>s.rfind(x)</code></td><td>Бірінші және соңғы орны, болмаса -1</td></tr><tr><td><code>s.count(x)</code></td><td>Неше рет кездеседі</td></tr><tr><td><code>s.replace(a, b)</code></td><td>a орнына b қою</td></tr><tr><td><code>s.strip()</code></td><td>Екі шетіндегі бос орынды алу</td></tr><tr><td><code>s.isdigit()</code>, <code>s.isalpha()</code>, <code>s.isalnum()</code></td><td>Тек цифр, тек әріп, әріп пен цифр ма?</td></tr><tr><td><code>s.startswith(x)</code>, <code>s.endswith(x)</code></td><td>x-тен басталады ма, x-пен аяқталады ма?</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Әдіс бастапқы жолды өзгертпейді. Нәтиже керек болса, оны айнымалыға сақта: s = s.replace(...).</p></aside>
+  <section class="st-sec" id="nusqaulyq">
+    <h2>Ықшам нұсқаулық</h2>
+    <p class="st-p">Сабақтың маңызды тұстары бір жерде.</p><div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Код</th><th>Не істейді</th></tr></thead><tbody><tr><td><code>s.upper()</code>, <code>s.lower()</code></td><td>Бәрі бас әріп, бәрі кіші әріп</td></tr><tr><td><code>s.capitalize()</code></td><td>Бірінші әріп үлкен, қалғаны кіші</td></tr><tr><td><code>s.title()</code></td><td>Әр сөз бас әріптен</td></tr><tr><td><code>s.swapcase()</code></td><td>Үлкені кіші, кішісі үлкен болады</td></tr><tr><td><code>s.find(x)</code>, <code>s.rfind(x)</code></td><td>Бірінші және соңғы орны, болмаса -1</td></tr><tr><td><code>s.count(x)</code></td><td>Неше рет кездеседі</td></tr><tr><td><code>s.replace(a, b)</code></td><td>a орнына b қою</td></tr><tr><td><code>s.strip()</code></td><td>Екі шетіндегі бос орынды алу</td></tr><tr><td><code>s.isdigit()</code>, <code>s.isalpha()</code>, <code>s.isalnum()</code></td><td>Тек цифр, тек әріп, әріп пен цифр ма?</td></tr><tr><td><code>s.isupper()</code>, <code>s.islower()</code></td><td>Әріптері бас па, кіші ме?</td></tr><tr><td><code>s.startswith(x)</code>, <code>s.endswith(x)</code></td><td>x-тен басталады ма, x-пен аяқталады ма?</td></tr></tbody></table></div></div><aside class="pt-tip"><b>Есте сақта</b><p>Әдіс бастапқы жолды өзгертпейді. Нәтиже керек болса, оны айнымалыға сақта: s = s.replace(...).</p></aside>
   </section>
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
@@ -210,64 +210,60 @@ s = s.replace(<span class="st-s">&quot;a&quot;</span>, <span class="st-s">&quot;
       <ol class="pk-list">
       <li class="pk-task" id="esep-1" value="1">
         <h4><span class="pk-num" aria-hidden="true">1.</span> Бас әріппен жазу</h4>
-        <p>Мәтіндегі барлық әріпті бас әріпке айналдыр. Сандар мен тыныс белгілері өзгермейді.</p>
+        <p>Мәтін берілген. <b class="pk-ask">Барлық әрпін бас әріпке айналдырып шығар.</b> Сандар мен тыныс белгілері өзгермейді.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Сәлем, Python 3!</pre></div><div><b>Шығыс</b><pre>СӘЛЕМ, PYTHON 3!</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>upper() жаңа жол қайтарады, сол нәтижені шығар.</p></details>
+        <div class="pk-solve">
+          <h5>Шығару жолы</h5>
+          <ol><li>Мәтінді оқып ал.</li><li>upper() барлық әріпті бас әріпке айналдырады, басқа таңбаларға тимейді.</li></ol>
+          <pre class="st-src"><code>s = <span class="st-k">input</span>()
+<span class="st-k">print</span>(s.upper())</code></pre>
+        </div>
       </li>
       <li class="pk-task" id="esep-2" value="2">
         <h4><span class="pk-num" aria-hidden="true">2.</span> Есімді түзету</h4>
-        <p>Есімнің екі шетіндегі бос орындарды өшір. Алғашқы әрпін бас әріппен, қалғанын кіші әріппен жаз.</p>
+        <p>Есім берілген, екі шетінде артық бос орын болуы мүмкін. <b class="pk-ask">Сол бос орындарды алып таста да, алғашқы әрпін бас әріппен, қалғанын кіші әріппен шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>  аЙдАнА </pre></div><div><b>Шығыс</b><pre>Айдана</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен strip(). Содан кейін бірінші әріпке upper(), қалған кесіндіге lower() қолдан.</p></details>
       </li>
       <li class="pk-task" id="esep-3" value="3">
         <h4><span class="pk-num" aria-hidden="true">3.</span> Әріпті санау</h4>
-        <p>Мәтінде кирилл әліпбиіндегі «а» және «А» әріптері барлығы неше рет кездесетінін шығар.</p>
+        <p><b class="pk-ask">Мәтінде кирилл әліпбиіндегі «а» және «А» әріптері барлығы неше рет кездесетінін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Алақай, жаз!</pre></div><div><b>Шығыс</b><pre>4</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен lower(), содан кейін count() қолдан.</p></details>
       </li>
       <li class="pk-task" id="esep-4" value="4">
         <h4><span class="pk-num" aria-hidden="true">4.</span> Бос орындар саны</h4>
-        <p>Мәтінде неше бос орын бар екенін шығар.</p>
+        <p><b class="pk-ask">Мәтінде неше бос орын бар екенін шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Мен код жазамын</pre></div><div><b>Шығыс</b><pre>2</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>count() ішіне бос орынды тырнақшамен жаз.</p></details>
       </li>
       <li class="pk-task" id="esep-5" value="5">
         <h4><span class="pk-num" aria-hidden="true">5.</span> Алғашқы бос орын</h4>
-        <p>Мәтіндегі бірінші бос орынның индексін шығар. Бос орын болмаса, -1 шығар.</p>
+        <p><b class="pk-ask">Мәтіндегі бірінші бос орынның индексін шығар.</b> <b class="pk-ask">Бос орын болмаса, -1 шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Көк аспан</pre></div><div><b>Шығыс</b><pre>3</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>find() таппаса, өзі -1 қайтарады.</p></details>
       </li>
       <li class="pk-task" id="esep-6" value="6">
         <h4><span class="pk-num" aria-hidden="true">6.</span> Соңғы кездескен орны</h4>
-        <p>Бірінші жолда мәтін, екінші жолда бір әріп берілген. Әріптің мәтіндегі соңғы кездескен индексін шығар. Әріп болмаса, -1 шығар.</p>
+        <p>Бірінші жолда мәтін, екінші жолда бір әріп берілген. <b class="pk-ask">Әріптің мәтіндегі соңғы кездескен индексін шығар.</b> <b class="pk-ask">Әріп болмаса, -1 шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>banana
 a</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>rfind() оң жақтан іздейді.</p></details>
       </li>
       <li class="pk-task" id="esep-7" value="7">
         <h4><span class="pk-num" aria-hidden="true">7.</span> Әріпті ауыстыру</h4>
-        <p>Мәтіндегі барлық латын «a» әрпін «o» әрпіне ауыстыр.</p>
+        <p>Мәтін берілген. <b class="pk-ask">Барлық латын a әрпін o әрпіне ауыстырып шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>banana</pre></div><div><b>Шығыс</b><pre>bonono</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>replace() барлық сәйкестікті бірден ауыстырады.</p></details>
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Бос орынсыз мәтін</h4>
-        <p>Мәтіндегі барлық бос орынды өшіріп шығар.</p>
+        <p><b class="pk-ask">Мәтіндегі барлық бос орынды өшіріп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>8 701 555 44 33</pre></div><div><b>Шығыс</b><pre>87015554433</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Бос орынды бос жолға ауыстыр.</p></details>
       </li>
       <li class="pk-task" id="esep-9" value="9">
         <h4><span class="pk-num" aria-hidden="true">9.</span> Файл кеңейтімі</h4>
-        <p>Файл атауы .py тіркесімен аяқталса «Иә», әйтпесе «Жоқ» деп шығар. Бас және кіші әріптер бірдей саналады.</p>
+        <p><b class="pk-ask">Файл атауы .py тіркесімен аяқталса «Иә», әйтпесе «Жоқ» деп шығар.</b> Бас және кіші әріптер бірдей саналады.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Sabaq.PY</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен lower(), содан кейін endswith() қолдан.</p></details>
       </li>
       <li class="pk-task" id="esep-10" value="10">
         <h4><span class="pk-num" aria-hidden="true">10.</span> Тек цифр ма?</h4>
-        <p>Жол тек цифрлардан тұрса «Иә», әйтпесе «Жоқ» деп шығар.</p>
+        <p><b class="pk-ask">Жол тек цифрлардан тұрса «Иә», әйтпесе «Жоқ» деп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>2026</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>isdigit() бүкіл жолды тексереді.</p></details>
       </li>
       </ol>
     </section>
@@ -276,33 +272,28 @@ a</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
       <ol class="pk-list">
       <li class="pk-task" id="esep-11" value="11">
         <h4><span class="pk-num" aria-hidden="true">11.</span> Цифрларды теріп алу</h4>
-        <p>Мәтіннен тек цифрларды бастапқы ретімен шығар. Цифр болмаса, «Жоқ» деп шығар.</p>
+        <p><b class="pk-ask">Мәтіннен тек цифрларды бастапқы ретімен шығар.</b> <b class="pk-ask">Цифр болмаса, «Жоқ» деп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>A07-B52</pre></div><div><b>Шығыс</b><pre>0752</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Цифрларды бос жолға жина. Соңында жол бос қалды ма, соны тексер.</p></details>
       </li>
       <li class="pk-task" id="esep-12" value="12">
         <h4><span class="pk-num" aria-hidden="true">12.</span> Цифрлардың қосындысы</h4>
-        <p>Мәтіндегі әр цифрды жеке сан деп алып, қосындысын тап. Цифр болмаса, 0 шығар.</p>
+        <p><b class="pk-ask">Мәтіндегі әр цифрды жеке сан деп алып, қосындысын тап.</b> <b class="pk-ask">Цифр болмаса, 0 шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>a12b35</pre></div><div><b>Шығыс</b><pre>11</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Цифрды қоспас бұрын int(ch) арқылы санға айналдыр.</p></details>
       </li>
       <li class="pk-task" id="esep-13" value="13">
         <h4><span class="pk-num" aria-hidden="true">13.</span> Бас және кіші әріптер</h4>
-        <p>Алдымен бас әріптердің, содан кейін кіші әріптердің санын бос орын арқылы шығар. Басқа таңбалар саналмайды.</p>
+        <p><b class="pk-ask">Алдымен бас әріптердің, содан кейін кіші әріптердің санын бос орын арқылы шығар.</b> Басқа таңбалар саналмайды.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Алма 2 кг, А!</pre></div><div><b>Шығыс</b><pre>2 5</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі санауыш керек: isupper() және islower().</p></details>
       </li>
       <li class="pk-task" id="esep-14" value="14">
         <h4><span class="pk-num" aria-hidden="true">14.</span> Дауысты әріптер</h4>
-        <p>Ағылшын тіліндегі мәтінде a, e, i, o, u әріптерінің жалпы санын тап. Бас әріптер де саналады.</p>
+        <p><b class="pk-ask">Ағылшын тіліндегі мәтінде a, e, i, o, u әріптерінің жалпы санын тап.</b> Бас әріптер де саналады.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>OpenAI is fun!</pre></div><div><b>Шығыс</b><pre>6</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Мәтінді lower() арқылы кішірейтіп, ch in &quot;aeiou&quot; шартын тексер.</p></details>
       </li>
       <li class="pk-task" id="esep-15" value="15">
         <h4><span class="pk-num" aria-hidden="true">15.</span> Жақша ішіндегі мәтін</h4>
-        <p>Мәтінде бір «(» және одан кейін бір «)» бар. Жақшалардың ішіндегі мәтінді шығар.</p>
+        <p>Мәтінде бір «(» және одан кейін бір «)» бар. <b class="pk-ask">Жақшалардың ішіндегі мәтінді шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Алматы (Қазақстан) қаласы</pre></div><div><b>Шығыс</b><pre>Қазақстан</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Екі жақшаның индексін find() арқылы тауып, арасын кесіп ал.</p></details>
       </li>
       </ol>
     </section>
@@ -311,33 +302,28 @@ a</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
       <ol class="pk-list">
       <li class="pk-task" id="esep-16" value="16">
         <h4><span class="pk-num" aria-hidden="true">16.</span> Палиндром сөйлем</h4>
-        <p>Мәтіндегі бос орындар мен тыныс белгілерін есепке алма, бас және кіші әріптерді бірдей сана. Мәтін екі жағынан бірдей оқылса «Иә», әйтпесе «Жоқ» деп шығар.</p>
+        <p>Мәтіндегі бос орындар мен тыныс белгілерін есепке алма, бас және кіші әріптерді бірдей сана. <b class="pk-ask">Мәтін екі жағынан бірдей оқылса «Иә», әйтпесе «Жоқ» деп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>Ата, ата!</pre></div><div><b>Шығыс</b><pre>Иә</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Алдымен isalpha() арқылы тек әріптерді жина, содан кейін кері жолмен салыстыр.</p></details>
       </li>
       <li class="pk-task" id="esep-17" value="17">
         <h4><span class="pk-num" aria-hidden="true">17.</span> Алғаш кездескен әріптер</h4>
-        <p>Кіші әріптерден тұратын сөз берілген. Әр әріпті алғаш кездескенде ғана жаз, қайталанғанын өткізіп жібер.</p>
+        <p>Кіші әріптерден тұратын сөз берілген. <b class="pk-ask">Әр әріпті алғаш кездескенде ғана алып, шыққан сөзді шығар.</b> Қайталанған әріптер алынбайды.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>банан</pre></div><div><b>Шығыс</b><pre>бан</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әріпті нәтижеде әлі жоқ болса ғана қос: ch not in result.</p></details>
       </li>
       <li class="pk-task" id="esep-18" value="18">
         <h4><span class="pk-num" aria-hidden="true">18.</span> Қайталанбайтын алғашқы әріп</h4>
-        <p>Кіші әріптерден тұратын сөзде бір рет қана кездесетін алғашқы әріпті тап. Ондай әріп болмаса, «Жоқ» деп шығар.</p>
+        <p><b class="pk-ask">Кіші әріптерден тұратын сөзде бір рет қана кездесетін алғашқы әріпті тап.</b> <b class="pk-ask">Ондай әріп болмаса, «Жоқ» деп шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>қалақай</pre></div><div><b>Шығыс</b><pre>л</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Әр әріпке s.count(ch) есепте. Алғашқы табылған жерде break қолдан.</p></details>
       </li>
       <li class="pk-task" id="esep-19" value="19">
         <h4><span class="pk-num" aria-hidden="true">19.</span> Ең жиі кездесетін әріп</h4>
-        <p>Кіші әріптерден тұратын сөзде ең жиі кездесетін әріпті және оның санын бос орын арқылы шығар. Саны тең болса, сөзде бұрын кездескенін таңда.</p>
+        <p><b class="pk-ask">Кіші әріптерден тұратын сөзде ең жиі кездесетін әріпті және оның санын бос орын арқылы шығар.</b> Саны тең болса, сөзде бұрын кездескенін таңда.</p>
         <div class="pk-io"><div><b>Кіріс</b><pre>мағына</pre></div><div><b>Шығыс</b><pre>а 2</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Ең үлкен санды сақта. Жаңа сан одан қатаң үлкен болғанда ғана жаңарт.</p></details>
       </li>
       <li class="pk-task" id="esep-20" value="20">
         <h4><span class="pk-num" aria-hidden="true">20.</span> Жасырын сандардың қосындысы</h4>
-        <p>Мәтінде қатар тұрған цифрлар бір бүтін сан болып оқылады. Кез келген басқа таңба сандарды бөледі. Барлық санның қосындысын шығар. Сан болмаса, 0 шығар.</p>
+        <p>Мәтінде қатар тұрған цифрлар бір бүтін сан болып оқылады. Кез келген басқа таңба сандарды бөледі. <b class="pk-ask">Барлық санның қосындысын шығар.</b> <b class="pk-ask">Сан болмаса, 0 шығар.</b></p>
         <div class="pk-io"><div><b>Кіріс</b><pre>A12b3,45x10</pre></div><div><b>Шығыс</b><pre>70</pre></div></div>
-        <details class="pk-hint"><summary>Кеңес</summary><p>Цифрларды жеке жолға жина. Басқа таңба келгенде жиналған санды қосып, жолды босат. Соңғы санды ұмытпа.</p></details>
       </li>
       </ol>
     </section>
@@ -353,9 +339,10 @@ a</pre></div><div><b>Шығыс</b><pre>5</pre></div></div>
 <script src="../assets/join.js?v=20261223"></script>
 <script src="../assets/v6.js?v=20261220-v6"></script>
 <script src="/assets/python-strings.js?v=3"></script>
-<script src="../assets/v6-lesson.js?v=20261224"></script>
+<script src="../assets/v6-lesson.js?v=20261227"></script>
+<script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=7"></script>
 <script src="/assets/mint-learning.js?v=3"></script>
-<script src="/assets/python-course-shell.js?v=8"></script><script src="/assets/rail-toggle.js?v=1"></script>
+<script src="/assets/python-course-shell.js?v=9"></script><script src="/assets/rail-toggle.js?v=1"></script>
 </body>
 </html>

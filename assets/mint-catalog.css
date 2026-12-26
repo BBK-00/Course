@@ -38,3 +38,9 @@
 .catalog-count{margin:0;color:var(--mint-muted);font-size:14px}
 .catalog-empty{color:var(--mint-muted)}
 @media(max-width:760px){.mint-catalog .topics{grid-template-columns:1fr}.mint-course-head{padding:20px;gap:10px;align-items:flex-start}.mint-course-head img{width:76px;height:76px}.catalog-search{width:100%}.catalog-filters{width:100%}.catalog-filters button{flex:1}}
+.course-soon ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.course-soon li{display:grid;gap:3px;align-content:start;padding:15px 17px;border:1px dashed #b9cbd8;border-radius:14px}
+.course-soon b{font-weight:650;line-height:1.35;color:var(--mint-ink)}
+.course-soon span{font-size:14px;line-height:1.5;color:var(--mint-muted)}
+@media(max-width:900px){.course-soon ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.course-soon ul{grid-template-columns:1fr}}
