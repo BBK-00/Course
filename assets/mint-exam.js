@@ -22,7 +22,9 @@
   const questions = bank.questions.map((q,id) => ({...q, id, code: q.code + (q.input ? '\n\n# Енгізілді: '+q.input.split('\n').join(', ') : '')}));
   const count = bank.count;
   const duration = count * 60 * 1000;
-  const categoryNames = {c:'Код',e:'Қатені табу',t:'Теория'};
+  /* data-kinds: сұрақ түрлерінің басқа атауы (ЖИ курсында «Есеп,Талдау,Теория») */
+  const kinds = root.dataset.kinds?.split(',');
+  const categoryNames = kinds ? {c:kinds[0],e:kinds[1],t:kinds[2]} : {c:'Код',e:'Қатені табу',t:'Теория'};
   const pane = root.closest('[role=tabpanel],.pl-pane');
   if ((lesson !== 1 || root.dataset.bank) && pane) {
     const sync = () => document.body.classList.toggle('mint-testing', !pane.hidden);
@@ -106,7 +108,7 @@
       el('h2',{},'Тақырыптық тест'),
       el('p',{},'Осы сабақ бойынша біліміңді тексер.'),
       el('div',{class:'exam-welcome-metrics'},el('div',{},el('strong',{},String(count)),el('small',{},'сұрақ')),el('div',{},el('strong',{},count+' мин'),el('small',{},'жалпы уақыт')),el('div',{},el('strong',{},'4'),el('small',{},'жауап, біреуі дұрыс'))),
-      el('ul',{class:'exam-instructions'},el('li',{},''+(root.dataset.bank?'Сұраныстың':'Кодтың')+' нәтижесі, қатені табу және теория сұрақтары араласып келеді.'),el('li',{},'Жауап берген соң дұрыс не қате екені мен түсіндірмесі бірден шығады.'),el('li',{},'Әр тапсырған сайын сұрақтар мен жауаптардың орны ауысады.'),el('li',{},'Соңында әр сұраққа кеткен уақыт диаграммасы көрсетіледі.')),
+      el('ul',{class:'exam-instructions'},el('li',{},kinds?'Есептеу, жағдайды талдау және теория сұрақтары араласып келеді.':(root.dataset.bank?'Сұраныстың':'Кодтың')+' нәтижесі, қатені табу және теория сұрақтары араласып келеді.'),el('li',{},'Жауап берген соң дұрыс не қате екені мен түсіндірмесі бірден шығады.'),el('li',{},'Әр тапсырған сайын сұрақтар мен жауаптардың орны ауысады.'),el('li',{},'Соңында әр сұраққа кеткен уақыт диаграммасы көрсетіледі.')),
       button('Тестті бастау →',start,'exam-btn primary')));
   }
   function activateTimer(){
