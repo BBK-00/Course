@@ -1,4 +1,4 @@
-/* Оқытушы панелінің «Сервистер» бөлімі: assets/apps.js тізімінен құралады. */
+/* Оқытушы панеліндегі «Тағы» бетінің сервистері: assets/apps.js тізімінен құралады. */
 import { APPS } from '../assets/apps.js?v=3';
 import { navIcon } from '../assets/nav-icons.js?v=1';
 
@@ -7,9 +7,8 @@ const items = APPS.filter(a => a.teacher);
 if (slot && items.length) {
   for (const a of items) {
     const link = document.createElement('a');
-    link.className = 'dash-nav';
+    link.className = 'more-link';
     link.href = a.teacher;
-    if (a.desc) link.title = a.desc;
     let mark;
     if (a.icon) {
       mark = navIcon(a.icon, a.tone);
@@ -21,13 +20,13 @@ if (slot && items.length) {
       mark.textContent = a.mark || '↗';
     }
     const label = document.createElement('span');
-    label.className = 'nav-label';
-    label.textContent = a.teacherName || a.name;
+    const name = document.createElement('b'), desc = document.createElement('small');
+    name.textContent = a.teacherName || a.name;
+    desc.textContent = a.desc || '';
+    label.append(name, desc);
     link.append(mark, label);
     slot.append(link);
   }
 } else if (slot) {
-  // Сервис жоқ болса — бос тақырыпты да жасырамыз
-  slot.previousElementSibling?.remove();
   slot.remove();
 }

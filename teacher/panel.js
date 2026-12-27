@@ -13,7 +13,7 @@ const hhmm = t => { const d = new Date(t * 1000), p = n => String(n).padStart(2,
 async function api(path, body, method){
   try {
     const r = await fetch('/api/teacher/' + path, { method: method || (body ? 'POST' : 'GET'), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOK }, body: body ? JSON.stringify(body) : undefined });
-    const j = await r.json(); if (r.status === 401) { out(); return { ok: false, error: 'auth' }; } return j;
+    const j = await r.json(); if (r.status === 401) { out(); localLogin(); return { ok: false, error: 'auth' }; } return j;
   } catch (e) { return { ok: false, error: 'network' }; }
 }
 
@@ -25,8 +25,18 @@ async function login(pw){
   if(!returnToStudio())start();
   return true;
 }
+/* Компьютердегі көшірме: сервер рұқсат берсе, құпиясөзсіз кіреді. Нақты сайтта бұл сұрау жіберілмейді. */
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+let localTried = 0;
+async function localLogin(){
+  if (!LOCAL || Date.now() - localTried < 60000) return;
+  localTried = Date.now();
+  try { const j = await (await fetch('/api/teacher/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ local: true }) })).json(); if (!j.ok || TOK) return; TOK = j.token; sessionStorage.setItem('ttok', TOK); if (!returnToStudio()) start(); } catch (e) {}
+}
 function out(){ TOK = ''; try { sessionStorage.removeItem('ttok'); } catch (e) {} $('#app').hidden = true; $('#topnav').hidden = true; $('#login').hidden = false; $('#pw').value = ''; detailDirty = false; closeDetail(); }
 $('#fLogin').addEventListener('submit', async e => { e.preventDefault(); $('#eLogin').textContent = ''; const b = $('#bLogin'); b.disabled = true; b.textContent = 'Тексеріп жатыр…'; await login($('#pw').value); b.disabled = false; b.textContent = 'Кіру'; });
+$('#pwShow').addEventListener('click', () => { const show = $('#pw').type === 'password'; $('#pw').type = show ? 'text' : 'password'; $('#pwShow').textContent = show ? 'Жасыру' : 'Көрсету'; $('#pwShow').setAttribute('aria-pressed', String(show)); $('#pw').focus(); });
+$('#loginLocal').hidden = !LOCAL;
 $('#bLesson').addEventListener('click', e => { e.preventDefault(); window.open(lessonPath() + '#t=' + encodeURIComponent(TOK), '_blank'); });
 $('#bOut').addEventListener('click', e => { e.preventDefault(); out(); });
 /* Студияда жасалған (тапсырмасы бар) сабақтарды тізімге қосу */
@@ -471,7 +481,21 @@ function taskState(n){const w=LIVE?.pywins?.[n],t=Math.floor(Date.now()/1000+ske
 function currentTask(){if(!LIVE?.session)return null;const ti=tinfo(LIVE.session.topic);if(WINT.includes(ti.id))return TL(ti).filter(n=>n!==5).find(n=>taskState(n)==='work')||null;return null;}
 function studentState(s){if(!s.present)return ['Кірмеді','muted'];const n=currentTask(),ts=s.tasks||{};if(Object.values(ts).some(t=>t.pending))return ['Тексерілуде','muted'];if(n&&ts[n]?.sent&&ts[n].pts<ts[n].max*.5)return ['Қате бар','warn'];if(n&&ts[n]?.sent)return ['Жіберді','ok'];const ns=TL(tinfo(LIVE.session.topic)).filter(k=>!WINT.includes(LIVE.session.topic)||k!==5);if(ns.every(k=>ts[k]?.done||ts[k]?.sent&&ts[k].pts>=ts[k].max))return ['Аяқтады','ok'];return ['Орындауда',''];}
 const lessonTabs=['live','analysis','wrap','plan'];
-const workspaceTabs=[...lessonTabs,'homework','journal','roster','archive','progress'];
+const workspaceTabs=[...lessonTabs,'homework','journal','roster','archive','progress','more'];
+/* Мәзірдің төрт бөлімі және олардың ішкі беттері. Архивтен ашылған сабақ «Талдау» бөліміне жатады. */
+const sections={live:[['live','Сабақ'],['homework','Үй жұмысы']],journal:[['journal','Журнал'],['roster','Топтар']],progress:[['progress','Топты талдау'],['archive','Сабақ архиві']],more:[]};
+let homeworkCount=0;
+const openRoute=next=>next==='live'&&VIEW?selectSession(0):goTab(next);
+function renderSection(){
+  const page=route==='live'&&VIEW?'archive':route,section=Object.keys(sections).find(k=>k===page||sections[k].some(([r])=>r===page))||'live';
+  document.querySelectorAll('#mainNav .dash-nav').forEach(button=>{
+    const on=button.dataset.route===section;button.classList.toggle('on',on);button.setAttribute('aria-current',on?'page':'false');
+  });
+  const pages=sections[section],host=$('#sectionTabs');host.hidden=!pages.length;
+  host.replaceChildren(...pages.map(([r,text])=>h('button',{type:'button',class:r===page?'on':'','aria-current':r===page?'page':'false','data-page':r,on:{click:()=>openRoute(r)}},[text,r==='homework'?h('span',{class:'nav-count hw-count'}):''])));
+  paintHomeworkCount();
+}
+function paintHomeworkCount(){document.querySelectorAll('.hw-count').forEach(e=>{e.textContent=String(homeworkCount);e.hidden=!homeworkCount;e.title='Тексерілмеген үй жұмысы: '+homeworkCount;});}
 const workspaceFilters={};
 const positiveId=value=>Number.isSafeInteger(Number(value))&&Number(value)>0?Number(value):0;
 function rememberUI(mode='replace'){
@@ -530,10 +554,7 @@ function goTab(next,{filters,write='push'}={}){
   TAB=next;
   if(filters)workspaceFilters[next]=filters;
   mobileClose();
-  document.querySelectorAll('#mainNav .dash-nav').forEach(button=>{
-    button.classList.toggle('on',button.dataset.route===route);
-    button.setAttribute('aria-current',button.dataset.route===route?'page':'false');
-  });
+  renderSection();
   document.querySelectorAll('#tabs .tab').forEach(button=>{
     button.classList.toggle('on',button.dataset.t===TAB);
     button.setAttribute('aria-selected',String(button.dataset.t===TAB));
@@ -552,7 +573,7 @@ function goTab(next,{filters,write='push'}={}){
   if(TAB==='progress')loadProgress();
 }
 document.querySelectorAll('#mainNav [data-route]').forEach(b=>{
-  b.onclick=()=>b.dataset.route==='live'&&VIEW?selectSession(0):goTab(b.dataset.route);
+  b.onclick=()=>openRoute(b.dataset.route);
 });
 document.querySelectorAll('#tabs [data-t]').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
 function newLesson(choice={}){if(lessonStarting||lessonPending){toast('Сабақ деректері жүктелуде. Сәл күтіңіз.');return;}$('#newLessonBody').replaceChildren(startCard(choice));$('#newLessonDialog').hidden=false;$('#newLessonBody select')?.focus();}
@@ -562,10 +583,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileClose();close
 let headingShape='';
 function renderHeading(){
   const se=LIVE?.session,ti=tinfo(se?.topic);
-  const titles={progress:'Топты талдау',homework:'Үй жұмысы',journal:'Журнал',roster:'Топтар',archive:'Сабақтар архиві'};
-  const subtitles={progress:'Көрсеткіштер, диаграммалар және келесі 2 сабаққа болжам',homework:'Студент жұмыстары мен оқытушы бағасы',journal:'Күндер, баллдар, ж/с белгілері және орташа бір кестеде',roster:'Топ, пән, студенттер және олардың аккаунттары',archive:'Өткен сабақтардың жұмыстары мен талдауы'};
+  const titles={progress:'Топты талдау',homework:'Үй жұмысы',journal:'Журнал',roster:'Топтар',archive:'Сабақтар архиві',more:'Тағы'};
+  const subtitles={progress:'Көрсеткіштер, диаграммалар және келесі 2 сабаққа болжам',homework:'Студент жұмыстары мен оқытушы бағасы',journal:'Күндер, баллдар, ж/с белгілері және орташа бір кестеде',roster:'Топ, пән, студенттер және олардың аккаунттары',archive:'Өткен сабақтардың жұмыстары мен талдауы',more:'Сирек қолданылатын бөлімдер мен сілтемелер'};
   const title=route==='live'?(lessonPending?'Сабақ басталды':se&&(se.status==='open'||VIEW)?ti.title:'Сабақты бастау'):titles[route];
   const subtitle=route==='live'?(VIEW&&se?'Архивтегі сабақ · '+fdate(se.created_at):se?.status==='open'?(LIVE.groups.map(g=>g.name).join(', ')+' · '+allStudents().length+' студент'):'Пәнді, тақырыпты және топты таңдаңыз.'):subtitles[route];
+  /* Ашық сабақ жоқта бастау формасы беттің өзінде тұр: таңдау жолағы мен батырманы қайталамаймыз */
+  const idle=TAB==='live'&&!lessonPending&&!VIEW&&se?.status!=='open';
+  document.body.classList.toggle('no-context',route!=='live'||idle);
   const shape=JSON.stringify([TAB,title,subtitle,VIEW,se?.id,se?.status,se?.course_group_id]);
   if(headingShape!==shape){
     headingShape=shape;
@@ -580,7 +604,8 @@ function renderHeading(){
           const j=await api('session/close',{});
           if(j.ok){SESS.t=0;await loadLive(true);toast('Сабақ сақталды. Нәтижені архивтен көре аласыз.');}
         },'danger'));
-        acts.append(btn('Жаңа сабақ',()=>newLesson(),'primary'));
+        if(idle)acts.append(btn('Сабақ бетін ашу',()=>$('#bLesson').click()));
+        else acts.append(btn('Жаңа сабақ',()=>newLesson(),'primary'));
       }
     }
     $('#pageHeading').replaceChildren(h('div',{},[h('h1',{text:title}),h('p',{text:subtitle})]),acts);
@@ -588,16 +613,17 @@ function renderHeading(){
   const status=$('#lessonStatus');
   status.textContent=lessonPending?'Жүктелуде':VIEW?'Архив':se?.status==='open'?'Сабақ жүріп жатыр':'Ашық сабақ жоқ';
   status.classList.toggle('archived',!!VIEW||se?.status!=='open');
-  $('#topnav').hidden=route!=='live';renderContext();
+  $('#topnav').hidden=route!=='live'||idle;renderContext();
 }
 function renderContext(){
   const se=LIVE?.session,ti=tinfo(se?.topic),groups=LIVE?.allGroups||[];
-  const key=JSON.stringify([se?.id,VIEW,route,groups.map(group=>[group.id,group.name])]);
+  const idle=TAB==='live'&&!lessonPending&&!VIEW&&se?.status!=='open';
+  const key=JSON.stringify([se?.id,VIEW,route,idle,groups.map(group=>[group.id,group.name])]);
   if(contextShape===key)return;
   contextShape=key;
   const bar=$('#contextBar');
-  if(route!=='live'){
-    bar.replaceChildren(h('span',{class:'workspace-breadcrumb',text:'Оқытушы панелі / '+({progress:'Топты талдау',homework:'Үй жұмысы',journal:'Журнал',roster:'Топтар',archive:'Архив'})[route]}));return;
+  if(route!=='live'||idle){
+    bar.replaceChildren(h('span',{class:'workspace-breadcrumb',text:'Оқытушы панелі'}));return;
   }
   const option=(value,text,selected)=>h('option',{value,text,selected});
   const subj=h('select',{class:'field','aria-label':'Пәнді таңдау'},SUBJ.map(subject=>option(subject.id,subject.name,subject.id===ti.subj.id)));
@@ -658,7 +684,7 @@ async function loadLive(force=false){
 }
 setInterval(()=>{if(TOK&&!document.hidden&&route==='live')loadLive();},4000);
 setInterval(()=>{if(TOK&&!document.hidden&&LIVE){tickTimer();tickDashboard();}},1000);
-function renderLive(){if(!LIVE)return;const root=$('#s-live'),se=LIVE.session,display=se&&(se.status==='open'||VIEW);renderHeading();if(lessonPending){root.replaceChildren(h('div',{class:'card'},[h('h2',{text:'Сабақ басталды'}),h('p',{class:'sub',text:'Сабақ деректері жүктелуде. Байланыс қалпына келгенде панель өзі жаңарады.'}),btn('Қайта жүктеу',()=>loadLive(true))]));return;}if(!display){const k='empty';if(liveShape!==k){liveShape=k;root.replaceChildren(h('div',{class:'empty-welcome'},[h('div',{class:'task-symbol'},icon('monitor')),h('div',{},[h('h2',{text:'Бүгінгі сабаққа дайынсыз ба?'}),h('p',{text:'Тапсырмалар мен бағалар сабақ басталғаннан кейін осы жерде көрінеді.'})])]),startCard(),se?h('div',{class:'card'},[h('h2',{text:'Соңғы сабақ'}),h('p',{class:'sub',text:tname(se.topic)+' · '+fdate(se.created_at)}),btn('Нәтижесін қарау',()=>selectSession(se.id))]):h('p',{class:'sub',text:'Сабақтарыңыз бен студенттеріңіздің нәтижелері осы жерде сақталады.'}));}return;}const ti=tinfo(se.topic),shape=[se.id,VIEW,se.status,ti.tasks].join('|');if(liveShape!==shape){liveShape=shape;controlShape='';root.replaceChildren(h('div',{class:'live-metrics',id:'liveMetrics'}),h('div',{class:'live-control-grid'},[h('div',{class:'control-panel',id:'taskControls'}),h('div',{class:'entry-panel',id:'entryPanel'})]),makeRoster());if(se.topic==='P8'){const det=h('details',{class:'card',id:'pairDetails'},[h('summary',{text:'Жұптық жұмыс · Сандық'}),h('div',{id:'pairHost'})]);root.append(det);}}updateMetrics();updateControls();updateEntry();updateRoster();if(se.topic==='P8'){const host=$('#pairHost'),det=$('#pairDetails');if(det.open){const signature=JSON.stringify([LIVE.pairs,LIVE.free]);if(host.dataset.sig!==signature&&!host.contains(document.activeElement)){host.dataset.sig=signature;host.replaceChildren(pairCard(se));}}}tickDashboard();}
+function renderLive(){if(!LIVE)return;const root=$('#s-live'),se=LIVE.session,display=se&&(se.status==='open'||VIEW);renderHeading();if(lessonPending){root.replaceChildren(h('div',{class:'card'},[h('h2',{text:'Сабақ басталды'}),h('p',{class:'sub',text:'Сабақ деректері жүктелуде. Байланыс қалпына келгенде панель өзі жаңарады.'}),btn('Қайта жүктеу',()=>loadLive(true))]));return;}if(!display){const k='empty';if(liveShape!==k){liveShape=k;root.replaceChildren(startCard(),se?h('div',{class:'card last-lesson'},[h('div',{},[h('h2',{text:'Соңғы сабақ'}),h('p',{class:'sub',text:tname(se.topic)+' · '+fdate(se.created_at)})]),btn('Нәтижесін қарау',()=>selectSession(se.id))]):h('p',{class:'sub',text:'Сабақтарыңыз бен студенттеріңіздің нәтижелері осы жерде сақталады.'}));}return;}const ti=tinfo(se.topic),shape=[se.id,VIEW,se.status,ti.tasks].join('|');if(liveShape!==shape){liveShape=shape;controlShape='';root.replaceChildren(h('div',{class:'live-metrics',id:'liveMetrics'}),h('div',{class:'live-control-grid'},[h('div',{class:'control-panel',id:'taskControls'}),h('div',{class:'entry-panel',id:'entryPanel'})]),makeRoster());if(se.topic==='P8'){const det=h('details',{class:'card',id:'pairDetails'},[h('summary',{text:'Жұптық жұмыс · Сандық'}),h('div',{id:'pairHost'})]);root.append(det);}}updateMetrics();updateControls();updateEntry();updateRoster();if(se.topic==='P8'){const host=$('#pairHost'),det=$('#pairDetails');if(det.open){const signature=JSON.stringify([LIVE.pairs,LIVE.free]);if(host.dataset.sig!==signature&&!host.contains(document.activeElement)){host.dataset.sig=signature;host.replaceChildren(pairCard(se));}}}tickDashboard();}
 function updateMetrics(){const all=allStudents(),pres=all.filter(s=>s.present),n=currentTask(),ti=tinfo(LIVE.session.topic),ns=TL(ti);const max=(ti.att||0)+ns.reduce((a,k)=>a+(all[0]?.tasks?.[k]?.max||meta(k).max||0),0)||100;const avg=pres.length?Math.round(pres.reduce((sum,s)=>sum+(s.total||0),0)/pres.length):null;const sent=pres.filter(s=>n?s.tasks?.[n]?.sent:Object.values(s.tasks||{}).some(t=>t.sent)).length;const attention=pres.filter(s=>studentState(s)[1]==='warn').length;const values=[['users','Қатысты',pres.length,all.length],['check',n?n+'-тапсырманы жіберді':'Жауап жіберді',sent,pres.length],['alert','Қате бар',attention,null],['chart','Орташа балл',avg,max]];const host=$('#liveMetrics');values.forEach(([ic,label,value,den],i)=>{let c=host.children[i];if(!c){c=h('div',{class:'metric'+(i===2?' warn':'')},[icon(ic),h('div',{},[h('small'),h('strong')])]);host.append(c);}c.querySelector('small').textContent=label;c.querySelector('strong').replaceChildren(String(value??'—'),den!==null?h('span',{class:'den',text:' / '+den}):'');});}
 async function winAction(n,action,minutes){if(winBusy)return;winBusy=true;try{if(action==='start'&&taskState(n)==='done'&&!confirm(n===0?'Қатемен жұмысты қайта ашасыз ба?':n>10?(n-10)+'-тапсырманың қатемен жұмысын қайта ашасыз ба?':n+'-тапсырманы қайта ашасыз ба? Бұрынғы жауаптар сақталады.'))return;const running=Object.keys(LIVE.pywins||{}).map(Number).filter(k=>k!==5&&k!==n&&taskState(k)==='work');if(action==='start'&&running.length&&LIVE.session.topic!=='P12'){if(!confirm('Алдыңғы кезеңді аяқтап, келесі кезеңді бастайсыз ба?'))return;for(const k of running){const end=await api('pywin',{task:k,action:'stop'});if(!end.ok)return;}}const j=await api('pywin',{task:n,action,minutes:minutes||WINMIN[n]});if(j.ok){controlShape='';await loadLive(true);toast(action==='start'?'Кезең басталды. Студент беті өзі жаңарады.':action==='stop'?'Кезең аяқталды. Жауаптар сақталды.':'Уақыт қосылды.');}}finally{winBusy=false;}}
 function cfgPanel(){
@@ -682,6 +708,20 @@ function makeRoster(){const search=h('input',{class:'field',type:'search',placeh
 function updateRoster(){const body=$('#liveTbody');if(!body)return;const ti=tinfo(LIVE.session.topic),ns=TL(ti),all=allStudents(),n=currentTask(),query=liveQuery.trim().toLocaleLowerCase('kk');const rows=all.filter(s=>(!query||s.name.toLocaleLowerCase('kk').includes(query))&&(STF==='abs'?!s.present:STF==='sent'?s.present&&(n?s.tasks?.[n]?.sent:Object.values(s.tasks||{}).some(t=>t.sent)):STF==='prog'?s.present&&studentState(s)[0]==='Орындауда':STF==='bad'?studentState(s)[1]==='warn':STF==='pending'?Object.values(s.tasks||{}).some(t=>t.pending):true));const headKey=JSON.stringify([ti.id,ns,all[0]?.tasks]);if($('#liveThead').dataset.sig!==headKey){$('#liveThead').dataset.sig=headKey;$('#liveThead').replaceChildren(h('tr',{},[h('th',{class:'student-cell l',text:'Студент'}),h('th',{class:'l',text:'Күйі'}),...ns.map(k=>h('th',{title:meta(k).title,text:(WINT.includes(ti.id)&&k===5?'Үй':k)+' · '+(all[0]?.tasks?.[k]?.max||meta(k).max||'')})),...(ti.ai?[h('th',{text:'ЖИ'})]:[]),h('th',{text:'Барлығы'}),h('th',{text:'',title:'Қосымша әрекеттер'})]));}const keep=new Set();rows.forEach((s,i)=>{const key=String(s.id),sig=JSON.stringify([s,n,LIVE.session.status]);keep.add(key);let tr=body.querySelector('[data-student="'+key+'"]');if(!tr||tr.dataset.sig!==sig){const state=studentState(s),open=()=>openDetail(LIVE.session.id,s.id);const extra=h('details',{},[h('summary',{title:'Қосымша әрекеттер','aria-label':s.name+' · қосымша әрекеттер',text:'···'}),h('div',{class:'row'},[s.present?btn('Құрылғыны босату',async()=>{if(!confirm(s.name+' басқа құрылғыдан қайта кіре алсын ба?'))return;const j=await api('release',{session_id:LIVE.session.id,student_id:s.id});if(j.ok){toast('Құрылғы босатылды.');loadLive(true);}},'sm'):btn('Келді деп белгілеу',async()=>{const j=await api('attendance',{session_id:LIVE.session.id,student_id:s.id,present:true});if(j.ok)loadLive(true);},'sm')])]);const replacement=h('tr',{'data-student':key,'data-sig':sig,class:!s.present?'absent':''},[h('td',{class:'student-cell l'},h('div',{class:'student-name'},[h('span',{class:'student-avatar',text:s.name.split(/\s+/).slice(0,2).map(v=>v[0]).join('')}),h('button',{type:'button',text:s.name,on:{click:open}})])),h('td',{class:'l'},h('span',{class:'state-badge '+state[1],text:state[0]})),...ns.map(k=>{const t=s.tasks?.[k];return h('td',{},t?.sent?h('button',{class:'score-cell',type:'button',title:meta(k).title+' · '+t.pts+' / '+t.max,text:t.pts+(t.pending?'…':''),on:{click:()=>openDetail(LIVE.session.id,s.id,k)}}):'—');}),...(ti.ai?[h('td',{text:s.present&&s.ai_pct?s.ai_pct+'%':'—'})]:[]),h('td',{},s.present?h('span',{class:'score-total',text:String(s.total)}):'—'),h('td',{},extra)]);if(tr){if(!tr.contains(document.activeElement)&&!tr.querySelector('details[open]')){tr.replaceWith(replacement);tr=replacement;}}else{tr=replacement;body.append(tr);}}const at=body.children[i];if(at!==tr)body.insertBefore(tr,at||null);});[...body.children].forEach(tr=>{if(!keep.has(tr.dataset.student))tr.remove();});$('#rosterCount').textContent=all.length+' студент · '+all.filter(s=>s.present).length+' кірді'+(rows.length!==all.length?' · табылғаны '+rows.length:' · бір тізім');$('#rosterEmpty').hidden=!!rows.length;}
 function exportLive(){const ti=tinfo(LIVE.session.topic),ns=TL(ti);download('сабақ-'+LIVE.session.id+'.csv',csv([['Топ','Студент','Қатысым',...ns.map(k=>meta(k).title),'Қорытынды'],...allStudents().map(s=>[s.group,s.name,s.present?'иә':'жоқ',...ns.map(k=>s.tasks?.[k]?.sent?s.tasks[k].pts:''),s.present?s.total:''])]));}
 let analysisSelected='overview',analysisData=null,analysisFor=0,analysisSig='',analysisLoading=0,analysisFocusOp='',analysisFocusItem=0;
+const analysisView={session:0,task:0,student:0},lessonHistory=new Map();
+/* Осы топтың алдыңғы Python сабақтары: орташа балл және әр студенттің балы */
+async function loadLessonHistory(se){
+ if(lessonHistory.has(se.id))return;lessonHistory.set(se.id,[]);if(!se.group_id)return;
+ const list=await api('sessions');if(!list.ok){lessonHistory.delete(se.id);return;}
+ const seen=new Set([se.topic]),past=[];
+ for(const r of list.rows.filter(r=>r.group_id===se.group_id&&/^P\d+$/.test(r.topic)&&r.status!=='open'&&r.att&&r.created_at<se.created_at).sort((a,b)=>b.created_at-a.created_at))if(!seen.has(r.topic)&&past.length<5){seen.add(r.topic);past.push(r);}
+ const {share}=window.TeacherAnalysis,loaded=await Promise.all(past.reverse().map(r=>api('live?session='+r.id)));
+ lessonHistory.set(se.id,loaded.flatMap((j,i)=>{
+  const here=j.ok?j.groups.flatMap(g=>g.students).filter(s=>s.active!==false&&s.present):[];
+  return here.length?[{label:past[i].topic.slice(1),value:Math.round(here.reduce((n,s)=>n+share(s),0)/here.length),students:Object.fromEntries(here.map(s=>[s.id,share(s)]))}]:[];
+ }));
+ if(lessonHistory.get(se.id).length&&LIVE?.session?.id===se.id&&TAB==='analysis'&&analysisSelected==='overview')paintAnalysis();
+}
 async function renderAnalysis(force=false){
  const root=$('#s-analysis'),se=LIVE?.session;if(!se){root.replaceChildren(h('div',{class:'analysis-empty',text:'Талдау үшін сабақты бастаңыз немесе архивтен таңдаңыз.'}));return;}
  if(!tinfo(se.topic).py){root.replaceChildren(summaryCard(se,allStudents(),tinfo(se.topic)));return;}
@@ -693,7 +733,7 @@ async function renderAnalysis(force=false){
  if(LIVE?.session?.id!==se.id||TAB!=='analysis')return;
  if(!j.ok){if(!analysisData)root.replaceChildren(h('p',{class:'bad',text:'Талдауды жүктеу мүмкін болмады. Барысы бөліміндегі деректер сақталған.'}));return;}
  analysisFor=se.id;analysisData=j;
- const sig=JSON.stringify([j,analysisSelected==='python-report'?[
+ const sig=JSON.stringify([j,['overview','python-report'].includes(analysisSelected)?[
    se.course_group_id,pythonReportRevision,allStudents().map(s=>[s.id,s.name,s.total,s.edited,s.complete,s.present,s.tasks])
  ]:null]);
  if(force||sig!==analysisSig){analysisSig=sig;paintAnalysis();}
@@ -706,7 +746,8 @@ function paintAnalysis(){
    const tab=btn(t,()=>{analysisSelected=v;analysisFocusOp='';analysisFocusItem=0;rememberUI();paintAnalysis();},'sm '+(analysisSelected===v?'primary':''));
    tab.setAttribute('aria-pressed',String(analysisSelected===v));return tab;
  }));
- const content=h('div');root.replaceChildren(toolbar,content);
+ const content=h('div'),back=btn('‹ Талдауға оралу',()=>{analysisSelected='overview';analysisFocusOp='';analysisFocusItem=0;rememberUI();paintAnalysis();},'sm');
+ toolbar.replaceChildren(back,...[...toolbar.children].slice(1));root.replaceChildren(...(analysisSelected==='overview'?[content]:[toolbar,content]));
  const table=(heads,rows)=>h('div',{class:'tw analysis-scroll'},h('table',{class:'t'},[h('thead',{},h('tr',{},heads.map((text,i)=>h('th',{class:i===0?'l':'',text})))),h('tbody',{},rows)]));
  const td=(text,cls='')=>h('td',{class:cls,text:String(text??'—')});
  const ops=(d.ops||[]).filter(o=>o.answers).slice().sort((a,b)=>a.pct-b.pct);
@@ -726,7 +767,13 @@ function paintAnalysis(){
      if(content.isConnected&&LIVE?.session?.id===session.id)mountHomeworkPlan(content,{h,api,groupId:session.group_id,topic:12});
    }).catch(()=>{content.textContent='Үй тапсырмасын жүктеу мүмкін болмады. Бетті жаңартыңыз.';});
  }else if(analysisSelected==='overview'){
-   window.TeacherAnalysis.render(content,d,{h,btn,people:id=>{analysisFocusItem=id;analysisFocusOp='';analysisSelected='students';paintAnalysis();},showItems:()=>{analysisSelected='items';paintAnalysis();}});
+   const se=LIVE.session,number=se.topic.slice(1);
+   if(analysisView.session!==se.id)Object.assign(analysisView,{session:se.id,task:0,student:0});
+   window.TeacherAnalysis.render(content,d,{h,btn,roster:allStudents(),view:analysisView,history:lessonHistory.get(se.id),
+     title:{name:tinfo(se.topic).title,lesson:number+'-сабақ',number},taskTitle:n=>taskMeta[se.topic]?.[n]?.title,
+     repaint:focus=>{paintAnalysis();if(focus!=='student')return;root.querySelector('[data-student="'+analysisView.student+'"]')?.focus({preventScroll:true});if(innerWidth<900)root.querySelector('.an-student')?.scrollIntoView({behavior:'smooth',block:'nearest'});},
+     openStudent:id=>openDetail(se.id,id),more:tabs.slice(1).map(([v,t])=>[t,()=>{analysisSelected=v;rememberUI();paintAnalysis();}])});
+   loadLessonHistory(se);
  }else if(analysisSelected==='ops'){
    content.append(h('div',{class:'card'},[h('h2',{text:'Қай амалды түсінбеді?'}),h('p',{class:'sub',text:'Дұрыс жауап саны және үлесі. «Студенттер» батырмасы осы амалда қиналғандарды көрсетеді.'}),table(['Амал','Дұрыс жауап','Жиі шатастыру','Студенттер'],(d.ops||[]).map(o=>h('tr',{},[h('td',{class:'l'},[h('b',{class:'analysis-op',text:o.sym}),h('span',{text:' '+o.name})]),td(o.answers?o.correct+'/'+o.answers+' · '+o.pct+'%':'Әлі жауап жоқ'),td(o.mis.map(m=>m.text+' ('+m.n+')').join('; ')||'—','analysis-desc l'),h('td',{},o.weak.length?btn(o.weak.length+' студент',()=>peopleFor(o.op),'sm'):'—')])))]));
  }else if(analysisSelected==='items'){
@@ -829,9 +876,9 @@ closeDetail=function(){
   }
 };
 window.addEventListener('beforeunload',e=>{if(detailDirty){e.preventDefault();e.returnValue='';}});
-async function loadHomeworkBadge(){const j=await api('homework');if(j.ok){const badge=$('#hwBadge');const count=j.rows.filter(r=>r.teacher_score===null).length;badge.textContent=String(count);badge.hidden=!count;}}
+async function loadHomeworkBadge(){const j=await api('homework');if(j.ok){homeworkCount=j.rows.filter(r=>r.teacher_score===null).length;paintHomeworkCount();}}
 setInterval(()=>{if(!TOK||document.hidden)return;if(TAB==='homework')loadHomework();else loadHomeworkBadge();},30000);
 window.addEventListener('popstate',()=>{if(TOK)restoreWorkspace();});
-if(TOK&&!returnToStudio())start();
+if(TOK){if(!returnToStudio())start();}else localLogin();
 
 })();

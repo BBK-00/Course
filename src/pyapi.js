@@ -442,7 +442,10 @@ export async function pyStats(DB, sesId) {
     return { id: Number(sid), name: s.name, secs: cnt ? secs : null, hints: hn[sid] || 0, tries: Object.values(s.items).reduce((a, l) => a + l.length, 0), fixed: Object.values(s.items).filter(l => l.length > 1 && Math.max(...l.map(a => a.frac)) > l[0].frac).length, flags: [...new Set(flags)].slice(0, 4) };
   }).sort((a, b) => b.flags.length - a.flags.length || a.name.localeCompare(b.name, 'kk'));
   const concepts = ses.topic === 'P12' ? P12_CONCEPTS : NEW_LESSONS[ses.topic]?.def.concepts || OPS4;
-  return json({ ok: true, allItems:items, items: ses.topic === 'P4' ? items.filter(i => i.task === 2 || i.task === 3) : items, students, present: att.length, ...(isWin(ses.topic) ? { ops: opStats(meta, per, concepts), tasks: taskStats(lesson, per) } : {}) });
+  /* Оқытушы талдауы: студент → есеп → 2 бірден дұрыс, 1 түзетті, 0 қате қалды */
+  const board = { tasks: lesson.map(t => ({ n: t.n, title: t.title, max: t.items.reduce((a, i) => a + i.max, 0) })),
+    results: Object.fromEntries(Object.entries(per).map(([sid, s]) => [sid, Object.fromEntries(Object.entries(s.items).map(([iid, list]) => [iid, list[0].frac >= 1 ? 2 : list.some(a => a.frac >= 1) ? 1 : 0]))])) };
+  return json({ ok: true, board, allItems:items, items: ses.topic === 'P4' ? items.filter(i => i.task === 2 || i.task === 3) : items, students, present: att.length, ...(isWin(ses.topic) ? { ops: opStats(meta, per, concepts), tasks: taskStats(lesson, per) } : {}) });
 }
 
 /* ---------- Оқытушы: жұптарды құру және бақылау (8-сабақ) ---------- */

@@ -27,6 +27,9 @@ assert.equal(item.skills.find(s=>s.skill==='input').n,5,'Duplicate diagnostics c
 assert(item.skills[0].tip);assert(data.allItems.some(i=>i.id===11),'Quick answers are included');
 assert(data.allItems.some(i=>i.task===4),'Final test questions are included');
 assert.deepEqual(DB.sqlite.prepare('SELECT COUNT(*) n,SUM(frac) score FROM py_attempts').get(),before,'Analytics is read-only');
+assert.equal(data.board.results[students[0].id][31],1,'Fixed later');assert.equal(data.board.results[students[1].id][31],0,'Partial answer is still wrong');assert.equal(data.board.results[students[7].id][31],2,'Right first time');
+assert.equal(data.board.results[students[7].id][32],undefined,'Unsent answers are not counted as wrong');
+assert.equal(data.board.tasks.find(t=>t.n===2).max,30);
 const context={window:{}};vm.runInNewContext(fs.readFileSync('teacher/analysis.js','utf8'),context);
 const report=context.window.TeacherAnalysis.insights(data);
 assert.equal(report.alerts[0].id,31);assert.equal(report.hard[0].id,31);
@@ -34,4 +37,10 @@ assert.equal(report.answers,17);assert.equal(report.first+report.fixed+report.wr
 assert(!report.alerts.some(i=>i.id===32),'One response cannot justify a class-wide warning');
 assert.equal(context.window.TeacherAnalysis.insights({present:20,allItems:[{id:1,sent:3,unresolved:3}]}).alerts.length,0,'Sparse participation needs more evidence');
 assert.equal(context.window.TeacherAnalysis.insights({allItems:[]}).answers,0);
+const TA=context.window.TeacherAnalysis,roster=(await T('live')).groups.flatMap(g=>g.students),m=TA.model(data,roster);
+const it31=m.tasks.find(t=>t.n===2).items.find(i=>i.id===31);
+assert.equal(JSON.stringify([2,1,0,-1].map(v=>m.count(it31,v))),'[2,1,5,0]','Board agrees with item counts');
+assert.equal(TA.share({total:60,tasks:{1:{max:30},2:{max:25},3:{max:20}}}),80,'Lessons worth 75 points use their own maximum');
+assert.equal(TA.bins([0,39,40,59,60,74,75,89,90,100]).map(b=>b[2]).join(),'2,2,2,2,2');
+for(const n of [1,30]){const pts=TA.place(Array.from({length:n},()=>({value:100})),330,12.5);assert.equal(pts.length,n);assert(pts.every((p,i)=>p.x>12&&p.x<318&&pts.every((q,j)=>i===j||Math.hypot(p.x-q.x,p.y-q.y)>=25)),'Dots stay inside and do not overlap');}
 console.log('Analytics: exact unique student counts, first/corrected/unresolved partitions, all tasks, no sparse-data alarms, teaching tips, authentication and read-only preservation passed.');

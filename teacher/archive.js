@@ -1,5 +1,6 @@
 window.createTeacherArchive = function ({ h, btn, api, subjects, topicInfo, topicName, dateText, open, analyze, progress, linkCourse, onFilter, reopen, changed, notify }) {
-  const state = { trash: false, query: '', subject: '', group: '', from: '', to: '', kind: '', advanced: false, selected: new Set(), busy: false };
+  const PAGE = 30;   /* ұзын тізім бөлік-бөлік ашылады; сүзгі мен «бәрін таңдау» толық тізімге жүреді */
+  const state = { limit: PAGE, trash: false, query: '', subject: '', group: '', from: '', to: '', kind: '', advanced: false, selected: new Set(), busy: false };
   let request = 0, rows = [], counts = { archive: 0, trash: 0 };
   const dayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Qyzylorda', year: 'numeric', month: '2-digit', day: '2-digit' });
   const localDay = stamp => dayFormat.format(new Date(stamp * 1000));
@@ -33,7 +34,7 @@ window.createTeacherArchive = function ({ h, btn, api, subjects, topicInfo, topi
   function mount(root) {
     const tabs = h('div', { class: 'archive-tabs', 'aria-label': 'Архив көрінісі' });
     for (const [mode, title, count] of [[false, 'Сабақтар', counts.archive], [true, 'Себет', counts.trash]]) {
-      const button = btn(title + ' · ' + count, () => { state.trash = mode; state.selected.clear(); render(root); }, state.trash === mode ? 'primary' : '');
+      const button = btn(title + ' · ' + count, () => { state.trash = mode; state.limit = PAGE; state.selected.clear(); render(root); }, state.trash === mode ? 'primary' : '');
       button.setAttribute('aria-pressed', String(state.trash === mode));
       tabs.append(button);
     }
@@ -73,7 +74,7 @@ window.createTeacherArchive = function ({ h, btn, api, subjects, topicInfo, topi
         && (!state.kind || (state.kind === 'empty' ? empty(r) : state.kind === 'work' ? hasWork(r) : r.status === state.kind));
     });
     const filterChanged = (key, input) => {
-      state[key] = input.value;
+      state[key] = input.value; state.limit = PAGE;
       state.selected.clear();
       if (key === 'group' || key === 'subject') onFilter(state);
       paint();
@@ -101,7 +102,7 @@ window.createTeacherArchive = function ({ h, btn, api, subjects, topicInfo, topi
         h('span'), h('span', { text: 'Сабақ' }), h('span', { text: 'Қатысым және жұмыс' }),
         h('span', { text: 'Күйі' }), h('span', { text: 'Әрекеттер' })
       ]);
-      list.replaceChildren(...(found.length ? [header] : []), ...found.map(r => {
+      list.replaceChildren(...(found.length ? [header] : []), ...found.slice(0, state.limit).map(r => {
         const checkbox = h('input', { type: 'checkbox', 'aria-label': '№' + r.id + ' сабақты таңдау', checked: state.selected.has(r.id), disabled: state.busy || !state.trash && r.status === 'open' });
         checkbox.onchange = () => { checkbox.checked ? state.selected.add(r.id) : state.selected.delete(r.id); paint(); list.querySelector('[data-session="' + r.id + '"] input')?.focus(); };
         const actions = h('div', { class: 'archive-actions' });
@@ -143,6 +144,7 @@ window.createTeacherArchive = function ({ h, btn, api, subjects, topicInfo, topi
           actions
         ]);
       }));
+      if (found.length > state.limit) list.append(h('div', { class: 'archive-more' }, btn('Тағы көрсету · ' + (found.length - state.limit), () => { state.limit += PAGE; paint(); })));
       if (!found.length) list.append(h('div', { class: 'analysis-empty' }, [
         h('b', { text: invalidDates() ? 'Басталу күні аяқталу күнінен кейін тұр' : rows.length ? 'Сүзгіге сай сабақ жоқ' : state.trash ? 'Өшірілген сабақ жоқ' : 'Әзірге сақталған сабақ жоқ' }),
         h('p', { class: 'sub', text: rows.length ? 'Сүзгілерді өзгертіп көріңіз.' : state.trash ? 'Өшірілген сабақтар осы жерде сақталады.' : 'Сабақ бастағаннан кейін осы жерде көрінеді.' })

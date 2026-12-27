@@ -62,9 +62,9 @@
 }
 .progress-modes {
   padding: 4px;
-  border: 1px solid #dbe5f0;
+  border: 1px solid #dbe9f0;
   border-radius: 12px;
-  background: #eaf0f7;
+  background: #eaf3f7;
 }
 .progress-modes .btn {
   border-color: transparent;
@@ -73,10 +73,10 @@
   color: #3f5470;
 }
 .progress-modes .btn[aria-pressed="true"] {
-  border-color: #d4deef;
+  border-color: #d5e6ee;
   background: #fff;
-  box-shadow: 0 1px 3px #1c366012;
-  color: #1d4ab7;
+  box-shadow: 0 1px 3px #00685f12;
+  color: #008578;
 }
 .progress-metrics {
   display: grid;
@@ -86,9 +86,9 @@
 }
 .progress-metrics > div {
   padding: 13px 14px;
-  border: 1px solid #e3eaf4;
+  border: 1px solid #e3eef4;
   border-radius: 10px;
-  background: #f7faff;
+  background: #f9fdfc;
 }
 .progress-metrics dt {
   font-size: 13px;
@@ -104,7 +104,7 @@
   font-size: clamp(21px, 2.7vw, 32px);
   line-height: 1.12;
   font-variant-numeric: tabular-nums;
-  color: #172e56;
+  color: #00685f;
 }
 .progress-metrics small,
 .progress-chart-head > span {
@@ -116,14 +116,14 @@
   margin: 12px 0;
   padding: 11px 13px;
   border-radius: 9px;
-  background: #edf4ff;
-  color: #254579;
+  background: #f2faf9;
+  color: #00685f;
   font-size: 14px;
 }
 .progress-validation {
   margin: 16px 0;
   padding-top: 12px;
-  border-top: 1px solid #dfe7f1;
+  border-top: 1px solid #dfebf1;
 }
 .progress-validation h3,
 .progress-chart-head h3 {
@@ -134,7 +134,7 @@
   margin-top: 12px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #f1f5f9;
+  background: #f1f6f9;
 }
 .progress-table {
   margin: 12px 0;
@@ -151,7 +151,7 @@
   padding: 3px 0;
   border: 0;
   background: none;
-  color: #254da8;
+  color: #008578;
   font: inherit;
   font-weight: 650;
   text-align: left;
@@ -192,11 +192,11 @@
   height: 104px;
   overflow: hidden;
   border-radius: 7px;
-  background: #edf2f8;
+  background: #edf4f8;
 }
 .progress-bar-fill {
   border-radius: 6px 6px 0 0;
-  background: #365fc8;
+  background: #008578;
 }
 .progress-bar-fill.low {
   background: #bd782d;
@@ -210,7 +210,7 @@
 .progress-bar strong {
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
-  color: #203657;
+  color: #00685f;
 }
 .progress-demo .dash-main {
   max-width: 1190px;
@@ -239,10 +239,10 @@
 }
 .progress-demo .progress-demo-tag {
   padding: 6px 10px;
-  border: 1px solid #c7daff;
+  border: 1px solid #d7efeb;
   border-radius: 999px;
-  background: #edf4ff;
-  color: #284d8f;
+  background: #f2faf9;
+  color: #00685f;
   font-size: 13px;
   font-weight: 650;
 }

@@ -431,6 +431,11 @@ async function route(request, env, ctx, url) {
   if (path === 'teacher/login' && method === 'POST') {
     const secretPw = String(env.TEACHER_PASSWORD || '').trim();
     if (!secretPw) return err('no_password', 500);
+    /* Компьютердегі көшірме құпиясөзсіз ашылады. Екі шарт бірге керек: .dev.vars ішіндегі LOCAL_NO_PASSWORD=1 (ол жарияланбайды) және localhost мекенжайы. */
+    if (b.local === true) {
+      if (String(env.LOCAL_NO_PASSWORD || '') !== '1' || !['localhost', '127.0.0.1', '[::1]'].includes(new URL(request.url).hostname)) return err('bad_password', 401);
+      return json({ ok: true, token: await sign(env, { r: 't' }, 12 * 3600) });
+    }
     /* Құпиясөзді таңдап алудан қорғау: бір IP-ден 10 минутта 6 қате болса, уақытша тоқтатылады */
     const ip = request.headers.get('CF-Connecting-IP') || 'local';
     const bad = await DB.prepare('SELECT COUNT(*) AS n FROM login_fails WHERE ip=? AND at>?').bind(ip, now() - 600).first();

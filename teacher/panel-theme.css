@@ -1,0 +1,186 @@
+/* Оқытушы панелінің түсі мен пішіні: сайттың басты бетімен (assets/mint-learning.css) бірдей.
+   Бұл файл соңғы болып қосылады. */
+.teacher-dashboard {
+  --teacher-ink:#122642; --teacher-muted:#52647a; --teacher-border:#d9e4eb;
+  --mint:#008578; --mint-dark:#00685f; --mint-soft:#e1f6f0;
+  --text:#122642; --muted:#52647a; --line:#d9e4eb; --bg:#f2f7fa; --surface:#fff; --surface-2:#eef5f7;
+  --primary:#008578; --primary-2:#00685f; --primary-soft:#e1f6f0; --on-primary:#fff;
+  --shadow:0 2px 6px #23456108; --font:"Segoe UI",system-ui,sans-serif;
+  --sidebar:236px;
+  color:var(--teacher-ink); background:var(--bg); font-family:var(--font); font-size:15px;
+}
+.teacher-dashboard :focus-visible {outline:3px solid #36aaa0;outline-offset:2px}
+
+/* Батырма, өріс */
+.teacher-dashboard .btn {min-height:40px;border-radius:10px;font-size:14px;font-weight:600;padding:0 15px;border-color:#cbd9e3;color:var(--teacher-ink)}
+.teacher-dashboard .btn:hover:not(:disabled) {border-color:var(--mint);color:var(--mint-dark);background:#f4fbf9}
+.teacher-dashboard .btn.sm {min-height:34px;font-size:13px;padding:0 12px;border-radius:9px}
+.teacher-dashboard .btn.primary {background:var(--mint);border-color:var(--mint);color:#fff}
+.teacher-dashboard .btn.primary:hover:not(:disabled) {background:var(--mint-dark);border-color:var(--mint-dark);color:#fff}
+.teacher-dashboard .btn.danger {color:#b42318}
+.teacher-dashboard .btn.danger:hover:not(:disabled) {border-color:#e3a39c;background:#fff6f5;color:#912018}
+.teacher-dashboard .field {min-height:40px;border-color:#cbd9e3;border-radius:10px;background-color:#fff}
+.teacher-dashboard .field:focus {border-color:var(--mint);outline:0;box-shadow:0 0 0 3px #00857822}
+
+/* Сол жақ мәзір */
+.teacher-dashboard .dash-sidebar {background:#fff;border-right:1px solid var(--line);padding:16px 12px 14px}
+.teacher-dashboard .dash-brand {color:var(--teacher-ink);font-size:17px;font-weight:750;letter-spacing:-.3px;gap:8px;margin-bottom:14px;padding:0 4px;min-height:44px}
+.dash-brand img {width:44px;height:34px;object-fit:contain;flex:none}
+.teacher-dashboard #mainNav {gap:2px;flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.teacher-dashboard .dash-nav {color:#354b64;text-decoration:none;font-size:15px;font-weight:600;min-height:42px;border-radius:10px}
+.teacher-dashboard .dash-nav>.icon,.teacher-dashboard .dash-nav [data-icon] {color:#61748a}
+.teacher-dashboard .dash-nav:hover {background:#eef8f6;color:var(--mint-dark)}
+.teacher-dashboard .dash-nav.on {background:#dff6ef;color:#007b6d;font-weight:700}
+.teacher-dashboard .dash-nav.on .icon {color:var(--mint)}
+.teacher-dashboard .dash-nav.on:before {display:none}
+.teacher-dashboard .nav-count {background:#fdf0dc;color:#a9520b;font-size:12px;font-weight:700;border-radius:20px;padding:1px 8px}
+.apps-nav {display:contents}
+/* Бөлім ішіндегі беттер және «Тағы» беті */
+.section-tabs {display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:18px;background:#e4eef2;border-radius:12px}
+.section-tabs[hidden] {display:none}
+.section-tabs button {display:flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;border:0;border-radius:9px;background:none;color:#52647a;font:600 15px/1 var(--font);cursor:pointer}
+.section-tabs button:hover {color:var(--mint-dark)}
+.section-tabs .on {background:#fff;color:#007b6d;box-shadow:0 1px 3px #23456118}
+.more-list {max-width:640px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.more-link {display:flex;align-items:center;gap:16px;padding:16px 20px;color:var(--teacher-ink);text-decoration:none}
+.more-list>.more-link,.apps-nav .more-link+.more-link {border-top:1px solid var(--line)}
+.more-link:hover {background:#eef8f6}
+.more-link:focus-visible {outline-offset:-3px!important}
+.more-link b,.more-link small {display:block}
+.more-link b {font-size:16px}
+.more-link small {font-size:14px;color:var(--teacher-muted)}
+.more-link .icon,.more-link .app-tile {flex:0 0 22px;width:22px;height:22px;color:var(--mint)}
+/* Мәзір белгішелерге жиналғанда да тексерілмеген жұмыс саны көрінеді */
+.sidebar-collapsed .dash-nav .hw-count:not([hidden]) {display:block;position:absolute;top:1px;right:1px;margin:0;padding:0 6px;font-size:11px}
+@media(min-width:651px) and (max-width:900px) {.teacher-dashboard .dash-sidebar .hw-count:not([hidden]) {display:block;position:absolute;top:1px;right:1px;margin:0;padding:0 6px;font-size:11px}}
+.teacher-dashboard .hw-count[hidden] {display:none!important}
+.app-tile {display:inline-grid;place-items:center;width:20px;height:20px;flex:0 0 20px;color:#61748a}
+.app-tile svg {width:19px;height:19px}
+.app-mark {display:inline-grid;place-items:center;font-size:16px;line-height:1;font-style:normal}
+.teacher-dashboard .sidebar-bottom {border-color:var(--line);padding-top:12px;font-size:14px;margin-top:10px}
+.teacher-dashboard .sidebar-bottom .icon-btn {width:34px}
+.teacher-dashboard .teacher-avatar,.teacher-dashboard .student-avatar {background:#dff6ef;color:#007b6d}
+.teacher-dashboard .sidebar-collapse {position:static;align-self:flex-end;width:28px;height:28px;margin:-6px 0 2px;color:#61748a}
+.teacher-dashboard.sidebar-collapsed {--sidebar:72px}
+.sidebar-collapsed .dash-sidebar .sidebar-collapse {align-self:center}
+.sidebar-collapsed .dash-brand {justify-content:center;padding:0}
+
+/* Жоғарғы жолақ пен тақырып */
+.teacher-dashboard .dash-topbar {min-height:64px;padding:11px 28px;border-color:var(--line);background:#fff;backdrop-filter:none}
+.teacher-dashboard .context-bar select {background-color:#fff}
+.teacher-dashboard .status-pill {font-size:13px;font-weight:600;color:#007d70}
+.teacher-dashboard .status-pill.archived {color:#61748a}
+.teacher-dashboard .dash-main {width:100%;max-width:1450px;margin:0 auto;padding:26px 28px 24px;min-height:calc(100vh - 110px)}
+.teacher-dashboard .page-heading {margin-bottom:18px;padding:0}
+.teacher-dashboard .page-heading h1 {font-size:30px;letter-spacing:-.8px;line-height:1.2;margin:0 0 4px}
+.teacher-dashboard .page-heading p {color:var(--teacher-muted);font-size:15px}
+@media(min-width:651px) {body.no-context .dash-topbar {display:none}}
+.teacher-dashboard .lesson-tabs {border-color:var(--line);gap:26px;margin-bottom:20px}
+.teacher-dashboard .lesson-tabs .tab {font-size:15px;font-weight:650;color:var(--teacher-muted);min-height:44px;padding:0 4px 8px}
+.teacher-dashboard .lesson-tabs .tab.on {color:var(--mint)}
+.teacher-dashboard .lesson-tabs .tab.on:after {background:var(--mint)}
+.teacher-dashboard .dash-sync {font-size:12px;color:#61748a;max-width:1450px;margin:auto}
+
+/* Карточкалар: бірдей шеңбер, бірдей аралық */
+.teacher-dashboard .card,.teacher-dashboard .workspace-card,.teacher-dashboard .metric,.teacher-dashboard .control-panel,
+.teacher-dashboard .entry-panel,.teacher-dashboard .roster-card,.teacher-dashboard .hw-card,.teacher-dashboard .analysis-task,
+.teacher-dashboard .ins-kpi {border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.teacher-dashboard .card {padding:22px 24px}
+.teacher-dashboard .workspace-card {padding:18px 20px}
+.teacher-dashboard .workspace-card.archive-results,.teacher-dashboard .workspace-card.journal-table-card {padding:0}
+.teacher-dashboard .card h2,.teacher-dashboard .workspace-card h2 {font-size:20px;letter-spacing:-.4px;line-height:1.3}
+.teacher-dashboard .sub {font-size:13px;color:var(--teacher-muted)}
+#s-roster.on,#s-journal.on,#s-archive.on {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#s-roster>*,#s-journal>*,#s-archive>* {margin-block:0}
+.teacher-dashboard .workspace-empty {background:#f4fbf9;border:1px dashed #b9d9d3;border-radius:12px;padding:18px 20px;color:var(--teacher-muted)}
+.workspace-empty+.btn,.workspace-empty+.workspace-actions {margin-top:12px}
+.teacher-dashboard .sf,.teacher-dashboard .workspace-filter>span {font-size:13px;font-weight:600;color:var(--teacher-muted)}
+.teacher-dashboard .sc {background:#eaf6f3;color:var(--teacher-ink);font-size:13px;padding:5px 12px}
+.teacher-dashboard .sinfo {margin-top:14px}
+
+/* Сабақ барысы */
+.teacher-dashboard .metric strong {color:var(--teacher-ink)}
+.teacher-dashboard .metric small {font-size:13px;color:var(--teacher-muted)}
+.teacher-dashboard .metric>.icon {color:var(--mint)}
+.teacher-dashboard .metric.warn>.icon {color:#c26a13}
+.teacher-dashboard .entry-code {color:var(--mint-dark)}
+.teacher-dashboard .entry-hw,.teacher-dashboard .step-chip,.teacher-dashboard .task-copy small,.teacher-dashboard .state-badge,.teacher-dashboard .roster-footer {font-size:12px}
+.teacher-dashboard .t th,.teacher-dashboard .roster-table thead .student-cell {background:#e9f4f1;color:var(--mint-dark)}
+.teacher-dashboard .last-lesson {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 24px}
+.last-lesson h2 {margin:0 0 2px}
+.last-lesson .sub {margin:0}
+
+/* Топтар мен үй жұмысы */
+.classes-table td {font-size:15px}
+.classes-table .btn.sm {min-height:32px}
+.roster-add summary,.classes-main summary {color:var(--mint);font-weight:650}
+#s-roster details>summary {color:var(--mint);font-weight:650;cursor:pointer;padding:12px 0 2px}
+.teacher-dashboard .hw-grid {gap:14px;margin-top:14px}
+.teacher-dashboard .hw-card {padding:16px 18px}
+.teacher-dashboard .hw-card h3 {font-size:16px;margin:10px 0 2px}
+.teacher-dashboard .hw-card p {margin:2px 0}
+.teacher-dashboard .hw-score-label {color:var(--mint-dark);font-size:21px}
+.archive-more {display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
+.teacher-dashboard .archive-results .archive-list {min-height:0}
+.teacher-dashboard .archive-results input[type=checkbox],.teacher-dashboard input[type=checkbox] {accent-color:var(--mint)}
+.teacher-dashboard .dash-toast {background:#123a3a;border-color:#123a3a}
+.teacher-dashboard .dash-toast.error {background:#8e3038;border-color:#8e3038}
+
+.teacher-dashboard .new-lesson-dialog .card {border:0;box-shadow:none;padding:8px 0 0;border-radius:0}
+.teacher-dashboard .roster-table summary {list-style:none;cursor:pointer;font-weight:700;padding:2px 8px}
+.roster-table summary::-webkit-details-marker {display:none}
+.teacher-dashboard .ins-legend i {margin-right:-8px}
+
+/* Кіру беті */
+.teacher-dashboard .teacher-login {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);width:min(980px,calc(100% - 32px));max-width:none;margin:0 auto;padding:0;overflow:hidden;
+  position:relative;top:max(24px,calc(50dvh - 270px));min-height:480px;background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 14px 40px #23456114}
+.teacher-login-art {position:relative;isolation:isolate;display:flex;flex-direction:column;gap:22px;padding:30px 34px;background:#daf5f1}
+.teacher-login-art::after {content:"";position:absolute;z-index:-1;inset:42% 0 0;background:url('/assets/learning-art/hero.webp') 78% bottom/cover no-repeat;mask-image:linear-gradient(to bottom,transparent,#000 28%)}
+.teacher-dashboard .login-brand {display:flex;align-items:center;gap:9px;margin:0;color:var(--teacher-ink);font-size:20px;font-weight:750;letter-spacing:-.5px;text-decoration:none}
+.login-brand img {mix-blend-mode:multiply;width:50px;height:38px;object-fit:contain}
+.teacher-dashboard .teacher-login-art h1 {margin:0;font-size:32px;line-height:1.18;letter-spacing:-1px}
+.teacher-login-form {display:grid;align-items:center;padding:34px}
+.teacher-login-form h2 {margin:0 0 20px;font-size:25px;letter-spacing:-.5px}
+.teacher-dashboard .login label {font-size:14px;font-weight:600;margin-bottom:6px}
+.pw-row {position:relative}
+.teacher-dashboard .pw-row .field {min-height:48px;padding-right:92px;font-size:16px}
+.pw-show {position:absolute;right:6px;top:6px;height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--mint);font:600 13px/1 var(--font);cursor:pointer}
+.pw-show:hover {background:#eaf6f3}
+.teacher-dashboard .login .err {font-size:14px;margin:10px 0 0}
+.teacher-dashboard .login .err:empty {display:none}
+.teacher-dashboard .login-submit {width:100%;min-height:48px;margin-top:14px;font-size:16px}
+.login-local {margin:16px 0 0!important;padding:12px 14px;border-radius:12px;background:#fff7e6;color:#6b4a10!important;font-size:13px!important;line-height:1.5}
+.login-local code {font-size:13px;overflow-wrap:anywhere}
+.teacher-return {display:inline-block;margin-top:18px;color:var(--mint);font-size:14px;font-weight:650;text-decoration:none}
+.teacher-return:hover {text-decoration:underline}
+
+@media(max-width:900px) {
+  .teacher-dashboard {--sidebar:72px}
+  .teacher-dashboard .sidebar-collapse {display:none}
+  .teacher-dashboard .dash-main {padding:20px}
+  .sidebar-bottom {flex-direction:column}
+  .dash-brand {justify-content:center}
+}
+@media(max-width:650px) {
+  .teacher-dashboard,.teacher-dashboard.sidebar-collapsed {--sidebar:0px}
+  .teacher-dashboard .dash-sidebar {width:264px;overflow:auto}
+  .dash-brand {justify-content:flex-start}
+  .sidebar-bottom {flex-direction:row}
+  .teacher-dashboard .dash-topbar {padding:9px 14px;min-height:56px}
+  .teacher-dashboard .dash-main {padding:16px 14px}
+  .teacher-dashboard .page-heading h1 {font-size:24px}
+  .teacher-dashboard .page-heading p {font-size:14px}
+  .teacher-dashboard .page-heading .btn {font-size:13px;padding:0 11px}
+  .teacher-dashboard .card,.teacher-dashboard .workspace-card {padding:16px}
+  .teacher-dashboard .teacher-login {display:block;top:16px;min-height:0;margin-bottom:32px}
+  .teacher-login-art {padding:18px 20px;gap:12px}
+  .teacher-login-art::after {display:none}
+  .teacher-dashboard .teacher-login-art h1 {font-size:23px;letter-spacing:-.5px}
+  .teacher-login-form {padding:22px 20px 26px}
+  /* Студенттер кестесі телефонда екі жолға жиналады */
+  .classes-table thead {display:none}
+  .classes-table tr {display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+  .classes-table td {border:0;padding:2px 4px}
+  .classes-table td:last-child {grid-column:2/-1}
+  .classes-table .classes-row-actions {justify-content:flex-start}
+}

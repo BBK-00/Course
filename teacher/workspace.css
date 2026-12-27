@@ -1,17 +1,16 @@
 .teacher-dashboard .dash-main { min-width: 0 }
-.teacher-dashboard .teacher-nav-label:not(:first-child) { margin-top: 13px }
 .workspace-breadcrumb { color: var(--teacher-muted); font-size: .81rem; font-weight: 650 }
 .workspace-card {
   min-width: 0;
-  border: 1px solid var(--teacher-border, #e0e2ef);
+  border: 1px solid var(--teacher-border, #e0eaef);
   border-radius: 13px;
   background: #fff;
   padding: 16px;
 }
 .workspace-empty {
   color: var(--teacher-muted, #5d607a);
-  background: #f7f7fd;
-  border: 1px dashed #d6d7ea;
+  background: #f8fcfb;
+  border: 1px dashed #d6e3ea;
   border-radius: 10px;
   margin: 0;
   padding: 20px;
@@ -39,15 +38,15 @@
   border-radius: 12px;
   padding: 11px 14px;
 }
-.workspace-metrics > div:last-child { background: #ebebff; border-color: #dbdcfa }
+.workspace-metrics > div:last-child { background: #f1f9f8; border-color: #e2f3f0 }
 .workspace-metrics dt { font-size: .76rem; font-weight: 670; color: var(--teacher-muted) }
 .workspace-metrics dd { margin: 2px 0 0; font-size: clamp(1.25rem, 2.4vw, 1.8rem); font-weight: 780; font-variant-numeric: tabular-nums }
 .journal-table-card { padding: 0; overflow: hidden }
 .journal-legend { color: var(--teacher-muted); margin: 0; padding: 12px 16px; font-size: .76rem }
 .journal-scroll { max-height: min(57vh, 620px); overflow: auto; border-top: 1px solid var(--teacher-border) }
 .journal-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .81rem; font-variant-numeric: tabular-nums }
-.journal-table th, .journal-table td { min-width: 108px; max-width: 185px; text-align: center; padding: 8px; border-bottom: 1px solid #ececf4 }
-.journal-table thead th { position: sticky; z-index: 2; top: 0; color: #3b3f64; background: #f0f0fa }
+.journal-table th, .journal-table td { min-width: 108px; max-width: 185px; text-align: center; padding: 8px; border-bottom: 1px solid #ecf1f4 }
+.journal-table thead th { position: sticky; z-index: 2; top: 0; color: #3b3f64; background: #f1f6f9 }
 .journal-table small { display: block; font-weight: 500; font-size: .69rem; line-height: 1.35 }
 .journal-table .journal-student {
   position: sticky;
@@ -59,11 +58,11 @@
   background: #fff;
   border-right: 1px solid var(--teacher-border);
 }
-.journal-table thead .journal-student { z-index: 3; background: #f0f0fa }
-.journal-table tbody tr:nth-child(even) > * { background: #fafaff }
-.journal-table tbody tr:hover > * { background: #f5f5fe }
+.journal-table thead .journal-student { z-index: 3; background: #f1f6f9 }
+.journal-table tbody tr:nth-child(even) > * { background: #fbfefd }
+.journal-table tbody tr:hover > * { background: #f7fcfb }
 .journal-table .journal-student small { color: var(--teacher-muted) }
-.journal-table tfoot th, .journal-table tfoot td { background: #f0f0fa; font-weight: 750 }
+.journal-table tfoot th, .journal-table tfoot td { background: #f1f6f9; font-weight: 750 }
 .journal-mark {
   cursor: pointer;
   display: inline-grid;
@@ -79,12 +78,12 @@
 }
 .journal-mark:hover { border-color: currentColor }
 .journal-mark.high { background: #dff7ea; color: #125c42 }
-.journal-mark.good { background: #edeefc; color: #383694 }
+.journal-mark.good { background: #f0f9f7; color: #008578 }
 .journal-mark.mid { background: #fff3d6; color: #744b00 }
 .journal-mark.low { background: #fae6e8; color: #8e2737 }
-.journal-mark.interim { background: #f5f5fa; color: #545a76; border: 1px dashed #bfc2d8 }
+.journal-mark.interim { background: #f5f8fa; color: #545a76; border: 1px dashed #bfc2d8 }
 .journal-blank { color: #747a92 }
-.journal-average { font-weight: 760; color: #343690 }
+.journal-average { font-weight: 760; color: #008578 }
 .journal-table-card .workspace-empty { margin: 0 16px 16px }
 
 .archive-filters { display: grid; gap: 12px; margin-bottom: 12px }
@@ -99,9 +98,9 @@
   gap: 10px;
   padding: 11px 14px;
 }
-.archive-columns { background: #f0f0fa; color: var(--teacher-muted); font-size: .75rem; font-weight: 720 }
+.archive-columns { background: #f1f6f9; color: var(--teacher-muted); font-size: .75rem; font-weight: 720 }
 .archive-results .archive-item:last-child { border-radius: 0 0 13px 13px }
-.archive-item:hover { background: #fafaff }
+.archive-item:hover { background: #fbfefd }
 .archive-results .archive-main { min-width: 0; overflow-wrap: anywhere }
 .archive-main small, .archive-work small { display: block; font-size: .74rem; color: var(--teacher-muted) }
 .archive-work b { display: block }
@@ -120,13 +119,13 @@
 .progress-course-meta .btn { min-height: 34px; font-size: .75rem }
 .teacher-dashboard #s-progress .progress-card { margin: 0; padding: 15px; box-shadow: none }
 .progress-report-controls .progress-field > .field { min-width: 0; max-width: 100% }
-.progress-report-controls .progress-modes .btn[aria-pressed="true"] { background: #fff; color: #393ab5 }
-.progress-report-controls .progress-modes { align-self: flex-end; background: #efeffa }
+.progress-report-controls .progress-modes .btn[aria-pressed="true"] { background: #fff; color: #008578 }
+.progress-report-controls .progress-modes { align-self: flex-end; background: #f0f6f9 }
 .progress-stamp:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 }
 .progress-stamp .btn { min-height: 30px; font-size: .74rem }
-.teacher-dashboard #s-progress .progress-bar-fill { background: #5756d0 }
+.teacher-dashboard #s-progress .progress-bar-fill { background: #008578 }
 .teacher-dashboard #s-progress .progress-bar-fill.low { background: #bb5e6c }
-.teacher-dashboard #s-progress .progress-metrics > div { background: #f3f3fd; border-color: #e2e2f6 }
+.teacher-dashboard #s-progress .progress-metrics > div { background: #f5fbfa; border-color: #e4eff4 }
 
 .workspace-dialog {
   width: min(480px, calc(100% - 28px));
@@ -135,7 +134,7 @@
   border: 1px solid var(--teacher-border);
   border-radius: 14px;
   padding: 20px;
-  box-shadow: 0 22px 60px #20224840;
+  box-shadow: 0 22px 60px #00685f40;
 }
 .workspace-dialog::backdrop { background: #18193480 }
 .workspace-dialog h2 { font-size: 1.13rem; margin: 0 0 8px }
