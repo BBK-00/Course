@@ -87,3 +87,5 @@ body.mint-lesson{--primary:#008578;--primary-2:#00685f;--primary-soft:#e1f6f0;--
 @media(max-width:640px){.mint-join-name{max-width:120px}.mint-courses .mint-course h3{min-height:0}}
 body.mint-home{--primary:#008578;--primary-2:#00685f;--primary-soft:#e1f6f0;--line:#d9e4eb}
 .mint-course img[src$="math.webp"]{clip-path:inset(0 0 24% 12%)}
+/* Жабық курс карточкасы (басты бет) */
+.mint-course.is-locked{background:#f8fafb;box-shadow:none}.mint-course.is-locked img{filter:grayscale(1);opacity:.5}.mint-course.is-locked .mint-locked{font-weight:700}
