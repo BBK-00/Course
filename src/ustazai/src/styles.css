@@ -141,4 +141,4 @@ details summary{padding:6px 0;color:var(--mint-dark);font-weight:650;cursor:poin
 }
 
 /* Кірмеген адамға ЖИ батырмасы орнына */
-.paid{display:grid;gap:8px}.btn.paid-btn{background:#fbe9cf;color:#7d420a;border-color:#f3d3a5}.btn.paid-btn:hover{background:#f8dfba}.paid p{margin:0;font-size:13px;color:var(--muted);text-align:center}.paid p a{color:var(--mint-dark);font-weight:600}
+.paid{display:grid;gap:8px}.btn.paid-btn{cursor:default;background:#fbe9cf;color:#7d420a;border-color:#f3d3a5}.btn.paid-btn:hover{background:#f8dfba}.paid p{margin:0;font-size:13px;color:var(--muted);text-align:center}.paid p a{color:var(--mint-dark);font-weight:600}

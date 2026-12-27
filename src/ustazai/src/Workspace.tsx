@@ -79,7 +79,7 @@ export default function Workspace<F extends Record<string, any>>(p: Props<F>) {
         </div>
       </form>
       <div className="ai-result">
-        {error && <p className="error" role="alert">{error}{error.includes('қайта кіріңіз') && <> <a href="/teacher/?next=ustazai">Кіру</a></>}</p>}
+        {error && <p className="error" role="alert">{error}</p>}
         {busy ? <Working text={p.busyText} onStop={stop} /> : data ? <>
           {p.result(data, setData, form)}
           <form className="card change" onSubmit={event => { event.preventDefault(); if (change.trim()) void run(change.trim()); }}>

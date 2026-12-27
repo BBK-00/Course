@@ -9,8 +9,8 @@ export const useTeacher = () => useContext(Teacher);
 /** ЖИ батырмасының орнына: кірмеген адамға ақылы екенін айтады. */
 export function Paid({ label }: { label: string }) {
   return <div className="paid">
-    <a className="btn primary big paid-btn" href="/teacher/?next=ustazai"><LockKeyhole size={18} aria-hidden="true" />{label} · Ақылы</a>
-    <p>ЖИ құралдары ақылы, тек оқытушыға ашық. Оқытушы болсаңыз, <a href="/teacher/?next=ustazai">кіріңіз</a>.</p>
+    <span className="btn primary big paid-btn" aria-disabled="true"><LockKeyhole size={18} aria-hidden="true" />{label} · Ақылы</span>
+    <p>ЖИ құралдары ақылы, тек оқытушыға ашық.</p>
   </div>;
 }
 
