@@ -1,6 +1,6 @@
 /* Сабақ жүйесінің API-ы (Cloudflare Worker + D1). Статикалық сайтты ASSETS беріп тұрады. */
 import { sign, verify, safeEqual, bearer, liveCode } from './auth.js';
-import { ustazaiApi, ustazaiFile, isUstazaiFile } from './ustazai-api.js';
+import { ustazaiApi } from './ustazai-api.js';
 import { dataFor, stampOf, buildFile, gradeFile } from './excel.js';
 import { TOPICS, MAX, MAXT, autoScore, aiGrade, compute, variantOf, sysText, outOk } from './grading.js';
 import { drainHomeworkQueue } from './homework-queue.js';
@@ -85,7 +85,6 @@ export default {
     }
     if (/^\/(c|media)(\/|$)/.test(url.pathname) || url.pathname === '/api/pub/lessons') { try { await ensureSchema(env.DB); const r = await studioPublic(request, env, url); if (r) return r; } catch (e) { return new Response('server', { status: 500 }); } }
     if (request.method === 'GET' && /^\/(python|scratch|sandyq-adister|akt)\/[\w-]+$/.test(url.pathname)) { try { await ensureSchema(env.DB); const r = await servePage(request, env, url); if (r) return r; } catch (e) {} }
-    if (isUstazaiFile(url.pathname)) { try { return await ustazaiFile(request, env); } catch (e) { return new Response('server', { status: 500 }); } }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
       await ensureSchema(env.DB);

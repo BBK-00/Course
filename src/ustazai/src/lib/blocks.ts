@@ -11,7 +11,7 @@ export type Block =
 
 export const tx = (v: unknown, path?: string, b?: boolean): Txt => ({ v: String(v ?? ''), path, b });
 
-const labels = 'ABCD';
+const labels = 'ABCDEF';
 type Data = any;
 
 export interface LessonMeta { topic: string; subject: string; teacher: string; date: string; group: string; present: string; absent: string; lessonType: string; duration: string; objectives: string; format: 'college' | 'school' }
@@ -69,7 +69,8 @@ export function testVariants(d: Data, count: number, mix: <T>(items: readonly T[
   return Array.from({ length: count }, (_, v) => {
     const order = d.questions.map((_: Data, i: number) => i) as number[];
     return (v ? mix(order) : order).map(index => {
-      const options = v ? mix([0, 1, 2, 3]) : [0, 1, 2, 3];
+      const all = (d.questions[index].options as string[]).map((_, k) => k);
+      const options = v ? mix(all) : all;
       return { index, options, right: options.indexOf(d.questions[index].answer) };
     });
   });

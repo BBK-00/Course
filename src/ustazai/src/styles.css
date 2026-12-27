@@ -19,9 +19,6 @@ a{color:var(--mint-dark)}small{font-size:14px;color:var(--muted)}
 .gate-wait{padding:80px 20px;text-align:center;color:var(--muted)}
 
 /* Жабық бет */
-.locked{display:grid;place-items:center;min-height:100dvh;padding:20px}.locked-card{width:min(620px,100%);padding:clamp(24px,5vw,44px)}
-.locked-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:20px;background:#fbe9cf;color:#7d420a;font-weight:650;font-size:15px}
-.locked h1{margin:18px 0 8px;font-size:36px}.locked ul{display:grid;gap:16px;margin:26px 0;padding:0;list-style:none}.locked li{display:flex;gap:14px}.locked li svg{flex:none;margin-top:2px;color:var(--mint)}.locked li span{display:grid}
 
 /* Қаңқа */
 .shell{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:var(--gap);max-width:1920px;min-height:100dvh;margin:0 auto;padding:var(--edge)}
@@ -142,3 +139,6 @@ details summary{padding:6px 0;color:var(--mint-dark);font-weight:650;cursor:poin
   .paper{font:12pt/1.35 "Times New Roman",serif}.paper table.wide{min-width:0}.paper :is(td,th){padding:4px 6px;font-size:10.5pt;border-color:#888}.paper-scroll,.grid-scroll{overflow:visible}.paper-break{break-after:page;border:0;margin:0}.paper :is(h3,h4){break-after:avoid;color:#000}.paper tr{break-inside:avoid}
   .card-grid{grid-template-columns:1fr 1fr;gap:0;margin:0}.card-grid>div{break-inside:avoid;min-height:42mm;border:1px dashed #888;border-radius:0;background:#fff}.card-grid :is(input,textarea){border:0;resize:none}.grid{gap:0}.grid label{background:#fff!important;box-shadow:inset 0 0 0 1px #000;border-radius:0}.clues{break-inside:avoid;font-size:11pt}*{print-color-adjust:exact}
 }
+
+/* Кірмеген адамға ЖИ батырмасы орнына */
+.paid{display:grid;gap:8px}.btn.paid-btn{background:#fbe9cf;color:#7d420a;border-color:#f3d3a5}.btn.paid-btn:hover{background:#f8dfba}.paid p{margin:0;font-size:13px;color:var(--muted);text-align:center}.paid p a{color:var(--mint-dark);font-weight:600}

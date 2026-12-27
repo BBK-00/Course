@@ -1,22 +1,21 @@
 import { lazy, StrictMode, Suspense, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { unlock } from './api';
-import Locked from './Locked';
+import { Teacher } from './ui';
 import './styles.css';
 
 const App = lazy(() => import('./App'));
 
-function Gate() {
-  const [state, setState] = useState<'checking' | 'open' | 'closed' | 'offline'>('checking');
+/** Құралдарды кез келген адам көреді. ЖИ тек оқытушыға ашық: оны сервер де тексереді. */
+function Root() {
+  const [teacher, setTeacher] = useState(false);
   useEffect(() => {
-    void unlock().then(setState);
-    /* Рұқсат cookie-і 12 сағатқа беріледі: бет ұзақ ашық тұрса да құралдар жүктеле берсін. */
-    const renew = setInterval(() => void unlock(), 3600000);
+    const check = () => void unlock().then(state => setTeacher(state === 'open'));
+    check();
+    const renew = setInterval(check, 3600000);
     return () => clearInterval(renew);
   }, []);
-  if (state === 'checking') return <p className="gate-wait" role="status">Жүктелуде…</p>;
-  if (state !== 'open') return <Locked offline={state === 'offline'} />;
-  return <Suspense fallback={<p className="gate-wait" role="status">Құралдар жүктелуде…</p>}><App /></Suspense>;
+  return <Teacher.Provider value={teacher}><Suspense fallback={<p className="gate-wait" role="status">Құралдар жүктелуде…</p>}><App /></Suspense></Teacher.Provider>;
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><Gate /></StrictMode>);
+createRoot(document.getElementById('root')!).render(<StrictMode><Root /></StrictMode>);

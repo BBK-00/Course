@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { Sparkles } from 'lucide-react';
 import { generate } from '../api';
-import { Choice, Field, shuffle, useStored, Working } from '../ui';
+import { Choice, Field, Paid, shuffle, useStored, useTeacher, Working } from '../ui';
 import { LANGS, type Lang } from '../Workspace';
 
 export interface Question { text: string; answer: string; hint: string; wrong: string[] }
@@ -9,6 +9,7 @@ type Source = 'ai' | 'own';
 
 /** Ойынның сұрақтары: ЖИ тақырып бойынша жазады не оқытушы өзі енгізеді. */
 export default function Questions({ words = false, extra, before, onStart, need = 1, options = false }: { words?: boolean; options?: boolean; extra?: ReactNode; before?: ReactNode; need?: number; onStart: (questions: Question[]) => void }) {
+  const teacher = useTeacher();
   const [source, setSource] = useStored<Source>('game:source', 'ai');
   const [topic, setTopic] = useStored('game:topic', '');
   const [level, setLevel] = useStored('game:level', '');
@@ -26,6 +27,7 @@ export default function Questions({ words = false, extra, before, onStart, need 
 
   async function start() {
     setError('');
+    if (source === 'ai' && !teacher) return;
     if (source === 'own') {
       onStart(shuffle(usable).map(q => ({ ...q, answer: words ? q.answer.toLocaleUpperCase('kk') : q.answer, wrong: q.wrong.length ? q.wrong.slice(0, 3) : shuffle(answers.filter(a => a !== q.answer)).slice(0, 3) })));
       return;
@@ -51,7 +53,7 @@ export default function Questions({ words = false, extra, before, onStart, need 
         {id => <textarea id={id} rows={8} value={own} onChange={e => setOwn(e.target.value)} placeholder={words ? 'Деректі сақтайтын құрылғы | диск\nЭкранға шығаратын құрылғы | монитор' : 'Қазақстанның астанасы | Астана\nЕң үлкен мұхит | Тынық мұхиты'} />}</Field>}
       {extra}
       {error && <p className="error" role="alert">{error}</p>}
-      <button className="btn primary big" type="submit" disabled={source === 'ai' ? !topic.trim() : !enough}>{source === 'ai' && <Sparkles size={18} aria-hidden="true" />}Ойынды бастау</button>
+      {source === 'ai' && !teacher ? <Paid label="Ойынды бастау" /> : <button className="btn primary big" type="submit" disabled={source === 'ai' ? !topic.trim() : !enough}>{source === 'ai' && <Sparkles size={18} aria-hidden="true" />}Ойынды бастау</button>}
     </form>
   );
 }

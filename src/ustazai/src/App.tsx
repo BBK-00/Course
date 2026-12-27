@@ -1,7 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { AlarmClock, ArrowLeft, BookOpenText, Brain, Camera, ChartNoAxesColumn, ClipboardCheck, ClipboardList, Dices, FileText, Gamepad2, Grid3x3, Hand, HeartHandshake, House, Layers, Lightbulb, ListChecks, LogOut, Mail, Maximize, Mic, Palette, PersonStanding, Presentation, Search, Smile, Sparkles, SpellCheck, Swords, Trophy, Users, WandSparkles, type LucideIcon } from 'lucide-react';
 import { HistoryList, openSaved, readHistory, removeHistory, type Saved } from './Workspace';
-import { cx } from './ui';
+import { cx, useTeacher } from './ui';
 
 const Lesson = lazy(() => import('./tools/Lesson'));
 const Slides = lazy(() => import('./tools/Slides'));
@@ -58,6 +58,7 @@ class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
 }
 
 export default function App() {
+  const teacher = useTeacher();
   const read = () => decodeURIComponent(location.hash.slice(1));
   const [route, setRoute] = useState(read);
   const [start, setStart] = useState<Props & { key: number }>({ key: 0 });
@@ -87,18 +88,18 @@ export default function App() {
   return (
     <div className="shell">
       <nav className="rail" aria-label="ЖИ көмекші">
-        <a className="rail-logo" href="/teacher/" aria-label="Оқытушы панелі"><b>BBK</b></a>
+        <a className="rail-logo" href={teacher ? "/teacher/" : "/"} aria-label={teacher ? "Оқытушы панелі" : "Басты бет"}><b>BBK</b></a>
         <div className="rail-nav">
           <a className={cx('rail-item', !route && 'on')} href="#" aria-current={!route ? 'page' : undefined}><House size={23} strokeWidth={1.7} aria-hidden="true" /><span className="rail-name">Басты</span></a>
           {groups.map(([id, , Icon, short]) => { const on = route === id || tool?.group === id; return <a key={id} className={cx('rail-item', on && 'on')} href={'#' + id} aria-current={route === id ? 'page' : undefined}><Icon size={23} strokeWidth={1.7} aria-hidden="true" /><span className="rail-name">{short}</span></a>; })}
         </div>
-        <a className="rail-item rail-out" href="/teacher/"><LogOut size={23} strokeWidth={1.7} aria-hidden="true" /><span className="rail-name">Панель</span></a>
+        <a className="rail-item rail-out" href={teacher ? "/teacher/" : "/"}><LogOut size={23} strokeWidth={1.7} aria-hidden="true" /><span className="rail-name">{teacher ? "Панель" : "Басты бет"}</span></a>
       </nav>
       <div className="space">
         <header className="topbar">
           <a className="wordmark" href="#">ЖИ көмекші</a>
           {!tool && <label className="search"><Search size={18} aria-hidden="true" /><input type="search" aria-label="Құрал іздеу" placeholder="Құрал іздеу" value={query} onChange={e => setQuery(e.target.value)} /></label>}
-          <a className="btn top-back" href="/teacher/"><ArrowLeft size={17} aria-hidden="true" />Оқытушы панелі</a>
+          {teacher ? <a className="btn top-back" href="/teacher/"><ArrowLeft size={17} aria-hidden="true" />Оқытушы панелі</a> : <a className="btn top-back" href="/teacher/?next=ustazai">Оқытушы болып кіру</a>}
         </header>
         <main ref={main} tabIndex={-1}>
           {tool ? <>

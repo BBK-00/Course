@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, History, RefreshCw, Sparkles, Trash2, Wand2 } from 'lucide-react';
 import { generate } from './api';
-import { Choice, Field, useStored, Working } from './ui';
+import { Choice, Field, Paid, useStored, useTeacher, Working } from './ui';
 
 export type Data = any;
 export interface Saved { id: string; tool: string; title: string; at: number; form: Record<string, any>; data: Data }
@@ -27,6 +27,7 @@ interface Props<F> {
 
 /** ЖИ құралдарының ортақ беті: сол жақта сұрау, оң жақта дайын материал, астында «Өзгерту». */
 export default function Workspace<F extends Record<string, any>>(p: Props<F>) {
+  const teacher = useTeacher();
   const [stored, setStored] = useStored<F>('form:' + p.tool, p.initialForm);
   const [form, setForm] = useState<F>(() => ({ ...p.initialForm, ...stored, ...(p.startTopic ? { topic: p.startTopic } : {}), ...(p.saved?.form as F || {}) }));
   const [lang, setLang] = useStored<Lang>('lang', 'kz');
@@ -69,12 +70,12 @@ export default function Workspace<F extends Record<string, any>>(p: Props<F>) {
 
   return (
     <div className="ai" ref={top}>
-      <form className={'card ai-form' + (open || !data ? '' : ' folded')} onSubmit={event => { event.preventDefault(); void run(); }}>
+      <form className={'card ai-form' + (open || !data ? '' : ' folded')} onSubmit={event => { event.preventDefault(); if (teacher) void run(); }}>
         <button type="button" className="ai-form-toggle" aria-expanded={open} onClick={() => setOpen(!open)}><h2>{p.heading}</h2><span>{open ? 'Жию' : 'Сұрауды көрсету'}</span></button>
         <div className="ai-fields">
           {p.form(form, patch => setForm(old => ({ ...old, ...patch })))}
           <Choice label="Материал тілі" value={lang} options={LANGS} onChange={setLang} />
-          <button className="btn primary big" type="submit" disabled={busy || !p.ready(form)}>{data ? <RefreshCw size={18} aria-hidden="true" /> : <Sparkles size={18} aria-hidden="true" />}{data ? 'Қайта жасау' : 'Жасау'}</button>
+          {!teacher ? <Paid label="Жасау" /> : <button className="btn primary big" type="submit" disabled={busy || !p.ready(form)}>{data ? <RefreshCw size={18} aria-hidden="true" /> : <Sparkles size={18} aria-hidden="true" />}{data ? 'Қайта жасау' : 'Жасау'}</button>}
         </div>
       </form>
       <div className="ai-result">

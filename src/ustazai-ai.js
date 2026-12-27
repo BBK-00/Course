@@ -152,10 +152,10 @@ image: for title, question and points slides give 1 to 4 English words that name
     format: result => ({ title: result.title, slides: result.slides.map(normalSlide).filter(Boolean) })
   },
   test: {
-    schema: object({ title: str, questions: list(object({ text: str, options: list(str, 4, 4), answer: int, explain: str }), 3, 30) }), tokens: 14000,
-    input: b => ({ topic: clean(b.topic, 300), learners: clean(b.level, 100), count: whole(b.count, 5, 25, 10), difficulty: clean(b.difficulty, 40), material: clean(b.material, 12000), wishes: clean(b.wishes, 800) }),
-    prompt: input => `Task: write a test of exactly ${input.count} questions with four options and one right answer. Start with understanding, continue with application and end with analysis. Each question checks a different idea. Wrong options come from typical mistakes, have a similar length and are clearly wrong for a specialist. Do not use "all of the above". answer is the index from 0 to 3, spread evenly. explain says in one sentence why it is right.`,
-    check: result => result.questions.every(q => q.answer >= 0 && q.answer < 4 && new Set(q.options).size === 4)
+    schema: object({ title: str, questions: list(object({ text: str, options: list(str, 2, 6), answer: int, explain: str }), 3, 30) }), tokens: 14000,
+    input: b => ({ topic: clean(b.topic, 300), learners: clean(b.level, 100), count: whole(b.count, 5, 25, 10), options: whole(b.options, 2, 6, 4), difficulty: clean(b.difficulty, 40), material: clean(b.material, 12000), wishes: clean(b.wishes, 800) }),
+    prompt: input => `Task: write a test of exactly ${input.count} questions, each with exactly ${input.options} options and one right answer. Start with understanding, continue with application and end with analysis. Each question checks a different idea. Wrong options come from typical mistakes, have a similar length and are clearly wrong for a specialist. Do not use "all of the above". answer is the index from 0 to ${input.options - 1}, spread evenly. explain says in one sentence why it is right.`,
+    check: (result, input) => result.questions.every(q => q.options.length === input.options && q.answer >= 0 && q.answer < input.options && new Set(q.options).size === input.options)
   },
   worksheet: {
     schema: object({ title: str, reminder: str, tasks: list(object({ level: pick('A', 'B', 'C'), title: str, text: str, space: int, points: int, answer: str }), 3, 12) }), tokens: 10000,

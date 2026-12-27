@@ -22,7 +22,7 @@ export const materials: Record<string, Config> = {
 export default function Materials({ tool, saved, topic }: { tool: string; saved?: Saved; topic?: string }) {
   const c = materials[tool];
   return <Workspace tool={tool} kind={tool} heading={c.heading} busyText={c.busy} saved={saved} startTopic={topic} changeHints={c.hints}
-    initialForm={{ topic: '', material: '', level: '', wishes: '', count: c.count?.start || 0, difficulty: c.modes?.list[0] || '', variants: '2' }}
+    initialForm={{ topic: '', material: '', level: '', wishes: '', count: c.count?.start || 0, difficulty: c.modes?.list[0] || '', variants: '2', options: '4' }}
     ready={f => c.materialNeeded ? !!f.material.trim() : !!f.topic.trim()}
     titleOf={(f, data) => c.heading + '. ' + (data.title || data.subject || f.topic)}
     payload={({ variants, ...f }) => ({ ...f, topic: c.topic ? f.topic : '' })}
@@ -33,6 +33,7 @@ export default function Materials({ tool, saved, topic }: { tool: string; saved?
       {c.material && <Field label={c.material} hint={tool === 'letter' ? 'Студенттің аты-жөнін жазбаңыз: хатта оған орын қалады.' : undefined}>{id => <textarea id={id} rows={c.materialNeeded ? 8 : 4} maxLength={12000} value={f.material} onChange={e => set({ material: e.target.value })} />}</Field>}
       {c.level && <Field label="Кімге арналған">{id => <input id={id} maxLength={100} value={f.level} onChange={e => set({ level: e.target.value })} placeholder="Колледж, 2-курс" />}</Field>}
       {c.count && <Stepper {...c.count} value={f.count} onChange={count => set({ count })} />}
+      {tool === 'test' && <Choice label="Әр сұрақтағы жауап саны" value={f.options || '4'} options={[['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']]} onChange={options => set({ options })} />}
       {tool === 'test' && <Choice label="Нұсқа саны" value={f.variants} options={[['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']]} onChange={variants => set({ variants })} />}
       {c.wishes && <Field label="Тілегіңіз (қаласаңыз)">{id => <input id={id} maxLength={500} value={f.wishes} onChange={e => set({ wishes: e.target.value })} />}</Field>}
     </>}

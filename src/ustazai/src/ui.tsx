@@ -1,6 +1,18 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { LoaderCircle, Minus, Plus, Users } from 'lucide-react';
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { LoaderCircle, LockKeyhole, Minus, Plus, Users } from 'lucide-react';
 import { loadGroups, type Group } from './api';
+
+/** Оқытушы кірген бе: кірмеген адам құралдарды көреді, бірақ ЖИ батырмалары «Ақылы» болып тұрады. */
+export const Teacher = createContext(false);
+export const useTeacher = () => useContext(Teacher);
+
+/** ЖИ батырмасының орнына: кірмеген адамға ақылы екенін айтады. */
+export function Paid({ label }: { label: string }) {
+  return <div className="paid">
+    <a className="btn primary big paid-btn" href="/teacher/?next=ustazai"><LockKeyhole size={18} aria-hidden="true" />{label} · Ақылы</a>
+    <p>ЖИ құралдары ақылы, тек оқытушыға ашық. Оқытушы болсаңыз, <a href="/teacher/?next=ustazai">кіріңіз</a>.</p>
+  </div>;
+}
 
 export const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(' ');
 

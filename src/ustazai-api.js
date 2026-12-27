@@ -1,19 +1,11 @@
-/* ЖИ көмекші тек оқытушыға ашық:
+/* ЖИ көмекшінің құралдарын кез келген адам көреді, ал ЖИ тек оқытушыға ашық:
    - teacher/ustazai: материал жасау (токенді index.js тексереді);
-   - teacher/ustazai/pass: құралдардың кодын жүктеуге рұқсат беретін cookie;
-   - /tools/ustazai/app/*: сол cookie болмаса, файл берілмейді. */
-import { sign, verify } from './auth.js';
+   - teacher/ustazai/pass: бет оқытушы кіргенін осымен біледі. */
 import { ustazaiTask, runUstazaiTask } from './ustazai-ai.js';
-
-const PASS = 'ustaz_pass', HOURS = 12;
 
 export async function ustazaiApi(path, method, body, env, url, json, err) {
   if (method !== 'POST') return err('method', 405);
-  if (path === 'ustazai/pass') {
-    const response = json({ ok: true });
-    response.headers.set('Set-Cookie', `${PASS}=${await sign(env, { r: 'u' }, HOURS * 3600)}; Path=/tools/ustazai/; Max-Age=${HOURS * 3600}; HttpOnly; SameSite=Lax${url.protocol === 'https:' ? '; Secure' : ''}`);
-    return response;
-  }
+  if (path === 'ustazai/pass') return json({ ok: true });
   if (path !== 'ustazai') return err('not_found', 404);
   const task = ustazaiTask(body);
   if (!task) return err('fields');
@@ -29,16 +21,3 @@ export async function ustazaiApi(path, method, body, env, url, json, err) {
   }
 }
 
-export function isUstazaiFile(path) {
-  try { path = decodeURIComponent(path); } catch {}
-  return /^\/+tools\/+ustazai\/+app(\/|$)/i.test(path);
-}
-export async function ustazaiFile(request, env) {
-  const token = (request.headers.get('Cookie') || '').split(';').map(part => part.trim()).find(part => part.startsWith(PASS + '='))?.slice(PASS.length + 1);
-  const pass = token ? await verify(env, token) : null;
-  if (pass?.r !== 'u') return new Response('Бұл құрал тек оқытушыға ашық.', { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
-  const file = await env.ASSETS.fetch(request);
-  const response = new Response(file.body, file);
-  response.headers.set('Cache-Control', 'private, max-age=0, must-revalidate');
-  return response;
-}

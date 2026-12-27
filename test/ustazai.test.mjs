@@ -4,7 +4,6 @@ import worker from '../src/index.js';
 import { sign } from '../src/auth.js';
 import { memoryD1 } from './d1-memory.mjs';
 import { fitMinutes, normalSlide, ustazaiTask, wordList } from '../src/ustazai-ai.js';
-import { isUstazaiFile } from '../src/ustazai-api.js';
 
 const origin = 'https://classroom.test';
 const DB = memoryD1();
@@ -44,21 +43,8 @@ test('AI helper is closed to visitors and open with the teacher token', async t 
 
   assert.equal((await call('teacher/ustazai', { kind: 'lesson', topic: 'Python for', duration: 45 })).response.status, 401);
   assert.equal((await call('account/ustazai', { kind: 'quiz', topic: 'Python for' })).response.status, 404);
-  assert.equal((await file('/tools/ustazai/app/App-1.js')).status, 403);
-  assert.equal((await file('/tools/ustazai/%61pp/App-1.js')).status, 403);
-  assert.equal((await file('/tools//ustazai/app/App-1.js')).status, 403);
-
-  const pass = await call('teacher/ustazai/pass', {}, { token });
-  assert.equal(pass.response.status, 200);
-  const header = pass.response.headers.get('Set-Cookie');
-  assert.match(header, /HttpOnly/); assert.match(header, /Path=\/tools\/ustazai\//); assert.match(header, /Secure/);
-  const cookie = header.split(';')[0];
-  const opened = await file('/tools/ustazai/app/App-1.js', cookie);
-  assert.equal(opened.status, 200);
-  assert.match(opened.headers.get('Cache-Control'), /private/);
-  assert.equal((await file('/tools/ustazai/app/App-1.js', 'ustaz_pass=forged.value')).status, 403);
-  const learnerToken = await sign(env, { r: 'l' }, 600);
-  assert.equal((await file('/tools/ustazai/app/App-1.js', 'ustaz_pass=' + learnerToken)).status, 403);
+  assert.equal((await call('teacher/ustazai/pass', {})).response.status, 401);
+  assert.equal((await call('teacher/ustazai/pass', {}, { token })).response.status, 200);
 
   assert.equal((await call('teacher/ustazai', { kind: 'lesson', topic: '', duration: 45 }, { token })).response.status, 400);
   assert.equal((await call('teacher/ustazai', { kind: 'unknown', topic: 'x' }, { token })).response.status, 400);
@@ -78,6 +64,12 @@ test('task builder: languages, revision and limits', () => {
   assert.match(revise.prompt, /already has this version/); assert.match(revise.prompt, /жеңілдет/);
   assert.equal(ustazaiTask({ kind: 'test', topic: 'Су', change: 'x', current: { big: 'a'.repeat(70000) } }), null);
   assert.equal(ustazaiTask({ kind: 'questions', material: '' }), null);
+  const three = ustazaiTask({ kind: 'test', topic: 'Су', count: 5, options: '3' });
+  assert.match(three.prompt, /exactly 3 options/);
+  const q = (options, answer) => ({ text: 'Q', options, answer, explain: 'E' });
+  assert.equal(three.validate({ title: 'T', questions: [q(['a', 'b', 'c'], 2), q(['a', 'b', 'c'], 0), q(['a', 'b', 'c'], 1)] }), true);
+  assert.equal(three.validate({ title: 'T', questions: [q(['a', 'b', 'c', 'd'], 2), q(['a', 'b', 'c'], 0), q(['a', 'b', 'c'], 1)] }), false);
+  assert.match(ustazaiTask({ kind: 'test', topic: 'Су', options: 9 }).prompt, /exactly 4 options/);
   assert.equal(ustazaiTask({ kind: 'letter', material: '' }), null);
   assert.ok(ustazaiTask({ kind: 'letter', material: 'Жиналыс сенбіде' }));
   assert.ok(ustazaiTask({ kind: 'adapt', material: 'Мәтін' }));
@@ -105,6 +97,4 @@ test('slides fall back to a layout that has content', () => {
 test('word games keep single words only', () => {
   const words = wordList([{ word: 'диск' }, { word: 'Диск' }, { word: 'қатты диск' }, { word: 'ок' }, { word: 'монитор!' }, { word: 'ми-ми' }], 'word', 3, 12);
   assert.deepEqual(words.map(w => w.word), ['ДИСК', 'МОНИТОР']);
-  assert.equal(isUstazaiFile('/tools/ustazai/APP/x.js'), true);
-  assert.equal(isUstazaiFile('/tools/ustazai/assets/x.js'), false);
 });
