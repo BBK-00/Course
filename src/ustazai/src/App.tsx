@@ -99,6 +99,7 @@ export default function App() {
         <header className="topbar">
           <a className="wordmark" href="#">ЖИ көмекші</a>
           {!tool && <label className="search"><Search size={18} aria-hidden="true" /><input type="search" aria-label="Құрал іздеу" placeholder="Құрал іздеу" value={query} onChange={e => setQuery(e.target.value)} /></label>}
+          <a className="btn top-back top-home" href="/"><House size={17} aria-hidden="true" />Басты бет</a>
           {teacher ? <a className="btn top-back" href="/teacher/"><ArrowLeft size={17} aria-hidden="true" />Оқытушы панелі</a> : <a className="btn top-back" href="/teacher/?next=ustazai">Оқытушы болып кіру</a>}
         </header>
         <main ref={main} tabIndex={-1}>
@@ -112,7 +113,7 @@ export default function App() {
                 <input aria-label="Сабақ тақырыбы" maxLength={300} value={topic} onChange={e => setTopic(e.target.value)} placeholder="Мысалы: Компьютерлік желілер" />
                 <div className="row"><button className="btn primary big" type="submit" disabled={!topic.trim()}><ClipboardList size={18} aria-hidden="true" />ҚМЖ жасау</button><button className="btn big" type="button" disabled={!topic.trim()} onClick={() => open('presentation', { topic: topic.trim() })}><Presentation size={18} aria-hidden="true" />Презентация</button><button className="btn big" type="button" disabled={!topic.trim()} onClick={() => open('test', { topic: topic.trim() })}><ListChecks size={18} aria-hidden="true" />Тест</button></div>
               </form>
-              <section className="card recent"><h2>Соңғы материалдар</h2>{history.length ? <HistoryList items={history.slice(0, 5)} onRemove={id => { removeHistory(id); setHistory(readHistory()); }} /> : <p className="note">Жасаған жоспарыңыз бен слайдтарыңыз осы жерде сақталады.</p>}</section>
+              {teacher && <section className="card recent"><h2>Соңғы материалдар</h2>{history.length ? <HistoryList items={history.slice(0, 5)} onRemove={id => { removeHistory(id); setHistory(readHistory()); }} /> : <p className="note">Жасаған жоспарыңыз бен слайдтарыңыз осы жерде сақталады.</p>}</section>}
             </section>}
             {groups.filter(([id]) => found.length ? visible.some(t => t.group === id) : !group || id === group[0]).map(([id, name]) => <section key={id} className="catalog"><h2>{name}</h2><div className="tools">{visible.filter(t => t.group === id).map(t => <button key={t.id} type="button" className="tool" onClick={() => open(t.id)}><span className="tool-icon"><t.icon size={24} strokeWidth={1.7} aria-hidden="true" /></span><span><b>{t.title}</b><small>{t.text}</small></span></button>)}</div></section>)}
             {!visible.length && <section className="card empty"><h2>Мұндай құрал табылмады</h2><button className="btn" type="button" onClick={() => setQuery('')}>Іздеуді тазалау</button></section>}

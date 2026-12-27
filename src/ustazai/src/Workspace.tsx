@@ -100,10 +100,11 @@ function stripped(data: Data): Data {
 }
 
 function Empty({ tool }: { tool: string }) {
+  const teacher = useTeacher();
   const last = readHistory().filter(item => item.tool === tool).slice(0, 5);
   return <section className="card empty"><Sparkles size={30} aria-hidden="true" /><h2>Дайын материал осы жерге шығады</h2>
     <p>Тақырыпты жазып, «Жасау» батырмасын басыңыз. Нәтижені бетте түзетіп, файл етіп алуға болады.</p>
-    {last.length > 0 && <HistoryList items={last} />}</section>;
+    {teacher && last.length > 0 && <HistoryList items={last} />}</section>;
 }
 
 export const openSaved = new EventTarget();
