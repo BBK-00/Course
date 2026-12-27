@@ -1,5 +1,4 @@
 import { safeEqual } from './auth.js';
-import { ustazaiTask, runUstazaiTask } from './ustazai-ai.js';
 import { studentJournal } from './classes.js';
 import { hasLesson, gradeItem, savePractice } from './practice.js';
 
@@ -116,7 +115,7 @@ export async function accountApi(request, DB, url, env) {
     let body;
     try {
       const raw = await request.text();
-      if (raw.length > (path === 'ustazai' ? 24000 : path === 'practice' ? 9000 : 4096)) return failure('fields', 413);
+      if (raw.length > (path === 'practice' ? 9000 : 4096)) return failure('fields', 413);
       body = JSON.parse(raw);
       if (!body || typeof body !== 'object' || Array.isArray(body)) return failure('fields');
     } catch { return failure('fields'); }
@@ -125,22 +124,6 @@ export async function accountApi(request, DB, url, env) {
     if (path === 'logout') {
       if (hash) await DB.prepare('DELETE FROM learner_sessions WHERE token_hash=?').bind(hash).run();
       return json({ ok: true, account: null, courses: [] }, 200, cookie(url, '', 0));
-    }
-    if (path === 'ustazai') {
-      // Тіркелу міндетті емес: аккаунты жоқ қолданушы IP бойынша шектеледі, барлық сұрауға жалпы шек бар.
-      const account = await findAccount(DB, hash, now);
-      const task = ustazaiTask(body);
-      if (!task) return failure('fields');
-      const ip = request.headers.get('CF-Connecting-IP') || 'local';
-      const own = account ? await limit(DB, await sha256('ustazai:account:' + account.id), now, 8)
-        : await limit(DB, await sha256('ustazai:anon:' + ip), now, 20);
-      if (!own || !await limit(DB, await sha256('ustazai:ip:' + ip), now, 60) ||
-          !await limit(DB, await sha256('ustazai:all'), now, 600)) return failure('wait', 429);
-      try {
-        return json({ ok: true, data: await runUstazaiTask(env, task) });
-      } catch (error) {
-        return failure(error.kind === 'config' ? 'ai_config' : 'ai_unavailable', 503);
-      }
     }
     if (path === 'practice') {
       // Өзіндік жаттығу нәтижесі: серверде қайта тексеріліп, тек студент аккаунтына сақталады.

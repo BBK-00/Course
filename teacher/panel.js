@@ -57,6 +57,7 @@ async function loadDataLessons(){
 }
 function returnToStudio(){
   const q=new URLSearchParams(location.search);
+  if(q.get('next')==='ustazai'){location.replace('/tools/ustazai/');return true;}
   if(q.get('next')!=='studio')return false;
   const target=new URL('/teacher/studio',location.origin),id=positiveId(q.get('id')),page=q.get('page');
   if(id)target.searchParams.set('id',id);
@@ -464,7 +465,7 @@ const WINT = ['P4', 'P9', 'P10', 'P12'];   /* әр тапсырма жеке б�
 const winDef = () => ({ ...Object.fromEntries(Object.entries(taskMeta[LIVE?.session?.topic] || taskMeta.P4).filter(([, t]) => t.min).map(([n, t]) => [n, t.min])), 0: 10 });
 const WINMIN = { ...WINDEF };
 const ICONS = {
- monitor:'M3 4h18v13H3zM8 21h8M12 17v4',file:'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6',book:'M12 5C8 2 3 3 3 3v16s5-1 9 2c4-3 9-2 9-2V3s-5-1-9 2zM12 5v16',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',archive:'M3 4h18v5H3zM5 9v12h14V9M10 13h4',logout:'M9 21H4V3h5M13 8l5 4-5 4M7 12h12',menu:'M3 6h18M3 12h18M3 18h18',external:'M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7',check:'M4 12l5 5L20 6',alert:'M12 8v5M12 17h.01M12 3l10 18H2z',chart:'M4 21V10M10 21V3M16 21v-7M22 21H1',code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',search:'M21 21l-6-6M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14',copy:'M8 8h13v13H8zM16 8V3H3v13h5',download:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',clock:'M12 7v5l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20',arrow:'M9 5l7 7-7 7'
+ monitor:'M3 4h18v13H3zM8 21h8M12 17v4',file:'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6',book:'M12 5C8 2 3 3 3 3v16s5-1 9 2c4-3 9-2 9-2V3s-5-1-9 2zM12 5v16',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',archive:'M3 4h18v5H3zM5 9v12h14V9M10 13h4',logout:'M9 21H4V3h5M13 8l5 4-5 4M7 12h12',menu:'M3 6h18M3 12h18M3 18h18',external:'M14 3h7v7M21 3l-11 11M10 3H3v18h18v-7',check:'M4 12l5 5L20 6',alert:'M12 8v5M12 17h.01M12 3l10 18H2z',chart:'M4 21V10M10 21V3M16 21v-7M22 21H1',code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',search:'M21 21l-6-6M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14',copy:'M8 8h13v13H8zM16 8V3H3v13h5',download:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',clock:'M12 7v5l3 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20',arrow:'M9 5l7 7-7 7',sparkles:'M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'
 };
 function icon(name){ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','icon');s.setAttribute('aria-hidden','true');const p=document.createElementNS(s.namespaceURI,'path');p.setAttribute('d',ICONS[name]||ICONS.file);s.append(p);return s; }
 document.querySelectorAll('[data-icon]').forEach(e=>e.replaceWith(icon(e.dataset.icon)));

@@ -3,7 +3,6 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import tailwind from '@tailwindcss/vite';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const outDir = resolve(root, '../../tools/ustazai');
@@ -15,10 +14,13 @@ const models = [
 export default defineConfig({
   root,
   base: '/tools/ustazai/',
-  resolve: { alias: { '@': root } },
-  build: { outDir, emptyOutDir: true },
+  build: {
+    outDir, emptyOutDir: true, chunkSizeWarningLimit: 1600,
+    /* app/ ішіндегі файлдарды сервер тек оқытушыға береді (src/ustazai-api.js). assets/ — бәріне ашық кіреберіс. */
+    rollupOptions: { output: { entryFileNames: 'assets/[name]-[hash].js', chunkFileNames: 'app/[name]-[hash].js', assetFileNames: 'assets/[name]-[hash][extname]' } }
+  },
   plugins: [
-    react(), tailwind(),
+    react(),
     {
       name: 'camera-model-assets',
       closeBundle() {

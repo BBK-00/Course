@@ -1,5 +1,6 @@
 /* Сабақ жүйесінің API-ы (Cloudflare Worker + D1). Статикалық сайтты ASSETS беріп тұрады. */
 import { sign, verify, safeEqual, bearer, liveCode } from './auth.js';
+import { ustazaiApi, ustazaiFile, isUstazaiFile } from './ustazai-api.js';
 import { dataFor, stampOf, buildFile, gradeFile } from './excel.js';
 import { TOPICS, MAX, MAXT, autoScore, aiGrade, compute, variantOf, sysText, outOk } from './grading.js';
 import { drainHomeworkQueue } from './homework-queue.js';
@@ -84,6 +85,7 @@ export default {
     }
     if (/^\/(c|media)(\/|$)/.test(url.pathname) || url.pathname === '/api/pub/lessons') { try { await ensureSchema(env.DB); const r = await studioPublic(request, env, url); if (r) return r; } catch (e) { return new Response('server', { status: 500 }); } }
     if (request.method === 'GET' && /^\/(python|scratch|sandyq-adister|akt)\/[\w-]+$/.test(url.pathname)) { try { await ensureSchema(env.DB); const r = await servePage(request, env, url); if (r) return r; } catch (e) {} }
+    if (isUstazaiFile(url.pathname)) { try { return await ustazaiFile(request, env); } catch (e) { return new Response('server', { status: 500 }); } }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
       await ensureSchema(env.DB);
@@ -528,6 +530,7 @@ async function studentState(env, ses_id, st_id) {
 async function teacher(path, method, b, env, ctx, url) {
   const DB = env.DB;
 
+  if (path === 'ustazai' || path.startsWith('ustazai/')) return ustazaiApi(path, method, b, env, url, json, err);
   if (path === 'progress' || path.startsWith('progress/')) return progressApi(path, method, b, env, url, json, err);
   if (path === 'classes' || path.startsWith('classes/')) return classesApi(path, method, b, env, url, json, err);
   if (path === 'python-report' || path.startsWith('python-report/')) return pythonReport(path, method, b, env, url, json, err);

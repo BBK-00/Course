@@ -1,5 +1,5 @@
 import { accountMessages as messages, createLearnerAuth, learnerAccount as api } from './learner-auth.js?v=1';
-import { APPS } from './apps.js?v=3';
+import { APPS } from './apps.js?v=4';
 import { navIcon } from './nav-icons.js?v=1';
 
 const courses = {
@@ -45,7 +45,7 @@ nav.append(
   make('nav', {class:'learner-nav-group','aria-label':'Оқу кеңістігі'}, homeLink, savedLink),
   // Сервистер: assets/apps.js тізімінен (AI көмекші, Жарыстар, ...)
   make('nav', {class:'learner-nav-group learner-apps-nav','aria-label':'Сервистер'}, make('span', {class:'learner-nav-caption'}, 'Сервистер'),
-    ...APPS.filter(a => a.student).map(a => navLink(a.name, a.student, a.icon ? {icon:a.icon,tone:a.tone} : a.mark, a.student.startsWith('/') && location.pathname.startsWith(a.student)))),
+    ...APPS.filter(a => a.student).map(a => navLink(a.studentName || a.name, a.student, a.icon ? {icon:a.icon,tone:a.tone} : a.mark, a.student.startsWith('/') && location.pathname.startsWith(a.student)))),
   make('div', {class:'learner-nav-foot'}, navLink('Оқытушы панелі', '/teacher/', {icon:'teacher',tone:'emerald'}))
 );
 nav.after(overlay);

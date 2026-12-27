@@ -25,7 +25,7 @@ async function nextKey(env, count) {
 export async function geminiJson(env, parts, schema, options = {}) {
   const keys = geminiKeys(env);
   if (!keys.length) throw new GeminiError('config');
-  const models = [...new Set([options.model || env.GEMINI_MODEL || 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'])];
+  const models = options.models || [...new Set([options.model || env.GEMINI_MODEL || 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest'])];
   const start = await nextKey(env, keys.length), began = Date.now(), attempts = [], badKeys = new Set();
   const budget = options.budgetMs || 28000, timeout = options.timeoutMs || 8000;
   let kind = 'unavailable';
@@ -41,9 +41,9 @@ export async function geminiJson(env, parts, schema, options = {}) {
           method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': keys[index] },
           signal: AbortSignal.timeout(Math.min(timeout, remaining)),
           body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: {
-            temperature: 0.2, responseMimeType: 'application/json', responseSchema: schema,
+            temperature: options.temperature ?? 0.2, responseMimeType: 'application/json', responseSchema: schema,
             maxOutputTokens: options.maxOutputTokens || 1800,
-            ...(/^gemini-2\.5-flash/.test(model) ? { thinkingConfig: { thinkingBudget: 0 } } : {})
+            ...(/^gemini-2\.5-flash/.test(model) ? { thinkingConfig: { thinkingBudget: options.thinkingBudget || 0 } } : {})
           } })
         });
         status = res.status;
@@ -67,6 +67,7 @@ export async function geminiJson(env, parts, schema, options = {}) {
         if (error instanceof GeminiError) throw error;
         kind = error.name === 'TimeoutError' || error.name === 'AbortError' ? 'timeout' : status === 200 ? 'invalid_response' : 'unavailable';
         if (!status) attempts.push({ key: index + 1, model, status: 0, error: kind });
+        if (options.models && kind === 'timeout') break; // Баяу модельді басқа кілтпен күтпей, келесі модельге өтеміз.
       }
     }
   }

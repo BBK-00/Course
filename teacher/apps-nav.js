@@ -1,5 +1,5 @@
 /* Оқытушы панеліндегі «Тағы» бетінің сервистері: assets/apps.js тізімінен құралады. */
-import { APPS } from '../assets/apps.js?v=3';
+import { APPS } from '../assets/apps.js?v=4';
 import { navIcon } from '../assets/nav-icons.js?v=1';
 
 const slot = document.getElementById('appsNav');
