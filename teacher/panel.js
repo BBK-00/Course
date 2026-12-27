@@ -579,7 +579,7 @@ let headingShape='';
 function renderHeading(){
   const se=LIVE?.session,ti=tinfo(se?.topic);
   const titles={progress:'Топты талдау',homework:'Үй жұмысы',journal:'Журнал',roster:'Топтар',archive:'Сабақтар архиві',more:'Тағы'};
-  const subtitles={progress:'Көрсеткіштер, диаграммалар және келесі 2 сабаққа болжам',homework:'Студент жұмыстары мен оқытушы бағасы',journal:'Күндер, баллдар, ж/с белгілері және орташа бір кестеде',roster:'Топ, пән, студенттер және олардың аккаунттары',archive:'Өткен сабақтардың жұмыстары мен талдауы',more:'Сирек қолданылатын бөлімдер мен сілтемелер'};
+  const subtitles={progress:'Журнал бойынша РД, қатысу және әр студенттің деңгейі',homework:'Студент жұмыстары мен оқытушы бағасы',journal:'Күндер, баллдар, ж/с белгілері және орташа бір кестеде',roster:'Топ, пән, студенттер және олардың аккаунттары',archive:'Өткен сабақтардың жұмыстары мен талдауы',more:'Сирек қолданылатын бөлімдер мен сілтемелер'};
   const title=route==='live'?(lessonPending?'Сабақ басталды':se&&(se.status==='open'||VIEW)?ti.title:'Сабақты бастау'):titles[route];
   const subtitle=route==='live'?(VIEW&&se?'Архивтегі сабақ · '+fdate(se.created_at):se?.status==='open'?(LIVE.groups.map(g=>g.name).join(', ')+' · '+allStudents().length+' студент'):'Пәнді, тақырыпты және топты таңдаңыз.'):subtitles[route];
   /* Ашық сабақ жоқта бастау формасы беттің өзінде тұр: таңдау жолағы мен батырманы қайталамаймыз */
