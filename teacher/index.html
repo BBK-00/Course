@@ -7,14 +7,15 @@
 <title>Оқытушы панелі</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="panel-base.css?v=2">
-<link rel="stylesheet" href="dashboard.css?v=20261227">
-<link rel="stylesheet" href="insights.css?v=9">
-<link rel="stylesheet" href="python-report.css?v=4">
-<link rel="stylesheet" href="workspace.css?v=3">
-<link rel="stylesheet" href="classes.css?v=4">
-<link rel="stylesheet" href="panel-theme.css?v=20261227-3">
-<link rel="stylesheet" href="analysis-board.css?v=2">
+<link rel="stylesheet" href="panel-base.css?v=20261228">
+<link rel="stylesheet" href="dashboard.css?v=20261228">
+<link rel="stylesheet" href="insights.css?v=20261228">
+<link rel="stylesheet" href="python-report.css?v=20261228">
+<link rel="stylesheet" href="workspace.css?v=20261228">
+<link rel="stylesheet" href="classes.css?v=20261228">
+<link rel="stylesheet" href="panel-theme.css?v=20261228">
+<link rel="stylesheet" href="analysis-board.css?v=3">
+<link rel="stylesheet" href="panel-shell.css?v=1">
 </head>
 <body class="teacher-dashboard">
 <main id="login" class="login teacher-login">
@@ -34,29 +35,30 @@
   </section>
 </main>
 <div id="app" hidden>
-  <aside class="dash-sidebar" id="sidebar" aria-label="Негізгі мәзір">
-    <a href="../" class="dash-brand"><img src="/assets/learning-art/logo.webp" alt=""><span class="nav-label">Оқытушы панелі</span></a>
-    <button class="sidebar-collapse icon-btn" id="collapseSidebar" type="button" aria-label="Мәзірді жинау" aria-expanded="true">«</button>
-    <nav id="mainNav">
-      <button class="dash-nav" type="button" data-route="live" title="Сабақ"><span data-icon="monitor"></span><span class="nav-label">Сабақ</span><span class="nav-count hw-count" hidden></span></button>
-      <button class="dash-nav" type="button" data-route="journal" title="Журнал"><span data-icon="book"></span><span class="nav-label">Журнал</span></button>
-      <button class="dash-nav" type="button" data-route="progress" title="Талдау"><span data-icon="chart"></span><span class="nav-label">Талдау</span></button>
-      <button class="dash-nav" type="button" data-route="more" title="Тағы"><span data-icon="menu"></span><span class="nav-label">Тағы</span></button>
+  <header class="rail" id="sidebar">
+    <a class="rail-logo" href="/" aria-label="Курстар сайты"><img src="/assets/learning-art/logo.webp" alt=""></a>
+    <nav id="mainNav" class="rail-nav" aria-label="Негізгі мәзір">
+      <button class="rail-item" type="button" data-route="live"><span data-icon="monitor"></span><span class="rail-name">Сабақ</span></button>
+      <button class="rail-item" type="button" data-route="homework"><span data-icon="file"></span><span class="rail-name">Үй жұмысы</span><b class="nav-count hw-count" hidden></b></button>
+      <button class="rail-item" type="button" data-route="journal"><span data-icon="book"></span><span class="rail-name">Журнал</span></button>
+      <button class="rail-item" type="button" data-route="roster"><span data-icon="users"></span><span class="rail-name">Топтар</span></button>
+      <button class="rail-item" type="button" data-route="progress"><span data-icon="chart"></span><span class="rail-name">Талдау</span></button>
+      <button class="rail-item" type="button" data-route="archive"><span data-icon="archive"></span><span class="rail-name">Архив</span></button>
+      <button class="rail-item" type="button" data-route="more"><span data-icon="menu"></span><span class="rail-name">Тағы</span></button>
     </nav>
-    <div class="sidebar-bottom"><span class="teacher-avatar">БҚ</span><span class="nav-label"><b>Оқытушы</b></span><button id="bOut" class="icon-btn" type="button" title="Шығу" aria-label="Шығу"><span data-icon="logout"></span></button></div>
-  </aside>
-  <button class="sidebar-shade" id="sidebarShade" aria-label="Мәзірді жабу" hidden></button>
+    <button id="bOut" class="rail-item rail-out" type="button"><span data-icon="logout"></span><span class="rail-name">Шығу</span></button>
+  </header>
   <div class="dash-workspace">
-    <header class="dash-topbar"><button id="mobileMenu" class="icon-btn" type="button" aria-label="Мәзірді ашу" aria-expanded="false"><span data-icon="menu"></span></button><div id="contextBar" class="context-bar"></div>
-      <nav id="topnav" class="top-actions" hidden><span id="lessonStatus" class="status-pill"></span><a href="#" id="bLesson" class="btn sm" title="Сабақ бетін ашу"><span data-icon="external"></span><span class="action-label">Сабақ беті</span></a><button id="projectorButton" type="button" class="btn sm"><span data-icon="monitor"></span><span class="action-label">Проектор</span></button></nav>
-    </header>
-    <main class="dash-main" id="mainContent"><nav id="sectionTabs" class="section-tabs" aria-label="Бөлім ішінде" hidden></nav><div id="pageHeading" class="page-heading"></div>
+    <div class="topbar"><span class="wordmark">Оқытушы</span><nav id="topLinks" class="top-links" aria-label="Бөлімдер"><button type="button" data-route="live">Сабақ</button><button type="button" data-route="homework">Үй жұмысы</button><button type="button" data-route="journal">Журнал</button><button type="button" data-route="roster">Топтар</button><button type="button" data-route="progress">Талдау</button><button type="button" data-route="archive">Архив</button></nav>
+      <div class="top-actions"><div id="topnav" class="top-actions" hidden><span id="lessonStatus" class="status-pill"></span><a href="#" id="bLesson" class="btn">Сабақ беті</a><button id="projectorButton" type="button" class="btn">Проектор</button></div><button id="topCta" type="button" class="btn primary" hidden>Жаңа сабақ</button></div>
+    </div>
+    <main class="dash-main" id="mainContent"><div id="contextBar" class="context-bar"></div><div id="pageHeading" class="page-heading"></div>
       <div class="tabs lesson-tabs" id="tabs" role="tablist" aria-label="Сабақ бөлімдері"><button class="tab on" type="button" role="tab" data-t="live">Барысы</button><button class="tab" type="button" role="tab" data-t="analysis">Талдау</button><button class="tab" type="button" role="tab" data-t="wrap">Бекіту</button><button class="tab" type="button" role="tab" data-t="plan">Жоспар</button></div>
       <section class="sec on" id="s-live" aria-label="Сабақ барысы"></section><section class="sec" id="s-analysis" aria-label="Талдау"></section><section class="sec" id="s-wrap" aria-label="Бекіту"></section><section class="sec" id="s-plan" aria-label="Сабақ жоспары"></section><section class="sec" id="s-roster" aria-label="Топтар"></section><section class="sec" id="s-journal" aria-label="Журнал"></section><section class="sec" id="s-archive" aria-label="Архив"></section><section class="sec" id="s-homework" aria-label="Үй жұмысы"></section>
-      <section class="sec" id="s-more" aria-label="Тағы"><div class="more-list"><div id="appsNav" class="apps-nav"></div>
+      <section class="sec" id="s-more" aria-label="Тағы"><div class="more-list"><button type="button" class="more-link phone-only" data-route="roster"><span data-icon="users"></span><span><b>Топтар</b><small>Топ, студенттер және аккаунттар</small></span></button><button type="button" class="more-link phone-only" data-route="archive"><span data-icon="archive"></span><span><b>Архив</b><small>Өткен сабақтар</small></span></button><div id="appsNav" class="apps-nav"></div>
         <a class="more-link" href="/tools/"><span data-icon="external"></span><span><b>Көмекші құралдар</b><small>Сабаққа қосымша құралдар</small></span></a>
         <a class="more-link" href="/#subjects"><span data-icon="book"></span><span><b>Курстар сайты</b><small>Студенттер көретін сайт</small></span></a>
-        <a class="more-link" href="/teacher/studio"><span data-icon="code"></span><span><b>Курс студиясы</b><small>Жаңа сабақ мәтінін құрастыру</small></span></a></div></section>
+        <a class="more-link" href="/teacher/studio"><span data-icon="code"></span><span><b>Курс студиясы</b><small>Жаңа сабақ мәтінін құрастыру</small></span></a><button type="button" class="more-link phone-only" id="moreOut"><span data-icon="logout"></span><span><b>Шығу</b><small>Оқытушы панелінен шығу</small></span></button></div></section>
       <section class="sec" id="s-progress" aria-label="Үлгерім"></section>
     </main>
     <footer class="dash-sync" id="syncStatus" role="status"><i></i><span>Деректерді жүктеу…</span></footer>
@@ -70,8 +72,9 @@
 <script src="archive.js?v=3"></script>
 <script src="classes.js?v=8"></script>
 <script src="analysis.js?v=20261227"></script>
-<script src="insights.js?v=16"></script>
-<script src="panel.js?v=12"></script>
+<script src="insights.js?v=17"></script>
+<script src="home.js?v=1"></script>
+<script src="panel.js?v=13"></script>
 <script type="module" src="apps-nav.js?v=4"></script>
 </body>
 </html>

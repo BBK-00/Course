@@ -317,7 +317,7 @@ const FACES = ['😟', '😕', '😐', '🙂', '😀'];
 let WR = null, spinning = false, qi = 0, picked = null, rot = 0, wnote = '', PICKED = new Set(), NOREP = true, pickSes = 0;
 async function loadWrap(){ if (spinning) return; const [c, fb] = await Promise.all([api('consolidate' + sessionQuery()), api('feedback' + sessionQuery())]); if (c.ok && fb.ok) { WR = { c, fb }; renderWrap(); } }
 setInterval(() => { if (TOK && !document.hidden && TAB === 'wrap' && !spinning && !picked) loadWrap(); }, 10000);
-const COLORS = ['#2563EB', '#16A34A', '#F59E0B', '#DC2626', '#7C3AED', '#0891B2', '#EA580C', '#DB2777', '#4F46E5', '#65A30D'];
+const COLORS = ['#4b806c', '#a0694f', '#55788f', '#8a7440', '#6f6a93', '#5f7f45', '#97607a', '#3d7f86', '#7d6a58', '#5a6a64'];
 function drawWheel(cv, names){
   const S = 760, cx = S / 2, ctx = cv.getContext('2d'), n = names.length, seg = 2 * Math.PI / n;
   cv.width = S; cv.height = S; ctx.clearRect(0, 0, S, S);
@@ -482,19 +482,18 @@ function currentTask(){if(!LIVE?.session)return null;const ti=tinfo(LIVE.session
 function studentState(s){if(!s.present)return ['Кірмеді','muted'];const n=currentTask(),ts=s.tasks||{};if(Object.values(ts).some(t=>t.pending))return ['Тексерілуде','muted'];if(n&&ts[n]?.sent&&ts[n].pts<ts[n].max*.5)return ['Қате бар','warn'];if(n&&ts[n]?.sent)return ['Жіберді','ok'];const ns=TL(tinfo(LIVE.session.topic)).filter(k=>!WINT.includes(LIVE.session.topic)||k!==5);if(ns.every(k=>ts[k]?.done||ts[k]?.sent&&ts[k].pts>=ts[k].max))return ['Аяқтады','ok'];return ['Орындауда',''];}
 const lessonTabs=['live','analysis','wrap','plan'];
 const workspaceTabs=[...lessonTabs,'homework','journal','roster','archive','progress','more'];
-/* Мәзірдің төрт бөлімі және олардың ішкі беттері. Архивтен ашылған сабақ «Талдау» бөліміне жатады. */
-const sections={live:[['live','Сабақ'],['homework','Үй жұмысы']],journal:[['journal','Журнал'],['roster','Топтар']],progress:[['progress','Топты талдау'],['archive','Сабақ архиві']],more:[]};
 let homeworkCount=0;
 const openRoute=next=>next==='live'&&VIEW?selectSession(0):goTab(next);
+/* Архивтен ашылған сабақ мәзірде «Архив» болып белгіленеді */
 function renderSection(){
-  const page=route==='live'&&VIEW?'archive':route,section=Object.keys(sections).find(k=>k===page||sections[k].some(([r])=>r===page))||'live';
-  document.querySelectorAll('#mainNav .dash-nav').forEach(button=>{
-    const on=button.dataset.route===section;button.classList.toggle('on',on);button.setAttribute('aria-current',on?'page':'false');
+  const page=route==='live'&&VIEW?'archive':route;
+  document.querySelectorAll('#mainNav [data-route],#topLinks [data-route]').forEach(button=>{
+    const on=button.dataset.route===page;button.classList.toggle('on',on);on?button.setAttribute('aria-current','page'):button.removeAttribute('aria-current');
   });
-  const pages=sections[section],host=$('#sectionTabs');host.hidden=!pages.length;
-  host.replaceChildren(...pages.map(([r,text])=>h('button',{type:'button',class:r===page?'on':'','aria-current':r===page?'page':'false','data-page':r,on:{click:()=>openRoute(r)}},[text,r==='homework'?h('span',{class:'nav-count hw-count'}):''])));
+  const cta=$('#topCta');cta.hidden=page==='live';cta.textContent=!VIEW&&LIVE?.session?.status==='open'?'Ашық сабақ':'Жаңа сабақ';
   paintHomeworkCount();
 }
+function setHomeworkCount(rows){homeworkCount=rows.filter(r=>r.teacher_score===null).length;paintHomeworkCount();}
 function paintHomeworkCount(){document.querySelectorAll('.hw-count').forEach(e=>{e.textContent=String(homeworkCount);e.hidden=!homeworkCount;e.title='Тексерілмеген үй жұмысы: '+homeworkCount;});}
 const workspaceFilters={};
 const positiveId=value=>Number.isSafeInteger(Number(value))&&Number(value)>0?Number(value):0;
@@ -543,17 +542,12 @@ async function restoreWorkspace(){
   if(!LIVE)await loadLive();
   if(TOK)goTab(dest.tab,{filters:dest.filters,write:'none'});
 }
-function mobileClose(){document.body.classList.remove('menu-open');$('#mobileMenu').setAttribute('aria-expanded','false');$('#sidebarShade').hidden=true;}
-$('#collapseSidebar').onclick=()=>{const x=document.body.classList.toggle('sidebar-collapsed');$('#collapseSidebar').textContent=x?'»':'«';$('#collapseSidebar').setAttribute('aria-expanded',String(!x));try{localStorage.setItem('teacher-sidebar',x?'1':'0');}catch{}};
-try{if(localStorage.getItem('teacher-sidebar')==='1')$('#collapseSidebar').click();}catch{}
-$('#mobileMenu').onclick=()=>{const x=document.body.classList.toggle('menu-open');$('#sidebarShade').hidden=!x;$('#mobileMenu').setAttribute('aria-expanded',String(x));};$('#sidebarShade').onclick=mobileClose;
 $('#projectorButton').onclick=()=>{if(!LIVE?.session||LIVE.session.status!=='open')return toast('Проектор үшін алдымен сабақты бастаңыз.');openPj();$('#pjX').focus();};
 function goTab(next,{filters,write='push'}={}){
   if(selectingSession){selectingSession=false;sessionSelection++;}
   route=lessonTabs.includes(next)?'live':next;
   TAB=next;
   if(filters)workspaceFilters[next]=filters;
-  mobileClose();
   renderSection();
   document.querySelectorAll('#tabs .tab').forEach(button=>{
     button.classList.toggle('on',button.dataset.t===TAB);
@@ -562,7 +556,7 @@ function goTab(next,{filters,write='push'}={}){
   document.querySelectorAll('.sec').forEach(section=>section.classList.toggle('on',section.id==='s-'+TAB));
   $('#tabs').hidden=route!=='live';
   rememberUI(write);renderHeading();
-  if(TAB==='live')renderLive();
+  if(TAB==='live'){if(liveShape==='empty')home().refresh();renderLive();}
   if(TAB==='analysis')renderAnalysis(true);
   if(TAB==='wrap'){setQuestions();loadWrap();}
   if(TAB==='plan')loadPlan();
@@ -572,14 +566,15 @@ function goTab(next,{filters,write='push'}={}){
   if(TAB==='homework')loadHomework();
   if(TAB==='progress')loadProgress();
 }
-document.querySelectorAll('#mainNav [data-route]').forEach(b=>{
+$('#topCta').onclick=()=>openRoute('live');$('#moreOut').onclick=()=>$('#bOut').click();
+document.querySelectorAll('#mainNav [data-route],#topLinks [data-route],#s-more [data-route]').forEach(b=>{
   b.onclick=()=>openRoute(b.dataset.route);
 });
 document.querySelectorAll('#tabs [data-t]').forEach(b=>b.onclick=()=>goTab(b.dataset.t));
 function newLesson(choice={}){if(lessonStarting||lessonPending){toast('Сабақ деректері жүктелуде. Сәл күтіңіз.');return;}$('#newLessonBody').replaceChildren(startCard(choice));$('#newLessonDialog').hidden=false;$('#newLessonBody select')?.focus();}
 function closeNewLesson(){$('#newLessonDialog').hidden=true;}
 $('#closeNewLesson').onclick=closeNewLesson;$('#newLessonDialog').onclick=e=>{if(e.target.id==='newLessonDialog')closeNewLesson();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){mobileClose();closeNewLesson();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNewLesson();});
 let headingShape='';
 function renderHeading(){
   const se=LIVE?.session,ti=tinfo(se?.topic);
@@ -604,8 +599,7 @@ function renderHeading(){
           const j=await api('session/close',{});
           if(j.ok){SESS.t=0;await loadLive(true);toast('Сабақ сақталды. Нәтижені архивтен көре аласыз.');}
         },'danger'));
-        if(idle)acts.append(btn('Сабақ бетін ашу',()=>$('#bLesson').click()));
-        else acts.append(btn('Жаңа сабақ',()=>newLesson(),'primary'));
+        if(!idle)acts.append(btn('Жаңа сабақ',()=>newLesson(),'primary'));
       }
     }
     $('#pageHeading').replaceChildren(h('div',{},[h('h1',{text:title}),h('p',{text:subtitle})]),acts);
@@ -613,7 +607,9 @@ function renderHeading(){
   const status=$('#lessonStatus');
   status.textContent=lessonPending?'Жүктелуде':VIEW?'Архив':se?.status==='open'?'Сабақ жүріп жатыр':'Ашық сабақ жоқ';
   status.classList.toggle('archived',!!VIEW||se?.status!=='open');
-  $('#topnav').hidden=route!=='live'||idle;renderContext();
+  document.body.classList.toggle('is-home',idle);
+  status.hidden=idle;$('#projectorButton').hidden=!!VIEW||se?.status!=='open';
+  $('#topnav').hidden=route!=='live';renderContext();
 }
 function renderContext(){
   const se=LIVE?.session,ti=tinfo(se?.topic),groups=LIVE?.allGroups||[];
@@ -684,7 +680,9 @@ async function loadLive(force=false){
 }
 setInterval(()=>{if(TOK&&!document.hidden&&route==='live')loadLive();},4000);
 setInterval(()=>{if(TOK&&!document.hidden&&LIVE){tickTimer();tickDashboard();}},1000);
-function renderLive(){if(!LIVE)return;const root=$('#s-live'),se=LIVE.session,display=se&&(se.status==='open'||VIEW);renderHeading();if(lessonPending){root.replaceChildren(h('div',{class:'card'},[h('h2',{text:'Сабақ басталды'}),h('p',{class:'sub',text:'Сабақ деректері жүктелуде. Байланыс қалпына келгенде панель өзі жаңарады.'}),btn('Қайта жүктеу',()=>loadLive(true))]));return;}if(!display){const k='empty';if(liveShape!==k){liveShape=k;root.replaceChildren(startCard(),se?h('div',{class:'card last-lesson'},[h('div',{},[h('h2',{text:'Соңғы сабақ'}),h('p',{class:'sub',text:tname(se.topic)+' · '+fdate(se.created_at)})]),btn('Нәтижесін қарау',()=>selectSession(se.id))]):h('p',{class:'sub',text:'Сабақтарыңыз бен студенттеріңіздің нәтижелері осы жерде сақталады.'}));}return;}const ti=tinfo(se.topic),shape=[se.id,VIEW,se.status,ti.tasks].join('|');if(liveShape!==shape){liveShape=shape;controlShape='';root.replaceChildren(h('div',{class:'live-metrics',id:'liveMetrics'}),h('div',{class:'live-control-grid'},[h('div',{class:'control-panel',id:'taskControls'}),h('div',{class:'entry-panel',id:'entryPanel'})]),makeRoster());if(se.topic==='P8'){const det=h('details',{class:'card',id:'pairDetails'},[h('summary',{text:'Жұптық жұмыс · Сандық'}),h('div',{id:'pairHost'})]);root.append(det);}}updateMetrics();updateControls();updateEntry();updateRoster();if(se.topic==='P8'){const host=$('#pairHost'),det=$('#pairDetails');if(det.open){const signature=JSON.stringify([LIVE.pairs,LIVE.free]);if(host.dataset.sig!==signature&&!host.contains(document.activeElement)){host.dataset.sig=signature;host.replaceChildren(pairCard(se));}}}tickDashboard();}
+let homePanel;
+function home(){return homePanel||(homePanel=window.TeacherHome({h,btn,api,topicName:t=>tinfo(t).title,dateText:fdate,openLesson:id=>selectSession(id,{tab:'analysis'}),openHomework:r=>openDetail(r.session_id,r.student_id,5),go:goTab,groups:startGroups,onHomework:setHomeworkCount}));}
+function renderLive(){if(!LIVE)return;const root=$('#s-live'),se=LIVE.session,display=se&&(se.status==='open'||VIEW);renderHeading();if(lessonPending){root.replaceChildren(h('div',{class:'card'},[h('h2',{text:'Сабақ басталды'}),h('p',{class:'sub',text:'Сабақ деректері жүктелуде. Байланыс қалпына келгенде панель өзі жаңарады.'}),btn('Қайта жүктеу',()=>loadLive(true))]));return;}if(!display){const k='empty';if(liveShape!==k){liveShape=k;root.replaceChildren(home().view(startCard(),se));}return;}const ti=tinfo(se.topic),shape=[se.id,VIEW,se.status,ti.tasks].join('|');if(liveShape!==shape){liveShape=shape;controlShape='';root.replaceChildren(h('div',{class:'live-metrics',id:'liveMetrics'}),h('div',{class:'live-control-grid'},[h('div',{class:'control-panel',id:'taskControls'}),h('div',{class:'entry-panel',id:'entryPanel'})]),makeRoster());if(se.topic==='P8'){const det=h('details',{class:'card',id:'pairDetails'},[h('summary',{text:'Жұптық жұмыс · Сандық'}),h('div',{id:'pairHost'})]);root.append(det);}}updateMetrics();updateControls();updateEntry();updateRoster();if(se.topic==='P8'){const host=$('#pairHost'),det=$('#pairDetails');if(det.open){const signature=JSON.stringify([LIVE.pairs,LIVE.free]);if(host.dataset.sig!==signature&&!host.contains(document.activeElement)){host.dataset.sig=signature;host.replaceChildren(pairCard(se));}}}tickDashboard();}
 function updateMetrics(){const all=allStudents(),pres=all.filter(s=>s.present),n=currentTask(),ti=tinfo(LIVE.session.topic),ns=TL(ti);const max=(ti.att||0)+ns.reduce((a,k)=>a+(all[0]?.tasks?.[k]?.max||meta(k).max||0),0)||100;const avg=pres.length?Math.round(pres.reduce((sum,s)=>sum+(s.total||0),0)/pres.length):null;const sent=pres.filter(s=>n?s.tasks?.[n]?.sent:Object.values(s.tasks||{}).some(t=>t.sent)).length;const attention=pres.filter(s=>studentState(s)[1]==='warn').length;const values=[['users','Қатысты',pres.length,all.length],['check',n?n+'-тапсырманы жіберді':'Жауап жіберді',sent,pres.length],['alert','Қате бар',attention,null],['chart','Орташа балл',avg,max]];const host=$('#liveMetrics');values.forEach(([ic,label,value,den],i)=>{let c=host.children[i];if(!c){c=h('div',{class:'metric'+(i===2?' warn':'')},[icon(ic),h('div',{},[h('small'),h('strong')])]);host.append(c);}c.querySelector('small').textContent=label;c.querySelector('strong').replaceChildren(String(value??'—'),den!==null?h('span',{class:'den',text:' / '+den}):'');});}
 async function winAction(n,action,minutes){if(winBusy)return;winBusy=true;try{if(action==='start'&&taskState(n)==='done'&&!confirm(n===0?'Қатемен жұмысты қайта ашасыз ба?':n>10?(n-10)+'-тапсырманың қатемен жұмысын қайта ашасыз ба?':n+'-тапсырманы қайта ашасыз ба? Бұрынғы жауаптар сақталады.'))return;const running=Object.keys(LIVE.pywins||{}).map(Number).filter(k=>k!==5&&k!==n&&taskState(k)==='work');if(action==='start'&&running.length&&LIVE.session.topic!=='P12'){if(!confirm('Алдыңғы кезеңді аяқтап, келесі кезеңді бастайсыз ба?'))return;for(const k of running){const end=await api('pywin',{task:k,action:'stop'});if(!end.ok)return;}}const j=await api('pywin',{task:n,action,minutes:minutes||WINMIN[n]});if(j.ok){controlShape='';await loadLive(true);toast(action==='start'?'Кезең басталды. Студент беті өзі жаңарады.':action==='stop'?'Кезең аяқталды. Жауаптар сақталды.':'Уақыт қосылды.');}}finally{winBusy=false;}}
 function cfgPanel(){
@@ -876,7 +874,7 @@ closeDetail=function(){
   }
 };
 window.addEventListener('beforeunload',e=>{if(detailDirty){e.preventDefault();e.returnValue='';}});
-async function loadHomeworkBadge(){const j=await api('homework');if(j.ok){homeworkCount=j.rows.filter(r=>r.teacher_score===null).length;paintHomeworkCount();}}
+async function loadHomeworkBadge(){const j=await api('homework');if(j.ok){setHomeworkCount(j.rows);}}
 setInterval(()=>{if(!TOK||document.hidden)return;if(TAB==='homework')loadHomework();else loadHomeworkBadge();},30000);
 window.addEventListener('popstate',()=>{if(TOK)restoreWorkspace();});
 if(TOK){if(!returnToStudio())start();}else localLogin();

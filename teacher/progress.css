@@ -62,21 +62,21 @@
 }
 .progress-modes {
   padding: 4px;
-  border: 1px solid #dbe9f0;
+  border: 1px solid #e0ebe7;
   border-radius: 12px;
-  background: #eaf3f7;
+  background: #edf4f1;
 }
 .progress-modes .btn {
   border-color: transparent;
   background: transparent;
   box-shadow: none;
-  color: #3f5470;
+  color: #4a655b;
 }
 .progress-modes .btn[aria-pressed="true"] {
-  border-color: #d5e6ee;
+  border-color: #dbe8e3;
   background: #fff;
-  box-shadow: 0 1px 3px #00685f12;
-  color: #008578;
+  box-shadow: 0 1px 3px #3a6b5b12;
+  color: #4b806c;
 }
 .progress-metrics {
   display: grid;
@@ -86,14 +86,14 @@
 }
 .progress-metrics > div {
   padding: 13px 14px;
-  border: 1px solid #e3eef4;
+  border: 1px solid #e7f0ed;
   border-radius: 10px;
-  background: #f9fdfc;
+  background: #fafcfb;
 }
 .progress-metrics dt {
   font-size: 13px;
   font-weight: 650;
-  color: #405473;
+  color: #4b685d;
 }
 .progress-metrics dd {
   display: grid;
@@ -104,26 +104,26 @@
   font-size: clamp(21px, 2.7vw, 32px);
   line-height: 1.12;
   font-variant-numeric: tabular-nums;
-  color: #00685f;
+  color: #3a6b5b;
 }
 .progress-metrics small,
 .progress-chart-head > span {
   font-size: 12px;
-  color: #50647e;
+  color: #5a746a;
 }
 .progress-evidence,
 .progress-empty {
   margin: 12px 0;
   padding: 11px 13px;
   border-radius: 9px;
-  background: #f2faf9;
-  color: #00685f;
+  background: #f4f8f7;
+  color: #3a6b5b;
   font-size: 14px;
 }
 .progress-validation {
   margin: 16px 0;
   padding-top: 12px;
-  border-top: 1px solid #dfebf1;
+  border-top: 1px solid #e3ede9;
 }
 .progress-validation h3,
 .progress-chart-head h3 {
@@ -134,7 +134,7 @@
   margin-top: 12px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #f1f6f9;
+  background: #f3f7f6;
 }
 .progress-table {
   margin: 12px 0;
@@ -151,7 +151,7 @@
   padding: 3px 0;
   border: 0;
   background: none;
-  color: #008578;
+  color: #4b806c;
   font: inherit;
   font-weight: 650;
   text-align: left;
@@ -183,7 +183,7 @@
   gap: 2px;
   text-align: center;
   font-size: 12px;
-  color: #50647e;
+  color: #5a746a;
 }
 .progress-bar-track {
   position: relative;
@@ -192,11 +192,11 @@
   height: 104px;
   overflow: hidden;
   border-radius: 7px;
-  background: #edf4f8;
+  background: #eff6f3;
 }
 .progress-bar-fill {
   border-radius: 6px 6px 0 0;
-  background: #008578;
+  background: #4b806c;
 }
 .progress-bar-fill.low {
   background: #bd782d;
@@ -210,7 +210,7 @@
 .progress-bar strong {
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
-  color: #00685f;
+  color: #3a6b5b;
 }
 .progress-demo .dash-main {
   max-width: 1190px;
@@ -235,14 +235,14 @@
   letter-spacing: -.025em;
 }
 .progress-demo .page-heading p {
-  color: #4b5f7a;
+  color: #566f66;
 }
 .progress-demo .progress-demo-tag {
   padding: 6px 10px;
-  border: 1px solid #d7efeb;
+  border: 1px solid #dceae5;
   border-radius: 999px;
-  background: #f2faf9;
-  color: #00685f;
+  background: #f4f8f7;
+  color: #3a6b5b;
   font-size: 13px;
   font-weight: 650;
 }

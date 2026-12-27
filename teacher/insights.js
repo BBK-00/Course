@@ -24,7 +24,7 @@ window.TeacherInsights = function ({ h, btn, api, toast, openJournal }) {
     const x = i => n < 2 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1), y = v => T + (100 - v) * (H - T - B) / 100;
     const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ins-svg', role: 'img', 'aria-label': 'Орташа баллдың сабақ бойынша өзгерісі' });
     for (const g of [0, 25, 50, 75, 100]) {
-      root.append(svg('line', { x1: L, x2: W - R, y1: y(g), y2: y(g), stroke: '#ececf6' }), svg('text', { x: L - 6, y: y(g) + 4, 'text-anchor': 'end', class: 'ins-axis' }, document.createTextNode(String(g))));
+      root.append(svg('line', { x1: L, x2: W - R, y1: y(g), y2: y(g), stroke: '#eef4f2' }), svg('text', { x: L - 6, y: y(g) + 4, 'text-anchor': 'end', class: 'ins-axis' }, document.createTextNode(String(g))));
     }
     root.append(svg('line', { x1: L, x2: W - R, y1: y(threshold), y2: y(threshold), stroke: '#b42318', 'stroke-dasharray': '5 4' }),
       svg('text', { x: W - R, y: y(threshold) - 4, 'text-anchor': 'end', class: 'ins-axis', fill: '#b42318' }, document.createTextNode('шек ' + threshold)));
@@ -55,7 +55,7 @@ window.TeacherInsights = function ({ h, btn, api, toast, openJournal }) {
     const total = parts.reduce((a, p) => a + p.value, 0) || 1, R = 52, C = 2 * Math.PI * R;
     let offset = 0;
     const root = svg('svg', { viewBox: '0 0 140 140', class: 'ins-donut', role: 'img', 'aria-label': 'Қатысу және қалған сабақтар' });
-    root.append(svg('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: '#ececf6', 'stroke-width': 22 }));
+    root.append(svg('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: '#eef4f2', 'stroke-width': 22 }));
     for (const p of parts) {
       const len = C * p.value / total;
       if (p.value) root.append(svg('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: p.color, 'stroke-width': 22, 'stroke-dasharray': `${len} ${C - len}`, 'stroke-dashoffset': -offset, transform: 'rotate(-90 70 70)' }, title(p.name + ': ' + p.value)));
@@ -220,11 +220,11 @@ window.TeacherInsights = function ({ h, btn, api, toast, openJournal }) {
       h('div', { class: 'ins-head' }, [h('h2', { text: s.name }), h('span', { class: 'sp' }), btn('Жабу', close, 'sm')]),
       h('div', { class: 'ins-kpis' }, [kpiCard('Орташа', p.avg === null ? '—' : fmt.format(p.avg), 'топта ' + (a.kpi.avg === null ? '—' : fmt.format(a.kpi.avg))), kpiCard('Болжам', p.ready ? forecastText(p) : '—', p.ready ? RISK[p.risk][0] : 'дерек аз', p.ready && p.risk === 'high' ? 'bad' : ''),
         kpiCard('Себепсіз (ж)', p.absent, 'сабаққа келмеген'), kpiCard('Себеппен (с)', p.retake, 'себеппен қалған')]),
-      h('div', { class: 'ins-legend' }, [h('i', { style: 'background:#e2661f' }), s.name.split(' ').slice(0, 2).join(' '), h('i', { style: 'background:#008578' }), 'Топ орташасы']),
-      lineChart(lessons.map(l => dm(l.date)), [{ name: 'Топ орташасы', color: '#008578', values: group, dash: '6 4' }, { name: s.name, color: '#e2661f', values: own }], view.threshold),
+      h('div', { class: 'ins-legend' }, [h('i', { style: 'background:#e2661f' }), s.name.split(' ').slice(0, 2).join(' '), h('i', { style: 'background:#4b806c' }), 'Топ орташасы']),
+      lineChart(lessons.map(l => dm(l.date)), [{ name: 'Топ орташасы', color: '#4b806c', values: group, dash: '6 4' }, { name: s.name, color: '#e2661f', values: own }], view.threshold),
       p.ready && p.reasons.length ? h('p', {}, [h('b', { text: 'Белгілер: ' }), p.reasons.join('; ') + '.']) : null,
       h('div', { class: 'ins-advice-box' }, [h('b', { text: 'Ұсыныс' }), ...advice(p, a.nextTopics, a.predictions.filter(isStrong))]),
-      h('div', {}, [h('h3', { text: 'Тақырыптар бойынша баллдары' }), bars(a.topics.filter(t => t.results.find(r => r.id === s.id)?.score !== null).map(t => { const r = t.results.find(x => x.id === s.id); return { name: (t.n ? t.n + '. ' : '') + (t.title || dm(t.date)), value: r.score, color: r.score < view.threshold ? '#e8806c' : '#008578', label: fmt.format(r.score) + (t.avg !== null ? ' (топ ' + fmt.format(t.avg) + ')' : '') }; }), '#008578', 100)]),
+      h('div', {}, [h('h3', { text: 'Тақырыптар бойынша баллдары' }), bars(a.topics.filter(t => t.results.find(r => r.id === s.id)?.score !== null).map(t => { const r = t.results.find(x => x.id === s.id); return { name: (t.n ? t.n + '. ' : '') + (t.title || dm(t.date)), value: r.score, color: r.score < view.threshold ? '#e8806c' : '#4b806c', label: fmt.format(r.score) + (t.avg !== null ? ' (топ ' + fmt.format(t.avg) + ')' : '') }; }), '#4b806c', 100)]),
       practice.length ? h('div', {}, [h('h3', { text: 'Python жаттығуы' }), bars(practice, '#4fb97c', 100)]) : null]);
   }
 
@@ -240,11 +240,11 @@ window.TeacherInsights = function ({ h, btn, api, toast, openJournal }) {
       kpiCard('Келесі сабақта қауіп', a.risk.high + a.risk.mid, a.risk.high + ' қауіпті · ' + a.risk.mid + ' назар', a.risk.high ? 'bad' : ''),
       kpiCard('Жоспар', k.planTotal ? k.planDone + ' / ' + k.planTotal : '—', k.planTotal ? 'тақырып өтілді' : 'жоспар жүктелмеген')]);
 
-    const trend = card('Орташа балл динамикасы', 'сабақ күні бойынша', lineChart(a.trend.filter(l => l.avg !== null).map(l => dm(l.date)), [{ name: 'Топ орташасы', color: '#008578', values: a.trend.filter(l => l.avg !== null).map(l => l.avg) }], k.threshold));
+    const trend = card('Орташа балл динамикасы', 'сабақ күні бойынша', lineChart(a.trend.filter(l => l.avg !== null).map(l => dm(l.date)), [{ name: 'Топ орташасы', color: '#4b806c', values: a.trend.filter(l => l.avg !== null).map(l => l.avg) }], k.threshold));
     const hist = card('Баллдар бойынша бөліну', 'студенттің орташасы', histogram(a.histogram));
-    const parts = [{ name: 'Бағаланды', value: a.donut.graded, color: '#4fb97c' }, { name: 'Себепсіз (ж)', value: a.donut.absent, color: '#8a8cab' }, { name: 'Себеппен (с)', value: a.donut.retake, color: '#f0b36b' }];
+    const parts = [{ name: 'Бағаланды', value: a.donut.graded, color: '#4fb97c' }, { name: 'Себепсіз (ж)', value: a.donut.absent, color: '#91a49d' }, { name: 'Себеппен (с)', value: a.donut.retake, color: '#f0b36b' }];
     const attend = card('Қатысу', null, h('div', { class: 'ins-donut-row' }, [donut(parts), h('ul', { class: 'ins-key' }, parts.map(p => h('li', {}, [h('i', { style: 'background:' + p.color }), p.name + ': ' + p.value])))]),
-      a.absentTop.length ? bars(a.absentTop.map(r => ({ name: r.name, value: r.absent })), '#8a8cab', a.absentTop[0].absent) : null);
+      a.absentTop.length ? bars(a.absentTop.map(r => ({ name: r.name, value: r.absent })), '#91a49d', a.absentTop[0].absent) : null);
 
     const py = a.practice.length ? card('Python жаттығулары', 'студенттердің өз жұмысы, орта %', bars(a.practice.map(l => ({ name: l.title, value: l.avg ?? 0, label: l.avg === null ? '—' : l.avg + '% · ' + l.n + ' студ.' })), '#4fb97c', 100)) : null;
 

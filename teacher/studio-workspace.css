@@ -1,23 +1,23 @@
 :root {
   color-scheme: light;
-  --bg: #f2f7fa;
+  --bg: #f4f8f7;
   --card: #fff;
-  --ink: #122642;
-  --mut: #52647a;
-  --line: #d9e4eb;
-  --acc: #008578;
-  --acc2: #00685f;
+  --ink: #1d2b26;
+  --mut: #5a6a64;
+  --line: #dde7e3;
+  --acc: #4b806c;
+  --acc2: #3a6b5b;
   --ok: #157549;
   --r: 12px;
 }
-.st-app { font-family: "Segoe UI", system-ui, sans-serif }
+.st-app { font-family: Onest,"Segoe UI",system-ui,sans-serif }
 .st-top {
   display: grid;
   grid-template-columns: max-content minmax(120px, 1fr) max-content;
   gap: 12px;
 }
 .st-back { padding-inline: 0; font-size: .9rem }
-.st-mark { background: #dff6ef; color: #007b6d; font-size: 17px }
+.st-mark { background: #e4f1ec; color: #3a6b5b; font-size: 17px }
 .st-current { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px }
 .st-title { flex: 1 1 140px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px }
 .st-save { overflow-wrap: anywhere; white-space: normal; font-size: .72rem }
@@ -28,21 +28,21 @@
 .st-side .st-field { font-size: .85rem; padding: 7px 9px }
 .st-side-actions { display: grid; grid-template-columns: 1fr 1fr }
 .st-side-actions #templates { background: var(--acc); color: #fff; border-color: var(--acc) }
-.st-sub > summary:hover, .st-les:hover { background: #eef8f6 }
+.st-sub > summary:hover, .st-les:hover { background: #f0f6f4 }
 .st-side .st-les { font-size: .85rem; min-height: 39px; margin: 2px 0 }
-.st-side .st-les.on { background: #dff6ef; color: #007b6d }
-.st-side .st-add { color: var(--acc); border-color: #b9d9d3; min-height: 36px; font-size: .82rem }
-.st-side .st-add:hover { background: #eef8f6 }
+.st-side .st-les.on { background: #e4f1ec; color: #3a6b5b }
+.st-side .st-add { color: var(--acc); border-color: #c0d2cb; min-height: 36px; font-size: .82rem }
+.st-side .st-add:hover { background: #f0f6f4 }
 .st-edit { padding: clamp(14px, 2.3vw, 30px) clamp(12px, 2.2vw, 30px) 110px }
 .st-doc { max-width: 920px }
 .st-empty { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; font-size: .88rem }
-.st-prev { background: #ecf2f5 }
+.st-prev { background: #eef3f1 }
 .st-prev-head { padding: 14px 12px 0 }
 .st-prev-head h2 { font-size: .94rem }
 .st-prev-head .st-btn, .st-prev-bar .st-chip { min-height: 34px; font-size: .76rem }
-.st-frame iframe { box-shadow: 0 2px 8px #00685f0d }
-.st-chip.on { background: #e9f6f4; color: #008578; border-color: #d4ede9 }
-.st-info { background: #eff8f7; border-color: #ddf1ee }
+.st-frame iframe { box-shadow: 0 2px 8px #3a6b5b0d }
+.st-chip.on { background: #ecf3f0; color: #4b806c; border-color: #dae7e2 }
+.st-info { background: #f1f6f4; border-color: #e2ede8 }
 .st-dialog {
   max-width: min(510px, calc(100% - 24px));
   width: 100%;
@@ -51,9 +51,9 @@
   padding: 0;
   color: var(--ink);
   background: var(--card);
-  box-shadow: 0 16px 52px #00685f40;
+  box-shadow: 0 16px 52px #3a6b5b40;
 }
-.st-dialog::backdrop { background: #18193480 }
+.st-dialog::backdrop { background: #1e2e2880 }
 .st-dialog .st-dlg-box { max-width: none }
 .st-dialog .st-field + .st-field { margin-top: 8px }
 .st-dialog .st-field { min-height: 38px; padding: 7px 9px }
@@ -72,5 +72,5 @@
   .st-actions .st-btn { min-height: 36px; padding: 0 8px; font-size: .75rem }
   .st-actions #bPreview { display: none }
   .st-edit { padding: 12px 10px 80px }
-  .st-tabs button.on { background: #eef8f6; color: #008578 }
+  .st-tabs button.on { background: #f0f6f4; color: #4b806c }
 }
