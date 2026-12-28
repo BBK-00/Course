@@ -45,8 +45,7 @@ nav.append(
   make('nav', {class:'learner-nav-group','aria-label':'Оқу кеңістігі'}, homeLink, savedLink),
   // Сервистер: assets/apps.js тізімінен (AI көмекші, Жарыстар, ...)
   make('nav', {class:'learner-nav-group learner-apps-nav','aria-label':'Сервистер'}, make('span', {class:'learner-nav-caption'}, 'Сервистер'),
-    ...APPS.filter(a => a.student).map(a => navLink(a.studentName || a.name, a.student, a.icon ? {icon:a.icon,tone:a.tone} : a.mark, a.student.startsWith('/') && location.pathname.startsWith(a.student)))),
-  make('div', {class:'learner-nav-foot'}, navLink('Оқытушы панелі', '/teacher/', {icon:'teacher',tone:'emerald'}))
+    ...APPS.filter(a => a.student).map(a => navLink(a.studentName || a.name, a.student, a.icon ? {icon:a.icon,tone:a.tone} : a.mark, a.student.startsWith('/') && location.pathname.startsWith(a.student))))
 );
 nav.after(overlay);
 const menu = make('button', { type:'button', class:'lr-icon-button learner-menu', 'aria-controls':'learner-nav', 'aria-expanded':'false', 'aria-label':'Мәзірді ашу' }, '☰');
