@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6-сабақ. Сызықтық регрессия — Жасанды интеллект</title>
-<meta name="description" content="Емтиханға бес сағат дайындалған оқушы 80 балл алды. Үш жарым сағат дайындалса ше? Бұл сабақта нүктелер арқылы түзу жүргізіп, оның қатесін өлшеп, санды болжауды үйренесің.">
+<meta name="description" content="Бес оқушының дайындық уақыты мен емтихан балы белгілі. Осы дерек арқылы 3,5 сағат дайындалған оқушының балын қалай болжаймыз?">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="/assets/python-strings.css?v=7">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 <link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
-<link rel="stylesheet" href="/assets/ai-course.css?v=20261228">
+<link rel="stylesheet" href="/assets/ai-course.css?v=20261228-2">
+<link rel="stylesheet" href="/assets/ai/examples/illustrations.css">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course ai-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -35,7 +36,7 @@
   <header class="v6-lhead">
     <div class="v6-crumb"><a href="./">Жасанды интеллект</a> / 6-сабақ</div>
     <h1 id="title">Сызықтық регрессия</h1>
-    <p class="lead pl-lead">Емтиханға бес сағат дайындалған оқушы 80 балл алды. Үш жарым сағат дайындалса ше? Бұл сабақта нүктелер арқылы түзу жүргізіп, оның қатесін өлшеп, санды болжауды үйренесің.</p>
+    <p class="lead pl-lead">Бес оқушының дайындық уақыты мен емтихан балы белгілі. Осы дерек арқылы 3,5 сағат дайындалған оқушының балын қалай болжаймыз?</p>
   </header>
   <nav class="v6-tabs" role="tablist" aria-label="Сабақ бөлімдері">
     <a href="#theory" role="tab" aria-controls="theory" aria-selected="true">Түсіндіру</a>
@@ -44,29 +45,44 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Регрессия ұғымы</a><a href="#tenedeu">Модельдің теңдеуі</a><a href="#qate">Модельдің қатесі</a><a href="#esep">Ең кіші квадраттар әдісі</a><a href="#boljam">Болжам жасау және оның шегі</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Регрессия ұғымы</a><a href="#tenedeu">Модельдің теңдеуі</a><a href="#qate">Модельдің қатесі</a><a href="#esep">Ең кіші квадраттар әдісі</a><a href="#boljam">Болжам жасау және оның шегі</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Жиі кездесетін қателер</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="ugym">
     <h2>Регрессия ұғымы</h2>
-    <p><b>Регрессия</b> — санды болжайтын модель. <b>Сызықтық регрессия</b> белгі мен жауаптың байланысын түзу сызықпен сипаттайды.</p>
+    <p><b>Регрессия</b> — сандық шаманы болжау міндеті. Бір белгіге негізделген <b>сызықтық регрессия</b> сол белгі мен жауаптың байланысын түзу арқылы сипаттайды.</p>
     <p>Бес оқушының дайындалған сағаты мен балы:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Сағат, x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Балл, y</td><td>50</td><td>55</td><td>65</td><td>70</td><td>80</td></tr></tbody></table></div>
-    <p>Сағат көбейген сайын балл өседі. Бес нүкте дәл бір түзудің бойында жатпайды, бірақ оларға жақын түзу жүргізуге болады.</p>
-    <figure class="ai-art"><svg role="img" aria-label="Түзу барлық нүктеден өтпейді, ол бәріне мүмкіндігінше жақын өтеді." viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="280" rx="0" fill="#eaf5f3" /><rect x="60" y="24" width="520" height="206" rx="14" fill="#fff" /><path d="M104 40V200H560" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M188 169V172.1" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M272 153.5V148.85" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M356 122.5V125.6" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M440 107V102.35" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M524 76V79.1" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M120.8 190.7L553.4 70.9625" fill="none" stroke="#0a62b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="188" cy="169" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="272" cy="153.5" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="356" cy="122.5" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="440" cy="107" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="524" cy="76" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><text x="330" y="262" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >дайындалған сағаты</text><text x="152" y="62" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >балл</text></svg><figcaption>Түзу барлық нүктеден өтпейді, ол бәріне мүмкіндігінше жақын өтеді.</figcaption></figure>
+    <p>Осы бес мысалда дайындық уақыты артқан сайын балл да өскен. Бес нүкте дәл бір түзудің бойында жатпайды, бірақ оларға жақын түзу жүргізуге болады.</p>
+    <div class="ai-scenes"><figure class="ai-scene"><img src="/assets/ai/examples/study.webp" width="480" height="480" loading="lazy" alt="Оқуға бөлінген уақытты білдіретін сағат пен кітап."><figcaption><strong>Емтихан балы</strong>3,5 сағат дайындалған оқушыға модель 67,75 балл болжайды.</figcaption></figure><figure class="ai-diagram"><svg role="img" aria-label="Жасыл нүктелер — нақты балдар. Көк түзу — модельдің болжамы." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 316" font-size="19" fill="#17324d">
+  <rect width="552" height="316" rx="16" fill="#eaf6f2"/>
+  <rect x="66" y="49" width="457" height="205" fill="#fff" rx="7"/>
+  <path d="M66 70H523M66 110H523M66 150H523M66 190H523M66 230H523" stroke="#dbeae7" stroke-width="1.5"/>
+  <path d="M66 49V254H523" fill="none" stroke="#436078" stroke-width="2"/>
+  <g text-anchor="end"><text x="53" y="77">80</text><text x="53" y="117">70</text><text x="53" y="157">60</text><text x="53" y="197">50</text><text x="53" y="237">40</text></g>
+  <g text-anchor="middle"><text x="150" y="279">1</text><text x="234" y="279">2</text><text x="318" y="279">3</text><text x="402" y="279">4</text><text x="486" y="279">5</text></g>
+  <text x="29" y="32" font-weight="700">Балл</text><text x="290" y="304" text-anchor="middle">Дайындық уақыты, сағ</text>
+  <path d="M66 224L520 61.86" stroke="#116ab2" stroke-width="4"/>
+  <g fill="#008578" stroke="#fff" stroke-width="2"><circle cx="150" cy="190" r="8"/><circle cx="234" cy="170" r="8"/><circle cx="318" cy="130" r="8"/><circle cx="402" cy="110" r="8"/><circle cx="486" cy="70" r="8"/></g>
+  <path d="M360 254V119H66" stroke="#374b8a" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <circle cx="360" cy="119" r="8" fill="#fff" stroke="#116ab2" stroke-width="4"/>
+  <path d="M357 105L322 78H300" stroke="#116ab2" stroke-width="2" fill="none"/>
+  <rect x="100" y="58" width="204" height="40" rx="9" fill="#125b95"/>
+  <text x="202" y="85" text-anchor="middle" fill="white" font-weight="650">3,5 сағ → 67,75 балл</text>
+</svg><figcaption>Жасыл нүктелер — нақты балдар. Көк түзу — модельдің болжамы.</figcaption></figure></div>
   </section>
   <section class="st-sec" id="tenedeu">
     <h2>Модельдің теңдеуі</h2>
     <p>Түзудің теңдеуі саған алгебрадан таныс:</p>
     <div class="ai-math"><math display="block"><mrow><mi>ŷ</mi><mo>=</mo><mi>k</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow></math></div>
-    <ul class="sq-list"><li><code>x</code> — белгі, мысалы, сағат;</li><li><code>ŷ</code> («игрек қалпақ») — модель болжаған балл, ал <code>y</code> — шын балл;</li><li><code>k</code> — <b>еңіс</b>: бір сағат қосылғанда балл қаншаға өзгереді;</li><li><code>b</code> — <b>бос мүше</b>: x = 0 болғандағы болжам.</li></ul>
+    <ul class="sq-list"><li><code>x</code> — белгі, мысалы, сағат;</li><li><code>ŷ</code> — модель болжаған балл, ал <code>y</code> — шын балл;</li><li><code>k</code> — <b>еңіс</b>: уақыт бір сағатқа артқанда болжамның өзгеруі;</li><li><code>b</code> — <b>бос мүше</b>: x = 0 болғандағы болжам.</li></ul>
     <p>Модельді үйрету дегеніміз — k мен b сандарының ең жақсысын табу.</p>
   </section>
   <section class="st-sec" id="qate">
     <h2>Модельдің қатесі</h2>
-    <p>Әр нүктеден түзуге дейінгі тік кесінді — сол нүктенің қатесі. Қате оң да, теріс те болады, қоссақ, бірін-бірі жояды. Сондықтан әр қатені квадраттап, орташасын аламыз. Бұл сан <b>MSE</b> (орташа квадраттық қате) деп аталады:</p>
+    <p>Нақты балдан болжанған балды азайтсақ, <b>қалдық</b> шығады. Мысалы, 65 − 64 = 1. Ал 55 − 56,5 = −1,5. Оң және теріс мәндер бірін-бірі жоймауы үшін қалдықтарды квадраттап, қосындысын үлгі санына (n) бөлеміз. Бұл — <b>орташа квадраттық қате</b> (MSE).</p>
     <div class="ai-math"><math display="block"><mrow><mtext>MSE</mtext><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><mo>∑</mo><msup><mrow><mo>(</mo><mrow><mi>y</mi><mo>−</mo><mi>ŷ</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></math></div>
-    <p>Сырғытпаларды қозғап, MSE мәнін мүмкіндігінше азайт. Сосын «Ең жақсы түзуді табу» батырмасын бас.</p>
+    <p>Алдымен еңісті, содан кейін бос мүшені өзгертіп, қызыл кесінділерді қысқарт. «Ең жақсы түзуді табу» батырмасын басып, MSE мәндерін салыстыр.</p>
     <div class="st-demo ai-demo" data-ai="line"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <p>«Ауытқу қосу» батырмасын басып та көр. Бес сағат дайындалып, 30 балл алған бір оқушы түзуді өзіне қарай тартып кетеді. Қате квадратталғандықтан, алыстағы нүктенің әсері өте үлкен.</p>
+    <p>«Ауытқу қосу» батырмасын бас. Енді бес сағат дайындалған тағы бір оқушының балы 30 болсын. Түзуді қайта есепте. Қате квадратталатындықтан, бұл нүкте еңіске қатты әсер етеді.</p>
   </section>
   <section class="st-sec" id="esep">
     <h2>Ең кіші квадраттар әдісі</h2>
@@ -74,15 +90,15 @@
     <div class="ai-math"><math display="block"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="false">‾</mo></mover></mrow><mo>)</mo></mrow><mrow><mo>(</mo><mrow><mi>y</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo stretchy="false">‾</mo></mover></mrow><mo>)</mo></mrow></mrow><mrow><mo>∑</mo><msup><mrow><mo>(</mo><mrow><mi>x</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo stretchy="false">‾</mo></mover></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
     <div class="ai-math"><math display="block"><mrow><mi>b</mi><mo>=</mo><mover accent="true"><mi>y</mi><mo stretchy="false">‾</mo></mover><mo>−</mo><mi>k</mi><mover accent="true"><mi>x</mi><mo stretchy="false">‾</mo></mover></mrow></math></div>
     <p>Мұндағы <span class="ai-bar">x</span> пен <span class="ai-bar">y</span> — орташа мәндер. Бес оқушының дерегіне қолданайық.</p>
-    <div class="ai-steps"><div class="ai-step"><b>1</b><div><h4>Сағаттардың орташасын табамыз</h4><p>Қосындысын санына бөлеміз.</p><math display="block"><mrow><mover accent="true"><mi>x</mi><mo stretchy="false">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>3</mn></mrow></math></div></div><div class="ai-step"><b>2</b><div><h4>Балдардың орташасын табамыз</h4><p>Дәл солай:</p><math display="block"><mrow><mover accent="true"><mi>y</mi><mo stretchy="false">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>50</mn><mo>+</mo><mn>55</mn><mo>+</mo><mn>65</mn><mo>+</mo><mn>70</mn><mo>+</mo><mn>80</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>64</mn></mrow></math></div></div><div class="ai-step"><b>3</b><div><h4>Ауытқуларды есептейміз</h4><p>Әр мәннен орташаны азайтамыз. Нәтижесі төмендегі кестеде тұр.</p></div></div><div class="ai-step"><b>4</b><div><h4>Еңісті табамыз</h4><p>Көбейтінділердің қосындысын квадраттардың қосындысына бөлеміз.</p><math display="block"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mn>75</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>7,5</mn></mrow></math></div></div><div class="ai-step"><b>5</b><div><h4>Бос мүшені табамыз</h4><p>Орташаларды қоямыз.</p><math display="block"><mrow><mi>b</mi><mo>=</mo><mn>64</mn><mo>−</mo><mn>7,5</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>41,5</mn></mrow></math></div></div></div>
+    <div class="ai-steps"><div class="ai-step"><b>1</b><div><h4>Сағаттардың орташасын табамыз</h4><p>Қосындысын санына бөлеміз.</p><math display="block"><mrow><mover accent="true"><mi>x</mi><mo stretchy="false">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>3</mn></mrow></math></div></div><div class="ai-step"><b>2</b><div><h4>Балдардың орташасын табамыз</h4><p>Бес оқушының балдарын қосып, 5-ке бөлеміз.</p><math display="block"><mrow><mover accent="true"><mi>y</mi><mo stretchy="false">‾</mo></mover><mo>=</mo><mfrac><mrow><mn>50</mn><mo>+</mo><mn>55</mn><mo>+</mo><mn>65</mn><mo>+</mo><mn>70</mn><mo>+</mo><mn>80</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mn>64</mn></mrow></math></div></div><div class="ai-step"><b>3</b><div><h4>Ауытқуларды есептейміз</h4><p>Әр мәннен орташаны азайтамыз. Нәтижесі төмендегі кестеде тұр.</p></div></div><div class="ai-step"><b>4</b><div><h4>Еңісті табамыз</h4><p>Көбейтінділердің қосындысын квадраттардың қосындысына бөлеміз.</p><math display="block"><mrow><mi>k</mi><mo>=</mo><mfrac><mrow><mn>75</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>7,5</mn></mrow></math></div></div><div class="ai-step"><b>5</b><div><h4>Бос мүшені табамыз</h4><p>Орташаларды қоямыз.</p><math display="block"><mrow><mi>b</mi><mo>=</mo><mn>64</mn><mo>−</mo><mn>7,5</mn><mo>·</mo><mn>3</mn><mo>=</mo><mn>41,5</mn></mrow></math></div></div></div>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>x</th><th>y</th><th>x − <span class="ai-bar">x</span></th><th>y − <span class="ai-bar">y</span></th><th>көбейтіндісі</th><th>(x − <span class="ai-bar">x</span>)²</th></tr></thead><tbody><tr><td>1</td><td>50</td><td>−2</td><td>−14</td><td>28</td><td>4</td></tr><tr><td>2</td><td>55</td><td>−1</td><td>−9</td><td>9</td><td>1</td></tr><tr><td>3</td><td>65</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>4</td><td>70</td><td>1</td><td>6</td><td>6</td><td>1</td></tr><tr><td>5</td><td>80</td><td>2</td><td>16</td><td>32</td><td>4</td></tr><tr><td><b>Қосындысы</b></td><td></td><td></td><td></td><td><b>75</b></td><td><b>10</b></td></tr></tbody></table></div>
-    <p>Модель дайын: ŷ = 7,5x + 41,5. Әр қосымша сағат шамамен 7,5 балл қосады.</p>
+    <p>Модельдің теңдеуі — ŷ = 7,5x + 41,5. Дайындық уақыты бір сағатқа артса, <b>болжам</b> 7,5 балға өседі. Әр оқушының нақты балы дәл осынша өсетініне кепілдік жоқ.</p>
   </section>
   <section class="st-sec" id="boljam">
     <h2>Болжам жасау және оның шегі</h2>
     <p>Үш жарым сағат дайындалған оқушыға болжам жасаймыз: 7,5 · 3,5 + 41,5 = 67,75 балл. Сағатты өзгертіп, болжамның қай жерде қисынсыз болатынын тап.</p>
     <div class="st-demo ai-demo" data-ai="predict"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <p>Жасыл аймақ — модель көрген сағаттар. Одан алыстаған сайын болжамға сенім азаяды.</p>
+    <p>Жасыл аймақ — деректегі 1–5 сағат аралығы. Осы аралықтағы болжам <b>интерполяция</b>, ал одан тыс болжам <b>экстраполяция</b> деп аталады. Қызыл сызық емтиханның ең жоғары балын көрсетеді.</p>
     <p class="st-note">Байланыс әрқашан себепті білдірмейді. Балмұздақ көп сатылған күні суға түсетіндер де көбейеді. Екеуіне де ыстық күн себеп, балмұздақ емес.</p>
   </section>
   <section class="st-sec" id="boljau">
@@ -90,7 +106,7 @@
     <div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Модельдің еңісі k = −3 болсын, x — телефонда өткізген сағат, y — балл. Бұл нені білдіреді?</span></summary><div><p>Телефонда өткізген әр қосымша сағатқа болжанған балл 3-ке кемиді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">k = 0 болса, түзу қандай болады және модель не болжайды?</span></summary><div><p>Түзу көлденең болады. Модель x-ке қарамай, барлығына бірдей b санын береді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Барлық нүкте дәл түзудің бойында жатса, MSE нешеге тең?</span></summary><div><p>0. Ешбір нүктеде қате жоқ.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Бір нүктенің қатесі 2-ден 4-ке өссе, оның MSE-ге қосатын үлесі неше есе артады?</span></summary><div><p>4 есе: квадраты 4 еді, 16 болды.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Типтік қателерді талдау</h2>
+    <h2>Жиі кездесетін қателер</h2>
     <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Түзу барлық нүктеден өтуі керек».</span></summary><div><p>Нағыз деректе кездейсоқтық бар, нүктелер бір түзуге сирек сыяды.</p><p class="st-fix">Дұрысы:</p><p>Түзу жалпы бағытты көрсетеді, қатесі мүмкіндігінше аз болуы керек.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Қателерді жай қосып, 0 шықса, модель мінсіз».</span></summary><div><p>+5 пен −5 қосылғанда 0 болады, бірақ екі нүктеде де қате бар.</p><p class="st-fix">Дұрысы:</p><p>Қатені алдымен квадраттап, содан кейін қос.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Модель 12 сағатқа 131,5 балл болжады, демек оқушы 131,5 алады».</span></summary><div><p>Ондай балл жоқ. Модель 5 сағаттан артық деректі көрмеген.</p><p class="st-fix">Дұрысы:</p><p>Болжамды оқыту дерегінің аралығында ғана қолдан.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Екі шама бірге өссе, біреуі екіншісіне себеп».</span></summary><div><p>Екеуіне де үшінші себеп әсер етуі мүмкін.</p><p class="st-fix">Дұрысы:</p><p>Регрессия байланысты көрсетеді, себепті бөлек тексеру керек.</p></div></details></div>
   </section>
   <section class="st-sec" id="nusqaulyq">
@@ -180,7 +196,7 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/ai-course.js?v=20261228"></script>
+<script src="/assets/ai-course.js?v=20261228-2"></script>
 <script src="/assets/v6-lesson.js?v=20261227"></script>
 <script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=9"></script>

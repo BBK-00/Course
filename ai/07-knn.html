@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>7-сабақ. k-жақын көршілер әдісі — Жасанды интеллект</title>
-<meta name="description" content="Жаңа фильмнің қай жанрға жататынын білмесең, оған ең ұқсас фильмдерге қарайсың. k-жақын көршілер әдісі дәл осылай істейді. Бұл сабақта қашықтықты есептеп, көршілердің дауысымен шешім шығаруды үйренесің.">
+<meta name="description" content="Жаңа фильм комедия ма, әлде боевик пе? Алдымен ең ұқсас үш фильмге, содан кейін бес фильмге қарап шешім шығар.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="/assets/python-strings.css?v=7">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 <link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
-<link rel="stylesheet" href="/assets/ai-course.css?v=20261228">
+<link rel="stylesheet" href="/assets/ai-course.css?v=20261228-2">
+<link rel="stylesheet" href="/assets/ai/examples/illustrations.css">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course ai-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -35,7 +36,7 @@
   <header class="v6-lhead">
     <div class="v6-crumb"><a href="./">Жасанды интеллект</a> / 7-сабақ</div>
     <h1 id="title">k-жақын көршілер әдісі</h1>
-    <p class="lead pl-lead">Жаңа фильмнің қай жанрға жататынын білмесең, оған ең ұқсас фильмдерге қарайсың. k-жақын көршілер әдісі дәл осылай істейді. Бұл сабақта қашықтықты есептеп, көршілердің дауысымен шешім шығаруды үйренесің.</p>
+    <p class="lead pl-lead">Жаңа фильм комедия ма, әлде боевик пе? Алдымен ең ұқсас үш фильмге, содан кейін бес фильмге қарап шешім шығар.</p>
   </header>
   <nav class="v6-tabs" role="tablist" aria-label="Сабақ бөлімдері">
     <a href="#theory" role="tab" aria-controls="theory" aria-selected="true">Түсіндіру</a>
@@ -44,19 +45,19 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Әдістің идеясы</a><a href="#qashyqtyq">Екі нүктенің қашықтығы</a><a href="#algoritm">Алгоритмнің қадамдары</a><a href="#tandau">k мәнін таңдау</a><a href="#qoldanu">Әдістің күшті және әлсіз жағы</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Әдістің идеясы</a><a href="#qashyqtyq">Екі нүктенің қашықтығы</a><a href="#algoritm">Алгоритмнің қадамдары</a><a href="#tandau">k мәнін таңдау</a><a href="#qoldanu">Әдістің күшті және әлсіз жағы</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Жиі кездесетін қателер</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="ugym">
     <h2>Әдістің идеясы</h2>
-    <p><b>k-жақын көршілер</b> (k-nearest neighbors, kNN) — жіктеу әдісі. Жаңа үлгіге ең жақын k мысалды тауып, олардың көбі қай сыныпта болса, сол жауапты береді.</p>
+    <p><b>k-жақын көршілер әдісі</b> (kNN) жаңа үлгіге ең жақын k мысалды табады. Жіктеу кезінде әр көрші өз сыныбына бір дауыс береді. Ең көп дауыс алған сынып таңдалады.</p>
     <p>Мұнда <code>k</code> — қарайтын көршілер саны. Оны модель емес, адам таңдайды.</p>
-    <figure class="ai-art"><svg role="img" aria-label="Жаңа нүкте үш жақын көршісіне қарап, тобын анықтайды." viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="280" rx="0" fill="#f3effc" /><circle cx="320" cy="142" r="104" fill="#fff" stroke="#0a62b8" stroke-width="4" stroke-dasharray="10 9"/><path d="M320 142L262 96M320 142L380 92M320 142L352 214" fill="none" stroke="#0a62b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="262" cy="96" r="16" fill="#008578" /><circle cx="352" cy="214" r="16" fill="#008578" /><circle cx="118" cy="70" r="16" fill="#008578" /><circle cx="168" cy="150" r="16" fill="#008578" /><circle cx="92" cy="206" r="16" fill="#008578" /><circle cx="196" cy="226" r="16" fill="#008578" /><rect x="365" y="77" width="30" height="30" rx="3" fill="#d98200" /><rect x="455" y="51" width="30" height="30" rx="3" fill="#d98200" /><rect x="517" y="123" width="30" height="30" rx="3" fill="#d98200" /><rect x="443" y="181" width="30" height="30" rx="3" fill="#d98200" /><rect x="551" y="199" width="30" height="30" rx="3" fill="#d98200" /><circle cx="320" cy="142" r="23" fill="#0a62b8" /><text x="320" y="151" font-size="26" font-weight="600" fill="#fff" text-anchor="middle" font-family="inherit" >?</text></svg><figcaption>Жаңа нүкте үш жақын көршісіне қарап, тобын анықтайды.</figcaption></figure>
-    <p>Бұл әдістің ерекшелігі: алдын ала оқыту кезеңі жоқтың қасы. Модель барлық мысалды есте сақтайды, есепті жаңа үлгі келгенде ғана жүргізеді.</p>
+    <div class="ai-scenes"><figure class="ai-scene"><img src="/assets/ai/examples/movie.webp" width="480" height="480" loading="lazy" alt="Кинотеатр, көзілдірік пен билеттер."><figcaption><strong>Фильмнің жанры</strong>Ең ұқсас үш фильмнің екеуі комедия болса, модель жаңа фильмді де комедияға жатқызады.</figcaption></figure><figure class="ai-diagram"><svg role="img" aria-label="Екі дөңгелек пен бір шаршы дауыс береді. Көпшілік дауыспен жаңа үлгі дөңгелектер сыныбына жатады." viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="280" rx="0" fill="#f3effc" /><circle cx="320" cy="142" r="104" fill="#fff" stroke="#0a62b8" stroke-width="4" stroke-dasharray="10 9"/><path d="M320 142L262 96M320 142L380 92M320 142L352 214" fill="none" stroke="#0a62b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="262" cy="96" r="16" fill="#008578" /><circle cx="352" cy="214" r="16" fill="#008578" /><circle cx="118" cy="70" r="16" fill="#008578" /><circle cx="168" cy="150" r="16" fill="#008578" /><circle cx="92" cy="206" r="16" fill="#008578" /><circle cx="196" cy="226" r="16" fill="#008578" /><rect x="365" y="77" width="30" height="30" rx="3" fill="#d98200" /><rect x="455" y="51" width="30" height="30" rx="3" fill="#d98200" /><rect x="517" y="123" width="30" height="30" rx="3" fill="#d98200" /><rect x="443" y="181" width="30" height="30" rx="3" fill="#d98200" /><rect x="551" y="199" width="30" height="30" rx="3" fill="#d98200" /><circle cx="320" cy="142" r="23" fill="#0a62b8" /><text x="320" y="151" font-size="26" font-weight="600" fill="#fff" text-anchor="middle" font-family="inherit" >?</text></svg><figcaption>Екі дөңгелек пен бір шаршы дауыс береді. Көпшілік дауыспен жаңа үлгі дөңгелектер сыныбына жатады.</figcaption></figure></div>
+    <p>kNN оқыту мысалдарын сақтайды. Жаңа үлгі келгенде оған дейінгі қашықтықтарды есептейді.</p>
   </section>
   <section class="st-sec" id="qashyqtyq">
     <h2>Екі нүктенің қашықтығы</h2>
     <p>«Жақын» дегенді санмен өлшейміз. Екі белгі болса, әр үлгі жазықтықтағы нүктеге айналады. Қашықтықты Пифагор теоремасы береді:</p>
     <div class="ai-math"><math display="block"><mrow><mi>d</mi><mo>=</mo><msqrt><mrow><msup><mrow><mo>(</mo><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo>(</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
-    <p>B нүктесін жылжытып, катеттер мен гипотенузаның қалай өзгеретінін қара.</p>
+    <p>A(1, 1) орнында қалады. B нүктесін (5, 4) орнына қой. Көлденең айырма 4, тік айырма 3 болса, қашықтық неге 5 болады?</p>
     <div class="st-demo ai-demo" data-ai="distance"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
     <p>Белгі үшеу болса, түбір ішіне үшінші айырманың квадраты қосылады. Белгі қанша көп болса да, ереже сол күйінде қалады.</p>
   </section>
@@ -68,9 +69,9 @@
   </section>
   <section class="st-sec" id="tandau">
     <h2>k мәнін таңдау</h2>
-    <p>Енді 16 фильм бар. Жаңа фильмді жылжытып, k мәнін өзгерт. «Аймақтар» түймесі жазықтықтың қай жері қай сыныпқа тиесілі екенін көрсетеді.</p>
+    <p>Алдымен кестедегі бес фильмді таңда. Нүктені жылжытпай, k мәнін 3-тен 5-ке ауыстыр. Содан кейін 16 фильмге өт. Графикті басып немесе жебелермен жаңа нүктені жылжыт. «Аймақтарды көрсету» батырмасы әр орында қай жанр жеңетінін көрсетеді.</p>
     <div class="st-demo ai-demo" data-ai="knn"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <div class="st-scroll"><table class="st-table"><thead><tr><th>k мәні</th><th>Не болады?</th></tr></thead><tbody><tr><td>Тым кіші, k = 1</td><td>Бір ғана көршіге сенеді. Қате белгіленген мысал шешімді бұзады</td></tr><tr><td>Орташа</td><td>Кездейсоқ нүктенің әсері азаяды</td></tr><tr><td>Тым үлкен, k = барлық мысал</td><td>Әрқашан саны көп сынып жеңеді</td></tr></tbody></table></div>
+    <div class="st-scroll"><table class="st-table"><thead><tr><th>k мәні</th><th>Не болады?</th></tr></thead><tbody><tr><td>Тым кіші, k = 1</td><td>Бір ғана көршіге сенеді. Қате белгіленген мысал шешімді бұзады</td></tr><tr><td>Орташа</td><td>Кездейсоқ нүктенің әсері азаяды</td></tr><tr><td>Тым үлкен, k = барлық мысал</td><td>Ең көп кездесетін сынып жеңеді. Дауыс тең болса, қосымша ереже қажет</td></tr></tbody></table></div>
     <ul class="sq-list"><li>Екі сынып болса, k-ны <b>тақ сан</b> қылып ал, сонда дауыс тең бөлінбейді.</li><li>Ең жақсы k мәнін айқас тексерумен табады.</li></ul>
     <p class="st-note">Қашықтық есептелетін болғандықтан, белгілерді алдымен қалыпқа келтіру керек. Әйтпесе жалақының қасында жас байқалмай қалады.</p>
   </section>
@@ -84,13 +85,13 @@
     <div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Жоғарыдағы бес фильмде k = 5 алсақ, жауап қандай болады?</span></summary><div><p>Боевик. Бес фильмнің үшеуі боевик, екеуі комедия. k өзгерді, жауап та өзгерді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Жаңа нүкте бір мысалдың дәл үстіне түссе, ол мысалға дейінгі қашықтық қанша?</span></summary><div><p>0. k = 1 болса, жауап сол мысалдың сыныбы болады.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">100 мысалдың 90-ы мысық, 10-ы ит. k = 100 алсақ, ит суретіне қандай жауап шығады?</span></summary><div><p>Мысық. Барлық мысал дауыс береді, ал мысықтар саны әрқашан көп.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">k = 4, көршілердің екеуі «иә», екеуі «жоқ» деді. Не істеуге болады?</span></summary><div><p>Дауыс тең бөлінді. k-ны тақ сан қылып алу керек немесе ең жақын көршінің жауабын таңдауға болады.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Типтік қателерді талдау</h2>
-    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«k — топтардың саны».</span></summary><div><p>k-жақын көршілерде топтар алдын ала белгілі, олардың санын біз таңдамаймыз.</p><p class="st-fix">Дұрысы:</p><p>Мұнда k — дауыс беретін көршілер саны.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«k неғұрлым үлкен болса, соғұрлым дәл».</span></summary><div><p>Алыстағы мысалдар да дауыс беріп, жергілікті ерекшелікті жоғалтады.</p><p class="st-fix">Дұрысы:</p><p>k мәнін бірнеше нұсқада тексеріп таңда.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Бой метрмен, салмақ килограммен, бірден есептей беремін».</span></summary><div><p>Бойдың айырмасы 0,2, салмақтікі 20 болады, қашықтықты салмақ қана шешеді.</p><p class="st-fix">Дұрысы:</p><p>Алдымен екі белгіні де 0 мен 1 аралығына келтір.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">d = (x₂ − x₁) + (y₂ − y₁)</span></summary><div><p>Айырмалар теріс болып, бірін-бірі жоюы мүмкін.</p><p class="st-fix">Дұрысы:</p><p>Әр айырманы квадраттап, қосып, соңында түбір аламыз.</p></div></details></div>
+    <h2>Жиі кездесетін қателер</h2>
+    <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«k — топтардың саны».</span></summary><div><p>k-жақын көршілерде топтар алдын ала белгілі, олардың санын біз таңдамаймыз.</p><p class="st-fix">Дұрысы:</p><p>Мұнда k — дауыс беретін көршілер саны.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«k неғұрлым үлкен болса, соғұрлым дәл».</span></summary><div><p>Алыстағы мысалдар да дауыс беріп, жергілікті ерекшелікті жоғалтады.</p><p class="st-fix">Дұрысы:</p><p>k мәнін бірнеше нұсқада тексеріп таңда.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Бой метрмен, салмақ килограммен, бірден есептей беремін».</span></summary><div><p>Бойдың айырмасы 0,2, салмақ айырмасы 20 болса, екінші белгі басым болады.</p><p class="st-fix">Дұрысы:</p><p>Алдымен екі белгіні де 0 мен 1 аралығына келтір.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">d = (x₂ − x₁) + (y₂ − y₁)</span></summary><div><p>Айырмалар теріс болып, бірін-бірі жоюы мүмкін.</p><p class="st-fix">Дұрысы:</p><p>Әр айырманы квадраттап, қосып, соңында түбір аламыз.</p></div></details></div>
   </section>
   <section class="st-sec" id="nusqaulyq">
     <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Қадам</th><th>Не істейміз</th></tr></thead><tbody><tr><td>1</td><td>Белгілерді қалыпқа келтіреміз</td></tr><tr><td>2</td><td>Жаңа үлгіден әр мысалға дейінгі қашықтықты табамыз</td></tr><tr><td>3</td><td>Өсу ретімен қойып, алғашқы k көршіні аламыз</td></tr><tr><td>4</td><td>Жіктеуде — көпшілік дауыс, регрессияда — орташа мән</td></tr><tr><td>k таңдау</td><td>Екі сыныпта тақ сан, айқас тексерумен</td></tr></tbody></table></div></div>
-    <aside class="pt-tip"><b>Есте сақта</b><p>«Көршің кім болса, сен де сонсың» — kNN әдісінің бар мәні осы.</p></aside>
+    <aside class="pt-tip"><b>Есте сақта</b><p>k — дауыс беретін көршілер саны. Бір ғана көрші қате белгіленсе, k = 1 кезіндегі болжам да қате болуы мүмкін.</p></aside>
   </section>
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
@@ -174,7 +175,7 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/ai-course.js?v=20261228"></script>
+<script src="/assets/ai-course.js?v=20261228-2"></script>
 <script src="/assets/v6-lesson.js?v=20261227"></script>
 <script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=9"></script>

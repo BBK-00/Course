@@ -50,10 +50,34 @@ const line = AiMath.ols([[1, 50], [2, 55], [3, 65], [4, 70], [5, 80]]);
 near(line.k, 7.5, 'еңіс'); near(line.b, 41.5, 'бос мүше');
 near(AiMath.gini([1, 1, 1, 1, 1, 1, 0, 0, 0, 0]), .48, 'Джини');
 near(.6 * AiMath.gini([1, 1, 1, 1, 1, 0]) + .4 * AiMath.gini([1, 0, 0, 0]), .32, 'салмақты Джини');
-const films = [[7, 8, 0], [4, 6, 0], [7, 4, 1], [5, 4, 1], [4, 9, 0]];
+const films = AiMath.DATA.exampleFilms;
 if (AiMath.knn(films, [4, 4], 3).cls !== 1 || AiMath.knn(films, [4, 4], 5).cls !== 0) bad('kNN мысалы');
 const pts = [2, 4, 10, 12].map(v => [v, 0]), centers = AiMath.kmeans(pts, [[2, 0], [4, 0]]);
 near(centers[0][0], 3, 'орталық'); near(centers[1][0], 11, 'орталық'); near(AiMath.sse(pts, centers), 4, 'SSE');
+const demo = AiMath.clusterSteps(pts, pts.slice(0, 2));
+if (demo.map(f => f.phase).join() !== '0,1,2,1,2,3' || demo[3].changes !== 1) bad('4 санының топ ауыстыруы');
+near(demo[1].loss, 100, 'Бастапқы SSE');
+near(demo[2].loss, 104 / 3, 'Бірінші жылжытудан кейінгі SSE');
+near(demo[5].loss, 4, 'Соңғы SSE');
+for (let k = 2; k <= 5; k++) for (let seed = 1; seed <= 12; seed++) {
+  const shop = AiMath.DATA.shop, start = AiMath.startCenters(shop, k, AiMath.rng(seed));
+  const frames = AiMath.clusterSteps(shop, start);
+  if (frames.at(-1).phase !== 3) bad('K-means тоқтамады', k, seed);
+  frames.slice(1).forEach(({ loss, own }, i) => {
+    if (!Number.isFinite(loss) || own.length !== shop.length || (i && loss > frames[i].loss + 1e-8)) bad('SSE қатесі', k, seed, i);
+  });
+  near(frames.at(-1).loss, AiMath.sse(shop, AiMath.kmeans(shop, start)), 'Соңғы топтау');
+}
+const odd = AiMath.ols([...AiMath.DATA.hours, [5, 30]]);
+near(odd.k, 1.375, 'Ауытқу бар кездегі еңіс');
+near(odd.b, 53.75, 'Ауытқу бар кездегі бос мүше');
+const { mail } = AiMath.DATA;
+for (let i = 0; i <= 100; i++) {
+  const { TP, TN, FP, FN, pr, re, f1 } = AiMath.metrics(mail, i / 100);
+  if (TP + FN !== 9 || TN + FP !== 11 || !Number.isFinite(f1)) bad('Қателіктер матрицасы', i);
+  if (i === 0 && (re !== 1 || FP !== 11)) bad('Шек 0');
+  if (i === 100 && (pr !== null || FN !== 9 || f1 !== 0)) bad('Шек 1');
+}
 
 /* 6. Дайын беттер мәтіндермен сәйкес */
 for (const [path, text] of files) { let now = ''; try { now = readFileSync(new URL('../' + path, import.meta.url), 'utf8').replace(/\r\n/g, '\n'); } catch { /* жоқ */ } if (now !== text) bad('бет ескірген, қайта құр: node scripts/build-ai.mjs', path); }

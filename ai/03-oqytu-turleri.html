@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3-сабақ. Машиналық оқыту түрлері: мұғаліммен, мұғалімсіз, күшейтіп оқыту — Жасанды интеллект</title>
-<meta name="description" content="Бала да алмұртты алмадан мысал көріп ажыратады. Машина да солай үйренеді, бірақ оған дерек әртүрлі беріледі. Бұл сабақта оқытудың үш жолын көріп, міндетке қарай дұрысын таңдауды үйренесің.">
+<meta name="description" content="Жемістерді атауы бойынша ажырату, ұқсастығына қарай топтау және роботқа жол тапқызу үшін қандай дерек қажет? Үш тәсілді салыстыр.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="/assets/python-strings.css?v=7">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 <link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
-<link rel="stylesheet" href="/assets/ai-course.css?v=20261228">
+<link rel="stylesheet" href="/assets/ai-course.css?v=20261228-2">
+<link rel="stylesheet" href="/assets/ai/examples/illustrations.css">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course ai-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -35,7 +36,7 @@
   <header class="v6-lhead">
     <div class="v6-crumb"><a href="./">Жасанды интеллект</a> / 3-сабақ</div>
     <h1 id="title">Машиналық оқыту түрлері: мұғаліммен, мұғалімсіз, күшейтіп оқыту</h1>
-    <p class="lead pl-lead">Бала да алмұртты алмадан мысал көріп ажыратады. Машина да солай үйренеді, бірақ оған дерек әртүрлі беріледі. Бұл сабақта оқытудың үш жолын көріп, міндетке қарай дұрысын таңдауды үйренесің.</p>
+    <p class="lead pl-lead">Жемістерді атауы бойынша ажырату, ұқсастығына қарай топтау және роботқа жол тапқызу үшін қандай дерек қажет? Үш тәсілді салыстыр.</p>
   </header>
   <nav class="v6-tabs" role="tablist" aria-label="Сабақ бөлімдері">
     <a href="#theory" role="tab" aria-controls="theory" aria-selected="true">Түсіндіру</a>
@@ -44,35 +45,35 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Машиналық оқыту ұғымы</a><a href="#derek">Үлгі, белгі және жауап</a><a href="#eki">Мұғаліммен және мұғалімсіз оқыту</a><a href="#kusheitu">Күшейтіп оқыту</a><a href="#tandau">Оқыту түрін таңдау</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Машиналық оқыту ұғымы</a><a href="#derek">Үлгі, белгі және жауап</a><a href="#eki">Мұғаліммен және мұғалімсіз оқыту</a><a href="#kusheitu">Күшейтіп оқыту</a><a href="#tandau">Оқыту түрін таңдау</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Жиі кездесетін қателер</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="ugym">
     <h2>Машиналық оқыту ұғымы</h2>
-    <p><b>Машиналық оқыту</b> — бағдарламаның деректегі заңдылықты өзі тауып, оны жаңа жағдайға қолдануы. Табылған заңдылық <b>модель</b> деп аталады.</p>
-    <figure class="ai-art"><svg role="img" aria-label="Оқыту кезінде модель мысалдардан үйренеді, қолдану кезінде жаңа үлгіге жауап береді." viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="280" rx="0" fill="#fff6e6" /><text x="160" y="40" font-size="24" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Оқыту</text><text x="490" y="40" font-size="24" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Қолдану</text><path d="M322 24V256" fill="none" stroke="#ecd3a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 12"/><rect x="22" y="52" width="116" height="54" rx="10" fill="#fff" /><circle cx="48" cy="79" r="13" fill="#008578" /><text x="98" y="86" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >мысық</text><rect x="22" y="116" width="116" height="54" rx="10" fill="#fff" /><rect x="36" y="131" width="24" height="24" rx="3" fill="#d98200" /><text x="98" y="150" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >ит</text><rect x="22" y="180" width="116" height="54" rx="10" fill="#fff" /><circle cx="48" cy="207" r="13" fill="#008578" /><text x="98" y="214" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >мысық</text><path d="M148 142H180M169 132L180 142L169 152" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(246 150) scale(0.85)"><path d="M0 -62V-80" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-86" r="8" fill="#d98200" /><rect x="-50" y="-62" width="100" height="76" rx="20" fill="#0a62b8" /><rect x="-37" y="-46" width="74" height="42" rx="14" fill="#fff" /><circle cx="-16" cy="-25" r="7" fill="#17324d" /><circle cx="16" cy="-25" r="7" fill="#17324d" /><path d="M-10 4H10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-40" y="22" width="80" height="54" rx="14" fill="#c5dcf5" /><circle cx="0" cy="48" r="11" fill="#0a62b8" /><path d="M-40 38L-60 56M40 38L60 56" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g><circle cx="382" cy="142" r="15" fill="#fff" stroke="#0a62b8" stroke-width="4"/><text x="382" y="150" font-size="22" font-weight="600" fill="#0a62b8" text-anchor="middle" font-family="inherit" >?</text><path d="M406 142H434M423 132L434 142L423 152" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(494 150) scale(0.85)"><path d="M0 -62V-80" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-86" r="8" fill="#d98200" /><rect x="-50" y="-62" width="100" height="76" rx="20" fill="#0a62b8" /><rect x="-37" y="-46" width="74" height="42" rx="14" fill="#fff" /><circle cx="-16" cy="-25" r="7" fill="#17324d" /><circle cx="16" cy="-25" r="7" fill="#17324d" /><path d="M-10 4H10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="-40" y="22" width="80" height="54" rx="14" fill="#c5dcf5" /><circle cx="0" cy="48" r="11" fill="#0a62b8" /><path d="M-40 38L-60 56M40 38L60 56" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M552 142H578M567 132L578 142L567 152" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="602" cy="142" r="15" fill="#008578" /><text x="596" y="184" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >мысық</text></svg><figcaption>Оқыту кезінде модель мысалдардан үйренеді, қолдану кезінде жаңа үлгіге жауап береді.</figcaption></figure>
-    <p>Жұмыс екі кезеңнен тұрады:</p>
-    <ol class="sq-list"><li><b>Оқыту.</b> Модельге көп мысал көрсетіледі, ол заңдылықты іздейді.</li><li><b>Қолдану.</b> Модель бұрын көрмеген үлгіге жауап береді.</li></ol>
+    <p><b>Машиналық оқыту</b> — мысалдардан заңдылық табуға мүмкіндік беретін әдістер жиынтығы. <b>Модель</b> сол заңдылықты жаңа дерекке қолдануға мүмкіндік береді.</p>
+    <div class="ai-scenes"><figure class="ai-scene"><img src="/assets/ai/examples/fruits.webp" width="480" height="480" loading="lazy" alt="Атауы белгілі алма мен банан бөлек жәшіктерде."><figcaption><strong>1. Үйрену</strong>Әр мысалда жемістің түсі, ұзындығы, салмағы және атауы берілген.</figcaption></figure><figure class="ai-scene"><img src="/assets/ai/examples/banana.webp" width="480" height="480" loading="lazy" alt="Жемісті таразымен және сызғышпен өлшеу."><figcaption><strong>2. Болжау</strong>Сары, ұзындығы 18 см, салмағы 125 г. Осы белгілерге қарап модель «банан» деп болжайды.</figcaption></figure></div>
+    <p>Мысалы, алма мен бананды ажырататын жүйені қарастырайық.</p>
+    <ol class="sq-list"><li><b>Оқыту.</b> Алгоритм атауы мен өлшемдері белгілі жемістердің дерегі арқылы модельдің параметрлерін баптайды.</li><li><b>Қолдану.</b> Модель жаңа жемістің түрін болжайды.</li></ol>
   </section>
   <section class="st-sec" id="derek">
     <h2>Үлгі, белгі және жауап</h2>
-    <p>Модель деректі кесте түрінде қабылдайды. Кестенің бөліктерін басып, атауларын есте сақта. Бұл сөздер барлық келесі сабақта кездеседі.</p>
+    <p>Кестеден бір жолды, содан кейін белгі бағандарын тап. Соңғы жолдағы жемістің түрін қандай белгілер арқылы болжадың?</p>
     <div class="st-demo ai-demo" data-ai="dataset"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Қазақша</th><th>Ағылшынша</th><th>Мысалы</th></tr></thead><tbody><tr><td>Үлгі</td><td>sample</td><td>Бір жеміс, бір хат, бір оқушы</td></tr><tr><td>Белгі</td><td>feature</td><td>Салмағы, ұзындығы, түсі</td></tr><tr><td>Жауап, белгілеу</td><td>label</td><td>«алма», «спам», «85 балл»</td></tr><tr><td>Модель</td><td>model</td><td>Белгіден жауапқа апаратын заңдылық</td></tr></tbody></table></div>
-    <p>Модель сурет көрсе де, сан көреді. Мысалы, ирис гүлінің түрін жапырақтарының ұзындығы мен еніне қарап ажыратуға болады. Бұл деректер жинағын 1936 жылы Рональд Фишер жариялаған, онымен әлі күнге дейін оқушылар жаттығады.</p>
+    <p>Мысалы, гүлдің түрін болжауға күлтесінің ұзындығы мен ені көмектеседі. Фотосуретпен жұмыс істегенде модельге әр пиксельдің түсін білдіретін сандар беріледі.</p>
   </section>
   <section class="st-sec" id="eki">
     <h2>Мұғаліммен және мұғалімсіз оқыту</h2>
-    <p><b>Мұғаліммен оқытуда</b> әр үлгінің дұрыс жауабы бар. <b>Мұғалімсіз оқытуда</b> жауап жоқ, модель ұқсастарды өзі топтайды. Екеуін қадамдап салыстыр.</p>
+    <p><b>Мұғаліммен оқытуда</b> әр оқу үлгісінің жауабы белгілі. <b>Мұғалімсіз оқытуда</b> алгоритм жауапсыз деректен заңдылық іздейді. Сызбада бірдей нүктелерді екі тәсілмен салыстыр.</p>
     <div class="st-demo ai-demo" data-ai="kinds"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
     <p>Мұғаліммен оқытудың екі түрі бар:</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Түрі</th><th>Жауабы</th><th>Мысалы</th></tr></thead><tbody><tr><td>Жіктеу (classification)</td><td>Санат</td><td>Хат спам ба, жоқ па?</td></tr><tr><td>Регрессия (regression)</td><td>Сан</td><td>Пәтердің бағасы қанша?</td></tr></tbody></table></div>
-    <p class="st-note">«Мұғалім» — адам емес, деректегі дұрыс жауаптар. Оларды адам алдын ала белгілеп қояды, бұл көп еңбекті қажет етеді.</p>
+    <p class="st-note">«Мұғалім» дегеніміз — белгілі жауаптар. Оларды адам белгілеуі мүмкін. Кейде олар дайын деректен алынады, мысалы, сатылған пәтердің нақты бағасынан.</p>
   </section>
   <section class="st-sec" id="kusheitu">
     <h2>Күшейтіп оқыту</h2>
-    <p><b>Күшейтіп оқытуда</b> (reinforcement learning) дайын дерек те, дұрыс жауап та жоқ. Агент өзі әрекет жасап көреді. Жақсы нәтижеге ұпай алады, жаманына ұпай жоғалтады. Күшікті тәтті беріп үйреткендей.</p>
-    <p>Робот төмендегі лабиринтте сары ұяшыққа жетуі керек. Алдымен оны бір рет, сосын елу рет үйретіп, жолын қара. Есеп бұл бетте шынымен орындалады.</p>
+    <p><b>Күшейтіп оқытуда</b> агент әр әрекетінің нәтижесіне қарай ұпай алады. Мақсаты — бірнеше қадамда жиналатын жалпы ұпайды арттыру. Қай жолдың тиімді екенін ол талпыныс арқылы үйренеді.</p>
+    <p>Роботты бір рет үйретіп, жолын бақыла. Содан кейін тағы 50 рет үйрет. Бағыты қалай өзгерді?</p>
     <div class="st-demo ai-demo" data-ai="maze"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <p>Ұяшықтың түсі қоюланса, робот ол жерді пайдалы деп біледі. Нұсқар қай жаққа жүрген тиімді екенін көрсетеді.</p>
+    <p>Қою жасыл ұяшықта күтілетін ұпай жоғары. Жебе роботтың осы сәтте қай бағытты тиімді деп бағалайтынын көрсетеді.</p>
   </section>
   <section class="st-sec" id="tandau">
     <h2>Оқыту түрін таңдау</h2>
@@ -82,16 +83,16 @@
   </section>
   <section class="st-sec" id="boljau">
     <h2>Нәтижені болжау</h2>
-    <div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Модель мысық пен иттің 1000 белгіленген суретінен үйренді. Оған аттың суретін көрсетсе, не дейді?</span></summary><div><p>«Мысық» немесе «ит» дейді. Ол үшінші жауапты білмейді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Кестеде оқушылардың бойы мен салмағы ғана бар, басқа баған жоқ. Мұғаліммен оқытуға бола ма?</span></summary><div><p>Бойын салмағы арқылы болжасаң, болады: онда салмағы — белгі, бойы — жауап. Ал топтарға бөлу керек болса, мұғалімсіз оқыту сай келеді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Робот мақсатқа жетсе де, жетпесе де бірдей 0 ұпай алса, не үйренеді?</span></summary><div><p>Ештеңе. Марапат болмаса, жақсы әрекетті жаманынан ажырата алмайды.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Үй бағасын «арзан», «орташа», «қымбат» деп болжау — жіктеу ме, регрессия ма?</span></summary><div><p>Жіктеу. Жауап сан емес, үш санаттың бірі.</p></div></details></div>
+    <div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Модель мысық пен иттің 1000 белгіленген суретінен үйренді. Оған аттың суретін көрсетсе, не дейді?</span></summary><div><p>«Мысық» немесе «ит» дейді. Ол үшінші жауапты білмейді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Кестеде оқушылардың бойы мен салмағы ғана бар, басқа баған жоқ. Мұғаліммен оқытуға бола ма?</span></summary><div><p>Бойын салмағы арқылы болжасаң, болады: онда салмағы — белгі, бойы — жауап. Ал топтарға бөлу керек болса, мұғалімсіз оқыту сай келеді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Робот мақсатқа жетсе де, жетпесе де бірдей 0 ұпай алса, не үйренеді?</span></summary><div><p>Осы ұпайға сүйеніп, қай жолдың тиімді екенін ажырата алмайды.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Үй бағасын «арзан», «орташа», «қымбат» деп болжау — жіктеу ме, регрессия ма?</span></summary><div><p>Жіктеу. Жауап сан емес, үш санаттың бірі.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Типтік қателерді талдау</h2>
+    <h2>Жиі кездесетін қателер</h2>
     <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Мұғалімсіз оқыту топтардың атын өзі айтады».</span></summary><div><p>Модель нүктелерді ұқсастығына қарай бөледі, бірақ олардың мағынасын білмейді.</p><p class="st-fix">Дұрысы:</p><p>Топтың нені білдіретінін адам қарап шешеді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Белгі мен жауап — бір нәрсе».</span></summary><div><p>Белгі модельге беріледі, ал жауапты модель болжайды.</p><p class="st-fix">Дұрысы:</p><p>Пәтер бағасын болжағанда ауданы — белгі, бағасы — жауап.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Жауап сан болса, ол әрқашан регрессия».</span></summary><div><p>Сынып нөмірі, пошта индексі сан болғанмен, шама емес, атау.</p><p class="st-fix">Дұрысы:</p><p>Сандарды үлкен-кіші деп салыстырып, орташасын алудың мәні болса, ол — регрессия.</p></div></details></div>
   </section>
   <section class="st-sec" id="nusqaulyq">
     <h2>Ықшам нұсқаулық</h2>
     <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Түрі</th><th>Не беріледі</th><th>Не шығады</th></tr></thead><tbody><tr><td>Мұғаліммен оқыту</td><td>Белгілер және дұрыс жауап</td><td>Жаңа үлгінің жауабы</td></tr><tr><td>Жіктеу</td><td>Жауабы — санат</td><td>«спам» немесе «спам емес»</td></tr><tr><td>Регрессия</td><td>Жауабы — сан</td><td>24 500 000 теңге</td></tr><tr><td>Мұғалімсіз оқыту</td><td>Тек белгілер</td><td>Ұқсас үлгілердің тобы</td></tr><tr><td>Күшейтіп оқыту</td><td>Орта және ұпай</td><td>Пайдалы әрекет</td></tr></tbody></table></div></div>
-    <aside class="pt-tip"><b>Есте сақта</b><p>Алдымен дерекке қара: жауап бағаны болса — мұғаліммен, болмаса — мұғалімсіз, ұпай болса — күшейтіп оқыту.</p></aside>
+    <aside class="pt-tip"><b>Есте сақта</b><p>Бірдей дерекпен әртүрлі міндет шешуге болады. Бағаның өзін болжау — регрессия, баға санатын болжау — жіктеу, ұқсас тауарларды біріктіру — кластерлеу.</p></aside>
   </section>
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
@@ -175,7 +176,7 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/ai-course.js?v=20261228"></script>
+<script src="/assets/ai-course.js?v=20261228-2"></script>
 <script src="/assets/v6-lesson.js?v=20261227"></script>
 <script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=9"></script>

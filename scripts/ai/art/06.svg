@@ -1,1 +1,16 @@
-<svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="280" rx="0" fill="#eaf5f3" /><rect x="60" y="24" width="520" height="206" rx="14" fill="#fff" /><path d="M104 40V200H560" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M188 169V172.1" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M272 153.5V148.85" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M356 122.5V125.6" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M440 107V102.35" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M524 76V79.1" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M120.8 190.7L553.4 70.9625" fill="none" stroke="#0a62b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="188" cy="169" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="272" cy="153.5" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="356" cy="122.5" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="440" cy="107" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><circle cx="524" cy="76" r="11" fill="#008578" stroke="#fff" stroke-width="3"/><text x="330" y="262" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >дайындалған сағаты</text><text x="152" y="62" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >балл</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 316" font-size="19" fill="#17324d">
+  <rect width="552" height="316" rx="16" fill="#eaf6f2"/>
+  <rect x="66" y="49" width="457" height="205" fill="#fff" rx="7"/>
+  <path d="M66 70H523M66 110H523M66 150H523M66 190H523M66 230H523" stroke="#dbeae7" stroke-width="1.5"/>
+  <path d="M66 49V254H523" fill="none" stroke="#436078" stroke-width="2"/>
+  <g text-anchor="end"><text x="53" y="77">80</text><text x="53" y="117">70</text><text x="53" y="157">60</text><text x="53" y="197">50</text><text x="53" y="237">40</text></g>
+  <g text-anchor="middle"><text x="150" y="279">1</text><text x="234" y="279">2</text><text x="318" y="279">3</text><text x="402" y="279">4</text><text x="486" y="279">5</text></g>
+  <text x="29" y="32" font-weight="700">Балл</text><text x="290" y="304" text-anchor="middle">Дайындық уақыты, сағ</text>
+  <path d="M66 224L520 61.86" stroke="#116ab2" stroke-width="4"/>
+  <g fill="#008578" stroke="#fff" stroke-width="2"><circle cx="150" cy="190" r="8"/><circle cx="234" cy="170" r="8"/><circle cx="318" cy="130" r="8"/><circle cx="402" cy="110" r="8"/><circle cx="486" cy="70" r="8"/></g>
+  <path d="M360 254V119H66" stroke="#374b8a" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <circle cx="360" cy="119" r="8" fill="#fff" stroke="#116ab2" stroke-width="4"/>
+  <path d="M357 105L322 78H300" stroke="#116ab2" stroke-width="2" fill="none"/>
+  <rect x="100" y="58" width="204" height="40" rx="9" fill="#125b95"/>
+  <text x="202" y="85" text-anchor="middle" fill="white" font-weight="650">3,5 сағ → 67,75 балл</text>
+</svg>

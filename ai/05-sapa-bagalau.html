@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5-сабақ. Модельдің сапасын бағалау — Жасанды интеллект</title>
-<meta name="description" content="«Модель 99% дұрыс» деген сөзге сене беруге бола ма? Бұл сабақта модельдің қай жерде қателесетінін сан арқылы көруді және жаттап алған модельді танып білуді үйренесің.">
+<meta name="description" content="Сүзгі 1000 хаттың 990-ын дұрыс танып, барлық спамды өткізіп жіберуі мүмкін бе? Шекті өзгертіп, дәлдік пен толықтықтың айырмасын көр.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="/assets/python-strings.css?v=7">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 <link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
-<link rel="stylesheet" href="/assets/ai-course.css?v=20261228">
+<link rel="stylesheet" href="/assets/ai-course.css?v=20261228-2">
+<link rel="stylesheet" href="/assets/ai/examples/illustrations.css">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course ai-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -35,7 +36,7 @@
   <header class="v6-lhead">
     <div class="v6-crumb"><a href="./">Жасанды интеллект</a> / 5-сабақ</div>
     <h1 id="title">Модельдің сапасын бағалау</h1>
-    <p class="lead pl-lead">«Модель 99% дұрыс» деген сөзге сене беруге бола ма? Бұл сабақта модельдің қай жерде қателесетінін сан арқылы көруді және жаттап алған модельді танып білуді үйренесің.</p>
+    <p class="lead pl-lead">Сүзгі 1000 хаттың 990-ын дұрыс танып, барлық спамды өткізіп жіберуі мүмкін бе? Шекті өзгертіп, дәлдік пен толықтықтың айырмасын көр.</p>
   </header>
   <nav class="v6-tabs" role="tablist" aria-label="Сабақ бөлімдері">
     <a href="#theory" role="tab" aria-controls="theory" aria-selected="true">Түсіндіру</a>
@@ -44,22 +45,22 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#durystyq">Дұрыстық көрсеткіші</a><a href="#matritsa">Қателіктер матрицасы</a><a href="#daldik">Дәлдік, толықтық және F1</a><a href="#uirenu">Жеткіліксіз және артық үйрену</a><a href="#ayqas">Айқас тексеру</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#durystyq">Дұрыстық көрсеткіші</a><a href="#matritsa">Қателіктер матрицасы</a><a href="#daldik">Дәлдік, толықтық және F1</a><a href="#uirenu">Жеткіліксіз және артық үйрену</a><a href="#ayqas">Айқас тексеру</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Жиі кездесетін қателер</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="durystyq">
     <h2>Дұрыстық көрсеткіші</h2>
     <p>Ең қарапайым өлшем — <b>дұрыстық</b> (accuracy). Ол дұрыс жауаптың үлесін көрсетеді:</p>
     <div class="ai-math"><math display="block"><mrow><mtext>дұрыстық</mtext><mo>=</mo><mfrac><mrow><mtext>дұрыс жауап саны</mtext></mrow><mrow><mtext>барлық жауап саны</mtext></mrow></mfrac></mrow></math></div>
     <p>Модель 50 хаттың 45-ін дұрыс таныса, дұрыстығы 45 : 50 = 0,9, яғни 90%.</p>
-    <p>Бірақ бұл сан алдауы мүмкін. 1000 адамның 10-ы ауру болсын. «Ешкім ауру емес» дей беретін модельдің дұрыстығы 990 : 1000 = 99%. Ал ол бірде-бір ауруды тапқан жоқ.</p>
-    <figure class="ai-art"><svg role="img" aria-label="Екі түрлі қате бар: жоқ нәрсені «бар» деу және бар нәрсені байқамай қалу." viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="280" rx="0" fill="#fdf0ee" /><rect x="24" y="28" width="284" height="224" rx="18" fill="#fff" /><rect x="332" y="28" width="284" height="224" rx="18" fill="#fff" /><text x="166" y="66" font-size="23" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Жалған дабыл</text><text x="474" y="66" font-size="23" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Байқамай қалу</text><path d="M104 168C104 120 116 98 142 98S180 120 180 168L190 182H94Z" fill="#d98200"/><circle cx="142" cy="192" r="10" fill="#d98200" /><path d="M80 112Q70 132 78 152M204 112Q214 132 206 152" fill="none" stroke="#d98200" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M230 176H274V150Q252 128 230 150Z" fill="none" stroke="#008578" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M243 162l8 8 14 -16" fill="none" stroke="#008578" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><text x="166" y="236" font-size="20" font-weight="600" fill="#008578" text-anchor="middle" font-family="inherit" >өрт жоқ</text><path d="M388 172C388 124 400 102 426 102S464 124 464 172L474 186H378Z" fill="#b7c3d0"/><circle cx="426" cy="196" r="10" fill="#b7c3d0" /><path d="M380 200L474 104" fill="none" stroke="#8494a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M544 200C510 200 506 166 526 146C526 160 536 160 536 146C534 128 542 116 554 106C552 128 582 140 582 170C582 190 566 200 544 200Z" fill="#e2553d"/><path d="M546 200C530 200 530 180 544 166C556 180 562 200 546 200Z" fill="#fbc25c"/><text x="474" y="236" font-size="20" font-weight="600" fill="#c03a25" text-anchor="middle" font-family="inherit" >өрт бар</text></svg><figcaption>Екі түрлі қате бар: жоқ нәрсені «бар» деу және бар нәрсені байқамай қалу.</figcaption></figure>
+    <p>1000 хаттың 10-ы ғана спам делік. Барлық хатты кәдімгі деп белгілеген сүзгі 990 рет дұрыс жауап береді. Дұрыстығы 99% болса да, ол 10 спамның біреуін де таппады.</p>
+    <div class="ai-scenes"><figure class="ai-scene"><img src="/assets/ai/examples/alarm.webp" width="480" height="480" loading="lazy" alt="Қазаннан бу шығып, қызыл шам жанып тұр."><figcaption><strong>Жалған дабыл (FP)</strong>Өрт жоқ, бірақ су буынан дабыл қосылды. Сүзгі де кәдімгі хатты спам деп қате белгілеуі мүмкін.</figcaption></figure><figure class="ai-scene"><img src="/assets/ai/examples/fire.webp" width="480" height="480" loading="lazy" alt="Табада жалын бар, дабыл шамы сөнген."><figcaption><strong>Байқамай қалу (FN)</strong>Өрт шықты, бірақ дабыл қосылмады. Спамды өткізіп жіберген сүзгі де осылай қателеседі.</figcaption></figure></div>
   </section>
   <section class="st-sec" id="matritsa">
     <h2>Қателіктер матрицасы</h2>
     <p>Сондықтан жауаптарды төрт топқа бөлеміз. Іздеп отырған сыныбымыз <b>оң сынып</b> деп аталады. Спам сүзгіде оң сынып — спам.</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Белгісі</th><th>Мағынасы</th><th>Спам мысалында</th></tr></thead><tbody><tr><td>TP</td><td>Оңды дұрыс тапты</td><td>Спамды ұстады</td></tr><tr><td>FP</td><td>Жалған дабыл</td><td>Кәдімгі хатты спам деді</td></tr><tr><td>FN</td><td>Байқамай қалды</td><td>Спамды өткізіп жіберді</td></tr><tr><td>TN</td><td>Терісті дұрыс таныды</td><td>Кәдімгі хатты өткізді</td></tr></tbody></table></div>
-    <p>Модель әр хатқа 0 мен 1 аралығында ықтималдық береді. Қай саннан бастап «спам» дейтінін өзіміз таңдаймыз. Ол сан <b>шек</b> деп аталады. Шекті жылжытып, төрт топтың қалай өзгеретінін бақыла.</p>
+    <p>Мысалда модель әр хаттың спам болу ықтималдығын есептейді. Мән <b>шекке</b> тең немесе одан жоғары болса, хат спамға жіберіледі. Алдымен 0,5 шегін таңда. Содан кейін 0,8-ге ауыстыр. Қай қате азайды?</p>
     <div class="st-demo ai-demo" data-ai="threshold"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <p>Шекті төмендетсең, көп спам ұсталады, бірақ жалған дабыл көбейеді. Жоғарылатсаң, керісінше болады.</p>
+    <p>Шекті төмендеткенде сүзгі көбірек хатты спам деп белгілеуі мүмкін. Бұл спамды өткізіп алу қаупін азайтады, бірақ жалған дабыл санын арттыруы ықтимал.</p>
   </section>
   <section class="st-sec" id="daldik">
     <h2>Дәлдік, толықтық және F1</h2>
@@ -70,29 +71,29 @@
     <p>Екеуін бір санға біріктіретін өлшем — <b>F1</b>:</p>
     <div class="ai-math"><math display="block"><mrow><mi>F</mi><mn>1</mn><mo>=</mo><mfrac><mrow><mn>2</mn><mo>·</mo><mtext>дәлдік</mtext><mo>·</mo><mtext>толықтық</mtext></mrow><mrow><mtext>дәлдік</mtext><mo>+</mo><mtext>толықтық</mtext></mrow></mfrac></mrow></math></div>
     <p>100 хатты тексерейік: TP = 8, FN = 2, FP = 4, TN = 86.</p>
-    <div class="ai-steps"><div class="ai-step"><b>1</b><div><h4>Дұрыстығын табамыз</h4><p>Дұрыс жауаптар — TP мен TN.</p><math display="block"><mrow><mfrac><mrow><mn>8</mn><mo>+</mo><mn>86</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>=</mo><mn>0,94</mn></mrow></math></div></div><div class="ai-step"><b>2</b><div><h4>Дәлдігін табамыз</h4><p>Модель 8 + 4 = 12 хатты спам деді.</p><math display="block"><mrow><mfrac><mrow><mn>8</mn></mrow><mrow><mn>12</mn></mrow></mfrac><mo>≈</mo><mn>0,67</mn></mrow></math></div></div><div class="ai-step"><b>3</b><div><h4>Толықтығын табамыз</h4><p>Шын мәнінде 8 + 2 = 10 спам бар еді.</p><math display="block"><mrow><mfrac><mrow><mn>8</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0,8</mn></mrow></math></div></div><div class="ai-step"><b>4</b><div><h4>F1 есептейміз</h4><p>Екеуін формулаға қоямыз.</p><math display="block"><mrow><mfrac><mrow><mn>2</mn><mo>·</mo><mn>0,67</mn><mo>·</mo><mn>0,8</mn></mrow><mrow><mn>0,67</mn><mo>+</mo><mn>0,8</mn></mrow></mfrac><mo>≈</mo><mn>0,73</mn></mrow></math></div></div></div>
+    <div class="ai-steps"><div class="ai-step"><b>1</b><div><h4>Дұрыстығын табамыз</h4><p>Дұрыс жауаптар — TP мен TN.</p><math display="block"><mrow><mfrac><mrow><mn>8</mn><mo>+</mo><mn>86</mn></mrow><mrow><mn>100</mn></mrow></mfrac><mo>=</mo><mn>0,94</mn></mrow></math></div></div><div class="ai-step"><b>2</b><div><h4>Дәлдігін табамыз</h4><p>Модель 8 + 4 = 12 хатты спам деді.</p><math display="block"><mrow><mfrac><mrow><mn>8</mn></mrow><mrow><mn>12</mn></mrow></mfrac><mo>≈</mo><mn>0,67</mn></mrow></math></div></div><div class="ai-step"><b>3</b><div><h4>Толықтығын табамыз</h4><p>Шын мәнінде 8 + 2 = 10 спам бар еді.</p><math display="block"><mrow><mfrac><mrow><mn>8</mn></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0,8</mn></mrow></math></div></div><div class="ai-step"><b>4</b><div><h4>F1 мәнін есептейміз</h4><p>Дөңгелектеу қатесін болдырмау үшін бастапқы сандарды қолданамыз.</p><math display="block"><mrow><mfrac><mrow><mn>2</mn><mo>·</mo><mn>8</mn></mrow><mrow><mn>2</mn><mo>·</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>2</mn></mrow></mfrac><mo>≈</mo><mn>0,73</mn></mrow></math></div></div></div>
     <p>Дұрыстық 94% болса да, спам деген әр үш хаттың бірі қате екен.</p>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Міндет</th><th>Қайсысы маңызды?</th><th>Неге?</th></tr></thead><tbody><tr><td>Ауруды іздеу</td><td>Толықтық</td><td>Ауру адамды байқамай қалу қауіпті</td></tr><tr><td>Спам сүзгі</td><td>Дәлдік</td><td>Маңызды хат жоғалмауы керек</td></tr></tbody></table></div>
   </section>
   <section class="st-sec" id="uirenu">
     <h2>Жеткіліксіз және артық үйрену</h2>
-    <p>Модель тым қарапайым болса, заңдылықты ұстай алмайды. Тым күрделі болса, деректі жаттап алады. Күрделілігін 1-ден 8-ге дейін өзгертіп, екі қатені салыстыр.</p>
+    <p>Тым қарапайым модель негізгі байланысты байқамауы мүмкін. Ал тым күрделі модель кездейсоқ ауытқуларды да қайталайды. Сызықтың күрделілігін өзгертіп, оқыту және тексеру жиындарындағы қатені салыстыр. Қате аз болған сайын болжам нақтырақ.</p>
     <div class="st-demo ai-demo" data-ai="fit"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <div class="st-scroll"><table class="st-table"><thead><tr><th>Жағдай</th><th>Оқыту қатесі</th><th>Тест қатесі</th></tr></thead><tbody><tr><td>Жеткіліксіз үйрену (underfitting)</td><td>Үлкен</td><td>Үлкен</td></tr><tr><td>Дұрыс үйрену</td><td>Аз</td><td>Аз</td></tr><tr><td>Артық үйрену (overfitting)</td><td>Өте аз</td><td>Үлкен</td></tr></tbody></table></div>
+    <div class="st-scroll"><table class="st-table"><thead><tr><th>Жағдай</th><th>Оқыту қатесі</th><th>Тексеру қатесі</th></tr></thead><tbody><tr><td>Жеткіліксіз үйрену (underfitting)</td><td>Үлкен</td><td>Үлкен</td></tr><tr><td>Дұрыс үйрену</td><td>Аз</td><td>Аз</td></tr><tr><td>Артық үйрену (overfitting)</td><td>Өте аз</td><td>Үлкен</td></tr></tbody></table></div>
     <p>Артық үйренген модель жауаптарды жаттап алған оқушыға ұқсайды: таныс сұраққа мүдірмейді, жаңа сұрақта сүрінеді.</p>
   </section>
   <section class="st-sec" id="ayqas">
     <h2>Айқас тексеру</h2>
-    <p>Тестке оңай үлгілер түсіп қалса, нәтиже кездейсоқ жоғары болады. <b>Айқас тексеруде</b> (cross-validation) дерек бірнеше бөлікке бөлінеді, әр бөлік кезекпен тест болады. Соңында нәтижелердің орташасы алынады.</p>
+    <p><b>Айқас тексеруде</b> оқыту жиынын бірнеше бөлікке бөлеміз. Әр айналымда бір бөлікті тексеруге қалдырып, қалған бөліктермен модельді қайта оқытамыз. Соңғы тест жиынын бұл кезеңде қолданбаймыз.</p>
     <div class="st-demo ai-demo" data-ai="kfold"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <p>Нәтижелер бір-біріне жақын болса, модель тұрақты. Біреуі 0,9, екіншісі 0,4 болса, деректі қайта қарау керек.</p>
+    <p>Мысалда орташа дұрыстық 0,8. Жеке нәтижелер 0,7 мен 0,9 аралығында. Орташа мәнмен бірге осы айырманы да ескер.</p>
   </section>
   <section class="st-sec" id="boljau">
     <h2>Нәтижені болжау</h2>
-    <div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Сүзгінің шегін 0-ге түсірсе, толықтығы қанша болады?</span></summary><div><p>1 болады. Барлық хат спам деп танылады, сондықтан бірде-бір спам өтіп кетпейді. Бірақ кәдімгі хаттардың бәрі де спамға түседі.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Модель бір ғана хатты спам деді, ол шынымен спам екен. Ал барлығы 10 спам болған. Дәлдігі мен толықтығы қандай?</span></summary><div><p>Дәлдігі 1 : 1 = 1, толықтығы 1 : 10 = 0,1. Айтқаны дұрыс, бірақ көбін таппады.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Оқыту дұрыстығы 100%, тест дұрыстығы 58%. Модельге не болған?</span></summary><div><p>Артық үйренген: мысалдарды жаттап алған, жаңа үлгіні танымайды.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Оқыту дұрыстығы 55%, тест дұрыстығы 54%. Тестпен оқытудың нәтижесі жақын екен, модель жақсы ма?</span></summary><div><p>Жоқ. Екеуі де төмен, модель ештеңе үйренбеген.</p></div></details></div>
+    <div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Сүзгінің шегін 0-ге түсірсе, толықтығы қанша болады?</span></summary><div><p>1 болады. Барлық хат спам деп танылады, сондықтан бірде-бір спам өтіп кетпейді. Бірақ кәдімгі хаттардың бәрі де спамға түседі.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Модель бір ғана хатты спам деді, ол шынымен спам екен. Ал барлығы 10 спам болған. Дәлдігі мен толықтығы қандай?</span></summary><div><p>Дәлдігі 1 : 1 = 1, толықтығы 1 : 10 = 0,1. Айтқаны дұрыс, бірақ көбін таппады.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Оқыту дұрыстығы 100%, тест дұрыстығы 58%. Модельге не болған?</span></summary><div><p>Бұл артық үйренудің белгісі болуы мүмкін. Екі жиындағы үлгілердің ұқсастығын да тексер.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Оқыту дұрыстығы 55%, тест дұрыстығы 54%. Екі нәтиженің жақындығы жеткілікті ме?</span></summary><div><p>Жоқ. Нәтижені қарапайым болжаммен салыстыр. Мысалы, ең жиі санатты таңдау 60% берсе, модель одан төмен нәтиже көрсетті.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Типтік қателерді талдау</h2>
+    <h2>Жиі кездесетін қателер</h2>
     <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Дұрыстығы 99%, демек модель тамаша».</span></summary><div><p>Сирек кездесетін сыныпта модель ештеңе таппай-ақ жоғары дұрыстық ала алады.</p><p class="st-fix">Дұрысы:</p><p>Сыныптардың саны тең болмаса, дәлдік пен толықтықты қара.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Дәлдік пен дұрыстық — бір нәрсе».</span></summary><div><p>Дұрыстық барлық жауапты қамтиды, дәлдік тек модель «оң» дегендерін тексереді.</p><p class="st-fix">Дұрысы:</p><p>Accuracy — дұрыстық, precision — дәлдік.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Модельді оқытқан деректің өзінде тексерсем жеткілікті».</span></summary><div><p>Жаттап алған модель ол жерде әрқашан мықты көрінеді.</p><p class="st-fix">Дұрысы:</p><p>Сапаны модель көрмеген тест жиынында бағала.</p></div></details></div>
   </section>
   <section class="st-sec" id="nusqaulyq">
@@ -182,7 +183,7 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/ai-course.js?v=20261228"></script>
+<script src="/assets/ai-course.js?v=20261228-2"></script>
 <script src="/assets/v6-lesson.js?v=20261227"></script>
 <script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=9"></script>

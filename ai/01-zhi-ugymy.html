@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1-сабақ. Жасанды интеллект ұғымы және түрлері — Жасанды интеллект</title>
-<meta name="description" content="Телефоның бетіңді таниды, навигатор кептелісті айналып өтеді, ChatGPT сұрағыңа жауап береді. Бұл сабақта осылардың ортақ белгісін тауып, жасанды интеллектті кәдімгі бағдарламадан ажыратуды үйренесің.">
+<meta name="description" content="Спам сүзгісі «ұтыс» сөзі бар хатты бұғаттады. Ол хатты қалай таныды? Дайын ереже мен деректен үйренген модельді салыстыр.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/python-theory.css?v=20261220-v6">
@@ -17,7 +17,8 @@
 <link rel="stylesheet" href="/assets/python-strings.css?v=7">
 <link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 <link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
-<link rel="stylesheet" href="/assets/ai-course.css?v=20261228">
+<link rel="stylesheet" href="/assets/ai-course.css?v=20261228-2">
+<link rel="stylesheet" href="/assets/ai/examples/illustrations.css">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course ai-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
@@ -35,7 +36,7 @@
   <header class="v6-lhead">
     <div class="v6-crumb"><a href="./">Жасанды интеллект</a> / 1-сабақ</div>
     <h1 id="title">Жасанды интеллект ұғымы және түрлері</h1>
-    <p class="lead pl-lead">Телефоның бетіңді таниды, навигатор кептелісті айналып өтеді, ChatGPT сұрағыңа жауап береді. Бұл сабақта осылардың ортақ белгісін тауып, жасанды интеллектті кәдімгі бағдарламадан ажыратуды үйренесің.</p>
+    <p class="lead pl-lead">Спам сүзгісі «ұтыс» сөзі бар хатты бұғаттады. Ол хатты қалай таныды? Дайын ереже мен деректен үйренген модельді салыстыр.</p>
   </header>
   <nav class="v6-tabs" role="tablist" aria-label="Сабақ бөлімдері">
     <a href="#theory" role="tab" aria-controls="theory" aria-selected="true">Түсіндіру</a>
@@ -44,40 +45,40 @@
     <a href="#summary" role="tab" aria-controls="summary" aria-selected="false" data-join hidden>Қорытынды</a>
   </nav>
   <div class="v6-pane" id="theory" role="tabpanel">
-  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Жасанды интеллект ұғымы</a><a href="#ereje">Ереже және үйрену</a><a href="#qurylym">ЖИ, машиналық оқыту және терең оқыту</a><a href="#agent">Интеллектуалды агент</a><a href="#turler">ЖИ түрлері</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Типтік қателерді талдау</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
+  <nav class="st-toc" aria-label="Сабақ мазмұны"><a href="#ugym">Жасанды интеллект ұғымы</a><a href="#ereje">Ереже және үйрену</a><a href="#qurylym">ЖИ, машиналық оқыту және терең оқыту</a><a href="#agent">Интеллектуалды агент</a><a href="#turler">ЖИ түрлері</a><a href="#boljau">Нәтижені болжау</a><a href="#qateler">Жиі кездесетін қателер</a><a href="#nusqaulyq">Ықшам нұсқаулық</a></nav>
   <section class="st-sec" id="ugym">
     <h2>Жасанды интеллект ұғымы</h2>
-    <p><b>Жасанды интеллект</b> (ЖИ, ағылшынша artificial intelligence, AI) — адамның ойлауын қажет ететін міндеттерді орындайтын компьютерлік жүйе. Ондай міндеттерге тану, болжау, шешім қабылдау және тілді түсіну жатады.</p>
-    <figure class="ai-art"><svg role="img" aria-label="ЖИ күнде қолданатын заттардың ішінде жұмыс істейді: бет тану, жол таңдау, аударма, ұсыныс." viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="640" height="280" rx="0" fill="#eaf5f3" /><rect x="24" y="36" width="132" height="168" rx="22" fill="#fff" /><text x="90" y="244" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Бет тану</text><rect x="177" y="36" width="132" height="168" rx="22" fill="#fff" /><text x="243" y="244" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Жол таңдау</text><rect x="331" y="36" width="132" height="168" rx="22" fill="#fff" /><text x="397" y="244" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Аударма</text><rect x="484" y="36" width="132" height="168" rx="22" fill="#fff" /><text x="550" y="244" font-size="22" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Ұсыныс</text><g transform="translate(90 116) scale(0.95)"><path d="M-46 78C-46 34 -26 20 0 20S46 34 46 78Z" fill="#008578"/><rect x="-10" y="4" width="20" height="24" rx="8" fill="#e9b48e" /><circle cx="0" cy="-16" r="28" fill="#f3c6a2" /><path d="M-30 -14C-32 -50 -12 -54 2 -52C24 -52 33 -36 29 -14C22 -28 8 -32 -8 -31C-20 -30 -26 -24 -30 -14Z" fill="#17324d"/><circle cx="-10" cy="-12" r="3.4" fill="#17324d" /><circle cx="10" cy="-12" r="3.4" fill="#17324d" /><path d="M-8 0Q0 6 8 0" fill="none" stroke="#17324d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M42 78V60H60M138 78V60H120M42 162V180H60M138 162V180H120" fill="none" stroke="#0a62b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path d="M205 176C205 130 280 150 268 104" fill="none" stroke="#0a62b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 14"/><circle cx="205" cy="178" r="9" fill="#008578" /><path d="M268 104C246 78 250 56 268 56S290 78 268 104Z" fill="#d98200"/><circle cx="268" cy="74" r="7" fill="#fff" /><rect x="346" y="66" width="70" height="50" rx="14" fill="#0a62b8" /><path d="M362 112V130L382 112Z" fill="#0a62b8"/><text x="381" y="100" font-size="18" font-weight="600" fill="#fff" text-anchor="middle" font-family="inherit" >Сәлем</text><rect x="378" y="128" width="70" height="46" rx="14" fill="#fbdca6" /><path d="M430 170V188L412 170Z" fill="#fbdca6"/><text x="413" y="158" font-size="18" font-weight="600" fill="#17324d" text-anchor="middle" font-family="inherit" >Hello</text><rect x="502" y="66" width="96" height="62" rx="10" fill="#17324d" /><path d="M541 82V112L566 97Z" fill="#fff"/><rect x="502" y="142" width="28" height="34" rx="6" fill="#bfe5de" /><rect x="536" y="142" width="28" height="34" rx="6" fill="#fbdca6" /><rect x="570" y="142" width="28" height="34" rx="6" fill="#c5dcf5" /></svg><figcaption>ЖИ күнде қолданатын заттардың ішінде жұмыс істейді: бет тану, жол таңдау, аударма, ұсыныс.</figcaption></figure>
+    <p><b>Жасанды интеллект</b> (ЖИ, ағылшынша AI) — бейнені тану, мәтін құрастыру, болжау және шешім қабылдау сияқты міндеттерді компьютер арқылы орындауды зерттейтін сала. Осы міндеттерді орындайтын бағдарламаларды да ЖИ жүйелері деп атаймыз.</p>
+    <div class="ai-scenes"><figure class="ai-scene"><img src="/assets/ai/examples/face.webp" width="480" height="480" loading="lazy" alt="Сканер беттегі тірек нүктелерін белгілейді."><figcaption><strong>Бет-әлпетті тану</strong>Камера бет белгілерін сақталған үлгімен салыстырады.</figcaption></figure><figure class="ai-scene"><img src="/assets/ai/examples/route.webp" width="480" height="480" loading="lazy" alt="Көк сызық картадағы ұсынылған бағытты көрсетеді."><figcaption><strong>Бағыт таңдау</strong>ЖИ кептелісті ескеріп, жолға кететін уақытты болжайды.</figcaption></figure><figure class="ai-scene"><img src="/assets/ai/examples/translate.webp" width="480" height="480" loading="lazy" alt="Екі тіл арасындағы аударма."><figcaption><strong>Мәтінді аудару</strong>«Көз» сөзі «бұлақтың көзі» тіркесінде ағылшынша «source» деп аударылады.</figcaption></figure><figure class="ai-scene"><img src="/assets/ai/examples/video.webp" width="480" height="480" loading="lazy" alt="Табиғат туралы бейнелер топтамасы."><figcaption><strong>Бейне ұсыну</strong>Тау туралы бейнелер көрсең, жүйе саяхат туралы фильм ұсынуы мүмкін.</figcaption></figure></div>
     <div class="st-scroll"><table class="st-table"><thead><tr><th>Жағдай</th><th>ЖИ не істейді</th></tr></thead><tbody><tr><td>Телефон бетіңді таниды</td><td>Камерадағы суретті сақталған бетпен салыстырады</td></tr><tr><td>YouTube бейне ұсынады</td><td>Қарағандарыңа қарап, саған не ұнайтынын болжайды</td></tr><tr><td>Навигатор жол таңдайды</td><td>Көліктердің қозғалысына қарап, ең жылдам жолды іздейді</td></tr><tr><td>Аудармашы мәтін аударады</td><td>Сөйлемнің мағынасын басқа тілде береді</td></tr></tbody></table></div>
-    <p>Калькулятор да жылдам есептейді, бірақ ол ЖИ емес. Ол адам жазған амалды ғана орындайды: ештеңені танымайды, болжамайды.</p>
+    <p>Навигатордағы екі міндетті ажырат. Жолдың ұзындығын табу үшін кесінділерді қосу жеткілікті. Ал ертең сол жолға қанша уақыт кететінін болжау үшін бұрынғы кептелістер туралы дерек қажет.</p>
   </section>
   <section class="st-sec" id="ereje">
     <h2>Ереже және үйрену</h2>
-    <p>Кәдімгі бағдарламада ережені адам жазады. Машиналық оқытуға сүйенген ЖИ-де ережені бағдарлама мысалдардан өзі шығарады.</p>
-    <p>Мына хаттардың қайсысы спам екенін екі тәсілмен тексеріп көр. Сары түспен модельге әсер ететін сөздер белгіленген.</p>
+    <p>Спам — сұраусыз жіберілетін жаппай хабарлама. Сүзгі жасаудың бір жолы — күмәнді сөзді алдын ала көрсету. Екінші жолы — спам мен кәдімгі хаттардың мысалдары арқылы модельді үйрету.</p>
+    <p>«Сабақтағы ұтыс» хатын аш. Сары түспен белгіленген сөздердің қайсысы ұпай қосады, қайсысы азайтады? Шекті өзгертіп, шешімнің қай кезде ауысатынын тексер.</p>
     <div class="st-demo ai-demo" data-ai="rules"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <p>Қағида мынадай:</p>
-    <ul class="sq-list"><li><b>кәдімгі бағдарлама:</b> дерек + ереже → жауап;</li><li><b>машиналық оқыту:</b> дерек + дұрыс жауаптар → ереже.</li></ul>
-    <p class="st-note">Ережеге сүйенген жүйелер де ЖИ-ге жатады. Алғашқы шахмат бағдарламалары мен медициналық кеңесшілер осылай жасалған. Бүгінгі ЖИ көбіне деректен үйренеді.</p>
+    <p>Екі тәсілдің айырмасы ереженің қалай алынатынында.</p>
+    <ul class="sq-list"><li><b>Дайын ережені қолдану:</b> дерек + ереже → жауап;</li><li><b>Мұғаліммен оқыту:</b> мысалдар + дұрыс жауаптар → модель. Жаңа хат + модель → болжам.</li></ul>
+    <p class="st-note">Мысалда сөздердің салмағы көрнекілік үшін берілген. Нақты сүзгіні оқытқанда салмақтар белгіленген хаттардан есептеледі. Ережемен жұмыс істейтін кейбір жүйелер де ЖИ-ге жатады.</p>
   </section>
   <section class="st-sec" id="qurylym">
     <h2>ЖИ, машиналық оқыту және терең оқыту</h2>
-    <p>Бұл сөздерді жиі шатастырады. Олар бірінің ішіне бірі кіреді. Шеңберді немесе батырманы бас.</p>
+    <p>Сызбаны сырттан ішке қарай оқы. Әр қабатты басып, ChatGPT мысалында үш ұғымның байланысын қара.</p>
     <div class="st-demo ai-demo" data-ai="nested"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <p>Демек, ChatGPT — генеративті ЖИ, ал ол терең оқытуға, машиналық оқытуға және ЖИ-ге де жатады. Керісінше айтуға болмайды: ЖИ-дің бәрі ChatGPT емес.</p>
+    <p><b>Генеративті ЖИ</b> мәтін, сурет немесе дыбыс сияқты жаңа мазмұн жасайды. Бұл атау жүйенің қызметін сипаттайды. Ал <b>терең оқыту</b> оның қалай үйренетінін түсіндіреді.</p>
   </section>
   <section class="st-sec" id="agent">
     <h2>Интеллектуалды агент</h2>
     <p>ЖИ жүйесін көбіне <b>агент</b> деп қарастырады. Агент айналасын қабылдайды, шешім шығарады және әрекет етеді. Осы үш қадам мақсатқа жеткенше қайталанады.</p>
-    <p>Шаңсорғыш роботты қадамдап бақыла:</p>
+    <p>Робот көлденең немесе тік жүреді. Қай шаңға алдымен баратынын болжа, содан кейін бір қадам алға жылжы.</p>
     <div class="st-demo ai-demo" data-ai="agent"><noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>
-    <div class="st-scroll"><table class="st-table"><thead><tr><th>Агент</th><th>Немен қабылдайды</th><th>Қалай әрекет етеді</th></tr></thead><tbody><tr><td>Шаңсорғыш робот</td><td>Датчиктер</td><td>Дөңгелек, сорғыш</td></tr><tr><td>Жүргізушісіз көлік</td><td>Камера, радар</td><td>Руль, тежегіш</td></tr><tr><td>Чат-бот</td><td>Жазылған мәтін</td><td>Жауап мәтіні</td></tr></tbody></table></div>
+    <div class="st-scroll"><table class="st-table"><thead><tr><th>Агент</th><th>Немен қабылдайды</th><th>Қалай әрекет етеді</th></tr></thead><tbody><tr><td>Шаңсорғыш робот</td><td>Датчиктер</td><td>Жүреді, шаңды сорады</td></tr><tr><td>Жүргізушісіз көлік</td><td>Камера, радар</td><td>Бұрылады, тежейді</td></tr><tr><td>Чат-бот</td><td>Жазылған мәтін</td><td>Жауап жазады</td></tr></tbody></table></div>
   </section>
   <section class="st-sec" id="turler">
     <h2>ЖИ түрлері</h2>
     <p>ЖИ мүмкіндігіне қарай үш түрге бөлінеді:</p>
-    <div class="st-scroll"><table class="st-table"><thead><tr><th>Түрі</th><th>Мүмкіндігі</th><th>Бар ма?</th></tr></thead><tbody><tr><td>Тар ЖИ (ANI)</td><td>Бір немесе бірнеше нақты міндетті орындайды</td><td>Бар: қазіргі жүйелердің бәрі</td></tr><tr><td>Жалпы ЖИ (AGI)</td><td>Кез келген міндетті адамдай үйреніп, орындайды</td><td>Әзірге жоқ, зерттеліп жатыр</td></tr><tr><td>Супер ЖИ (ASI)</td><td>Барлық салада адамнан асып түседі</td><td>Жоқ, болжам ғана</td></tr></tbody></table></div>
+    <div class="st-scroll"><table class="st-table"><thead><tr><th>Түрі</th><th>Мүмкіндігі</th><th>Бар ма?</th></tr></thead><tbody><tr><td>Тар ЖИ (ANI)</td><td>Бір немесе бірнеше нақты міндетті орындайды</td><td>Мысалы, шахмат бағдарламасы</td></tr><tr><td>Жалпы ЖИ (AGI)</td><td>Кез келген міндетті адамдай үйреніп, орындайды</td><td>Әзірге жоқ, зерттеліп жатыр</td></tr><tr><td>Супер ЖИ (ASI)</td><td>Барлық салада адамнан асып түседі</td><td>Жоқ, болжам ғана</td></tr></tbody></table></div>
     <p>Шахматтан әлем чемпионын жеңген бағдарлама шай қайната алмайды, суретті де танымайды. Ол өз міндетінде ғана мықты, сондықтан тар ЖИ болып саналады.</p>
     <p>Тілдік модельдер мәтін жазады, аударады, код құрады. Мүмкіндігі кең болғанымен, қателеседі және адамның барлық қабілетін қамтымайды. Сол себепті көпшілік оларды да тар ЖИ-ге жатқызады.</p>
   </section>
@@ -87,13 +88,13 @@
     <div class="st-predict"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Дүкен есігі адам жақындағанда ашылады. Датчик қозғалысты сезсе, қозғалтқыш қосылады. Бұл ЖИ ме?</span></summary><div><p>Жоқ. Мұнда бір ғана тұрақты ереже бар: қозғалыс болса, аш. Жүйе ештеңені танымайды және үйренбейді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Камера есік алдындағы адамның қызметкер екенін бетінен танып, соған ғана ашады. Бұл ЖИ ме?</span></summary><div><p>Иә. Бет тану үлгісі көп суреттен үйренген, ол жаңа суретте де адамды таниды.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Спам сүзгіге тек бір ереже жазылған: «ұтыс» сөзі болса, спам. Алаяқ «ұ-т-ы-с» деп жазса, не болады?</span></summary><div><p>Сүзгі хатты өткізіп жібереді. Ереже дәл сол жазуды ғана іздейді.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge ask">Қандай нәтиже шығады?</span><span class="st-open"><i>Жауабын көру</i><i>Жасыру</i></span></span><span class="ai-ask">Шахмат ойнайтын ЖИ-ге дойбы ережесін айтпай, дойбы тақтасын көрсетсе, ойнай ала ма?</span></summary><div><p>Жоқ. Ол тар ЖИ: тек үйренген міндетін орындайды.</p></div></details></div>
   </section>
   <section class="st-sec" id="qateler">
-    <h2>Типтік қателерді талдау</h2>
+    <h2>Жиі кездесетін қателер</h2>
     <div class="st-bugs"><details><summary><span class="st-bar"><b class="st-no">1</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«ЖИ — адам тәрізді робот».</span></summary><div><p>Робот — дене, ЖИ — бағдарлама. Көп ЖИ-дің денесі мүлде жоқ, ал кей роботта ЖИ болмайды.</p><p class="st-fix">Дұрысы:</p><p>ЖИ — шешім қабылдайтын жүйе. Ол роботтың ішінде де, телефонда да, серверде де жұмыс істей алады.</p></div></details><details><summary><span class="st-bar"><b class="st-no">2</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«ЖИ бәрін адамдай түсінеді».</span></summary><div><p>Қазіргі модельдер деректегі заңдылықтарды пайдаланады. Олар сенімді түрде қате жауап беруі мүмкін.</p><p class="st-fix">Дұрысы:</p><p>ЖИ жауабын тексеру керек, әсіресе денсаулыққа, ақшаға және заңға қатысты болса.</p></div></details><details><summary><span class="st-bar"><b class="st-no">3</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«ЖИ мен машиналық оқыту — бір нәрсе».</span></summary><div><p>Машиналық оқыту — ЖИ-дің бір бөлігі. Ережеге сүйенген жүйелер ЖИ-ге жатады, бірақ деректен үйренбейді.</p><p class="st-fix">Дұрысы:</p><p>Кез келген машиналық оқыту — ЖИ, бірақ кез келген ЖИ машиналық оқыту емес.</p></div></details><details><summary><span class="st-bar"><b class="st-no">4</b><span class="st-badge">Қате тұжырым</span><span class="st-open"><i>Талдауын көру</i><i>Жасыру</i></span></span><span class="ai-ask">«Автоматты нәрсенің бәрі — ЖИ».</span></summary><div><p>Кір жуғыш машина белгіленген бағдарламаны ғана орындайды.</p><p class="st-fix">Дұрысы:</p><p>ЖИ танып, болжап немесе жағдайға қарай шешім қабылдайды.</p></div></details></div>
   </section>
   <section class="st-sec" id="nusqaulyq">
     <h2>Ықшам нұсқаулық</h2>
-    <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Ұғым</th><th>Мағынасы</th></tr></thead><tbody><tr><td>Жасанды интеллект</td><td>Адамның ойлауын қажет ететін міндетті орындайтын жүйе</td></tr><tr><td>Машиналық оқыту</td><td>Ережені деректен өзі табатын ЖИ бөлігі</td></tr><tr><td>Терең оқыту</td><td>Көп қабатты нейрондық желілерге сүйенген бөлік</td></tr><tr><td>Генеративті ЖИ</td><td>Жаңа мәтін, сурет, дыбыс жасайтын ЖИ</td></tr><tr><td>Агент</td><td>Қабылдап, шешіп, әрекет ететін жүйе</td></tr><tr><td>Тар ЖИ</td><td>Нақты міндетке арналған, қазір бар жалғыз түрі</td></tr></tbody></table></div></div>
-    <aside class="pt-tip"><b>Есте сақта</b><p>ЖИ екенін тексеру үшін сұра: жүйе бірдеңені тани ма, болжай ма, жағдайға қарай шешім қабылдай ма? Үшеуіне де «жоқ» десең, ол кәдімгі автоматика.</p></aside>
+    <div class="pt-ideas st-sheet"><div class="st-scroll"><table class="st-table"><thead><tr><th>Ұғым</th><th>Мағынасы</th></tr></thead><tbody><tr><td>Жасанды интеллект</td><td>Адамның ойлауын қажет ететін міндетті орындайтын жүйе</td></tr><tr><td>Машиналық оқыту</td><td>Ережені деректен өзі табатын ЖИ бөлігі</td></tr><tr><td>Терең оқыту</td><td>Көп қабатты нейрондық желілерге сүйенген бөлік</td></tr><tr><td>Генеративті ЖИ</td><td>Жаңа мәтін, сурет, дыбыс жасайтын ЖИ</td></tr><tr><td>Агент</td><td>Қабылдап, шешіп, әрекет ететін жүйе</td></tr><tr><td>Тар ЖИ</td><td>Нақты міндетке бейімделген жүйе</td></tr></tbody></table></div></div>
+    <aside class="pt-tip"><b>Есте сақта</b><p>Автоматты әрекетті көргенде оның қалай орындалатынын сұра. Мысалы, есік қозғалыс датчигінен де, адамның бетін танығаннан кейін де ашылуы мүмкін.</p></aside>
   </section>
   <p class="st-next"><a class="btn primary" href="#test">Тестпен тексеру</a></p>
   </div>
@@ -147,7 +148,7 @@
       </li>
       <li class="pk-task" id="esep-8" value="8">
         <h4><span class="pk-num" aria-hidden="true">8.</span> Кім кімнің ішінде?</h4>
-        <p>Мына ұғымдарды ең үлкенінен ең кішісіне қарай ретте: терең оқыту (1), жасанды интеллект (2), генеративті ЖИ (3), машиналық оқыту (4). <b class="pk-ask">Нөмірлерін бос орынсыз жаз.</b></p>
+        <p>Мына ұғымдарды ең үлкенінен ең кішісіне қарай ретте: терең оқыту (1), жасанды интеллект (2), ChatGPT (3), машиналық оқыту (4). <b class="pk-ask">Нөмірлерін бос орынсыз жаз.</b></p>
         <div class="ai-task" data-answers="[&quot;2413&quot;,&quot;2, 4, 1, 3&quot;,&quot;2 4 1 3&quot;,&quot;2,4,1,3&quot;]"></div>
       </li>
       </ol>
@@ -177,7 +178,7 @@
 </div>
 <script src="/assets/lesson-core.js?v=20261111"></script>
 <script src="/assets/join.js?v=20261223"></script>
-<script src="/assets/ai-course.js?v=20261228"></script>
+<script src="/assets/ai-course.js?v=20261228-2"></script>
 <script src="/assets/v6-lesson.js?v=20261227"></script>
 <script src="/assets/lesson-accordion.js?v=1"></script>
 <script src="/assets/mint-exam.js?v=9"></script>

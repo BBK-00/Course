@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { pathToFileURL } from 'node:url';
 
 const here = p => new URL(p, import.meta.url);
-const VERSION = '20261228';
+const VERSION = '20261228-2';
 export const PARTS = [
   [1, 'I бөлім. ЖИ және машиналық оқыту негіздері'],
   [6, 'II бөлім. Классикалық машиналық оқыту алгоритмдері'],
@@ -102,9 +102,22 @@ function body(L, text, fail) {
     const m = /^@(\w+) ?(.*)$/.exec(l);
     if (m) {
       const [, name, arg] = m, p = arg.split(' :: '); i++;
+      if (name === 'scene') {
+        const [file, title, detail, alt] = p;
+        if (p.length !== 4 || p.some(x => !x.trim()) || !/^[a-z-]+$/.test(file) ||
+            !existsSync(here('../assets/ai/examples/' + file + '.webp'))) fail('@scene: ' + arg);
+        group('ai-scenes', () => `<figure class="ai-scene"><img src="/assets/ai/examples/${file}.webp" width="480" height="480" loading="lazy" alt="${esc(alt)}"><figcaption><strong>${esc(title)}</strong>${md(detail)}</figcaption></figure>`);
+        continue;
+      }
       if (name === 'guess') { if (p.length !== 2) fail('@guess: ' + arg); group('st-predict', n => card(n, '<span class="st-badge ask">Қандай нәтиже шығады?</span>', 'Жауабын көру', p[0], `<p>${md(p[1])}</p>`)); continue; }
       if (name === 'bug') { if (p.length !== 3) fail('@bug: ' + arg); group('st-bugs', n => card(n, '<span class="st-badge">Қате тұжырым</span>', 'Талдауын көру', p[0], `<p>${md(p[1])}</p><p class="st-fix">Дұрысы:</p><p>${md(p[2])}</p>`)); continue; }
       if (name === 'step') { if (p.length < 2) fail('@step: ' + arg); group('ai-steps', n => `<div class="ai-step"><b>${n}</b><div><h4>${md(p[0])}</h4><p>${md(p[1])}</p>${p[2] ? math(p[2]) : ''}</div></div>`); continue; }
+      if (name === 'art' && open?.cls === 'ai-scenes') {
+        const [id, caption] = arg.split(' | ');
+        const svg = readFileSync(here('./ai/art/' + id + '.svg'), 'utf8').trim();
+        open.items.push(`<figure class="ai-diagram">${svg.replace('<svg ', `<svg role="img" aria-label="${esc(caption)}" `)}<figcaption>${md(caption)}</figcaption></figure>`);
+        continue;
+      }
       flush();
       if (name === 'demo') { const k = arg.indexOf(' '), n = k < 0 ? arg : arg.slice(0, k), data = k < 0 ? '' : arg.slice(k + 1); if (data) JSON.parse(data); L.demos.push(n); out.push(`<div class="st-demo ai-demo" data-ai="${n}">${data ? `<script type="application/json">${json(JSON.parse(data))}</script>` : ''}<noscript>Бұл бөлік JavaScript қосулы кезде жұмыс істейді.</noscript></div>`); }
       else if (name === 'math') out.push(`<div class="ai-math">${math(arg)}</div>`);
@@ -197,6 +210,7 @@ function page(all, L) {
 <link rel="stylesheet" href="/assets/python-lessons.css?v=5">
 <link rel="stylesheet" href="/assets/sql-course.css?v=20261227">
 <link rel="stylesheet" href="/assets/ai-course.css?v=${VERSION}">
+<link rel="stylesheet" href="/assets/ai/examples/illustrations.css">
 </head>
 <body class="v6 student-lesson python-theory python-strings mint-python-page sql-course ai-course" data-page="lesson">
 <a class="skip" href="#main">Мазмұнға өту</a>
